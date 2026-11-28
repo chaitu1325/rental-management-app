@@ -1,0 +1,396 @@
+# Operational Screen Wireframes
+
+**Status:** Proposed low-fidelity UI/UX specification  
+**Scope:** MVP operational workflows for organization owners/admins, property managers, staff, tenants and public rental visitors.  
+**Related documents:** UI_UX_DESIGN.md, CORE_SCREEN_WIREFRAMES.md, ROLE_PERMISSION_MATRIX.md and IMPLEMENTATION_BACKLOG.md.
+
+This document extends the core screen wireframes into operational areas. It defines page structure, primary actions, state transitions, visibility rules and responsive behavior. It is a structural specification, not a high-fidelity visual design or interactive prototype.
+
+## 1. Shared operational workspace
+
+### Desktop shell
+
+    ┌──────────────────────────────────────────────────────────────────────┐
+    │ Brand [Organization switcher]       Search  Help  Notifications      │
+    ├──────────────┬───────────────────────────────────────────────────────┤
+    │ Dashboard    │ Breadcrumbs                         [Primary action]  │
+    │ Properties   │ Page title / context / filters                       │
+    │ Tenants       ├───────────────────────────────────────────────────────┤
+    │ Leases        │ Useful KPI or status summary                         │
+    │ Rent          ├───────────────────────────────────────────────────────┤
+    │ Maintenance   │                                                       │
+    │ Inspections   │ Main list, board, calendar, form or detail content   │
+    │ Tasks         │                                                       │
+    │ Calendar      │                                                       │
+    │ Expenses      │                                                       │
+    │ Utilities     │                                                       │
+    │ Vendors       │                                                       │
+    │ Enquiries     │                                                       │
+    │ Listings      │                                                       │
+    │ Documents     │                                                       │
+    │ Reports       │                                                       │
+    │ Settings      │                                                       │
+    └──────────────┴───────────────────────────────────────────────────────┘
+
+- Navigation is permission-aware; hide unavailable modules rather than showing dead ends.
+- Keep organization context visible and allow switching without logging out.
+- Preserve property/unit context on operational detail pages.
+- Use consistent list patterns: search, filters, sorting, pagination and safe bulk actions.
+- Confirm destructive or irreversible actions and explain their effect.
+- Every workflow must support loading, empty, validation, success, failure, forbidden and stale/conflict states.
+
+### Mobile shell
+
+- Use a compact top bar and role-adapted bottom navigation or drawer.
+- Prioritize frequent role-specific actions instead of reproducing the desktop sidebar.
+- Use full-screen forms for complex data entry; preserve drafts and show upload/sync progress.
+- Staff workflows support photo capture and draft saving for the agreed limited offline mode.
+
+## 2. Maintenance
+
+### Maintenance request list
+
+    Maintenance                                      [+ New request]
+    [Search] [Property] [Unit] [Status] [Priority] [Assignee] [Date]
+    [Open 12] [In progress 7] [Waiting 3] [Resolved 18]
+
+    ID       Request          Property / Unit   Priority  Assignee  Status
+    MR-104   Water leakage    Oak / A-102       Urgent    Ravi      Open
+    MR-103   AC not cooling   Oak / B-204       Normal    Vendor X  Assigned
+    MR-102   Door lock        Pine / Unit 2     Low       —         Resolved
+
+- Managers see requests within their organization and assigned property scope.
+- Tenants see only requests they submitted or are explicitly permitted to view for their tenancy.
+- Staff see assigned requests and the operational details required to complete them.
+- Filters include property, unit, status, priority, category, assignee/vendor and created/due date.
+- Emergency priority must be prominent but never conveyed by color alone.
+
+### Create request
+
+1. Select property/unit; prefill when launched from a unit or tenant context.
+2. Choose category and priority; tenant can flag an emergency.
+3. Enter title and description.
+4. Add photos or documents.
+5. Review contact/availability details and submit.
+
+Tenant forms must not expose internal assignment, vendor pricing or private notes. Validation must preserve the rest of the draft.
+
+### Request detail and manager triage
+
+    MR-104 Water leakage                         [Urgent] [Open]
+    Oak Apartments / Building A / Unit A-102
+    Reported by: Tenant                    Reported: date/time
+
+    [Description and attachments]       [Assignment]
+                                        Team member / Vendor
+                                        Target date / Estimate
+
+    Timeline: Open → Assigned → In Progress → Resolved → Closed
+
+    [Public conversation]               [Internal notes - staff only]
+    [Add update]                         [Add internal note]
+
+    [Change status] [Assign] [Request info] [Reject]
+
+- Manager actions: review, request information, reject with reason, assign staff/vendor, set target date, update priority/status.
+- Authorized users may reopen a resolved request with a reason.
+- Record status actor/time and relevant changes in audit history.
+- Separate tenant-visible comments from internal notes at both UI and API authorization levels.
+- Vendor quotations, invoices, estimated/actual costs and work notes are restricted to authorized organization members.
+- Tenants see public updates and resolution summary, not internal notes or restricted cost data.
+
+## 3. Inspections, inventory and amenities
+
+### Inspection list and detail
+
+    Inspections                                  [+ Schedule inspection]
+    [Property] [Type] [Status] [Inspector] [Date range]
+
+    Date       Property / Unit     Type        Inspector   Status
+    02 Dec     Oak / A-102         Move-out    Anil        Scheduled
+    30 Nov     Pine / Unit 2       Periodic    Meera       In progress
+
+    Inspection: Oak / A-102 — Move-out
+    [Overview] [Checklist] [Photos] [Findings] [Report]
+
+    Room       Item / condition     Move-in     Current     Evidence
+    Kitchen    Cabinets             Good        Fair        2 photos
+    Bedroom    Walls                Good        Damaged     Add evidence
+    Bathroom   Plumbing             Good        Good        —
+
+    [Save draft] [Complete inspection] [Generate report]
+
+- Inspection types: move-in, move-out and periodic.
+- Checklist is organized by room/area and configurable item templates.
+- Capture condition (New, Good, Fair, Damaged), notes and photos.
+- When prior inspection data exists, show side-by-side comparison; never overwrite prior findings silently.
+- Drafts can be saved and resumed. Completion records inspector, date/time and a read-only snapshot.
+- Findings can create linked maintenance requests and proposed deposit deductions. Financial actions require their own authorized workflow and evidence.
+- Generate a report with property/unit, parties, checklist, photos, findings and completion metadata.
+
+### Inventory and amenities
+
+- Property amenities are grouped as common facilities/services.
+- Unit inventory tracks furniture/appliances, quantity, condition, notes and photos.
+- Show inventory history and inspection references.
+- Keep amenities (lift, parking, gym) distinct from individually tracked unit assets.
+- Tenant-facing views show relevant inventory/condition records for their tenancy; editing is permission-controlled.
+
+## 4. Tasks and shared calendar
+
+### Task list
+
+    Tasks                                           [+ Create task]
+    [My tasks] [All permitted] [Overdue] [Completed]
+    [Property] [Assignee] [Priority] [Due date] [Status]
+
+    Task                    Related record      Assignee   Due       Status
+    Inspect Unit A-102      Unit A-102           Anil       02 Dec    Pending
+    Follow up rent          Lease L-220          Meera      30 Nov    In progress
+    Read water meter        Oak / Building A     Ravi       01 Dec    Pending
+
+- Tasks can link to a property, unit, tenant, lease, maintenance request or inspection.
+- Fields: title, description, assignee, due date, priority, status, recurrence and attachments.
+- Statuses: Pending, In Progress, Completed and Cancelled.
+- Recurring tasks create distinct occurrences with history. Editing a series must distinguish this occurrence from future occurrences.
+- Users see only authorized tasks; staff default to assigned tasks.
+- Completion captures actor/time and optional notes/evidence.
+
+### Calendar
+
+    Calendar                  [Today] [<] November 2026 [>] [Month v]
+    [Leases] [Rent] [Inspections] [Maintenance] [Tasks] [Utilities]
+    ┌──────────┬──────────┬──────────┬──────────┬──────────┐
+    │ Mon      │ Tue      │ Wed      │ Thu      │ Fri      │
+    │ Rent due │ Inspect  │ Task     │ Vendor   │ Renewal  │
+    └──────────┴──────────┴──────────┴──────────┴──────────┘
+
+- Views: month, week, day and agenda/list.
+- Filter lease milestones, rent due dates, inspections, maintenance/vendor visits, task deadlines, meter readings and deposit refund deadlines.
+- Clicking an event opens its authorized source record.
+- Display dates/times in organization timezone; explain timezone when user profile differs.
+- Reminders follow organization/user preferences; critical notifications remain enabled.
+- Support iCalendar export without exposing records the user cannot access.
+- Proposed default: month view on desktop, agenda/week view on mobile.
+
+## 5. Expenses and utilities
+
+### Expense list and entry
+
+    Expenses                                      [+ Record expense]
+    [Property] [Unit] [Category] [Recurring] [Approval] [Date range]
+    Total for period | Pending approval | Paid | Outstanding
+
+    Date       Description          Scope          Category     Amount   Status
+    28 Nov     Plumbing repair      Oak / A-102     Maintenance  INR 4500 Pending
+    25 Nov     Property insurance   Oak             Insurance    INR 8000 Approved
+
+Expense form fields:
+- Scope: property, unit or shared/common area.
+- Category, description, vendor, invoice/reference, date, amount and currency.
+- Estimated vs actual amount where relevant.
+- Recurring or one-time schedule.
+- Attachments, notes and optional approval request.
+
+Rules:
+- Expense records are operational records, not a full accounting ledger.
+- Apply organization approval thresholds/rules where configured.
+- Show submitter, reviewer and approver with timestamps/comments.
+- Distinguish estimated, approved and actual amounts; never silently replace an estimate.
+- Tenants do not see landlord operating expenses unless explicitly exposed by an authorized policy.
+
+### Utilities
+
+    Utilities                                      [+ Add meter / reading]
+    [Property] [Unit] [Utility type] [Meter] [Period]
+
+    Meter: Oak / A-102 / Electricity
+    Meter identifier       Previous reading       Current reading
+    E-102                  1,240                  [1,385]
+    Reading date           [Date]
+    Consumption            145 units (calculated)
+    [Attach bill] [Save reading]
+
+    Billing period | Total amount | Payer arrangement | Allocation | Status
+    November       | INR 1850     | Tenant-paid       | Unit A-102 | Recorded
+
+- Utility types: electricity, water, gas and internet; organizations may configure more.
+- Store meter identifier, unit of measure, reading value/date and reading source.
+- Calculate consumption only from compatible readings/units; flag resets, rollovers or implausible negative differences.
+- Record bills, amount, billing period, payer arrangement (tenant-paid, landlord-paid or shared) and allocation method.
+- Shared expenses show allocation basis and per-unit result; manual adjustment requires a reason and audit record.
+- MVP uses manual entry and uploads; no provider integrations or automatic payments.
+
+## 6. Vendors
+
+### Vendor directory and profile
+
+    Vendors                                           [+ Add vendor]
+    [Search] [Service category] [Status] [Property]
+
+    Vendor          Services              Contact       Status
+    ABC Plumbing    Plumbing               phone         Active
+    CoolAir         HVAC                   email         Active
+
+    Vendor profile: ABC Plumbing
+    [Contact] [Services] [Assignments] [Quotations & invoices] [History]
+    Contact/company details | Service categories | Coverage | Status
+    Recent assignments and linked maintenance requests
+    Quotes, invoices, estimated/actual costs
+    Internal notes / optional rating
+
+- Vendor records are organization-scoped and visible only to authorized members.
+- Store contact/company, service categories, service area, active/inactive status and notes.
+- Link assignments and quotations/invoices to maintenance requests or expenses.
+- Track estimated vs actual cost and assignment history.
+- No vendor login, portal or direct vendor self-service in MVP.
+
+## 7. Enquiries and rental visits
+
+### Enquiry pipeline
+
+    Enquiries                                       [+ Add enquiry]
+    [Listing] [Property] [Assigned to] [Source] [Status] [Date]
+    New → Contacted → Visit Scheduled → Interested
+        → Application Received → Converted / Rejected
+
+    Prospect        Listing / Unit     Source       Assigned   Status
+    Prospect A      Oak / A-102        Website      Meera      Visit scheduled
+    Prospect B      Pine / Unit 2      Referral     Anil       New
+
+- Detail includes prospect contact, source, listing/property/unit, message, assigned staff, visit history, contact attempts, feedback and follow-up date.
+- Log each contact attempt with channel, timestamp, actor and outcome.
+- Schedule visits with date/time, timezone, host, status and optional notes.
+- Status transitions are explicit and auditable; rejection requires a reason.
+- Conversion reuses or links the existing contact to avoid duplicate tenant identities.
+- Access is restricted to the organization responsible for the listing and authorized assigned members.
+- For managed properties, enforce management agreement and service permissions.
+- Apply configurable retention to enquiries that do not convert.
+
+## 8. Listings and public rental discovery
+
+### Listing management
+
+    Listings                                      [+ Create listing]
+    [Draft] [Pending approval] [Published] [Unpublished] [Expired]
+
+    Listing: Oak Apartments — 2BHK
+    [Details] [Photos] [Rent & deposit] [Amenities] [Availability] [Preview]
+    Title / description / property and unit
+    Rent / deposit / available-from date
+    Amenities / photos / contact preference
+    Public address visibility: [Locality only]
+    Publishing mode: [Direct publish | Approval required]
+    [Save draft] [Preview] [Submit / Publish]
+
+- Listings can be public or private/shared by authorized link.
+- Public listing exposes only approved fields; never expose tenant, owner or internal management data.
+- Address visibility is configurable: full address, locality/approximate address or hidden.
+- Statuses: Draft, Pending Approval, Published, Unpublished, Rejected and Expired.
+- Approval-based organizations see reviewer, comments and rejection reason; resubmission creates history.
+- Platform moderation supports reports, review, unpublish reason and audit history.
+- External rental portal syndication is not in MVP.
+
+### Public discovery
+
+    Find a rental
+    [City / locality] [Residential / Commercial] [Search]
+    [Rent range] [Bedrooms] [Amenities] [Availability] [Clear filters]
+
+    ┌──────────────────────────┐  ┌──────────────────────────┐
+    │ Listing photo            │  │ Listing photo            │
+    │ 2BHK · Oak locality      │  │ Office · Central area    │
+    │ INR 18000 / month        │  │ INR 35000 / month        │
+    │ Available from 1 Dec     │  │ Available now            │
+    │ [View details]           │  │ [View details]           │
+    └──────────────────────────┘  └──────────────────────────┘
+
+Listing detail includes photos, description, property type, unit attributes, rent, deposit, availability, amenities and permitted location details. Clearly distinguish advertised information from confirmed availability.
+
+- Provide enquiry and visit-request actions with submission confirmation and next steps.
+- Contact routes through the responsible organization; protect direct owner/tenant details unless explicitly published.
+- Support English and Telugu, responsive pages and SEO-friendly public content.
+- MVP uses locality/text search and structured addresses. Interactive maps, distance/radius search and map-based visit planning are post-MVP.
+
+## 9. Role-specific operational home screens
+
+### Property Manager
+
+- Assigned portfolio and unit occupancy.
+- Open/urgent maintenance and requests awaiting triage.
+- Today's inspections, visits and overdue tasks.
+- Rent follow-ups and upcoming lease expiries.
+- Quick actions: create maintenance request, schedule inspection, add task and record meter reading.
+- All metrics/actions are scoped to assigned properties.
+
+### Staff
+
+- My tasks, due/overdue work and assigned maintenance.
+- Today's inspections/visits and quick capture.
+- Recent drafts and upload/sync queue.
+- Quick actions limited to granted permissions.
+- No organization-wide financial summaries or unrestricted tenant records.
+
+### Tenant
+
+- Active lease and unit information.
+- Next rent due, recorded payments and outstanding amount under the lease's shared/split rent model.
+- Maintenance requests and public conversation updates.
+- Upcoming visits/inspections and relevant announcements.
+- No internal notes, vendor costs, other tenants' private profile data or organization operations.
+
+## 10. Cross-cutting states and requirements
+
+| State | Expected behavior |
+|---|---|
+| Loading | Stable skeleton/progress; prevent duplicate submissions |
+| Empty | Explain why no data exists and show an authorized next action |
+| Validation | Identify correction needed; preserve other entered data |
+| Error | Useful message and safe retry |
+| Forbidden | Do not reveal restricted record details |
+| Offline | Preserve supported drafts; show pending sync/retry status |
+| Conflict | Require refresh/review rather than silently overwriting newer data |
+| Upload | Per-file progress, failure and retry; prevent duplicate attachment records |
+| Success | Confirm saved action and link to resulting record |
+| Destructive action | Explain impact, confirm and record actor/reason where appropriate |
+
+Accessibility and localization:
+- Target WCAG 2.2 AA; keyboard accessible controls, visible focus and programmatic labels.
+- Never communicate priority/status through color alone.
+- Use accessible desktop tables and readable mobile cards.
+- Support English and Telugu, including labels, validation and notification templates.
+- Respect organization timezone, locale and currency.
+- Ensure touch targets, contrast, zoom and screen-reader announcements work on mobile.
+
+## 11. Key workflow journeys
+
+1. **Tenant reports a problem:** Tenant opens unit → creates request → attaches evidence → receives confirmation → follows public updates → confirms resolution or requests reopening.
+2. **Manager resolves maintenance:** Manager triages → requests details if needed → assigns staff/vendor → tracks work/cost → records resolution → closes with audit history.
+3. **Staff completes inspection:** Staff opens assigned inspection → captures room checklist/photos → saves offline draft if needed → syncs → submits → manager reviews findings/report.
+4. **Manager records expense:** Manager enters scope/category/vendor/amount → attaches invoice → submits for approval if required → approver decides → record retains estimate/actual and approval history.
+5. **Manager records utility usage:** Manager selects meter → enters dated reading → system calculates valid consumption → bill/payer arrangement recorded → shared allocation reviewed.
+6. **Leasing team converts enquiry:** Prospect enquiry arrives → staff contacts prospect → schedules visit → records feedback → converts contact to tenant/application without duplicate identity.
+7. **Organization publishes listing:** Authorized member drafts listing → previews public data → submits for approval or publishes → public discovery shows permitted fields → enquiries route to responsible organization.
+
+## 12. Proposed defaults for review
+
+1. **Maintenance tenant visibility:** Tenants see requests they submitted and public updates; internal notes, assignment discussion and costs remain staff-only.
+2. **Inspection participation:** Staff/manager complete records; tenants may be invited to view or acknowledge reports. Formal agreement approval/signing remains post-MVP.
+3. **Expense approvals:** Use configurable organization rules; absent a rule, authorized Owner/Admin may record and approve according to the permission matrix.
+4. **Calendar defaults:** Agenda/week on mobile and month on desktop, with role-scoped events.
+5. **Enquiry privacy:** Only assigned/authorized organization members see prospect contact details; tenants never access the enquiry pipeline.
+6. **Listing address:** Default public display to locality/approximate address; organization can choose more precise disclosure.
+7. **Listing approval:** Support direct publish and organization approval; platform moderation remains separate.
+8. **Offline boundary:** Support drafts/capture for assigned inspections and maintenance only; do not cache unrestricted tenant documents or financial records.
+
+## 13. Acceptance criteria
+
+- Covers maintenance, inspections, inventory/amenities, tasks, calendar, expenses, utilities, vendors, enquiries, listings and public discovery.
+- Owner/Admin, Property Manager, Staff and Tenant content is differentiated by permissions and assignment scope.
+- Each workflow has a primary action, states, validation, success/failure handling and audit expectations.
+- Internal notes and sensitive financial/vendor/prospect details are separated from tenant/public views.
+- Inspection findings link to maintenance/deposit workflows without silently performing financial actions.
+- Shared utilities/expenses show allocation basis and preserve original values/history.
+- Listing publishing and moderation have distinct statuses and actor history.
+- Responsive web/mobile, English/Telugu, accessibility and limited offline behavior are addressed.
+- This document introduces no implementation code, API contracts, database migrations, provider integrations or map features.
