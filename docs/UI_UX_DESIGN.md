@@ -1,0 +1,347 @@
+# UI/UX Design Specification
+
+**Status:** Proposed design baseline for product-owner review. This document defines experience structure and screen behavior; it is not a final visual brand approval and does not authorize application implementation.
+
+## 1. Design goals and principles
+
+1. **Role-first, not role-fragmented:** one product experience with navigation and actions derived from active organization, role, property assignments and record relationship.
+2. **Clear organization context:** the active organization is always visible. Switching organizations must not silently retain stale data, filters or permissions from the previous organization.
+3. **Operational clarity:** prioritize what needs attention today—rent follow-ups, expiring leases, maintenance, inspections and tasks—without hiding portfolio context.
+4. **Progressive disclosure:** show essential information first; put advanced filters, sensitive details and infrequent actions behind deliberate expansion.
+5. **Consistent cross-platform language:** web, Android and iOS share terminology, status colors, data hierarchy and interaction patterns while respecting platform conventions.
+6. **Accessible by default:** target WCAG 2.2 AA, keyboard and screen-reader support, scalable text and adequate touch targets.
+7. **Safe financial and tenant experiences:** make amounts, balances, allocations, dates and record ownership explicit; never imply that recording a payment is the same as collecting money.
+8. **Responsive and resilient:** support desktop workflows, compact tablet layouts and mobile field work, including limited offline drafts.
+
+## 2. Experience architecture and global navigation
+
+### 2.1 Shared application shell
+
+**Web shell**
+- Left navigation rail/sidebar with expandable labels; collapse to icons only when the user chooses and retain accessible names.
+- Top bar: active organization switcher, global search, contextual help, notifications, language preference and account menu.
+- Main content: page title, concise description, primary action, breadcrumbs where hierarchy is meaningful, then content.
+- Optional right-side detail panel for quick view/edit flows where it does not compromise the main workspace.
+- Avoid nested scroll regions. Prefer one primary page scroll; use internal scrolling only for bounded dialogs/panels with clear height and focus behavior.
+
+**Mobile shell**
+- Bottom navigation with five role-aware destinations: Home, Properties/Work, Tasks, Messages, Account. Labels and destinations may adapt to role; tenants receive Home, My tenancy, Requests, Messages and Account.
+- Organization switcher is accessible from the top app bar/account area and remains visible when multiple organizations are available.
+- Use stacked screens, native back behavior, bottom sheets for short contextual actions and full-screen forms for complex workflows.
+- Keep high-frequency actions reachable one-handed; do not place destructive actions beside primary actions.
+
+**Global context**
+- Active organization name/type and role are visible in the app shell.
+- When users have one organization, the switcher may be visually compact but the organization context remains discoverable.
+- Changing organization clears organization-scoped search results, filters, selected records and cached screen state; re-fetch permissions before displaying the destination.
+- Property Manager and Staff views make assigned-property scope clear.
+- Tenant views use tenant-friendly terms and never expose organization portfolio navigation.
+
+### 2.2 Proposed web navigation by role
+
+| Area | Owner / Admin | Property Manager | Staff | Tenant | Platform Super Admin |
+|---|---|---|---|---|---|
+| Home | Portfolio dashboard | Assigned portfolio dashboard | My work | Tenant home | Platform overview |
+| Properties | Properties, buildings, units | Assigned properties/units | Assigned work locations (limited) | My current/past unit | Not a default area |
+| People | Tenants, members, invitations | Tenants for assigned properties | Limited operational contacts | My profile / lease parties | Organization contacts (limited) |
+| Leasing | Leases, templates, rent, deposits | Assigned leases and rent follow-up | Only delegated tasks | My lease, rent, deposits | Not a default area |
+| Operations | Maintenance, inspections, inventory, utilities, expenses, vendors | Assigned property operations | Assigned maintenance/tasks/inspections | My requests and shared inspections | Not a default area |
+| Leasing funnel | Enquiries, listings, public discovery settings | Assigned enquiries/listings | Assigned follow-ups only | Public discovery outside authenticated tenant portal | Listing reports/moderation |
+| Work | Tasks, calendar, communication | Assigned tasks/calendar/messages | My tasks/calendar/messages | Appointments/messages | Support queue |
+| Insights | Reports, activity, imports/exports | Assigned-property reports | No broad reports | Own statements/history | Platform usage/health |
+| Administration | Members, roles, settings, approvals, audit, support/help | Limited operational settings | Account/help | Account/help/support | Organizations, support, platform audit/config |
+
+Navigation items are permission-driven. A hidden navigation item is not an authorization control; every action and data request must still be enforced by the backend.
+
+### 2.3 Information hierarchy
+
+- **Portfolio level:** organization-wide summary and cross-property work queues for Owner/Admin.
+- **Property level:** property overview, buildings, units, occupancy, assigned people, operations and financial summaries.
+- **Unit level:** availability, current/past lease, occupants, inspections, inventory, meters and maintenance history.
+- **Person level:** tenant profile, verification, contact preferences, associated leases, communications and access-controlled documents.
+- **Lease level:** parties, terms, schedule, rent ledger, deposit, documents, lifecycle and history.
+- **Work item level:** request/task/inspection/expense with status, owner, due date, activity and attachments.
+
+Use consistent breadcrumbs on web for hierarchical records (e.g. Properties > Property > Building > Unit). Mobile uses a compact title and back navigation rather than long breadcrumb chains.
+
+## 3. Role journeys
+
+### 3.1 Platform Super Admin
+1. Sign in and land on platform overview.
+2. Review organization registrations, status, usage and system health.
+3. Open an organization summary for account/support context.
+4. Handle support tickets, assign/respond and add internal notes.
+5. Review reported listings and take a reasoned moderation action.
+6. Perform exceptional support intervention only through explicit authorization and an audited workflow.
+
+The platform role must not have a general tenant-document browser or unrestricted organization financial view.
+
+### 3.2 Organization Owner
+1. Register or accept an admin-created organization invitation.
+2. Complete organization profile, currency, timezone, language and initial settings.
+3. Add properties/buildings/units and record ownership/management arrangements.
+4. Invite Admins, Property Managers and Staff; assign roles and property scope.
+5. Add tenant records, invite tenants and track onboarding.
+6. Create lease drafts, set rent/deposit terms and publish rental listings as permitted.
+7. Monitor portfolio, rent balances, vacancies, lease expiries and maintenance.
+8. Review approvals, expenses, audit/activity and reports.
+
+### 3.3 Organization Admin
+1. Select active organization and review dashboard.
+2. Manage members/invitations within role boundaries.
+3. Maintain properties, tenants, leases and operational settings.
+4. Assign property managers/staff and delegate tasks.
+5. Review operational queues and approval requests.
+6. Export permitted reports and respond to support/help needs.
+
+Owner-exclusive actions (ownership transfer, guarded organization closure and similar) must not appear as ordinary Admin actions.
+
+### 3.4 Property Manager
+1. Open assigned-property dashboard with scope clearly labelled.
+2. Select a property and review unit availability, tenant activity and upcoming work.
+3. Invite/onboard tenants and manage assigned lease operations.
+4. Follow up rent due/overdue records and record payment evidence where permitted.
+5. Review maintenance requests, request information, assign staff/vendors and update progress.
+6. Complete inspections, utility readings, tasks and tenant communications.
+7. Track lease expiries, move-in/move-out and unresolved issues.
+
+### 3.5 Staff
+1. Open My Work and see assigned tasks, due dates and priority.
+2. Open a task or maintenance/inspection assignment with only the necessary property and contact context.
+3. Capture notes, photos, readings or completion details.
+4. Save drafts offline when supported; see pending-sync state and retry outcome.
+5. Escalate blocked work to the responsible manager.
+
+Staff should not see broad financial, owner identity or tenant verification information unless explicitly delegated.
+
+### 3.6 Tenant
+1. Accept an invitation by email/mobile and register or link an existing account.
+2. Complete profile and submit requested verification documents.
+3. View own lease, relevant shared lease parties, rent dues, payment history and deposit statement.
+4. Submit and track maintenance requests with photos and messages.
+5. Read announcements, receive reminders and view appointments.
+6. Review shared move-in/move-out inspection information and relevant documents.
+7. Raise and track support tickets.
+
+Tenant navigation must not expose other units, tenants, organization reports or internal notes. For joint leases, show whether rent is shared or individually split and explain which records are visible to each party.
+
+## 4. Core screen inventory and behavior
+
+### 4.1 Authentication and organization onboarding
+- Welcome / sign in (email or mobile, password).
+- Registration and contact verification.
+- MFA challenge only when configured and applicable.
+- Password recovery and reset.
+- Organization type selection: Individual Landlord or Property Management Company.
+- Organization profile and preferences.
+- Join organization invitation acceptance.
+- Organization switcher and membership list.
+- First-run onboarding checklist with resumable steps.
+
+Forms use clear labels, inline validation, field-level error messages and preserve safe entered values after recoverable errors. Never reveal whether an email/mobile is registered in a public recovery response.
+
+### 4.2 Dashboards
+**Owner/Admin:** portfolio summary cards (properties, units, occupancy, vacancies, outstanding rent, upcoming expiries, open maintenance), trend/summary charts only where they aid a decision, and prioritized action queues.
+
+**Property Manager:** assigned properties, rent follow-ups, maintenance requests, inspections, upcoming lease events and overdue tasks.
+
+**Staff:** task list grouped by due date/priority, assigned property, quick update and sync status.
+
+**Tenant:** next rent due and balance, lease summary, recent payment records, open maintenance requests, upcoming appointments and notifications.
+
+**Platform Super Admin:** organization registrations/status, support backlog, listing reports, usage and service/job health.
+
+Dashboard cards must deep-link to the filtered records behind their metric. Do not use color alone to communicate status.
+
+### 4.3 Property and unit management
+- Property list: searchable table on desktop; cards/list on mobile; filters for type, status, locality and manager.
+- Property detail: overview, address visibility, ownership/management summary, buildings/units, occupancy, tasks, maintenance and documents.
+- Building detail: building information and contained units.
+- Unit detail: availability, rent expectation, amenities, inventory, meter details, lease/tenant summary and history.
+- Unit status is shown as text plus consistent status indicator.
+- Property and unit forms use progressive sections; save drafts for longer data-entry tasks.
+
+### 4.4 Tenant and lease management
+- Tenant directory with status, property/unit, verification and lease filters.
+- Tenant profile with overview, contact, verification status, documents (permission gated), leases, requests and activity.
+- Tenant invitation flow with channel, role/tenant relationship, expiry and resend/revoke.
+- Lease list with status, unit, tenant, start/end and rent filters.
+- Lease detail uses tabs/sections: Overview, Parties, Terms, Rent schedule/ledger, Deposit, Documents, Lifecycle and History.
+- Joint lease screens explicitly label primary contact, legal tenants, guarantors and occupants.
+- Shared rent shows one lease balance and allocations; split rent shows each tenant responsibility and balance.
+- Draft agreement preview/download is available; approval/signing controls are not part of MVP.
+
+### 4.5 Rent, payment records and deposits
+- Rent ledger clearly separates due, paid, outstanding, overdue and waived/adjusted values.
+- Payment entry shows amount, date, method/reference, payer, notes and allocation before confirmation.
+- Shared-rent allocation shows how the payment reduces the shared balance; split-rent allocation shows which tenant responsibility is reduced.
+- Partial payments and unapplied amounts are visible and explainable.
+- A recorded payment is a record of an externally received payment; the UI must not imply card/bank collection or automatic charging.
+- Deposit account is a separate area from rent, with collection transactions, deductions, refunds and outstanding amount.
+- Use confirmation and a review summary before recording or changing financial transactions. Corrections should be traceable, not silent overwrites.
+
+### 4.6 Maintenance, inspections and inventory
+- Tenant request form: category, description, urgency, location/unit, attachments/photos and preferred access notes.
+- Request detail: status timeline, assigned person/vendor, comments, tenant-visible updates, work notes and cost fields with permissions.
+- Inspection flow: choose inspection type, walk through rooms/areas, select condition, add notes/photos, review findings and generate report.
+- Move-in and move-out screens allow side-by-side condition comparison.
+- Inventory records show item, quantity, condition, photos and change history.
+- Emergency requests use an unmistakable text label and accessible alert treatment, not color alone.
+
+### 4.7 Tasks, calendar and communication
+- Task list supports My Tasks, Team/Property tasks, due/overdue, priority and status filters.
+- Task detail has assignee, due date, recurrence, checklist, attachments, comments and activity.
+- Calendar supports day/week/month and filters for lease, rent, inspection, maintenance, task and appointment events.
+- Communication centre separates announcements, direct messages and maintenance conversations.
+- Read/unread state is visible; private messages and internal notes are never mixed into tenant-visible threads.
+
+### 4.8 Enquiries, listings and discovery
+- Enquiry pipeline supports status, source, assigned staff, contact attempts, visit schedule and conversion.
+- Listing editor uses a guided sequence: property/unit, description, rent/deposit, amenities, photos, visibility, approval and publish preview.
+- Preview should resemble the public listing.
+- Public discovery supports locality/property type/rent/bedroom/amenity filters and clear empty/no-results states.
+- Public address visibility follows organization configuration; do not expose tenant or owner personal details.
+- Platform moderation actions show report context, reason, decision and audit history.
+
+### 4.9 Support, help, reports and administration
+- Support ticket form includes category, priority, description and attachments; ticket detail separates customer-visible conversation from internal notes.
+- Help Centre has searchable English/Telugu articles, category navigation, step-by-step guides and a contextual create-ticket path.
+- Reports provide filters, date range, clear definitions and export actions.
+- Import wizard: download template, upload, map fields, validate, preview, confirm and inspect row-level errors/history.
+- Organization settings are grouped (Profile, Members & Roles, Preferences, Notifications, Templates, Workflows, Custom Fields, Privacy).
+- Audit log and activity feed are distinct: audit is security/compliance detail; activity is operational history.
+
+## 5. Proposed visual design system
+
+This is a neutral starting point, not a final brand palette. The visual identity can be tuned after the first review.
+
+### 5.1 Visual direction
+- Calm, professional property-operations product; avoid overly decorative dashboards.
+- Neutral page surfaces, strong readable text, restrained brand accent, and semantic status colors.
+- Use cards for meaningful summaries, not every section. Prefer clean tables for dense desktop operations and cards for compact/mobile views.
+- Use consistent spacing and alignment; avoid unnecessary borders, shadows and nested panels.
+- Keep primary actions singular and obvious; secondary actions grouped in menus.
+
+### 5.2 Design tokens (proposed)
+| Token | Proposed baseline | Usage |
+|---|---|---|
+| Spacing | 4, 8, 12, 16, 24, 32, 40, 48 px | Consistent layout rhythm |
+| Radius | 6 px controls, 10 px cards, 14 px large surfaces | Subtle rounding |
+| Typography | System sans-serif stack; 14–16 px body, 20–24 px page title, 28–32 px major dashboard figure | Readable hierarchy |
+| Body line height | 1.45–1.6 | Dense operational text |
+| Content width | 1200–1440 px max for wide workspaces | Avoid excessive line length |
+| Touch targets | Aim for 44×44 CSS px minimum; meet WCAG 2.2 AA target-size requirements | Mobile and accessible controls |
+| Elevation | Minimal; reserve shadows for overlays and floating surfaces | Avoid visual clutter |
+| Motion | Short, purposeful transitions; respect reduced-motion preference | Feedback and navigation |
+
+Color tokens should be semantic and centrally defined: background, surface, surface-muted, text-primary, text-secondary, border, brand, brand-contrast, success, warning, danger, info, focus. Exact hex values and light/dark theme policy remain to be reviewed before UI implementation.
+
+### 5.3 Component standards
+- Buttons: primary, secondary, tertiary/ghost, destructive; consistent loading/disabled states.
+- Inputs: text, email, mobile, number/currency, date, select, multi-select, checkbox, radio, file upload and search.
+- Data display: table, responsive list, status badge, avatar, key-value summary, timeline, empty state and pagination.
+- Feedback: inline validation, toast for transient success, persistent alert for important unresolved issues, confirmation dialog for destructive/financial actions.
+- Navigation: sidebar, top bar, tabs, breadcrumbs, bottom navigation, back navigation.
+- Overlays: modal for short decisions, drawer/bottom sheet for contextual detail, full page for complex workflows.
+- Every component defines default, hover, focus-visible, active, disabled, loading, error and (where relevant) selected states.
+- Do not encode permission solely by disabling a control; explain restricted access when useful and enforce server-side.
+
+## 6. Responsive behavior
+
+Use content-driven breakpoints as initial implementation guidance; adjust after testing real screens.
+
+| Layout | Approximate viewport | Behavior |
+|---|---:|---|
+| Small mobile | < 480 px | Single column, bottom navigation, stacked forms, cards instead of wide tables |
+| Large mobile | 480–767 px | Single column with selective two-column summary groups |
+| Tablet | 768–1023 px | Compact navigation, two-column layouts where useful, horizontally scrollable tables only as a fallback |
+| Desktop | 1024–1439 px | Sidebar + top bar, content grid, full data tables |
+| Wide desktop | ≥ 1440 px | Bounded content width; optional detail panel; avoid stretching forms |
+
+Rules:
+- Tables should prioritize columns, allow row detail expansion on mobile and provide accessible labels; do not force page-wide horizontal scrolling as the default.
+- Forms become one column on mobile; group related fields and keep action buttons reachable.
+- Dialogs become full-screen or near-full-screen on small devices when content is complex.
+- Preserve the same information architecture and labels across sizes.
+- Test zoom/reflow at 200% and narrow viewport widths.
+
+## 7. Mobile-specific behavior and offline states
+
+- Android first for device testing, while maintaining iOS-safe navigation, permission prompts, file handling, camera/media and push notification behavior.
+- Request camera, media, location or notification permission only when the user initiates a feature that needs it; explain why before the system prompt.
+- Inspection and maintenance capture should support photo preview, retry and removal before submission.
+- Offline support is limited to recent authorized property/unit information, inspection drafts/photos and maintenance request drafts.
+- Clearly show Offline, Saved on device, Pending sync, Syncing, Synced and Sync failed states.
+- Preserve original actor and event time; prevent duplicate submissions with idempotent sync.
+- If a conflict occurs, show both versions and a clear resolution path; never silently overwrite or discard user input.
+- Revalidate organization membership, property assignment and permissions at sync time. Do not expose cached sensitive documents or broad tenant data.
+
+## 8. Accessibility and localization
+
+### Accessibility
+- Target WCAG 2.2 AA across web and mobile.
+- Full keyboard operation on web with visible focus and logical focus order.
+- Semantic headings, landmarks, form labels, accessible names and screen-reader announcements for state changes.
+- Minimum contrast ratios: 4.5:1 for normal text and 3:1 for large text and meaningful UI components.
+- Status is never communicated by color alone; use text/icon/shape as redundant cues.
+- Support text resizing, 200% zoom, reflow and reduced motion.
+- Provide accessible error summaries and associate field errors with inputs.
+- Touch targets should be comfortably sized and spaced.
+- Charts have text summaries or data-table alternatives.
+
+### English and Telugu
+- English and Telugu are MVP languages.
+- All user-facing text comes from localization resources, not hard-coded UI strings.
+- Allow text expansion; avoid fixed-height labels/buttons that clip Telugu.
+- Use locale-aware dates, numbers and INR currency formatting; organization timezone governs schedules and due dates.
+- Translate notifications, email templates and help content.
+- Use fonts with complete Telugu glyph coverage and test mixed English/Telugu content.
+- User language preference is distinct from organization default where the product scope allows it.
+
+## 9. Important interaction and state standards
+
+Every major screen must define:
+- Initial/loading state (including skeleton or progress where appropriate).
+- Empty state with a relevant next action.
+- Error state with safe retry and no loss of entered data.
+- Permission-restricted state where the user needs an explanation.
+- Success/confirmation state.
+- Partial/offline state on mobile.
+- Pagination/filter state for large datasets.
+
+Financial workflows additionally define amount precision, currency, date, payer, allocation, remaining balance and correction history. Lease workflows define lifecycle status, parties, effective dates and history. Approval workflows clearly show requester, approver, status, comments and next action.
+
+## 10. UI design acceptance criteria
+
+The design phase is ready for implementation planning only when:
+1. All six roles have reviewed journeys and navigation appropriate to their permissions.
+2. Core journeys are specified end-to-end: sign-in/organization switch, property/unit setup, tenant invitation, lease creation, rent recording, maintenance request, inspection, move-out and support ticket.
+3. Web layouts cover desktop and mobile/tablet responsive behavior.
+4. Android and iOS screen behavior is specified, including permission prompts and offline states.
+5. Shared components and semantic design tokens are documented.
+6. English and Telugu layouts have been considered for text expansion and accessibility.
+7. Sensitive information, joint tenancy visibility, financial allocations and platform-admin boundaries are represented correctly.
+8. Open product decisions that affect UI behavior are resolved or explicitly marked as deferred.
+9. Product-owner review is complete before application UI code begins.
+
+## 11. Open design decisions for review
+
+These decisions should be confirmed before high-fidelity visual screens are treated as final:
+- Brand name/logo and final color palette; light-only or light/dark theme for MVP.
+- Whether Owner/Admin navigation uses a single sidebar or grouped collapsible sections at launch.
+- Exact dashboard metrics and ordering by role.
+- Whether organization switching is always in the top bar on desktop and how it appears for single-organization users.
+- Which tenant documents and inspection findings are shared with joint tenants.
+- Whether tenant payment history shows the full shared lease ledger or only a permitted summary for shared-rent leases.
+- Whether staff may use any expense/vendor screens or only submit assigned evidence.
+- Public listing contact method and whether contact details are masked behind enquiry forms.
+- Whether tablet uses the desktop sidebar or mobile bottom navigation.
+- Final component library choice and exact token values (to be selected during implementation setup, not assumed here).
+
+## 12. Scope boundaries
+
+- This document is UI/UX planning only. No application code, API, database migration or production configuration is included.
+- Digital agreement approval/signing, advanced e-signature, map-based discovery, external listing portal integrations, vendor portal and AI support assistant remain post-MVP/deferred.
+- Public rental discovery remains an MVP web experience; authenticated tenant and organization experiences are separate.
+- Payment gateway and automatic rent collection are not represented as MVP capabilities.
+- High-fidelity visual mockups and interactive prototypes are a subsequent design deliverable after review of this information architecture and the open decisions above.
