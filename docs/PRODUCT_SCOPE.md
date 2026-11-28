@@ -1,0 +1,99 @@
+# Rental Management App — Product Scope
+
+## 1. Product overview
+A multi-tenant SaaS rental management platform for individual landlords and property management companies. It supports residential and commercial rentals, with responsive web and Android/iOS mobile applications. Individual landlords use the same organization model as companies; they do not require a separate architecture.
+
+## 2. Organizations, users and access
+- A user can own multiple organizations and belong to multiple organizations.
+- A user can hold different roles in each organization and switch organizations without logging out.
+- Organization-owned records are isolated by organization. User identity is separate from organization membership.
+- Organization registration supports self-service and platform-admin-assisted onboarding.
+- Tenant onboarding is invitation-only for MVP: a manager creates a tenant record, invites by email/mobile, and the tenant accepts and creates or links an account. Public tenant self-registration is deferred.
+- Organization roles: Platform Super Admin, Organization Owner, Organization Admin, Property Manager, Staff and Tenant.
+- Roles are organization-specific. Property managers and staff may be restricted to assigned properties. Permissions are granular; custom roles can be added later.
+- Invitations support role assignment, property restrictions, expiry, resend, revoke and acceptance tracking. Memberships can be deactivated without deleting user accounts.
+- Tenants can access only their own profile, tenancy, relevant shared lease/payment information, requests and communications; never organization-wide data.
+
+## 3. Property and ownership model
+Hierarchy: **Organization → Property → Building (optional) → Unit**. A unit may be directly under a property. Support standalone homes and commercial spaces, apartment complexes, buildings, shops, offices and individual rooms.
+
+Represent separately:
+1. Legal/actual property ownership.
+2. The organization’s management responsibility.
+3. Tenancy/lease occupancy.
+
+Support owned properties, properties managed for an external owner, and partial management with selected services. Record multiple owners where applicable, management agreements, validity periods and service responsibilities. Protect sensitive owner details through permissions.
+
+## 4. Tenancies, leases and rent
+- Single and joint tenancies; multiple leaseholders can share one lease and unit. Identify a primary contact. Keep guarantors and other occupants distinct from legal tenants.
+- Joint rent supports shared responsibility (one lease balance) and split responsibility (individual tenant balances). Both support partial payments.
+- Fixed-term, month-to-month and open-ended leases; renewals/extensions preserve history; early termination records date and reason; expiry reminders.
+- Configurable rent schedules: monthly, weekly, quarterly, half-yearly, annual or custom interval; due dates, grace periods, late-fee rules and scheduled increases.
+- Generate rent due records automatically; record full/partial payments and outstanding balances. No payment gateway or automatic charging in MVP.
+- Deposits are separate from rent: amount due, partial/multiple collections, refunds, deductions with reasons, outstanding balance and complete transaction history.
+- Reusable residential/commercial lease templates, configurable clauses, organization templates, version history, uploaded documents, populated draft generation, preview and download.
+- Tenant verification is manual for MVP: collect identity/address documents, track Pending/In Review/Verified/Rejected, reviewer, date, notes/rejection reason and audit history. Automated identity/background checks are deferred.
+- Move-in workflow: tenant invitation/account, profile and documents, verification, lease association, inspection, inventory and utility readings, portal access. Track configurable steps, reminders and joint-tenant completion independently.
+- Move-out/closure: date/reason, final inspection, compare condition, damages/maintenance, final rent and utility balances, deposit deductions/refund, evidence/receipts, close lease and update unit status. Preserve history; never erase financial or tenancy history.
+
+### Agreement approval boundary
+Draft agreement creation, preview and download are in MVP. Digital agreement approval/signing is post-MVP. Later, all required parties must review and approve a specific agreement version; record account identity, timestamp, version and history, send pending reminders, and activate only after every required party approves. Rejections prevent activation. Advanced e-signature and identity verification are also post-MVP.
+
+## 5. Property operations
+- Unit availability statuses: Available, Occupied, Reserved, Under Maintenance and Unavailable. Track vacancy dates, expected rent, reservations, occupancy history and vacancy duration. Prevent overlapping active leases except joint tenants on the same lease.
+- Maintenance requests include category, description, priority, attachments and photos. Managers can review, approve, reject or request information; assign staff/vendors; track Open → Assigned → In Progress → Resolved → Closed; exchange comments/updates; record cost and work notes; support emergencies and reopening.
+- Basic vendor records: contact/company, service categories, assignments, quotations/invoices, estimated/actual costs, notes/history, active status and optional ratings. No vendor portal in MVP.
+- Amenities and unit details: parking, lift, security, gym, pool/common areas; bedrooms, bathrooms, balconies, floor area, floor and furnished status. Track furniture/appliances and condition.
+- Inspections: move-in, move-out and periodic; room-by-room condition, photos, notes, damage, comparisons, downloadable PDF reports and history. Link findings to maintenance and deposit deductions.
+- Basic property/unit expenses: taxes, insurance, utilities, common-area maintenance, repairs and appliances; recurring/one-time, categories, vendor/invoice references, attachments, estimated/actual cost, approvals and reports. Not full accounting/bookkeeping/tax filing.
+- Basic utilities: electricity, water, gas and internet; meter details/readings, consumption, bills and payment records, shared expenses, tenant/landlord responsibility and history. Manual entry and documents only; no provider integrations.
+- Tasks for inspections, preventive maintenance, rent follow-ups, renewals, meter readings and document/insurance expiry. Assign staff, due date, priority, status, recurrence, overdue notifications and history.
+- Shared calendar: lease dates, rent due, inspections, maintenance/vendor visits, tasks, meter readings and deposit deadlines; day/week/month views, filters, reminders, organization timezone and .ics export.
+- Communication centre: announcements, direct tenant/manager messages, maintenance conversations, read/unread, attachments and history. Respect joint-lease sharing, private conversations and role/property access.
+- Global search across properties, buildings, units, tenants, leases and vendors; filters, sorting, pagination and bulk operations such as invitations, schedule generation, notifications, uploads and Excel export.
+- Excel/CSV imports for properties/buildings/units, tenants, active leases, rent schedules/history, deposits and vendors. Provide templates, field mapping, validation, preview, duplicate detection, error reports and import history.
+
+## 6. Enquiries, listings and public discovery
+- Record prospective rental enquiries, contact/source, visits, feedback, contact attempts and follow-ups. Track New, Contacted, Visit Scheduled, Interested, Application Received, Converted or Rejected. Convert to tenant while reusing contacts and avoiding duplicates.
+- Enquiries belong to the responsible organization; restrict visibility, assignment and conversion by role and management agreement. Apply configurable retention and privacy controls.
+- Create public/private listings with photos, rent, deposit, amenities, availability, descriptions and terms. Publish/unpublish, expiry and status controls; share links through messaging/email. Enquiries flow to the organization dashboard.
+- Public discovery website: search by city/locality/property type and filters such as rent, bedrooms, amenities and availability; photos/details, enquiries and visit requests; English/Telugu, responsive and SEO-friendly.
+- Only published public listings appear publicly. Private listings require authorized sharing. Do not expose tenant or owner personal data.
+- Listing publication may be direct or approval-based. Record approver, comments, rejection and history. Platform Super Admin can review reports and unpublish fraudulent/misleading/inappropriate listings with reason and audit trail; organizations may correct and resubmit.
+- External listing portal integrations (MagicBricks, 99acres, Housing.com) are deferred.
+
+### Maps boundary
+MVP stores structured address fields (address, locality, city, state, postal code), supports text/locality search, visit scheduling and configurable public address visibility. Interactive maps, map search, radius/distance filters, approximate map locations and map-based visit planning are post-MVP. Keep the data model map-ready without selecting or implementing a map provider now.
+
+## 7. Notifications, localization and organization settings
+- Channels: email, in-app, mobile push (Android/iOS) and SMS. Provider adapters, user/organization preferences, templates, delivery/failure tracking and retry.
+- Events include invitations, lease expiry/renewal, rent due/overdue/payment record, deposits, maintenance, announcements and document/lease updates. Critical account/security notifications cannot be disabled.
+- India-first defaults: INR and Asia/Kolkata. Organizations configure currency/timezone; dates, numbers and currency are locale-aware. Rent schedules/reminders use organization timezone. Use decimal monetary types, never floating point.
+- MVP languages: English and Telugu, with user preference across web/mobile/notifications and translated notification/email templates. Additional languages later.
+- Organization settings: contact/profile, logo/branding, currency/timezone/language, rent/payment record settings, lease/document templates, notifications, approval rules, property categories/custom fields, maintenance categories/priorities, expense categories, utility types and numbering formats. Record settings history.
+- Custom fields for properties, buildings, units, tenants, leases, vendors and maintenance: text/number/date/dropdown/checkbox/file; required/optional, label/help, options, role visibility, active state and ordering.
+
+## 8. Dashboards, reporting, support and help
+- Role dashboards: Owner/Admin portfolio, occupancy, vacancy, outstanding rent, lease expiries and maintenance; Property Manager assigned portfolio/tasks/follow-ups/inspections; Staff assigned tasks; Tenant lease/rent/payment/maintenance/notifications; Platform Super Admin organizations, registrations, usage, tickets and system health.
+- Reports: occupancy/vacancy, rent collection/outstanding, lease expiry/renewal, deposits, maintenance, expenses and tenant/property summaries. Authorized Excel/PDF exports and date/property/status filters.
+- Organization activity feed for property/tenant/lease changes, rent/deposit, maintenance/inspection, invitations/membership and approvals. Include actor/time/record and filters; separate from security audit logs.
+- Basic automation: rent due generation and reminders, lease expiry/renewal, maintenance/inspection, recurring tasks, document expiry and meter-reading reminders. Configurable timing/recipients, idempotent execution, timezone awareness, retry and job history. No automatic charging.
+- Support tickets in MVP: categories Account, Technical, Property Management, Billing, Other; priority/status, attachments, assignment by Platform Super Admin, internal notes, customer comments/history and email/in-app notifications. Users see own tickets; organization admins see relevant org tickets; support staff see assigned/authorized tickets. Internal notes are never exposed to customers.
+- Basic Help Centre in English/Telugu: getting started for landlords/managers, tenant portal guides, step-by-step tasks, searchable FAQs/articles, contextual links and ticket creation. Video tutorials and AI support assistant deferred.
+
+## 9. Privacy, security and platform operations
+- Account/device security: sessions/devices, individual/all logout, revoke on password change or suspected compromise, MFA, login history/alerts, temporary failed-login protection and secure recovery.
+- MFA configuration: `MFA_ENABLED` master flag; `MFA_EMAIL_ENABLED` and `MFA_MOBILE_ENABLED` channel flags. Master OFF disables MFA. Master ON enables only channels whose flags are ON; both channel flags OFF means no MFA.
+- Audit events: login/security, property/unit/tenant, lease, rent/deposit, maintenance, documents, memberships and role changes. Record actor, organization, record, action, timestamp, relevant before/after values and source/IP where appropriate. Normal users cannot edit/delete audit logs.
+- Approval workflows configurable by operation, role/user approver, status, comments/reasons, requester and audit; owner/admin bypass only where allowed and audited.
+- Platform Super Admin manages organizations, activation/suspension, registration/usage, support intervention, platform audit, system health/jobs, global config and support requests. No default access to private tenant documents or sensitive organization data; exceptional access requires explicit authorization and audit.
+- Privacy: user/tenant data export, account deactivation/deletion requests, configurable retention, consent/policy acceptance records, organization export, lawful deletion/anonymization and masking. Retain legally necessary lease/payment records while handling PII appropriately.
+- Backup/recovery: configurable schedule/frequency/retention, file backups, provider-supported point-in-time recovery, organization export, tested restore, logs and failure alerts. Provider/cost decisions are deferred until production readiness.
+- Accessibility target WCAG 2.2 AA; responsive, keyboard/screen-reader support, contrast, validation, zoom and accessible controls; include accessibility testing in CI.
+- Performance: server pagination, indexes, efficient APIs, compression/optimized assets, background imports/exports/notifications/reports, reference-data caching and monitoring; support portfolios with thousands of units.
+- Offline mobile: limited Android/iOS access to recent property/unit data; capture inspection notes/photos and maintenance requests; drafts, auto-sync, status/retry, duplicate prevention and conflict handling. Minimize sensitive cache; revalidate permissions on sync; preserve timestamps/actor; never silently discard data.
+
+## 10. Explicitly deferred or future
+- Post-MVP: interactive map discovery, digital agreement approvals/signing, advanced e-signature/identity verification, external rental portal integrations, AI support assistant and video tutorials, automated tenant/background checks.
+- Future phase: payment gateway/automatic rent collection, full accounting/bookkeeping/tax automation and vendor portal.
+- Production pricing, financial decisions and infrastructure costs are intentionally postponed until production readiness.
