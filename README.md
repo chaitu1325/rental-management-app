@@ -11,6 +11,7 @@ A multi-tenant rental management platform for individual landlords and property 
 - [Database design](docs/DATABASE_DESIGN.md) — logical entities, relationships, tenant isolation, financial records, constraints and open schema decisions.
 - [UI/UX design](docs/UI_UX_DESIGN.md) — role-based journeys, navigation, screen inventory, design system, responsive behavior, accessibility and localization.
 - [Core screen wireframes](docs/CORE_SCREEN_WIREFRAMES.md) — low-fidelity Owner/Admin and tenant dashboard, property, tenant, lease and rent workflows.
+- [Operational screen wireframes](docs/OPERATIONAL_SCREEN_WIREFRAMES.md) — maintenance, inspections, tasks, calendar, expenses, utilities, vendors, enquiries, listings and public discovery.
 - [Architecture decisions](docs/ARCHITECTURE_DECISIONS.md) — technology baseline, module boundaries and provider-independent design.
 - [Security and operations](docs/SECURITY_AND_OPERATIONS.md) — tenant isolation, access control, privacy, audit, backups and delivery standards.
 
@@ -19,7 +20,7 @@ A multi-tenant rental management platform for individual landlords and property 
 - Web: React + TypeScript
 - Mobile: React Native + Expo development builds (Android first; iOS considered from day one)
 - Backend: Node.js + TypeScript + NestJS
-- API: versioned REST under `/api/v1`
+- API: versioned REST under /api/v1
 - Database: MySQL + Prisma
 - Initial architecture: modular monolith with provider-independent storage and background-job adapters
 
@@ -29,4 +30,4 @@ The repository currently captures product scope and architecture decisions. Appl
 
 ## Contribution workflow
 
-Use a feature branch for all changes and open a pull request to `main`. Do not commit directly to `main`. Run CI and resolve failures before requesting review. Application code changes require explicit project approval.
+Use a feature branch for all changes and open a pull request to main. Do not commit directly to main. Run CI and resolve failures before requesting review. Application code changes require explicit project approval.
