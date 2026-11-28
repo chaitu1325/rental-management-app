@@ -1,0 +1,237 @@
+# Organization Roles and Permission Matrix
+
+This document defines the proposed MVP authorization baseline for the Rental Management App. It translates the approved product scope into permissions that can guide database design, API policy design and UI navigation.
+
+**Status:** Proposed design for product-owner review. It is not an authorization to implement application code. Permissions should be enforced by the backend; hiding a control in the UI is never sufficient.
+
+## 1. Authorization model
+
+Authorization is evaluated using all of the following dimensions:
+
+1. **Platform scope** — whether the actor has a platform-level support/administration capability.
+2. **Organization membership** — whether the actor is an active member of the organization that owns the record.
+3. **Organization role** — the role assigned to that user in the active organization. A user's role in another organization has no effect.
+4. **Property scope** — for Property Managers and Staff, whether the target property is assigned to the actor (directly or through an approved team assignment).
+5. **Record relationship** — for Tenants, whether the record belongs to their own user/tenant identity or is explicitly shared with their lease group.
+6. **Record state and workflow** — whether the requested action is valid for the current lifecycle state and any required approval has been satisfied.
+
+Apply **deny by default**. A permission granted in one organization must never grant access to another organization. Organization context must be validated on every API request and every referenced record must be checked against that context.
+
+## 2. Role definitions
+
+| Role | Scope | Intended responsibility |
+|---|---|---|
+| Platform Super Admin | Platform | Operate the SaaS platform, manage organizations and support cases, and perform tightly audited platform interventions. Not an automatic organization member. |
+| Organization Owner | One organization | Full organization-level control, including membership, settings, portfolio and organization ownership-sensitive actions. |
+| Organization Admin | One organization | Day-to-day administration of organization users, portfolio and operations. Cannot transfer ownership or perform Owner-exclusive account/organization actions. |
+| Property Manager | Assigned properties within one organization | Manage assigned properties, units, tenants, leases and property operations within granted scope. |
+| Staff | Assigned properties and explicitly granted capabilities | Perform assigned operational tasks. No broad organization administration or unrestricted financial/document access. |
+| Tenant | Own tenant identity, tenancy and explicitly shared lease records | View and manage own portal information, rent/deposit statements, maintenance requests and relevant communications. Never browse the organization's portfolio or other tenants. |
+
+Individual landlords use the Organization Owner role in an organization of type Individual Landlord. No separate authorization model is needed.
+
+## 3. Permission legend
+
+- **Full** — may view, create, update and manage the resource within the stated scope, subject to workflow and sensitive-field restrictions.
+- **Manage** — may perform normal operational create/update actions but not destructive, ownership-transfer or organization-wide administrative actions.
+- **Assigned** — only for properties/records assigned to the user and only for the specific operational capabilities granted.
+- **Own** — only the user's own tenant/account records and explicitly shared records for their active lease.
+- **Read** — read-only access within the stated scope.
+- **Request** — may submit or respond to their own request; cannot administer the underlying resource.
+- **Limited** — restricted fields/actions; sensitive data is masked or unavailable unless separately authorized.
+- **No** — no access by default.
+
+A permission must be represented as an action on a resource, not inferred solely from a screen or role name. Suggested action vocabulary: `view`, `create`, `update`, `delete/archive`, `assign`, `approve`, `reject`, `export`, `manage-settings`, and `view-sensitive`.
+
+## 4. Organization-level permissions
+
+| Capability | Platform Super Admin | Owner | Admin | Property Manager | Staff | Tenant |
+|---|---|---|---|---|---|---|
+| View organization profile/status | Read | Full | Manage | Read | No | No |
+| Update organization profile/branding | No* | Full | Manage | No | No | No |
+| Manage organization settings | No* | Full | Manage | No | No | No |
+| View organization members | Limited** | Full | Full | Read (operational contacts only) | No | No |
+| Invite members / resend / revoke invitations | No* | Full | Manage | No | No | No |
+| Assign/change organization roles | No* | Full | Manage*** | No | No | No |
+| Deactivate/reactivate membership | No* | Full | Manage*** | No | No | No |
+| Transfer organization ownership | No | Full | No | No | No | No |
+| Delete/close organization | No | Full**** | No | No | No | No |
+| Switch active organization | N/A | Yes | Yes | Yes | Yes | Yes |
+
+* Platform intervention is not a normal organization permission. It requires a separately authorized support/administrative action, explicit reason and platform audit record; it must not silently bypass organization controls.
+
+** Platform Super Admin sees only the minimum member information needed for platform administration/support. No default access to private tenant documents or sensitive organization records.
+
+*** Admin may manage ordinary memberships and assign approved non-owner roles. Admin cannot create another Owner, remove/demote the Owner, transfer ownership or grant permissions above their own authority.
+
+**** Organization closure must be a guarded lifecycle workflow with confirmation, retention/legal checks and audit. It must not hard-delete legally required tenancy/financial history.
+
+## 5. Property and operational permissions
+
+All Property Manager and Staff access in this table is restricted to assigned properties. Owner and Admin access is organization-wide unless a more restrictive policy is configured.
+
+| Capability | Platform Super Admin | Owner | Admin | Property Manager | Staff | Tenant |
+|---|---|---|---|---|---|---|
+| View properties/buildings/units | No* | Full | Full | Assigned | Assigned/limited | Own active/past unit only |
+| Create/update property, building or unit | No* | Full | Manage | Manage assigned | No | No |
+| Archive property/building/unit | No* | Full | Manage (guarded) | No | No | No |
+| Manage property owners and ownership details | No* | Full | Manage (sensitive fields limited) | Limited | No | No |
+| Manage management agreements/service scope | No* | Full | Manage | Read assigned agreement scope | No | No |
+| View unit availability and occupancy | No* | Full | Full | Assigned | Assigned/limited | Own unit status only |
+| Reserve a unit / manage listing availability | No* | Full | Manage | Manage assigned | Limited if delegated | No |
+| Manage amenities and inventory | No* | Full | Manage | Manage assigned | Assigned update only | Read tenant-relevant inventory |
+| Manage inspections | No* | Full | Manage | Manage assigned | Assigned tasks only | Participate/view own reports as shared |
+| Manage maintenance requests | No* | Full | Manage | Manage assigned | Assigned requests/tasks | Request and view own/shared lease requests |
+| Manage vendors and assignments | No* | Full | Manage | Manage assigned | Read assigned job details | No |
+| Manage property/unit expenses | No* | Full | Manage | Create/update assigned; sensitive cost visibility configurable | Submit expense evidence only if delegated | No |
+| Manage utility meters/readings/bills | No* | Full | Manage | Manage assigned | Capture readings if assigned | View own allocated/tenant-responsible details |
+| Manage tasks and calendar | No* | Full | Manage | Manage assigned | Assigned tasks only | Own tenant appointments/reminders only |
+| Manage enquiries | No* | Full | Manage | Assigned properties/enquiries | Assigned follow-up only | No |
+| Create/edit/publish listings | No* | Full | Manage | Assigned properties, subject to publish policy | No | No |
+| Export property/operational data | No* | Full | Manage | Assigned data only | No by default | Own portal data only |
+
+## 6. Tenant, lease, rent and deposit permissions
+
+Tenant permissions apply to the tenant's own profile and tenancy. A joint tenant may see the shared lease and shared-rent balance when the lease is configured as shared, but must not see another tenant's private identity documents, private contact information or private conversations.
+
+| Capability | Platform Super Admin | Owner | Admin | Property Manager | Staff | Tenant |
+|---|---|---|---|---|---|---|
+| Create/manage tenant records | No* | Full | Manage | Manage assigned | Limited create/update if delegated | No |
+| Invite tenant / link account | No* | Full | Manage | Manage assigned | No | Accept own invitation |
+| View tenant profile | No* | Full | Full | Assigned | Limited to assigned operational fields | Own |
+| View identity/verification documents | No* | Full (authorized) | Limited/authorized | Assigned, if verification responsibility granted | No by default | Own uploaded documents |
+| Review/verify/reject tenant | No* | Full | Manage | Assigned if granted | No | Submit/respond only |
+| Create/update lease and terms | No* | Full | Manage | Assigned | No | Read own lease; propose correction/request |
+| Terminate/renew lease | No* | Full | Manage (approval policy may apply) | Request/initiate assigned; approval as configured | No | Request/acknowledge |
+| Generate/view/download draft agreement | No* | Full | Manage | Assigned | No | Read/download own shared draft |
+| Digital approval/signing | Deferred post-MVP | Deferred | Deferred | Deferred | Deferred | Deferred |
+| Configure rent schedule / rent increase | No* | Full | Manage | Assigned; approval policy may apply | No | Read own schedule |
+| Generate rent due records | No* | Full | Manage | Assigned if granted | No | No |
+| Record rent payment received (manual recordkeeping) | No* | Full | Manage | Assigned if granted | Submit for review only if delegated | View own/shared lease statement; submit evidence if enabled |
+| Edit/void/correct payment record | No* | Full with audit | Manage with audit/approval policy | Request correction; direct edit only if specifically granted | No | Request correction |
+| View rent balance/history | No* | Full | Full | Assigned | Limited if delegated | Own; shared lease balance where configured |
+| Manage deposit collection/refund/deduction | No* | Full | Manage (approval policy may apply) | Assigned; refund/deduction may require approval | Submit evidence only if delegated | View own/shared deposit statement; raise query |
+| View deposit documents/receipts | No* | Full | Full | Assigned | Limited if assigned | Own/shared lease documents only |
+
+Payment records in MVP are manual records only. These permissions do not imply payment gateway, automatic debit or custody of funds.
+
+## 7. Documents, communication and support
+
+| Capability | Platform Super Admin | Owner | Admin | Property Manager | Staff | Tenant |
+|---|---|---|---|---|---|---|
+| Upload organization/property documents | No* | Full | Manage | Assigned | Assigned if delegated | No |
+| View/download organization documents | No* | Full | Full | Assigned | Explicitly shared only | No |
+| View/download lease or tenancy documents | No* | Full (authorized) | Full (authorized) | Assigned | Explicitly shared only | Own/explicitly shared |
+| View/download identity documents | No* | Authorized | Authorized | Only if verification duty granted | No by default | Own |
+| Delete/archive documents | No* | Full with retention safeguards | Manage with safeguards | No by default | No | No |
+| Manage announcements | No* | Full | Manage | Assigned properties if delegated | No | No |
+| Send direct messages to tenants | No* | Full | Full | Assigned tenants | Assigned conversation only | Own conversations |
+| View organization activity feed | No* | Full | Full | Assigned/operational events | Assigned operational events | Own relevant events only |
+| View detailed security audit logs | Platform audit only, controlled | Full | Authorized read | No by default | No | Own security history only |
+| Create support ticket | Platform support | Yes | Yes | Yes | Yes | Yes |
+| View support tickets | Platform support, authorized | Organization tickets | Organization tickets | Own/authorized relevant tickets | Own tickets | Own tickets |
+| Assign support tickets / internal notes | Platform support role only | No | No | No | No | No |
+| View internal support notes | Platform support role only | No | No | No | No | No |
+
+Document access is independently authorized by document category, organization, property, tenancy relationship and sharing status. Being able to view a tenant record does not automatically grant access to identity documents.
+
+## 8. Platform Super Admin permissions
+
+Platform Super Admin is a platform-level role, not an organization role. It may:
+- Register, view and manage organization lifecycle (activate, suspend, deactivate) and platform-level usage/registration information.
+- Manage platform-wide configuration and view system health/background-job status.
+- Access and assign support tickets and add internal support notes.
+- Review reported public listings and moderate them with a recorded reason.
+- Perform a narrowly scoped, exceptional support intervention only when authorized, time-bound where practical, reason-coded and audited.
+
+It does **not** automatically grant:
+- Access to private tenant identity documents, lease documents or organization financial records.
+- Membership in every organization.
+- Ability to change an organization's roles, owner or business data as if it were its Owner.
+- Ability to bypass access checks without a separately recorded break-glass workflow.
+
+## 9. Property scope and delegation rules
+
+1. Owner and Admin permissions normally cover all properties in their organization.
+2. Property Manager permissions are limited to explicitly assigned properties. A manager can be assigned to multiple properties.
+3. Staff permissions are limited to assigned properties **and** delegated capabilities/tasks. Property assignment alone does not grant all manager permissions.
+4. Assignment changes take effect immediately for subsequent requests. Cached/mobile data must be revalidated during sync.
+5. A user may hold different roles in different organizations; evaluate the active organization membership on every request.
+6. A user may be both a landlord/Owner in one organization and a tenant in another. These contexts must remain separate.
+7. A tenant's access is based on the tenant-account link and lease-party relationship, not on their email address alone.
+8. Joint tenants receive shared lease information according to the lease's shared/split rent model; private documents, profile fields and one-to-one conversations remain private.
+9. Guarantors and occupants do not receive tenant portal access unless a separate explicit access relationship is later approved.
+10. No role may access records from another organization by guessing identifiers or changing request parameters.
+
+## 10. Approval-sensitive actions
+
+The following actions should be configurable in the organization approval workflow and should have an immutable audit trail:
+
+| Action | Default policy recommendation |
+|---|---|
+| Create organization / initial Owner assignment | Platform registration or assisted onboarding workflow |
+| Transfer organization ownership | Owner-only, explicit confirmation and security re-authentication |
+| Change organization Owner/Admin roles | Owner-only; notify affected parties |
+| Create or materially change lease terms | Owner/Admin authority; organization may require second approval |
+| Terminate or renew lease | Owner/Admin authority; configurable approval |
+| Change rent amount / scheduled increase | Owner/Admin authority; configurable approval |
+| Correct/void rent payment record | Reason required; approval recommended above configurable thresholds |
+| Record deposit deduction/refund | Reason/evidence required; approval configurable by amount |
+| Approve high-value expenses | Threshold-based configurable approval |
+| Publish listing | Direct publish or configured organization approval |
+| Suspend organization / platform intervention | Platform Super Admin workflow with reason and platform audit |
+
+The matrix defines who may initiate or approve; it does not prescribe legal or financial policy. Approval thresholds and required approvers remain organization-configurable and must be finalized before the relevant feature is implemented.
+
+## 11. Sensitive data and audit requirements
+
+- Apply field-level restrictions to identity documents, private contact details, owner personal information, financial details and internal support notes.
+- Log role/membership changes, property assignments, sensitive document access, exports, lease changes, rent/deposit corrections, approvals, moderation and platform interventions.
+- Audit records include actor, active organization, role/permission context, target resource, action, timestamp, outcome and relevant before/after values. Capture source/IP where appropriate and lawful.
+- Do not expose sensitive fields in search results, notifications, logs, exports or mobile offline cache unless the recipient has the relevant permission.
+- Tenant data export is restricted to the tenant's own data; organization export requires Owner/Admin authorization and is audited.
+- Deactivation revokes access but does not delete the global user identity or historical business records.
+
+## 12. Recommended implementation representation (design guidance only)
+
+The authorization design should support:
+- Global user identity.
+- Organization membership with status and organization-specific role assignment.
+- Role/permission definitions and resource-action grants.
+- Property assignment for managers.
+- Staff capability delegation (property + capability/action).
+- Tenant-to-user link and lease-party relationship.
+- Explicit document sharing/category access.
+- Optional organization-specific overrides/custom roles in a later phase.
+
+For MVP, begin with the six agreed built-in roles and a centralized policy layer. Avoid hard-coding permission checks throughout UI components or scattering role-name conditionals across services. The database design should allow permission grants to evolve without changing the global user identity model.
+
+This is a logical model recommendation, not a final physical schema. Table names, keys, uniqueness constraints and Prisma models belong in the database design document.
+
+## 13. Open decisions for product-owner confirmation
+
+1. Should Organization Admin be allowed to manage all non-Owner roles, or should selected sensitive roles/actions remain Owner-only? This matrix proposes Owner-only control over Owner/Admin elevation and ownership transfer.
+2. Which financial actions require a second approver, and what default thresholds should apply to expenses, rent corrections and deposit refunds?
+3. Should Property Managers be allowed to view full rent/deposit amounts by default, or should organizations be able to mask financial values while still allowing operational follow-up?
+4. Which Staff capabilities should be enabled by default, versus always requiring explicit delegation? This matrix proposes explicit delegation.
+5. Should tenants see all joint-lease payment transactions or only the shared balance and transactions relevant to their own split responsibility? This matrix proposes shared visibility for shared-rent leases and restricted visibility for split-rent leases.
+6. What exact document categories are tenant-visible by default? Identity documents remain private to the submitting tenant and authorized reviewers.
+
+Until these decisions are confirmed, treat the proposed defaults as conservative design guidance and do not infer broader access.
+
+## 14. Definition of done for authorization
+
+- Every protected API operation has a named resource/action policy.
+- Organization membership, active state and organization scope are checked server-side.
+- Property assignments and staff delegations are checked server-side.
+- Tenant ownership/lease-party relationship is checked server-side.
+- Denied access is the default for missing/ambiguous policy.
+- Cross-organization identifier substitution tests prove isolation.
+- Sensitive-field and document-category access are tested independently from record access.
+- Role changes, assignment changes, approvals and privileged interventions are audited.
+- Web and mobile navigation reflect permissions but do not replace backend authorization.
+- Tests cover users with multiple organizations and different roles in each, including Owner in one organization and Tenant in another.
+
+## 15. Scope boundary
+
+This document is planning documentation only. It does not create application code, database migrations, API endpoints or UI screens. Implementation requires detailed design review and explicit project-owner approval.
