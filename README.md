@@ -7,6 +7,7 @@ A multi-tenant rental management platform for individual landlords and property 
 - [Product scope](docs/PRODUCT_SCOPE.md) — agreed product capabilities, workflows and scope boundaries.
 - [MVP scope and roadmap](docs/MVP_ROADMAP.md) — prioritized MVP, post-MVP and future phases.
 - [MVP implementation backlog](docs/IMPLEMENTATION_BACKLOG.md) — epics, user stories, acceptance criteria, dependencies and release slices.
+- [Role and permission matrix](docs/ROLE_PERMISSION_MATRIX.md) — proposed role/action permissions, organization and property scope, sensitive-data controls and approval boundaries.
 - [Architecture decisions](docs/ARCHITECTURE_DECISIONS.md) — technology baseline, module boundaries and provider-independent design.
 - [Security and operations](docs/SECURITY_AND_OPERATIONS.md) — tenant isolation, access control, privacy, audit, backups and delivery standards.
 
