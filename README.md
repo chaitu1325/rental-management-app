@@ -1,1 +1,27 @@
-# rental-management-app
+# Rental Management App
+
+A multi-tenant rental management platform for individual landlords and property management companies, supporting residential and commercial properties.
+
+## Documentation
+
+- [Product scope](docs/PRODUCT_SCOPE.md) — agreed product capabilities, workflows and scope boundaries.
+- [MVP scope and roadmap](docs/MVP_ROADMAP.md) — prioritized MVP, post-MVP and future phases.
+- [Architecture decisions](docs/ARCHITECTURE_DECISIONS.md) — technology baseline, module boundaries and provider-independent design.
+- [Security and operations](docs/SECURITY_AND_OPERATIONS.md) — tenant isolation, access control, privacy, audit, backups and delivery standards.
+
+## Current direction
+
+- Web: React + TypeScript
+- Mobile: React Native + Expo development builds (Android first; iOS considered from day one)
+- Backend: Node.js + TypeScript + NestJS
+- API: versioned REST under `/api/v1`
+- Database: MySQL + Prisma
+- Initial architecture: modular monolith with provider-independent storage and background-job adapters
+
+## Project status
+
+The repository currently captures product scope and architecture decisions. Application implementation has not been started. Production hosting, provider and cost decisions remain deferred until production readiness.
+
+## Contribution workflow
+
+Use a feature branch for all changes and open a pull request to `main`. Do not commit directly to `main`. Run CI and resolve failures before requesting review. Application code changes require explicit project approval.

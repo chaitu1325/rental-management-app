@@ -1,0 +1,73 @@
+# Security, Privacy, Operations and Quality Requirements
+
+## Organization and record isolation
+- Every organization-owned entity must be scoped to its organization.
+- Validate active organization membership and permissions on every API request; do not trust client-supplied organization identifiers alone.
+- Users may have different roles in different organizations. Switching organization must update context safely without leaking previous-organization data.
+- Property assignment further restricts Property Manager and Staff access.
+- Tenants can access only their own account and tenancy plus records explicitly shared with their lease.
+- Platform Super Admin access to private tenant documents or sensitive organization data is not automatic. Exceptional access requires explicit authorization and an audit record.
+
+## Authentication and account security
+- Support email/mobile login, account verification, secure password recovery and access/refresh token lifecycle.
+- Provide active session/device visibility, individual/all-session logout, revocation after password change or suspected compromise, login history, suspicious-login alerts and temporary failed-login protection.
+- MFA configuration:
+  - `MFA_ENABLED`: master switch.
+  - `MFA_EMAIL_ENABLED`: email OTP channel.
+  - `MFA_MOBILE_ENABLED`: mobile OTP channel.
+  - Master OFF disables all MFA. Master ON enables each channel according to its own flag. Both channel flags OFF means MFA is not used.
+- Security-critical account notifications cannot be disabled by user preferences.
+
+## Authorization and audit
+- Apply least privilege and deny-by-default access.
+- Record actor, organization, target record, action, timestamp and relevant before/after values for security-sensitive and business-critical changes; include source/IP where appropriate.
+- Audit login/security, property/unit/tenant, lease, rent/deposit, maintenance, document, membership and role changes.
+- Normal users must not edit or delete audit history. Restrict viewing to authorized roles.
+- Approval workflows must record requester, approver, status, comments/reasons and timestamps. Any permitted Owner/Admin bypass must be auditable.
+
+## Privacy and retention
+- Support user/tenant data export, account deactivation and deletion requests, organization export, configurable retention, masking and consent/policy acceptance records.
+- Deleting an account must not erase legally necessary lease/payment history. Retain required records and minimize/anonymize personal data where lawful.
+- Restrict sensitive identity/address documents to authorized reviewers and parties.
+- Public listings must not reveal tenant or owner personal data. Public address visibility is configurable.
+- Enquiry visibility and retention must respect the responsible organization, role permissions and property management agreement.
+
+## Documents and backups
+- Store documents using a provider-independent storage adapter. Do not depend on Render local disk for persistent uploads.
+- Keep private documents private; authorize every download and use time-limited access links where appropriate.
+- Backups should support configurable schedule, frequency and retention, file backups, provider-supported point-in-time recovery, organization export, restore testing, logs and failure alerts.
+- Restore procedures must be tested, not merely documented. Actual production provider and cost decisions remain deferred.
+
+## Notifications and background jobs
+- Channels: email, in-app, mobile push and SMS; support configurable providers/templates/preferences, delivery tracking, retry and failure status.
+- Jobs include rent due generation, due/overdue reminders, lease expiry/renewal, maintenance/inspection, recurring tasks, document expiry and utility meter reminders.
+- Jobs must be idempotent, timezone-aware, retryable and auditable. Expose execution history and failures to authorized operators.
+- Do not implement payment charging as part of these automations.
+
+## Reliability, performance and accessibility
+- Use server-side pagination, appropriate database indexes, efficient APIs, compression and optimized static assets.
+- Move imports, exports, notifications and report generation to background processing when appropriate.
+- Monitor application health, scheduled jobs and operational failures.
+- Design for organizations managing thousands of units without cross-tenant query leakage.
+- Target WCAG 2.2 AA: keyboard navigation, screen-reader semantics, contrast, accessible validation/controls and text zoom. Test web and mobile workflows.
+- Localization MVP: English and Telugu. Use organization timezone for schedules and locale-aware formatting. Default currency INR and timezone Asia/Kolkata; allow organization configuration. Store money as decimal values.
+
+## Mobile offline safeguards
+- Offline scope is limited to recent property/unit viewing and draft capture for inspection notes/photos and maintenance requests.
+- Show sync state and retry failures; prevent duplicate submissions and provide conflict resolution.
+- Preserve actor attribution and timestamps. Revalidate permissions when syncing.
+- Avoid unnecessary sensitive local caching and never silently discard drafts.
+
+## Support operations
+- Support tickets include category, priority, status, attachments, assignment, customer comments and response history.
+- Internal support notes are hidden from customers.
+- Users see their tickets; organization admins see relevant organization tickets; support staff see assigned/authorized tickets.
+- Platform Super Admin can manage organization lifecycle, support intervention, platform audit, system health/jobs and global settings, subject to access logging and privacy boundaries.
+
+## Engineering workflow and release controls
+- Use feature branches for all work; never commit directly to `main` or another base branch.
+- Inspect open PRs before starting, reuse a relevant existing PR branch where appropriate, and sync with base before implementation.
+- Run CI and resolve failures before requesting review/marking ready.
+- The user manually approves and merges PRs.
+- Do not make application code changes without explicit user approval.
+- CI should include lint/format, type checking, unit tests, API integration, frontend tests, migration validation, end-to-end owner/manager/tenant flows, authorization and tenant-isolation tests, security checks, accessibility and appropriate performance checks.
