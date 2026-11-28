@@ -8,7 +8,9 @@ A multi-tenant rental management platform for individual landlords and property 
 - [MVP scope and roadmap](docs/MVP_ROADMAP.md) — prioritized MVP, post-MVP and future phases.
 - [MVP implementation backlog](docs/IMPLEMENTATION_BACKLOG.md) — epics, user stories, acceptance criteria, dependencies and release slices.
 - [Role and permission matrix](docs/ROLE_PERMISSION_MATRIX.md) — proposed role/action permissions, organization and property scope, sensitive-data controls and approval boundaries.
-- [Database design](docs/DATABASE_DESIGN.md) — logical entities, relationships, tenant isolation, financial records, constraints and open schema decisions.\n- [UI/UX design](docs/UI_UX_DESIGN.md) — role-based journeys, navigation, screen inventory, design system, responsive behavior, accessibility and localization.\n- [Core screen wireframes](docs/CORE_SCREEN_WIREFRAMES.md) — low-fidelity Owner/Admin and tenant dashboard, property, tenant, lease and rent workflows.
+- [Database design](docs/DATABASE_DESIGN.md) — logical entities, relationships, tenant isolation, financial records, constraints and open schema decisions.
+- [UI/UX design](docs/UI_UX_DESIGN.md) — role-based journeys, navigation, screen inventory, design system, responsive behavior, accessibility and localization.
+- [Core screen wireframes](docs/CORE_SCREEN_WIREFRAMES.md) — low-fidelity Owner/Admin and tenant dashboard, property, tenant, lease and rent workflows.
 - [Architecture decisions](docs/ARCHITECTURE_DECISIONS.md) — technology baseline, module boundaries and provider-independent design.
 - [Security and operations](docs/SECURITY_AND_OPERATIONS.md) — tenant isolation, access control, privacy, audit, backups and delivery standards.
 
