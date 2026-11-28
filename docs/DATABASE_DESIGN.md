@@ -1,0 +1,409 @@
+# Database Design — Logical Model
+
+This document defines the proposed logical database model for the Rental Management App. It is based on the approved product scope, implementation backlog, architecture decisions, security requirements and role/permission matrix.
+
+**Status:** Design proposal for review. It is not a final physical schema and does not authorize implementation. No Prisma models, SQL migrations or application code are included.
+
+## 1. Database principles
+
+1. **MySQL + Prisma** is the agreed baseline. The model remains portable and avoids unnecessary vendor-specific features.
+2. **Organization-owned data is tenant-scoped.** Every organization-owned business record carries an `organization_id`, directly or through a rigorously enforced parent relationship.
+3. **Global identity is separate from membership.** One user can belong to multiple organizations and hold different roles in each.
+4. **Ownership, management and tenancy are different relationships.** Do not infer legal ownership from the organization that manages a property or from who occupies a unit.
+5. **History is first-class.** Leases, membership, assignments, management agreements, deposits, payment records, approvals and audit events must preserve lifecycle/history.
+6. **Money uses fixed-precision decimal types.** Never use binary floating-point for money.
+7. **Authorization is enforced server-side.** Database relationships must make organization/property/tenant scope checkable; UI visibility is not a security boundary.
+8. **Soft deletion is not universal.** Use explicit lifecycle/status and archival for business records; use controlled deletion only where policy and law permit.
+9. **Provider independence.** File bytes live behind a storage adapter; database rows hold metadata and storage keys, not assumptions about a specific cloud provider.
+10. **No payment gateway or automatic charging in MVP.** Rent, deposit, utility and expense transactions are records of manually received/paid amounts.
+
+## 2. Scope and modeling conventions
+
+### 2.1 Naming and keys
+
+- Use stable primary keys (UUID/ULID stored consistently, e.g. `CHAR(36)` or a binary UUID convention chosen during physical schema design).
+- Every organization-owned table should include `organization_id`, even where a parent already has it, when this materially improves safe scoping and composite foreign-key enforcement.
+- Use composite unique keys and foreign keys such as `(organization_id, id)` to prevent cross-organization relationships.
+- Use `created_at`, `updated_at` where appropriate; lifecycle records additionally use `effective_from`, `effective_to`, `status`, `closed_at` or event timestamps.
+- Store instants in UTC. Store an organization's IANA timezone (e.g. `Asia/Kolkata`) and calculate local calendar schedules using that timezone.
+- Use ISO currency codes (e.g. `INR`) on monetary records. Do not assume every organization's currency is INR.
+- Use explicit status enums or reference tables for stable workflow states. Avoid encoding important states only in free text or JSON.
+
+### 2.2 Organization scope
+
+- `users` and authentication credentials are global identity data.
+- `organizations` is the tenant boundary.
+- `organization_memberships` joins users to organizations and stores their organization-specific role and membership lifecycle.
+- Every organization-owned record must be reachable only through a membership/permission check, except for public listing read models and explicitly authorized platform operations.
+- Do not accept an arbitrary `organization_id` from the client as proof of access.
+- For child records, verify that parent and child have the same organization. Prefer composite foreign keys where supported by the chosen Prisma/MySQL mapping; also enforce the invariant in service-level validation and tests.
+
+### 2.3 Relationship cardinality overview
+
+- User ↔ Organization: many-to-many through OrganizationMembership.
+- Organization → Property: one-to-many.
+- Property → Building: one-to-many, optional.
+- Property/Building → Unit: a unit belongs to exactly one Property and optionally one Building within that Property.
+- Property ↔ Owner: many-to-many through PropertyOwnership, with effective dates and ownership share where known.
+- Organization ↔ Property: management relationship is represented by ManagementAgreement, separate from ownership.
+- Unit → Lease: one-to-many over time; only one active exclusive occupancy arrangement at a time unless joint occupants are parties to the same lease.
+- Lease ↔ Tenant: many-to-many through LeaseParty, with party type, rent responsibility and portal-sharing rules.
+- Lease → RentSchedule → RentDue; payment transactions are allocated to one or more rent dues.
+- Lease → DepositAccount → DepositTransactions; deposit accounting is independent of rent.
+- Property/Unit → Maintenance, Inspection, Utility, Expense and Task records.
+- Listing → Enquiry; an enquiry may convert to a tenant/lease without duplicating the contact identity.
+- User/Organization/Resource → Documents, Notifications, AuditEvents and ApprovalRequests according to access scope.
+
+## 3. Logical entity relationship diagram
+
+The diagram is intentionally a domain overview, not a complete table-by-table physical ERD.
+
+```mermaid
+erDiagram
+  USER ||--o{ ORGANIZATION_MEMBERSHIP : joins
+  ORGANIZATION ||--o{ ORGANIZATION_MEMBERSHIP : has
+  ORGANIZATION ||--o{ PROPERTY : owns_portfolio
+  PROPERTY ||--o{ BUILDING : contains_optional
+  PROPERTY ||--o{ UNIT : contains
+  BUILDING o|--o{ UNIT : groups
+  PROPERTY ||--o{ MANAGEMENT_AGREEMENT : managed_under
+  PROPERTY ||--o{ PROPERTY_OWNERSHIP : ownership_history
+  USER ||--o{ TENANT_PROFILE : may_link
+  ORGANIZATION ||--o{ TENANT_PROFILE : records
+  UNIT ||--o{ LEASE : leased_over_time
+  LEASE ||--|{ LEASE_PARTY : has_parties
+  TENANT_PROFILE ||--o{ LEASE_PARTY : participates
+  LEASE ||--o{ RENT_SCHEDULE : defines
+  RENT_SCHEDULE ||--o{ RENT_DUE : generates
+  LEASE ||--o| DEPOSIT_ACCOUNT : secures
+  DEPOSIT_ACCOUNT ||--o{ DEPOSIT_TRANSACTION : records
+  PAYMENT_TRANSACTION ||--o{ PAYMENT_ALLOCATION : allocates
+  RENT_DUE ||--o{ PAYMENT_ALLOCATION : receives
+  ORGANIZATION ||--o{ DOCUMENT : stores_metadata
+  ORGANIZATION ||--o{ AUDIT_EVENT : records
+  PROPERTY ||--o{ MAINTENANCE_REQUEST : receives
+  UNIT ||--o{ INSPECTION : inspected
+  PROPERTY ||--o{ LISTING : advertises
+  LISTING ||--o{ ENQUIRY : receives
+```
+
+## 4. Identity, organizations and authorization
+
+### 4.1 Global identity
+
+| Entity | Purpose | Key fields / relationships |
+|---|---|---|
+| User | Global account identity | id, display_name, primary_email, primary_mobile, status, email_verified_at, mobile_verified_at, created_at |
+| UserCredential | Authentication credential metadata | user_id, password_hash, password_changed_at, credential_status; never store plaintext passwords |
+| UserSession | Refresh/session lifecycle | user_id, token_hash, device metadata, created_at, expires_at, revoked_at, last_seen_at |
+| UserSecurityEvent | Login/security history | user_id, event_type, occurred_at, source metadata, outcome |
+| UserPreference | User-level preferences | user_id, locale, notification preferences, accessibility preferences |
+
+Email/mobile uniqueness and normalization policy must be finalized before schema creation. Prefer normalized identifiers and enforce uniqueness for verified login identifiers according to the chosen account policy. Do not create duplicate user identities when an invited tenant links an existing account.
+
+### 4.2 Organizations and memberships
+
+| Entity | Purpose | Key fields / relationships |
+|---|---|---|
+| Organization | Tenant boundary/account | id, organization_type (INDIVIDUAL_LANDLORD / PROPERTY_MANAGEMENT_COMPANY), name, status, currency_code, timezone, default_locale, created_at |
+| OrganizationProfile | Organization contact/branding details | organization_id, legal/display names, contacts, logo metadata, structured address |
+| OrganizationMembership | User's membership in an organization | organization_id, user_id, role_id, status, joined_at, deactivated_at |
+| Role | Built-in role definition | code for OWNER, ADMIN, PROPERTY_MANAGER, STAFF, TENANT; platform role is separate |
+| Permission | Resource/action definition | resource, action, description |
+| RolePermission | Role-to-permission grant | role_id, permission_id, optional scope semantics |
+| PropertyAssignment | Membership assignment to property | organization_id, membership_id, property_id, effective dates, status |
+| StaffCapabilityGrant | Explicit staff delegation | organization_id, membership_id, property_id, resource/action or capability code, validity |
+| OrganizationInvitation | Invitation lifecycle | organization_id, invited identifier, proposed role, inviter, token hash, expiry, status, accepted_by, accepted_at |
+| OrganizationSettingHistory | Change history for org settings | organization_id, setting key, prior/new value (safe structured representation), actor, timestamp |
+
+A membership is unique for an active user/organization relationship; the physical constraint should allow historical deactivation/reactivation without creating ambiguous active memberships. Role is attached to membership, not to User. A user's Platform Super Admin capability must be modeled separately from organization roles, with explicit platform privilege grants and audit.
+
+For MVP, ship the six built-in roles. Keep the permission model extensible for custom roles later, but do not introduce a complex dynamic policy editor before it is needed. The role-permission matrix remains the source of intended access behavior.
+
+### 4.3 Tenant identity and relationship
+
+| Entity | Purpose | Key fields / relationships |
+|---|---|---|
+| TenantProfile | Organization's tenant/customer record | organization_id, user_id nullable until account linked, contact details, status, verification status |
+| TenantIdentifier | Alternate email/mobile/contact identity | tenant_profile_id, type, normalized value, verification state; access restricted |
+| TenantInvitation | Invite tenant to activate/link portal account | organization_id, tenant_profile_id, channel, destination, token hash, expiry, status, accepted_at |
+| TenantVerification | Verification review record | tenant_profile_id, status, reviewer_membership_id, reviewed_at, reason/notes |
+| TenantVerificationDocument | Link to private document metadata | tenant_verification_id, document_id, category, review status |
+
+A TenantProfile is an organization-scoped business record; User is a global login identity. A person may be a tenant in one organization and Owner/Staff in another. Never use a user's global role to infer tenant status.
+
+## 5. Property, ownership and management
+
+| Entity | Purpose | Key fields / relationships |
+|---|---|---|
+| Property | Portfolio property | organization_id, property_type, name, address fields, public_address_visibility, status |
+| Building | Optional building within property | organization_id, property_id, name, address/floor metadata |
+| Unit | Rentable unit/space | organization_id, property_id, building_id nullable, unit_code, type, floor, bedrooms/bathrooms/area, furnished status, availability status |
+| PropertyOwnership | Actual/legal owner relationship | organization_id, property_id, owner party reference, ownership share, effective dates, sensitive contact/document references |
+| ManagementAgreement | Organization's management mandate | organization_id, property_id, external owner reference, effective dates, status, service scope |
+| ManagementService | Services included in an agreement | management_agreement_id, service code, responsibility and limitations |
+| PropertyAmenity | Property-level amenities | organization_id, property_id, amenity type, description |
+| UnitInventoryItem | Furniture/appliance/included item | organization_id, unit_id, item, condition, serial/reference, notes |
+| UnitStatusHistory | Availability/occupancy status history | organization_id, unit_id, old/new status, effective timestamp, reason |
+
+Ownership must not be represented as a single owner_id on Property because multiple owners and ownership changes are supported. ManagementAgreement is not proof of ownership. Management services should be structured enough to evaluate permitted activities (e.g. rent collection, maintenance coordination) and validity dates.
+
+Unit belongs to a Property, and may optionally belong to a Building. If Building is supplied, enforce that it belongs to the same Property. The unit's public listing address must respect the property's configured address visibility.
+
+## 6. Leases, parties, rent and deposits
+
+### 6.1 Lease and party relationships
+
+| Entity | Purpose | Key fields / relationships |
+|---|---|---|
+| Lease | Contractual tenancy record | organization_id, unit_id, lease_number, type, status, start_date, end_date nullable, rent_model, currency_code |
+| LeaseParty | Tenant/guarantor/occupant association | organization_id, lease_id, tenant_profile_id, party_type, is_primary_contact, portal_access, effective dates |
+| LeaseTermHistory | Versioned lease terms | lease_id, version, terms snapshot/reference, effective dates, changed_by, change reason |
+| LeaseRenewal | Renewal/extension history | lease_id, prior end date, new dates, terms version, status |
+| LeaseTermination | Early/normal termination details | lease_id, termination date, reason, initiated_by, closed_at |
+| LeaseTemplate | Reusable org-specific or system template | organization_id nullable for system templates, property/lease category, name, version, status |
+| LeaseDocument | Link generated/uploaded draft to lease | lease_id, document_id, template/version metadata |
+
+Use LeaseParty to distinguish legal tenants, guarantors and occupants. Only legal tenant parties are leaseholders. Tenant portal access is an explicit relationship and must not be granted automatically to guarantors/occupants.
+
+For a unit, enforce no overlapping active leases for exclusive occupancy. Joint tenants are multiple LeaseParty records on the same Lease, not multiple competing Lease records. MySQL does not provide a simple general exclusion constraint for date ranges; overlap prevention must be implemented transactionally in the service layer and protected by appropriate locking/unique active-state strategy. The exact concurrency strategy belongs in physical schema/implementation design.
+
+### 6.2 Rent model
+
+| Entity | Purpose | Key fields / relationships |
+|---|---|---|
+| RentSchedule | Recurring rent obligation definition | organization_id, lease_id, interval type, interval value, amount DECIMAL, currency_code, due-day/rule, grace period, late-fee rule, effective dates |
+| RentScheduleChange | Schedule/rent change history | schedule_id, old/new amount/rule, effective date, reason, actor |
+| RentDue | Individual rent charge/period | organization_id, lease_id, schedule_id, period start/end, due date, amount due, amount outstanding, status |
+| RentResponsibility | Split-rent responsibility by lease party | rent_due_id or schedule/party allocation rule, lease_party_id, share/amount, currency |
+| PaymentTransaction | Manually recorded receipt | organization_id, payer/received-from reference, received date, amount DECIMAL, currency, method/reference, status, recorded_by |
+| PaymentAllocation | Allocation of a receipt to one or more dues | organization_id, payment_transaction_id, rent_due_id, allocated amount |
+| PaymentCorrection | Correction/void/reversal metadata | payment_transaction_id, reason, requested/approved by, replacement/reversal reference, timestamps |
+
+Shared rent: one RentDue and one lease-level outstanding balance; any permitted tenant payment is allocated to that shared obligation. Split rent: responsibilities are tracked per LeaseParty, and allocations reduce the relevant party responsibility. Partial payments are supported. Do not store only a mutable balance as the source of truth; derive outstanding amounts from due amounts, allocations and approved adjustments, with cached totals only as a performance optimization.
+
+Overpayments, unallocated credits, refunds, payment reversals, allocation ordering and exact split rounding are still open product decisions. The model must preserve the original receipt and correction trail rather than overwrite financial history.
+
+### 6.3 Deposits
+
+| Entity | Purpose | Key fields / relationships |
+|---|---|---|
+| DepositAccount | Deposit obligation for a lease | organization_id, lease_id, required_amount DECIMAL, currency_code, status |
+| DepositTransaction | Deposit collection/refund/deduction event | organization_id, deposit_account_id, type (COLLECTION / REFUND / DEDUCTION / ADJUSTMENT), amount DECIMAL, date, reason, reference, recorded_by |
+| DepositPartyAllocation | Optional tenant-level responsibility/refund allocation | deposit_transaction_id, lease_party_id, amount |
+| DepositEvidence | Supporting inspection/document references | deposit_transaction_id, document_id, notes |
+
+Deposits are separate from rent. Partial collections and multiple refunds/deductions are transactions. Preserve reason, evidence, actor and approval. Do not silently delete or rewrite deposit transactions. Tenant-level allocation is optional where a joint lease needs responsibility tracking; exact rules require product confirmation.
+
+## 7. Documents and private file metadata
+
+| Entity | Purpose | Key fields / relationships |
+|---|---|---|
+| Document | File metadata and storage pointer | organization_id nullable only for explicitly global/system docs, storage_key, original_name, mime_type, size, checksum, uploaded_by, created_at, malware_scan_status |
+| DocumentLink | Attach a document to a domain record | organization_id, document_id, resource_type, resource_id, category |
+| DocumentAccessGrant | Explicit user/membership/tenant sharing | organization_id, document_id, grantee type/id, permission, expiry |
+| DocumentVersion | Version history for replaceable documents | document_id, version, storage_key, checksum, uploaded_by, created_at |
+
+The physical design must decide whether DocumentLink uses typed nullable foreign keys or a controlled polymorphic association. Do not rely on an unchecked resource_type/resource_id pair alone for security-critical documents. A typed relation or module-owned attachment tables are safer for sensitive records.
+
+Store only object-storage keys and metadata in MySQL. The storage adapter handles upload/download/delete and time-limited URLs. Every download must re-check organization, property, tenant relationship, document category and explicit sharing. Identity documents and private owner information need stricter access than ordinary property photos.
+
+## 8. Property operations
+
+| Domain | Suggested entities | Important relationships / notes |
+|---|---|---|
+| Maintenance | MaintenanceRequest, MaintenanceComment, MaintenanceAssignment, MaintenanceStatusHistory | Linked to organization and property; optionally unit, tenant/lease party, vendor and tasks. Attachments use Document links. Preserve requester, assignee, priority, emergency flag and resolution history. |
+| Vendors | Vendor, VendorServiceCategory, VendorAssignment, VendorQuote, VendorInvoiceReference | Organization-scoped vendor records; no vendor login/portal in MVP. |
+| Inspections | Inspection, InspectionArea, InspectionItem, InspectionFinding, InspectionPhotoLink | Linked to property/unit and optionally lease/move-in/out. Findings can create maintenance tasks and support deposit deduction evidence. |
+| Inventory | UnitInventoryItem, InventoryConditionHistory | Condition and photos across check-in/out inspections. |
+| Utilities | UtilityAccount, UtilityMeter, MeterReading, UtilityBill, UtilityAllocation | Property/unit scope; manual meter/bill entry; allocation may be shared or tenant/landlord responsibility. |
+| Expenses | Expense, ExpenseCategory, ExpenseAttachment, ExpenseApproval | Property/unit, vendor, invoice and approval references; recurring/one-time; estimated and actual amount. Not a general ledger. |
+| Tasks | Task, TaskAssignment, TaskRecurrence, TaskStatusHistory | Link to property/unit/lease/request/document as applicable; assigned user/membership, due date, priority and recurrence. |
+| Calendar | CalendarEvent or derived event projection | Prefer deriving events from domain records where practical; persist manually created appointments. Avoid duplicating authoritative rent/lease dates. |
+
+For expenses, utility bills and vendor invoices, keep business records separate from any future full accounting ledger. Amounts are DECIMAL and include currency code. A tenant sees only the utility allocations/bills explicitly attributable or shared with their tenancy.
+
+## 9. Enquiries, listings and public discovery
+
+| Entity | Purpose | Key fields / relationships |
+|---|---|---|
+| Listing | Public/private rental listing | organization_id, property_id/unit_id, visibility, status, published_at, expires_at, public-safe content |
+| ListingMedia | Listing photo/media ordering | listing_id, document_id, display order, caption |
+| ListingApproval | Publication approval history | listing_id, requester, approver, status, comments, timestamps |
+| ListingReport | Public report/moderation queue | listing_id, reporter/contact reference, reason, status, moderator, action history |
+| Enquiry | Prospective renter enquiry | organization_id, listing_id, contact identity, source, status, assigned membership |
+| EnquiryActivity | Contact attempts, visits and follow-ups | enquiry_id, activity type, actor, scheduled/occurred time, notes |
+| EnquiryConversion | Link enquiry to resulting tenant/lease | enquiry_id, tenant_profile_id, lease_id nullable, converted_at |
+
+Only published public listings are discoverable without authentication. Private listings require a scoped share token or authenticated permission. Public queries must use a safe listing projection and never expose TenantProfile, PropertyOwnership private contact details or internal management notes.
+
+The MVP address model is structured text/locality data. Do not add map-provider-specific geospatial columns or provider IDs now; the address can be extended later for map-based discovery.
+
+## 10. Communication, notifications, support and help
+
+| Entity | Purpose | Key fields / relationships |
+|---|---|---|
+| Conversation | Conversation container | organization_id, type, related property/unit/lease/request, created_by |
+| ConversationParticipant | User/tenant participant and visibility | conversation_id, user_id or tenant_profile_id, role, joined/left timestamps |
+| Message | Message content and author | conversation_id, author identity, body, created_at, edited/deleted metadata |
+| MessageReadState | Per-participant read position/state | message_id or conversation participant, read_at |
+| Notification | User-targeted notification | user_id, organization_id nullable, event type, payload reference, read_at, created_at |
+| NotificationDelivery | Channel delivery attempt | notification_id, channel, provider key, status, retry count, delivered_at, error code |
+| NotificationPreference | User/org channel preferences | user_id, organization_id nullable, event/channel, enabled |
+| NotificationTemplate | Localized message template | organization_id nullable, event type, locale, channel, version |
+| SupportTicket | Customer support case | requester user, organization_id nullable, category, priority, status, assignee |
+| SupportComment | Customer-visible response/comment | ticket_id, author, body, created_at |
+| SupportInternalNote | Private support note | ticket_id, support actor, body, created_at |
+| HelpArticle | Searchable help content | locale, category, status, slug, content, version |
+
+Conversation participant rules must preserve private one-to-one conversations even where participants share a lease. Shared lease announcements should be modeled as explicitly addressed organization/lease communication, not inferred from group membership alone. Internal support notes must be structurally separated or have explicit visibility that cannot accidentally be returned in customer APIs.
+
+## 11. Approvals, audit, settings and automation
+
+| Entity | Purpose | Key fields / relationships |
+|---|---|---|
+| ApprovalPolicy | Organization rule for an operation | organization_id, action/resource, threshold/conditions, active status |
+| ApprovalRequest | Requested approval instance | organization_id, requester, resource reference, requested action, status, created_at |
+| ApprovalDecision | Individual approver decision | approval_request_id, approver membership, decision, comment, decided_at |
+| AuditEvent | Append-only business/security event | organization_id nullable for platform events, actor, action, resource type/id, timestamp, outcome, source metadata |
+| ActivityEvent | User-facing organization activity feed | organization_id, actor, event type, safe summary, resource reference, occurred_at |
+| OrganizationSetting | Current org setting values | organization_id, key, typed value, updated_by, updated_at |
+| AutomationDefinition | Scheduled rule configuration | organization_id, type, enabled, timing/recipients/config |
+| AutomationExecution | Individual job execution | automation_definition_id, idempotency key, scheduled_at, status, attempts, started/finished, error |
+| ImportJob | Data import execution | organization_id, type, uploaded document, status, created_by |
+| ImportRowResult | Row-level validation/result | import_job_id, row number, status, errors, resulting resource reference |
+| ExportJob | Asynchronous export | organization_id, type, filters, requester, status, output document, expiry |
+| DataRequest | User/org export or deletion request | requester, organization scope, type, status, reviewer, timestamps |
+
+AuditEvent and ActivityEvent serve different purposes. AuditEvent is a protected evidence record and should not be edited/deleted by normal application roles. ActivityEvent is a filtered user-facing projection and may be regenerated from domain events. Avoid storing unnecessary sensitive before/after values; redact secrets and protected personal data.
+
+ApprovalRequest may need typed foreign keys or a module-specific approval target table. A generic resource reference must be validated against organization scope and allowed resource types. Approval decisions are append-only history; rejected/cancelled requests remain available for audit.
+
+AutomationExecution requires a unique idempotency key scoped to the organization/rule/run period so retries do not generate duplicate rent dues, reminders or tasks.
+
+## 12. Key integrity constraints and indexes
+
+The following are logical constraints to translate into MySQL indexes, foreign keys and transactional service rules during physical schema design.
+
+### 12.1 Uniqueness and referential integrity
+
+- Unique normalized verified login identifier for User (email/mobile policy to be finalized).
+- Unique active OrganizationMembership for `(organization_id, user_id)`; preserve deactivated history or reactivate the existing row.
+- Unique organization property/unit identifiers where business rules require (e.g. property code and `(property_id, unit_code)`).
+- Unique lease number within organization.
+- Foreign keys must not allow a Lease to reference a Unit in another organization.
+- Building must belong to the same Property as the Unit that references it.
+- LeaseParty must reference TenantProfile from the same organization as Lease.
+- RentSchedule, RentDue, PaymentTransaction and PaymentAllocation must all share the same organization and compatible currency.
+- DepositAccount must reference a Lease in the same organization; DepositTransaction must reference its DepositAccount.
+- PropertyAssignment and StaffCapabilityGrant must reference a membership and property in the same organization.
+- DocumentLink/DocumentAccessGrant must not bridge organizations.
+- Listing must reference a Property/Unit in the same organization.
+- Enquiry must reference a listing and organization consistent with the listing's responsible organization.
+
+### 12.2 Indexing
+
+At minimum, consider indexes for:
+- OrganizationMembership: `(user_id, status)`, `(organization_id, status)`.
+- Property/Unit: `(organization_id, status)`, `(organization_id, property_id)`, searchable locality/city fields.
+- PropertyAssignment: `(organization_id, membership_id, status)`, `(organization_id, property_id, status)`.
+- Lease: `(organization_id, unit_id, status)`, `(organization_id, start_date, end_date)`.
+- LeaseParty: `(organization_id, tenant_profile_id)`, `(lease_id, party_type)`.
+- RentDue: `(organization_id, due_date, status)`, `(lease_id, period_start, period_end)`.
+- PaymentAllocation: `(payment_transaction_id)`, `(rent_due_id)`.
+- MaintenanceRequest: `(organization_id, status, priority)`, `(property_id, status)`, `(unit_id, status)`.
+- Task: `(organization_id, assigned_to, status, due_at)`.
+- Notification: `(user_id, read_at, created_at)`.
+- AuditEvent: `(organization_id, occurred_at)`, `(actor_user_id, occurred_at)`, `(resource_type, resource_id, occurred_at)`.
+- Listing: `(visibility, status, city/locality, property_type)` for public search.
+- AutomationExecution: unique idempotency key and `(status, scheduled_at)`.
+
+Use query plans and realistic data volumes to tune indexes. Avoid indexing every field; indexes have write/storage cost.
+
+### 12.3 Monetary and date precision
+
+- Monetary amount: MySQL DECIMAL (candidate `DECIMAL(19,4)`; confirm scale and rounding rules for supported currencies before physical schema).
+- Store currency code with each financial transaction/obligation, not only on Organization.
+- Use date-only types for contractual start/end and rent period dates where no time-of-day semantics exist.
+- Use UTC timestamps for events, sessions, audit and delivery records.
+- Keep organization IANA timezone for local schedule interpretation and daylight-saving-safe recurrence.
+
+## 13. Lifecycle, deletion and retention
+
+- Users: deactivate/lock account; do not cascade-delete organization business history.
+- Organization membership: deactivate/revoke; retain actor references in historical records.
+- Organization: lifecycle status (active/suspended/closed); closure is guarded and does not hard-delete financial/lease records.
+- Property/Building/Unit: archive or mark unavailable; prohibit new leases when archived; retain historical leases and inspections.
+- Lease: Draft → Active → Expired/Terminated/Closed as appropriate; preserve renewals, term versions, parties and closure evidence.
+- Rent/payment/deposit: append corrections/reversals; never overwrite or delete the original financial event.
+- Documents: retention-aware deletion workflow; remove stored bytes only after authorization, retention checks and audit.
+- Tenant/user deletion requests: separate account deactivation from lawful deletion/anonymization of personal data. Preserve legally required lease/payment records and pseudonymize where legally permitted.
+- Audit events: append-only from normal application-user perspective; define platform retention policy before production.
+- Notifications: delivery logs can have shorter retention than legal/business records, subject to support/security needs.
+- Backups: retention and restore policy are operational decisions to finalize before production; backups must not become an uncontrolled indefinite copy of deleted personal data.
+
+Exact legal retention periods and erasure rules require jurisdiction-specific legal review; do not hard-code an assumed period in this design.
+
+## 14. Concurrency, transactions and derived data
+
+- Create lease and check unit overlap in one transaction with appropriate locking/serialization. Concurrent requests must not create overlapping exclusive leases.
+- Generate RentDue rows idempotently per schedule and period; unique period keys prevent duplicate dues.
+- Record PaymentTransaction and its PaymentAllocation rows atomically. Validate allocation total, transaction currency and due balances; preserve overpayment policy as a pending decision.
+- Record DepositTransaction and approval decision atomically where approval is required.
+- Change membership/role/property assignment and revoke access in one controlled operation; ensure subsequent requests and mobile sync observe the new permissions.
+- Keep derived balances/summary fields rebuildable from source transactions.
+- Background jobs use idempotency keys, retry state and execution history.
+- Use optimistic concurrency/version columns for high-contention editable records where appropriate; physical strategy is implementation design.
+
+## 15. Prisma/MySQL physical-design guidance (not schema code)
+
+When translating this model into Prisma:
+- Use explicit relation models for all many-to-many relationships that carry business fields (membership, LeaseParty, PropertyOwnership, PropertyAssignment, PaymentAllocation).
+- Prefer enums for stable finite states; use lookup tables where administrators must configure values.
+- Use Decimal fields for money and avoid JavaScript floating-point arithmetic; use a decimal library in application calculations.
+- Use explicit `onDelete` behavior. Avoid broad cascading deletes across leases, rent, deposits, audit, documents or membership history.
+- Map composite uniqueness and indexes explicitly.
+- Prisma relation modeling may not express every composite organization-scope invariant cleanly; supplement with database constraints where supported and mandatory service-level checks/tests.
+- Do not expose ORM entities directly as API response objects; use validated DTOs and permission-filtered projections.
+- Keep migrations small, reviewed, tested and reversible where practical.
+
+No Prisma schema or migration is included in this planning document.
+
+## 16. Open decisions before physical schema is finalized
+
+These decisions should be resolved with the relevant product workflow before implementation; the logical model deliberately avoids inventing answers.
+
+1. **Identity uniqueness:** Can one email/mobile be shared by family members, and can a user change a verified primary identifier while preserving login history?
+2. **Organization lifecycle:** What verification fields/documents are required for Individual Landlord versus Property Management Company registration?
+3. **Ownership parties:** Are property owners always represented as global Users, or can they be external contacts without login accounts? This proposal allows external owner records.
+4. **Management agreement scope:** Which service codes and authority levels are mandatory, and can one agreement cover multiple properties?
+5. **Lease dates:** Are end dates inclusive, and what exact rules define month-to-month/open-ended leases and renewal continuity?
+6. **Rent frequency:** How are custom intervals, short/long first periods, proration and rent increases calculated?
+7. **Joint rent:** Exact split calculation/rounding, reassignment of a tenant share, overpayments, unallocated credits and refunds.
+8. **Payment corrections:** Who can void/correct a manual receipt, what reason/evidence is required and when second approval is mandatory?
+9. **Deposit responsibility:** Is deposit responsibility tracked per tenant in all joint leases or only when explicitly configured? How are deductions/refunds allocated?
+10. **Currency:** Which currency minor-unit/decimal scales are supported, and should one organization be allowed to record transactions in a currency different from its default?
+11. **Documents:** Final document categories, tenant-visible defaults, versioning rules and retention by category.
+12. **Tenant access:** For split-rent joint leases, which payment rows and statements can each tenant see?
+13. **Property manager finance visibility:** Default visibility for rent, deposit and expense amounts.
+14. **Staff delegation:** Final capability granularity and whether grants can be time-bound or task-specific.
+15. **Custom fields:** Which entities need custom fields in MVP, and should values be strongly typed columns, typed value tables or JSON-backed configuration?
+16. **Public enquiries:** Duplicate matching rules, contact retention and whether enquiries can exist before a listing is published.
+17. **Audit retention:** Retention periods, immutable storage requirements and which sensitive before/after fields must be redacted.
+18. **Organization closure/deletion:** Legal retention, export and anonymization workflow.
+19. **Import behavior:** Duplicate matching keys and whether import updates existing records or only creates new ones.
+20. **Approval model:** Which operations require one or multiple approvers, threshold semantics and whether approver must be different from requester.
+
+## 17. Recommended design review order
+
+1. Confirm the open identity, organization and ownership decisions.
+2. Confirm lease, joint-rent, payment and deposit accounting rules.
+3. Confirm document access and sensitive-data retention.
+4. Confirm permission-dependent visibility for Property Managers, Staff and joint tenants.
+5. Convert this logical model into a physical ERD and reviewed Prisma schema proposal.
+6. Review API resource boundaries and transaction/idempotency requirements.
+7. Only after explicit project-owner approval, begin schema implementation and migrations.
+
+## 18. Scope boundary
+
+This is database planning documentation only. It does not create or change application code, Prisma models, SQL, migrations, APIs, UI screens, production infrastructure or provider configuration. Implementation requires a separate explicit approval.
