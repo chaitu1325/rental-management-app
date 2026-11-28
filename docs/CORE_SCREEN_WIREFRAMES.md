@@ -1,0 +1,548 @@
+# Core Screen Wireframes — Design Slice 1
+
+**Status:** Low-fidelity structural wireframes for product-owner review  
+**Related design baseline:** [UI/UX Design Specification](UI_UX_DESIGN.md)  
+**Scope:** Owner/Admin desktop workspace and the first connected property, tenant and lease journeys, with responsive/mobile adaptations.  
+**Not included:** production UI code, final brand colors, clickable prototype, API/database changes or authorization changes.
+
+These wireframes define hierarchy, content placement, actions and states. They are intentionally low fidelity: the approved brand palette, typography family and final component library remain open.
+
+## 1. Design conventions used in this slice
+
+- Desktop examples assume a 1440 px viewport with a 240 px expanded sidebar, 64 px top bar and a fluid content area capped near 1200 px.
+- Main page content uses a 24 px outer gutter and 24 px vertical section spacing.
+- One primary action per screen; secondary actions are visually quieter.
+- Tables are used for dense management work. Mobile converts them into readable stacked records or a reduced-column list, not a squeezed desktop table.
+- Status is shown as text plus a semantic visual marker; color is never the only signal.
+- Amounts are displayed with currency and clear labels such as Due, Paid and Outstanding.
+- Each wireframe includes loading, empty, error and permission-aware behavior where relevant.
+
+## 2. Shared Owner/Admin desktop shell
+
+```text
+┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+│ BRAND   [Organization ▾]                         Search…       Help  🔔  EN ▾  Account ▾   │
+├──────────────────────┬──────────────────────────────────────────────────────────────────────┤
+│ Overview             │ Breadcrumbs (when applicable)                                         │
+│ Properties           │ Page title                                      [Primary action]     │
+│ Tenants              │ Short explanatory sentence                                           │
+│ Leases               │                                                                      │
+│ Rent & Deposits      │ Main workspace                                                       │
+│ Operations           │                                                                      │
+│ Enquiries & Listings │                                                                      │
+│ Tasks & Calendar     │                                                                      │
+│ Messages             │                                                                      │
+│ Reports              │                                                                      │
+│ Members & Roles      │                                                                      │
+│ Settings             │                                                                      │
+│ Help & Support       │                                                                      │
+│                      │                                                                      │
+│ [Collapse sidebar]   │                                                                      │
+└──────────────────────┴──────────────────────────────────────────────────────────────────────┘
+```
+
+**Behavior**
+- The organization switcher displays organization name/type and current role; switching requires confirmation only if there is unsaved work.
+- Sidebar items are filtered by permissions, but backend authorization remains authoritative.
+- Search results are scoped to the active organization and the user's access.
+- Notifications, language and account menus remain in the top bar.
+- Page content owns the primary vertical scroll. Avoid a second nested scroll region in the main workspace.
+- On narrower desktop/tablet, sidebar collapses to an accessible rail; the user can expand it.
+
+## 3. Owner/Admin portfolio dashboard
+
+### 3.1 Desktop wireframe
+
+```text
+┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+│ Overview                                                                 [ + Add property ]  │
+│ Good morning, {first name}. Here is your portfolio at a glance.                             │
+│ [Date range ▾] [Property ▾] [Manager ▾]                                      [Export ▾]      │
+├─────────────────────────────────────────────────────────────────────────────────────────────┤
+│ [Properties]     [Total units]      [Occupancy]       [Vacant units]                         │
+│      12                86              91%                 8                                │
+│                                                                                             │
+│ [Rent outstanding] [Leases expiring] [Open maintenance] [Tasks overdue]                      │
+│    ₹ 1,24,000             5                 7                3                               │
+├───────────────────────────────────────────────┬─────────────────────────────────────────────┤
+│ Rent collection                               │ Occupancy / vacancy                          │
+│ [Period trend / chart]                        │ [Occupied vs available summary]              │
+│ [View rent report]                            │ [View units]                                 │
+├───────────────────────────────────────────────┴─────────────────────────────────────────────┤
+│ Needs attention                                                     [View all activity]      │
+│ Type            Record / property            Due / age       Owner             Action         │
+│ Rent overdue    Unit A-204                   6 days          Manager 1         View ledger    │
+│ Lease expiry    Tenant / Unit B-12           30 days         Manager 2         Review lease   │
+│ Maintenance     Water leak / Unit C-01       2 hours         Unassigned        Assign         │
+├─────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Recent activity                                                                            │
+│ Actor · action · record · timestamp                                                       │
+└─────────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+### 3.2 Content and interaction rules
+- Metric cards show a definition tooltip or accessible description. Selecting a card opens the corresponding filtered list.
+- Date/property/manager filters apply consistently to the metrics and charts; show active filters and provide Clear all.
+- Do not present a percentage without its denominator (e.g. 78 of 86 units occupied).
+- Needs attention is prioritized by urgency and due date, with a clear responsible person or Unassigned label.
+- Recent activity is distinct from the security audit log.
+- If the organization has no properties, replace metrics/charts with an onboarding empty state: Add your first property, with a short explanation and secondary Import properties action.
+- If data is unavailable, retain the dashboard structure and show a recoverable section-level error rather than misleading zero values.
+
+### 3.3 Mobile adaptation
+
+```text
+┌───────────────────────────────┐
+│ ☰  Organization ▾       🔔    │
+│ Overview                      │
+│ [Period ▾] [Property ▾]       │
+├───────────────────────────────┤
+│ Properties       12            │
+│ Units            86            │
+│ Occupancy        91%           │
+│ Vacant            8            │
+│ Rent outstanding               │
+│ ₹ 1,24,000                     │
+├───────────────────────────────┤
+│ Needs attention                │
+│ Rent overdue · Unit A-204      │
+│ 6 days · Manager 1       View  │
+│ ───────────────────────────── │
+│ Lease expiry · Unit B-12       │
+│ 30 days · Manager 2      View  │
+│ ───────────────────────────── │
+│ Maintenance · Unit C-01        │
+│ 2 hours · Unassigned    Assign│
+├───────────────────────────────┤
+│ Recent activity          View  │
+├───────────────────────────────┤
+│ Home Properties Tasks Messages│
+│ Account                       │
+└───────────────────────────────┘
+```
+
+Mobile prioritizes action queues and summary figures. Charts may become compact summaries with a View report link. The primary add action can be a clearly labelled button near the page heading or a role-appropriate action menu.
+
+## 4. Property list and property detail
+
+### 4.1 Property list — desktop
+
+```text
+┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+│ Properties                                                        [ + Add property ]        │
+│ Manage owned and managed properties.                                                       │
+│ [Search properties…] [Type ▾] [Status ▾] [Manager ▾] [Locality ▾]       [Import ▾] [Export] │
+│ Active filters: [Residential ×] [Clear all]                                                  │
+├─────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Property                 Type        Units  Occupancy   Manager       Status       Actions   │
+│ Lakeview Apartments     Residential  24     21 / 24     Anil          Active       Open ⋯    │
+│ Green Plaza             Commercial   12     10 / 12     Meera         Active       Open ⋯    │
+│ Independent House       Residential   1      0 / 1      Unassigned    Setup        Open ⋯    │
+├─────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Showing 1–10 of 42                                      [Previous] 1 2 3 [Next]              │
+└─────────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+**Row behavior**
+- Selecting the property name opens the property detail page.
+- The row action menu contains only permitted actions; destructive actions require a confirmation step and explain consequences.
+- Occupancy shows numerator/denominator and links to the unit list filtered by occupancy.
+- Ownership/management type is visible in property detail, not overloaded into the main list.
+- Filters are reflected in the URL/state so a user can return to the same list context safely.
+
+### 4.2 Property detail — desktop
+
+```text
+┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+│ Properties / Lakeview Apartments                                      [Edit] [More actions ▾]│
+│ Residential · Hyderabad · Active                                                           │
+├─────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Overview | Buildings & Units | Tenants | Operations | Documents | Activity                  │
+├─────────────────────────────────────────────────────────────────────────────────────────────┤
+│ [Units 24] [Occupied 21] [Vacant 2] [Maintenance 1] [Expected monthly rent ₹ …]              │
+├───────────────────────────────────────────────┬─────────────────────────────────────────────┤
+│ Property information                           │ Ownership & management                      │
+│ Address / locality                             │ Arrangement: Managed on behalf of owner     │
+│ Property type / amenities                      │ Actual owner: Restricted summary            │
+│ Contact / notes                                │ Management period: dates                    │
+│ [View full details]                            │ Services: Rent + maintenance                 │
+├───────────────────────────────────────────────┴─────────────────────────────────────────────┤
+│ Buildings & units                                                        [ + Add unit ]       │
+│ Unit      Building     Type       Status       Current tenant     Rent       Open            │
+│ A-101     Block A      2 BHK       Occupied     Tenant A           ₹ …        View            │
+│ A-102     Block A      2 BHK       Available    —                  ₹ …        View            │
+└─────────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+**Key rules**
+- Tabs retain the property context and show counts where useful.
+- Ownership and management are separate concepts. Show actual owner details only to authorized roles.
+- A property may contain buildings and units, or units directly when no building record is needed.
+- The unit list supports status/type filters and pagination.
+- Property documents are permission-gated and never exposed to tenants by default.
+
+### 4.3 Unit detail — desktop
+
+```text
+┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+│ Lakeview Apartments / Block A / A-101                                  [Edit] [More ▾]       │
+│ Unit A-101 · 2 BHK · Occupied                                                              │
+├─────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Overview | Lease & tenants | Inspections | Inventory | Utilities | Maintenance | History     │
+├─────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Current status: Occupied       Current lease: Active       Next rent due: {date}             │
+│ Current tenant(s): Tenant A + Tenant B                    [Open lease]                       │
+├─────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Unit details                                    │ Current tenancy                            │
+│ Floor area / bedrooms / bathrooms               │ Lease dates / rent arrangement             │
+│ Furnished status / amenities                    │ Shared or split rent                       │
+│ Meter references                                │ Deposit status                              │
+├─────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Recent inspections                              │ Open maintenance                            │
+│ Last inspection · date · result                 │ Request · priority · status                 │
+└─────────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+A unit cannot be assigned a second overlapping active lease unless the new lease is a valid joint-tenancy arrangement under the same lease. When a unit is Under Maintenance or Unavailable, the UI explains the reason and effective period where known.
+
+## 5. Tenant directory, profile and invitation
+
+### 5.1 Tenant directory — desktop
+
+```text
+┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+│ Tenants                                                              [ + Add tenant ]        │
+│ Manage tenant profiles and invitations.                                                      │
+│ [Search name / email / mobile] [Property ▾] [Lease status ▾] [Verification ▾] [Invite ▾]     │
+├─────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Tenant          Property / Unit       Lease status     Verification     Invitation   Action  │
+│ Tenant A        Lakeview / A-101      Active           Verified         Accepted     Open    │
+│ Tenant B        Lakeview / A-101      Active           In review        Accepted     Open    │
+│ Tenant C        Green Plaza / S-04    Pending          Pending          Sent         Open    │
+└─────────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+- The directory displays only fields permitted for the current role.
+- Verification and invitation status are separate; accepting an invitation does not mean verification is complete.
+- Bulk invite is available to authorized roles and includes a preview of recipients and property/unit associations before sending.
+- Do not display identity document numbers in the directory.
+
+### 5.2 Tenant profile — desktop
+
+```text
+┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+│ Tenants / Tenant A                                           [Message] [More actions ▾]       │
+│ tenant-a@example.test · Active tenant                                                     │
+├─────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Overview | Leases | Documents | Maintenance | Communications | Activity                       │
+├─────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Verification: Verified       Current tenancy: Lakeview / A-101       [Open lease]             │
+├───────────────────────────────────────────────┬─────────────────────────────────────────────┤
+│ Contact information                            │ Tenant relationship                          │
+│ Name / preferred contact                       │ Legal tenant / guarantor / occupant          │
+│ Email / mobile (masked if role requires)       │ Primary contact indicator                    │
+│ Emergency contact (restricted)                 │ Linked joint tenants                          │
+├───────────────────────────────────────────────┴─────────────────────────────────────────────┤
+│ Recent rent and deposit summary (permission gated)                                           │
+│ Lease / current balance / next due / deposit status                                           │
+├─────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Verification and documents (authorized roles only)                                           │
+│ Status · submitted date · reviewer · secure document actions                                 │
+└─────────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+Tenant profile must separate legal tenants, guarantors and other occupants. Sensitive identity/address documents are only available to explicitly authorized roles and should be accessed through secure document actions, not inline previews by default.
+
+### 5.3 Invite tenant — guided form
+
+**Step 1 — Contact**
+- Name (required), email and/or mobile (at least one invitation channel), preferred language.
+- Existing account match is handled without exposing private account details.
+- Invitation channel: email, SMS or both where configured.
+
+**Step 2 — Tenancy relationship**
+- Select property and unit.
+- Relationship: legal tenant, guarantor or occupant.
+- If legal tenant, associate with an existing lease or mark as onboarding/pending lease.
+- Primary contact selection where relevant.
+- For joint tenancy, show existing lease parties and explain whether the rent arrangement is shared or split.
+
+**Step 3 — Review and send**
+- Recipient/channel, property/unit, relationship, expiry and message preview.
+- Confirm send. Show sent/failed status and safe retry.
+- Provide resend/revoke actions for pending invitations.
+
+Do not create a lease merely by sending a tenant invitation. Invitation acceptance and lease association remain separately auditable steps.
+
+## 6. Lease list, create lease and lease detail
+
+### 6.1 Lease list — desktop
+
+```text
+┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+│ Leases                                                                 [ + Create lease ]     │
+│ Review active, upcoming, draft and ended tenancies.                                          │
+│ [Search tenant / unit] [Property ▾] [Status ▾] [Expiry ▾] [Manager ▾]                         │
+├─────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Lease / unit       Tenant(s)          Term                 Rent             Status    Action │
+│ L-2026-001         A + B · A-101       01 Jan–31 Dec 2026   ₹ 24,000 / month Active    Open   │
+│ L-2026-002         C · S-04            01 Feb–31 Jan 2027   ₹ 18,000 / month Draft     Open   │
+│ L-2025-019         D · H-02            Ended 31 Oct 2026    ₹ 15,000 / month Ended     Open   │
+└─────────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+The list clearly distinguishes Draft, Upcoming, Active, Expired, Terminated and Closed states. A lease's displayed rent interval is explicit (per month/week/etc.), and date display follows the organization's locale/timezone.
+
+### 6.2 Create lease — stepper
+
+```text
+┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+│ Create lease                                                                    Save draft   │
+│ 1 Property & unit  →  2 Parties  →  3 Terms  →  4 Rent & deposit  →  5 Documents & review    │
+├─────────────────────────────────────────────────────────────────────────────────────────────┤
+│ STEP 1 — PROPERTY & UNIT                                                                     │
+│ Property [Select property ▾]                                                                │
+│ Building [Select building ▾]     Unit [Select available unit ▾]                              │
+│ Availability: Available · Last checked just now                                              │
+│                                                                                             │
+│ STEP 2 — PARTIES (shown after step 1)                                                        │
+│ [ + Add tenant ]  Primary contact [Select ▾]                                                 │
+│ Tenant list: Name · relationship · contact status · remove                                  │
+│ [Add guarantor] [Add occupant]                                                               │
+│                                                                                             │
+│ STEP 3 — TERMS                                                                              │
+│ Lease type [Fixed term ▾]  Start date [date]  End date [date]                                │
+│ Rent arrangement [Shared ▾]  Currency [INR ▾]                                                │
+│                                                                                             │
+│ STEP 4 — RENT & DEPOSIT                                                                     │
+│ Rent amount [₹ …]  Frequency [Monthly ▾]  Due day [1 ▾]                                       │
+│ Grace period [ … days]  Late fee rule [Configure]                                             │
+│ Deposit amount [₹ …]  Collection plan [Full / installments]                                 │
+│                                                                                             │
+│ STEP 5 — DOCUMENTS & REVIEW                                                                 │
+│ Template [Select ▾]  Upload existing document [Choose file]                                 │
+│ Preview generated draft · review parties, dates, amounts and schedule                        │
+│                                                                                             │
+│ [Back]                                                       [Save draft] [Create lease]    │
+└─────────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+**Validation and safeguards**
+- Availability is checked again before final creation; if it changed, retain entered data and explain the conflict.
+- Fixed-term dates require a valid start/end sequence. Month-to-month/open-ended leases do not require an artificial end date.
+- Shared and split rent require different allocation setup and clear explanatory copy.
+- Joint legal tenants must be distinguished from guarantors and occupants.
+- Rent schedule preview displays generated due dates and amounts before confirmation.
+- Deposit is separate from rent. Show amount, collection plan and outstanding deposit balance.
+- Save draft is always available after the first valid step. No digital approval/signature step is shown in MVP.
+- Creating a lease must not silently mark a tenant invitation as accepted or verification as complete.
+
+### 6.3 Lease detail — desktop
+
+```text
+┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+│ Leases / L-2026-001                                         [Record payment] [More actions ▾] │
+│ Lakeview Apartments · Unit A-101 · Active                                                   │
+├─────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Overview | Parties | Rent ledger | Deposit | Documents | Lifecycle | History                  │
+├─────────────────────────────────────────────────────────────────────────────────────────────┤
+│ ₹ 24,000 / month      Next due: 01 Dec 2026      Outstanding: ₹ 8,000      Deposit: ₹ 48,000 │
+│ Shared rent · 2 legal tenants · Fixed term                                                   │
+├───────────────────────────────────────────────┬─────────────────────────────────────────────┤
+│ Lease terms                                     │ Parties                                     │
+│ Start / end date                                │ Tenant A · Primary contact                  │
+│ Rent frequency / due day                        │ Tenant B                                    │
+│ Grace period / late fee                         │ Guarantor / occupants (if any)               │
+│ [View full terms]                               │ [Manage parties]                             │
+├─────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Upcoming rent schedule                                                                    │
+│ Due date       Amount        Paid        Outstanding       Status                             │
+│ 01 Dec 2026    ₹ 24,000      ₹ 16,000   ₹ 8,000           Partially paid                      │
+├─────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Recent activity / lease history                                                           │
+└─────────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+The lease detail page uses tabs, but the key status and next financial action remain visible above them. The Record payment action is available only to authorized roles and opens the allocation review flow below.
+
+## 7. Rent ledger and record-payment flow
+
+### 7.1 Rent ledger
+
+```text
+┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+│ L-2026-001 / Rent ledger                                           [Record payment]          │
+│ Shared rent · INR · Unit A-101                                                              │
+│ [Period ▾] [Status ▾] [Tenant allocation ▾] [Export ▾]                                       │
+├─────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Total due ₹ 72,000     Paid ₹ 64,000     Outstanding ₹ 8,000     Overdue ₹ 0                │
+├─────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Due date       Rent period     Due       Paid      Balance     Status        Details         │
+│ 01 Dec 2026    Dec 2026         24,000    16,000     8,000      Partially paid View           │
+│ 01 Nov 2026    Nov 2026         24,000    24,000         0      Paid          View           │
+│ 01 Oct 2026    Oct 2026         24,000    24,000         0      Paid          View           │
+└─────────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+For shared rent, the lease balance is the source of truth. Tenant payment attribution is shown separately from legal responsibility. For split rent, display each tenant's installment/responsibility with its own due, paid and outstanding values. Filters and exports respect the user's data permissions.
+
+### 7.2 Record payment — review-before-save
+
+```text
+┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+│ Record a payment                                                                    [Close]  │
+│ This records a payment received outside the app. It does not collect money.                  │
+├─────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Amount received [₹ 16,000]       Date received [date]                                        │
+│ Method [Bank transfer ▾]         Reference [optional]                                        │
+│ Paid by [Tenant A ▾]             Notes [optional]                                             │
+├─────────────────────────────────────────────────────────────────────────────────────────────┤
+│ ALLOCATION — Shared rent                                                                     │
+│ Apply to [Dec 2026 rent ▾]                                                                  │
+│ Amount to allocate [₹ 16,000]                                                               │
+│ Remaining due after this payment: ₹ 8,000                                                    │
+├─────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Review                                                                                      │
+│ Received ₹ 16,000 · allocated ₹ 16,000 · unapplied ₹ 0                                      │
+│ Lease L-2026-001 · Unit A-101 · Payer Tenant A                                               │
+│                                                                                             │
+│ [Cancel]                                                        [Confirm and record payment] │
+└─────────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+**Rules**
+- The review step explicitly displays received, allocated and unapplied amounts.
+- Do not allow allocation greater than the available unapplied amount or the applicable due without an explicit supported overpayment workflow.
+- Partial payment updates the balance; it does not mark the rent installment Paid prematurely.
+- Corrections are traceable adjustments/reversals, not silent edits to historical transactions.
+- Deposit collection/refund/deduction is handled in the separate Deposit area.
+
+## 8. Tenant portal — responsive starting point
+
+### 8.1 Tenant home — mobile
+
+```text
+┌───────────────────────────────┐
+│ Rental App              🔔    │
+│ Hello, Tenant A                │
+│ Lakeview · Unit A-101          │
+├───────────────────────────────┤
+│ NEXT RENT                      │
+│ ₹ 8,000 outstanding            │
+│ Due 01 Dec 2026                │
+│ [View rent details]            │
+├───────────────────────────────┤
+│ MY LEASE                       │
+│ Active · Ends 31 Dec 2026      │
+│ Shared rent                    │
+│ [View lease]                   │
+├───────────────────────────────┤
+│ MAINTENANCE                    │
+│ 1 request in progress          │
+│ [View requests] [New request]  │
+├───────────────────────────────┤
+│ RECENT UPDATES                 │
+│ Inspection scheduled · date    │
+│ Announcement · date            │
+├───────────────────────────────┤
+│ Home  My tenancy  Requests     │
+│ Messages  Account              │
+└───────────────────────────────┘
+```
+
+The tenant home shows only the signed-in tenant's authorized records. For a joint shared-rent lease, clarify whether the displayed balance is the full shared lease balance or the tenant's own responsibility. Do not imply the tenant can see another tenant's private contact or verification data.
+
+### 8.2 Tenant lease view — mobile
+
+```text
+┌───────────────────────────────┐
+│ ‹ My tenancy                   │
+│ Lakeview · Unit A-101          │
+│ [Overview] [Rent] [Documents]  │
+├───────────────────────────────┤
+│ Lease status: Active           │
+│ 01 Jan 2026 — 31 Dec 2026      │
+│ Rent: ₹ 24,000 / month         │
+│ Arrangement: Shared            │
+├───────────────────────────────┤
+│ Lease parties                  │
+│ Tenant A · Primary contact     │
+│ You                             │
+├───────────────────────────────┤
+│ Rent summary                   │
+│ Due / paid / outstanding       │
+│ [View rent history]            │
+├───────────────────────────────┤
+│ Documents shared with you      │
+│ Lease draft · Download         │
+└───────────────────────────────┘
+```
+
+MVP displays a draft agreement/document for review and download as permitted. It does not provide digital approval/signing. The document list must make visibility explicit and must not show internal organization files.
+
+## 9. Critical states and edge cases
+
+| Screen / workflow | Required states and behavior |
+|---|---|
+| Dashboard | Loading; no properties; no data for selected filters; partial widget failure; permission-limited metrics |
+| Property list | No properties; no filter results; import in progress; failed import with error report |
+| Property/unit detail | Inactive property; unit unavailable; missing building; restricted owner details; stale availability |
+| Tenant directory | No tenants; invitation pending/expired/failed; verification pending/rejected; duplicate contact review |
+| Tenant profile | Restricted document access; tenant deactivated; multiple current/past leases; joint parties |
+| Lease create | Unit no longer available; overlapping lease; invalid dates; missing party; shared/split rent validation; unsaved draft |
+| Lease detail | Draft/upcoming/active/expired/terminated; renewal; move-out in progress; no rent schedule |
+| Rent ledger | No schedule; partial payment; unapplied amount; overdue; adjustment/reversal; export permission denied |
+| Tenant portal | No active lease; multiple lease history; shared-rent visibility; no documents shared; offline/read-only data |
+
+## 10. Core journey map and navigation transitions
+
+```mermaid
+flowchart TD
+  A[Sign in] --> B[Select organization]
+  B --> C[Owner/Admin dashboard]
+  C --> D[Properties list]
+  D --> E[Property detail]
+  E --> F[Unit detail]
+  F --> G[Create lease]
+  C --> H[Tenants list]
+  H --> I[Invite tenant]
+  I --> J[Invitation accepted]
+  J --> K[Tenant portal]
+  G --> L[Lease detail]
+  L --> M[Rent ledger]
+  M --> N[Record payment]
+  N --> O[Updated balance and activity]
+  K --> P[View lease and rent]
+```
+
+- A user may start tenant invitation from the Tenant directory or from a selected unit/lease workflow; the resulting invitation record is the same.
+- A tenant invitation is not a lease and does not occupy a unit.
+- Lease creation is the point where unit availability and overlapping lease rules are enforced.
+- Recording payment updates the rent ledger and activity history; it does not initiate a payment gateway transaction.
+- The tenant portal is a separate role experience, not a reduced view of the Owner/Admin dashboard.
+
+## 11. Review checklist and decisions needed
+
+Please review these items before high-fidelity screen designs are finalized:
+
+1. **Dashboard priorities:** Are the proposed metric cards and Needs attention queue the right first view for Owner/Admin?
+2. **Property hierarchy:** Is the property detail tab structure sufficient, or should Buildings & Units be the default landing tab?
+3. **Tenant invitations:** Should a tenant be invited from the Tenant directory, the Unit page, or both? The current design supports both entry points.
+4. **Joint tenancy:** For shared rent, should tenants see the full shared lease balance, or only a permitted summary plus their own contribution? This must be decided before final tenant rent screens.
+5. **Payment attribution:** Should the payer's name always be visible to all joint tenants, or restricted to authorized lease parties?
+6. **Lease wizard:** Is the five-step flow suitable, or should documents be optional and moved after draft creation?
+7. **Branding:** Product logo, final palette and light/dark theme remain undecided; this wireframe intentionally uses neutral placeholders.
+8. **Mobile:** Confirm that Owner/Admin mobile should prioritize dashboard and quick operations, while complex bulk/import/report tasks remain web-first.
+
+## 12. Completion criteria for this design slice
+
+- Owner/Admin dashboard and shared shell reviewed.
+- Property list, property detail and unit detail reviewed.
+- Tenant directory, tenant profile and invite flow reviewed.
+- Lease list, lease creation and lease detail reviewed.
+- Rent ledger and payment-recording safeguards reviewed.
+- Tenant home and lease views reviewed for shared-lease privacy.
+- Responsive behavior and critical states accepted.
+- Open decisions either resolved or carried forward explicitly.
+
+Only after product-owner approval of these wireframes should high-fidelity visual mockups be treated as approved. Application code remains out of scope until separately authorized.
