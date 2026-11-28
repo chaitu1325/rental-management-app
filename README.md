@@ -12,6 +12,7 @@ A multi-tenant rental management platform for individual landlords and property 
 - [UI/UX design](docs/UI_UX_DESIGN.md) — role-based journeys, navigation, screen inventory, design system, responsive behavior, accessibility and localization.
 - [Core screen wireframes](docs/CORE_SCREEN_WIREFRAMES.md) — low-fidelity Owner/Admin and tenant dashboard, property, tenant, lease and rent workflows.
 - [Operational screen wireframes](docs/OPERATIONAL_SCREEN_WIREFRAMES.md) — maintenance, inspections, tasks, calendar, expenses, utilities, vendors, enquiries, listings and public discovery.
+- [UI design review and decision register](docs/UI_DESIGN_REVIEW_AND_DECISIONS.md) — consolidated cross-screen review, open product decisions, high-fidelity design deliverables and implementation readiness gate.
 - [Architecture decisions](docs/ARCHITECTURE_DECISIONS.md) — technology baseline, module boundaries and provider-independent design.
 - [Security and operations](docs/SECURITY_AND_OPERATIONS.md) — tenant isolation, access control, privacy, audit, backups and delivery standards.
 

@@ -1,0 +1,196 @@
+# UI Design Review and Product Decision Register
+
+**Status:** Consolidated review draft — awaiting product-owner decisions  
+**Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
+**Scope:** Product and interaction decisions only. This document does not authorize application implementation.
+
+## 1. Design documents in scope
+
+| Document | Coverage | Review role |
+|---|---|---|
+| UI/UX Design Specification | Shared shell, role navigation, journeys, component standards, responsive behavior, accessibility, localization | Product-wide design rules |
+| Core Screen Wireframes | Owner/Admin and tenant shell, dashboards, property/unit, tenants, invitations, leases and rent | Core rental lifecycle |
+| Operational Screen Wireframes | Maintenance, inspections, inventory, tasks, calendar, expenses, utilities, vendors, enquiries, listings and discovery | Day-to-day operations |
+| Role and Permission Matrix | Role actions, property scope, tenant visibility, sensitive data and approvals | Authorization boundary for every screen |
+| MVP Roadmap and Implementation Backlog | Feature priority, dependencies and acceptance criteria | MVP scope boundary |
+
+The documents are complementary. If a screen-level proposal conflicts with the role/permission matrix or agreed product scope, the more restrictive privacy/authorization rule and approved product scope take precedence until the conflict is resolved.
+
+## 2. Consolidated experience model
+
+### 2.1 Shared experience
+
+- One application with a shared design language and role-aware navigation.
+- Active organization, organization type and current role remain discoverable.
+- Organization switching clears stale organization-scoped state and revalidates permissions.
+- Web favors dense operational workspaces; mobile favors focused workflows and field capture.
+- The tenant portal is a distinct experience, not a restricted copy of the management dashboard.
+- Every list/detail/form has consistent loading, empty, validation, error, forbidden, success and conflict states.
+- Permission hiding in the UI is never treated as a substitute for server-side authorization.
+
+### 2.2 Role destinations
+
+| Role | Primary landing experience | Main navigation focus |
+|---|---|---|
+| Platform Super Admin | Platform overview | Organizations, support, moderation, platform health |
+| Organization Owner | Portfolio dashboard | Properties, people, leasing, operations, insights, administration |
+| Organization Admin | Organization dashboard | Day-to-day organization management within delegated authority |
+| Property Manager | Assigned portfolio dashboard | Assigned properties, tenants, leases, maintenance, inspections, tasks |
+| Staff | My Work | Assigned tasks, maintenance and inspections, capture/sync |
+| Tenant | Tenant home | My tenancy, rent/deposit information, requests, messages, account |
+
+### 2.3 Shared visual and interaction direction
+
+- Calm, professional and operationally focused; avoid decorative dashboard clutter.
+- Use cards for meaningful summaries, tables for dense desktop operations and readable cards/lists on mobile.
+- Use semantic color plus text/icon/shape; never encode status by color alone.
+- Use one clear primary action per screen where possible; group secondary actions.
+- Avoid nested scroll regions and overlapping panels.
+- Use review-before-save for financial actions and clear confirmation for destructive actions.
+- Keep exact brand colors, logo, typography selection and light/dark theme open until explicitly approved.
+
+## 3. Cross-document consistency review
+
+The following baseline should be applied consistently across all screens:
+
+| Concern | Consistent rule |
+|---|---|
+| Organization scope | Every organization record is scoped to the active organization; switch clears stale results and reloads permissions |
+| Property scope | Property Managers see assigned properties; Staff see assigned work and explicitly delegated capabilities |
+| Tenant privacy | Tenant sees own profile and tenancy plus explicitly shared lease information; no other tenant's private documents/contact data |
+| Joint tenancy | Shared vs split rent is explicit; private identity documents and private conversations remain private |
+| Financial records | Amount, currency, date, payer, allocation and remaining balance are explicit; recorded payment is not payment collection |
+| Internal vs public content | Internal notes, vendor costs and support notes never leak into tenant/public threads |
+| Inspections | Prior reports remain immutable; comparisons and findings link to follow-up work without silently triggering financial actions |
+| Offline mobile | Only agreed recent authorized property/unit data and inspection/maintenance drafts; revalidate permission at sync |
+| Public listings | Only published and permitted fields are exposed; no tenant/owner personal data |
+| Maps | MVP is structured address/locality search; interactive maps and distance filters remain post-MVP |
+| Agreements | Draft preview/download in MVP; formal digital approval/signing remains post-MVP |
+| Localization | English and Telugu MVP; locale-aware values and organization timezone |
+| Accessibility | WCAG 2.2 AA target, keyboard/screen-reader support, contrast, focus and text resizing |
+
+### Consistency items to verify during visual design
+
+1. Shared page header, breadcrumb, primary action and filter placement are consistent.
+2. Tables, responsive cards, pagination and bulk-action confirmation use the same patterns.
+3. Status labels and lifecycle transitions use the same names in lists, details, notifications and reports.
+4. Tenant-visible comments are visually and technically separated from internal notes.
+5. Currency, date, timezone and decimal precision are consistent across dashboards, forms, ledgers and exports.
+6. File upload, camera capture, retry and offline sync patterns are consistent.
+7. Permission-denied and restricted-field behavior does not reveal sensitive values.
+8. Every dashboard metric links to the filtered records that explain it.
+
+## 4. Product decision register
+
+The options below are proposed for review. The recommended default is a conservative starting point, not a final decision. No unresolved decision should be treated as approved merely because it appears in a wireframe.
+
+### A. Tenant, lease and financial visibility
+
+| ID | Decision required | Recommended default | Why it matters |
+|---|---|---|---|
+| D01 | Shared-rent tenants: full lease balance or only own contribution? | Show the full shared lease balance and payment allocation to parties on that shared lease; clearly label the total as shared. Do not expose private profile/document data. | Tenant home, lease and rent screens |
+| D02 | Split-rent tenants: show other tenants' payment transactions? | Show own responsibility and own transactions; show only aggregate lease-level progress for other parties unless explicitly shared. | Privacy and payment history |
+| D03 | Show payer identity to all joint tenants? | Show payer attribution for shared-rent transactions to lease parties; restrict private payment references and personal details. For split rent, show only permitted shared summary. | Rent ledger and payment history |
+| D04 | Which lease documents are tenant-visible by default? | Share the tenant's lease/draft and relevant receipts/statements; identity documents remain visible only to the submitting tenant and authorized reviewers. | Tenant documents and joint leases |
+| D05 | May Property Managers view full rent/deposit amounts by default? | Organization-configurable financial visibility; default to amounts needed for assigned rent/deposit follow-up, with sensitive permissions explicit. | Manager dashboards and financial screens |
+
+### B. Organization roles and operational permissions
+
+| ID | Decision required | Recommended default | Why it matters |
+|---|---|---|---|
+| D06 | Can Organization Admin manage all non-Owner roles? | Admin may manage ordinary roles but cannot create, demote or remove Owner, transfer ownership or grant authority above their own. | Members, invitations and settings |
+| D07 | What Staff capabilities are enabled by default? | No broad capability by property assignment alone; grant explicit task/feature capabilities. | Staff navigation and action controls |
+| D08 | Can Staff access expense/vendor screens? | Staff can submit assigned evidence and see job details needed to complete work; no broad financial/vendor directory access by default. | Operations and expense screens |
+| D09 | Which tenant/inspection findings can joint tenants see? | Share the final report and findings relevant to their shared lease/unit; keep private conversations and unrelated personal information private. | Inspection and document views |
+
+### C. Workflow and approval behavior
+
+| ID | Decision required | Recommended default | Why it matters |
+|---|---|---|---|
+| D10 | Who approves expenses, rent corrections and deposit refunds? | Configurable organization rules; Owner/Admin authority when no additional approval rule exists. Require reason/evidence for corrections and deductions. | Financial forms and approval inbox |
+| D11 | What are the default approval thresholds? | Leave numeric thresholds unset until the organization configures them; do not invent universal monetary limits. | Approval setup and workflow |
+| D12 | May tenants acknowledge inspection reports? | Allow view/acknowledgement as a record of viewing only; do not treat it as agreement approval or signing. | Inspection report and tenant portal |
+| D13 | Default calendar view by device? | Month on desktop; agenda/week on mobile. | Calendar entry experience |
+| D14 | Tenant maintenance visibility? | Tenant sees requests they submitted and public updates; internal notes, assignments discussion and costs remain staff-only. | Maintenance detail and messages |
+
+### D. Enquiries, listings and public discovery
+
+| ID | Decision required | Recommended default | Why it matters |
+|---|---|---|---|
+| D15 | Who sees prospect contact details? | Assigned/authorized organization members only; never tenant users. | Enquiry list and profile |
+| D16 | What address is public by default? | Locality/approximate address; organization may choose more precise disclosure. | Listing editor and public listing |
+| D17 | Does every listing require approval? | Organization can choose direct publish or approval-based publishing; platform moderation remains separate. | Listing lifecycle |
+| D18 | How can public visitors contact the listing organization? | Use an enquiry/visit form routed to the organization; do not expose personal owner/tenant contact details by default. | Public listing detail |
+
+### E. Brand, layout and platform behavior
+
+| ID | Decision required | Recommended default | Why it matters |
+|---|---|---|---|
+| D19 | Product logo, final palette and typography? | Approve a brand direction before high-fidelity visual screens; retain neutral placeholders until then. | All screens |
+| D20 | Light/dark theme in MVP? | Light theme first; design tokens should not block adding dark theme later. | Design system and implementation scope |
+| D21 | Desktop navigation structure? | Group related areas in a collapsible sidebar; keep high-frequency destinations visible. | Owner/Admin shell |
+| D22 | Tablet navigation? | Compact sidebar/rail for tablet landscape; mobile-style navigation for narrow portrait where it improves usability. | Responsive shell |
+| D23 | Exact dashboard metrics/order by role? | Keep the agreed role-specific metric categories; finalize ordering after review with representative tasks and data availability. | All dashboards |
+| D24 | Tenant invitation entry points? | Support both Tenant directory and Unit/lease context; both create the same invitation workflow. | Tenant onboarding |
+| D25 | Lease wizard steps and document timing? | Keep the five-step guided flow for now; allow saving a draft before optional document upload/completion. | Lease creation |
+| D26 | Mobile vs web feature priority? | Mobile prioritizes daily operational tasks and capture; bulk imports, dense reporting and complex administration remain web-first. | Product parity and navigation |
+
+## 5. Review and approval checklist
+
+The design package can be marked product-reviewed when:
+
+- [ ] Role journeys and navigation are accepted for all six roles.
+- [ ] Shared organization switching and scope behavior are accepted.
+- [ ] Property/building/unit hierarchy and entry points are accepted.
+- [ ] Tenant invitation and joint-tenancy visibility rules are accepted.
+- [ ] Lease creation, rent allocation, payment attribution and deposit visibility are accepted.
+- [ ] Maintenance public/internal conversation boundary is accepted.
+- [ ] Inspection report sharing and acknowledgement behavior are accepted.
+- [ ] Expense approval and staff financial access rules are accepted.
+- [ ] Enquiry privacy and public listing disclosure are accepted.
+- [ ] Dashboard priorities and responsive navigation are accepted.
+- [ ] Brand direction, theme scope and visual design system are accepted or explicitly deferred.
+- [ ] English/Telugu, accessibility and limited offline behavior are accepted.
+- [ ] All remaining decisions have an owner and are explicitly deferred with no ambiguity about MVP behavior.
+
+## 6. High-fidelity design deliverables after review
+
+Once product decisions and information architecture are accepted, the next design deliverable should include:
+
+1. A finalized design token sheet (brand colors, typography, spacing, radii, semantic status colors and theme policy).
+2. High-fidelity responsive screens for the primary Owner/Admin web journeys.
+3. High-fidelity mobile screens for Owner/Manager, Staff field work and Tenant portal.
+4. Component states: default, hover, focus, selected, disabled, loading, validation, error, empty, forbidden and offline/sync.
+5. Click-through prototype for the highest-risk journeys:
+   - Organization switch and first-run setup.
+   - Property/unit creation.
+   - Tenant invitation and acceptance.
+   - Lease creation and shared/split rent setup.
+   - Payment record with allocation review.
+   - Tenant maintenance request and manager triage.
+   - Inspection capture and report review.
+6. Accessibility and English/Telugu layout review, including long labels and text expansion.
+
+A Figma or equivalent editable design source may be used if the product owner chooses a design tool. The markdown wireframes in this repository are not a substitute for a high-fidelity visual prototype.
+
+## 7. Implementation readiness gate
+
+UI implementation should not start solely because wireframe documents exist. Before UI coding begins:
+
+- Product owner confirms the MVP screen scope and decisions that affect permissions, tenant privacy and financial behavior.
+- High-fidelity design review is complete for the first release slice.
+- UI component/token choices are recorded.
+- Screen acceptance criteria map to the implementation backlog.
+- API/data dependencies and loading/error/permission states are understood.
+- Web/mobile differences and iOS compatibility are reviewed.
+- Accessibility and localization requirements are included in acceptance criteria.
+- User explicitly authorizes application implementation.
+
+## 8. Scope and change control
+
+- This is a design review and decision register only.
+- It does not modify product scope, database design, API contracts or implementation backlog stories.
+- Decisions marked recommended remain proposals until confirmed by the product owner.
+- Any approved decision that changes data visibility, authorization or financial behavior must be reflected in the role/permission matrix, UI/UX specification, relevant wireframes and implementation acceptance criteria.
+- Digital agreement approval/signing, interactive map discovery, external rental portal integrations, vendor portal and AI support remain deferred as previously agreed.
+- No application code or production infrastructure work is authorized by this document.
