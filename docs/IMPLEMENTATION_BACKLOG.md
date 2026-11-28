@@ -1,0 +1,777 @@
+# MVP Implementation Backlog
+
+This backlog converts the approved product scope and roadmap into implementation-ready epics, user stories, acceptance criteria and dependencies. It is a planning baseline, not authorization to begin application coding. Detailed technical design and explicit approval are required before implementation.
+
+## Backlog conventions
+
+- **Story format:** As a [role], I want [capability], so that [outcome].
+- **Priority:** P0 = MVP Core foundation/essential; P1 = MVP Extended; P2 = post-MVP; P3 = future phase.
+- **Status:** All items are Planned. No implementation is implied.
+- **Acceptance criteria:** Observable outcomes that must be testable. Each story may be split into smaller development tasks during sprint/release planning.
+- **Dependencies:** Epic IDs are listed explicitly. Shared platform capabilities (authentication, authorization, organization scope, audit and document access) must be in place before dependent features.
+- **Roles:** Platform Super Admin, Organization Owner, Organization Admin, Property Manager, Staff and Tenant. Property assignment and organization membership further restrict access.
+
+## 1. Release slices and dependency order
+
+| Slice | Goal | Epics |
+|---|---|---|
+| R0 — Engineering foundation | Repository, app skeletons, CI, configuration, API conventions, database migration and test foundations | E00 |
+| R1 — Identity and tenant isolation | Authentication, user identity, organizations, memberships, switching, roles and authorization | E01, E02 |
+| R2 — Property and tenant foundation | Property/building/unit, ownership/management, invitations, tenant records and secure documents | E03, E04, E05 |
+| R3 — Lease and rent lifecycle | Lease records/templates, joint tenancy, rent schedules, payment records and deposits | E06, E07 |
+| R4 — Tenant lifecycle and core portal | Tenant portal, verification, move-in/out, inspections and occupancy state | E08, E09 |
+| R5 — Property operations | Maintenance, vendors, inventory, utilities, expenses, tasks and calendar | E10 |
+| R6 — Engagement and leasing funnel | Communication, notifications, enquiries, listings, discovery and moderation | E11, E12 |
+| R7 — Visibility and operational administration | Dashboards, reports, activity, automation, imports/exports, support and help centre | E13, E14 |
+| R8 — Release hardening | Offline mobile, privacy/backup operationalization, accessibility, performance, security and release validation | E15 |
+
+The order is dependency-oriented. Some work can proceed in parallel once its dependencies are stable. The full MVP Extended scope remains in the backlog; release slicing is not a scope reduction.
+
+## 2. Epics and user stories
+
+### E00 — Engineering foundation
+**Priority:** P0
+
+**E00-S01 — Repository and delivery standards**
+As a developer, I want consistent repository standards so that changes are reviewable and repeatable.
+
+Acceptance criteria:
+- Web, mobile and backend workspace structure and ownership boundaries are documented.
+- Formatting, linting, type-checking and test commands are documented and run in CI.
+- Environment variable examples contain placeholders only; secrets are not committed.
+- Branch protection/review expectations are documented; work is done on feature branches, never directly on main.
+- Pull requests run the agreed CI checks and expose failures.
+
+**E00-S02 — Application skeletons**
+As a developer, I want runnable web, mobile and API skeletons so that feature work can be added incrementally.
+
+Acceptance criteria:
+- React + TypeScript web app, React Native + Expo development-build app, and NestJS + TypeScript API start independently.
+- Android is the first mobile test target and iOS compatibility constraints are included from the start.
+- Local development instructions are repeatable.
+- Health endpoint and basic app navigation/rendering work.
+- No production hosting/provider is hard-coded.
+
+**E00-S03 — API, database and migration foundation**
+As a developer, I want a versioned API and safe schema migration workflow.
+
+Acceptance criteria:
+- API routes are versioned under /api/v1 and documented with OpenAPI.
+- Prisma connects to MySQL through environment configuration.
+- Schema changes use migrations; migration apply/rollback strategy is documented and tested.
+- Money fields use decimal database types.
+- Request validation and consistent error responses are established.
+- CI validates schema/migrations against a disposable test database.
+
+**E00-S04 — Provider-independent infrastructure interfaces**
+As an operator, I want storage and background work abstracted from providers so hosting can change later.
+
+Acceptance criteria:
+- File storage contract supports upload, download, delete and time-limited access.
+- Background job contract supports enqueue, retry, idempotency and execution status.
+- No persistent user upload depends on Render local disk.
+- Development MySQL provider connectivity is tested before adopting InfinityFree; do not assume remote access works.
+- Provider-specific implementation/configuration is isolated from domain modules.
+
+Dependencies: none.
+
+### E01 — Identity and authentication
+**Priority:** P0
+
+**E01-S01 — User registration and verification**
+As a person, I want to register with email or mobile so that I can securely access the platform.
+
+Acceptance criteria:
+- Registration supports the agreed email/mobile identity paths.
+- Verification status is tracked and unverified identities cannot bypass configured verification requirements.
+- Duplicate identity handling is deterministic and does not create duplicate user accounts.
+- User profile stores the supported contact details and verification state.
+- Sensitive verification tokens/OTPs are short-lived, protected and not logged.
+
+**E01-S02 — Login and token lifecycle**
+As a registered user, I want to sign in securely so that I can access my permitted organizations.
+
+Acceptance criteria:
+- Login supports email/mobile and password.
+- Successful authentication issues secure access and refresh credentials.
+- Refresh, expiry, rotation/revocation and logout behavior are defined and tested.
+- Invalid credentials return safe errors without revealing whether an account exists.
+- Rate limiting/temporary failed-login protection is applied.
+
+**E01-S03 — Password recovery**
+As a user, I want to recover my account through a verified channel.
+
+Acceptance criteria:
+- Recovery is initiated using verified email/mobile.
+- Recovery token/OTP is expiring, single-use and rate-limited.
+- Successful reset invalidates applicable prior sessions/tokens.
+- Recovery attempts and security events are auditable.
+
+**E01-S04 — Configurable MFA**
+As an organization/user, I want MFA channels controlled through configuration so the deployment can enable email and/or mobile OTP.
+
+Acceptance criteria:
+- MFA_ENABLED is the master flag.
+- MFA_EMAIL_ENABLED and MFA_MOBILE_ENABLED independently control their channels.
+- Master OFF disables MFA; master ON with both channel flags OFF also results in no MFA.
+- Enabled channels are offered according to flags and verified contact methods.
+- OTP challenges are expiring, single-use, rate-limited and protected against brute force.
+- MFA events are auditable; critical security notifications cannot be disabled.
+
+**E01-S05 — Sessions, devices and login history**
+As a user, I want to view and revoke sessions so I can protect my account.
+
+Acceptance criteria:
+- User can view active sessions/devices and recent login history.
+- User can revoke one session or all other sessions.
+- Password change and suspected compromise can revoke sessions.
+- Suspicious-login alerts and failed-login protections are recorded.
+- Session access is restricted to the authenticated user.
+
+Dependencies: E00.
+
+### E02 — Organizations, memberships and authorization
+**Priority:** P0
+
+**E02-S01 — Organization registration**
+As an individual landlord or company representative, I want to create an organization.
+
+Acceptance criteria:
+- Registration distinguishes Individual Landlord and Property Management Company account types.
+- Self-service flow verifies contact details and captures required organization/profile details.
+- Creator becomes initial Organization Owner.
+- Onboarding checklist and initial preferences are available.
+- Admin-assisted creation can be completed by Platform Super Admin with an invitation to the initial Owner.
+
+**E02-S02 — Multiple organization memberships**
+As a user, I want to belong to multiple organizations and own multiple organizations.
+
+Acceptance criteria:
+- User identity is separate from organization membership.
+- A user may have a different role in each organization.
+- Membership activation/deactivation does not delete the user identity.
+- Existing users can accept invitations to additional organizations.
+- All organization-owned records are scoped to the correct organization.
+
+**E02-S03 — Organization switching**
+As a member, I want to switch organizations without logging out.
+
+Acceptance criteria:
+- Only active memberships appear as selectable organizations.
+- Switching updates active organization context across API and UI.
+- Previous organization data is not visible after switching.
+- Direct API requests cannot bypass membership checks by changing organization IDs.
+
+**E02-S04 — Roles and property-scoped permissions**
+As an Owner/Admin, I want to assign roles and property restrictions.
+
+Acceptance criteria:
+- Platform Super Admin, Owner, Admin, Property Manager, Staff and Tenant roles are supported.
+- Role grants are organization-specific.
+- Property Manager/Staff access can be restricted to assigned properties.
+- Tenant permissions are limited to their own tenancy and explicitly shared records.
+- Authorization is enforced server-side for read/write/download actions.
+- Deny-by-default tests cover cross-organization and cross-property access.
+
+**E02-S05 — Invitations and membership administration**
+As an Owner/Admin, I want to invite team members and manage access.
+
+Acceptance criteria:
+- Invite by email/mobile, assign role and optional property scope.
+- Invitation supports expiry, resend, revoke and acceptance tracking.
+- Existing user can link the invitation to their account.
+- Deactivation blocks organization access while preserving history.
+- Role and membership changes are audited.
+
+Dependencies: E00, E01.
+
+### E03 — Property, building, unit and ownership management
+**Priority:** P0
+
+**E03-S01 — Property and unit hierarchy**
+As an Owner/Manager, I want to organize properties, optional buildings and units.
+
+Acceptance criteria:
+- Organization → Property → optional Building → Unit hierarchy is supported.
+- Unit may be directly under Property.
+- Residential and commercial property/unit types are supported.
+- Standalone homes, apartment complexes, shops, offices and rooms can be represented.
+- Unit details include relevant dimensions/features such as bedrooms, bathrooms, floor, area and furnished status.
+- Records are organization-scoped and permission-checked.
+
+**E03-S02 — Ownership and management arrangements**
+As an Owner/Admin, I want to distinguish owned and externally managed properties.
+
+Acceptance criteria:
+- Owned, externally managed and partially managed property arrangements are represented.
+- Actual owner(s) are recorded separately from managing organization.
+- Management agreement validity and service responsibilities are recorded.
+- Sensitive owner details have restricted visibility.
+- Changes preserve history.
+
+**E03-S03 — Property address and availability**
+As a Manager, I want to maintain address and unit availability.
+
+Acceptance criteria:
+- Structured address supports address, locality, city, state and postal code.
+- Unit statuses include Available, Occupied, Reserved, Under Maintenance and Unavailable.
+- Vacancy date, expected rent and occupancy history can be recorded.
+- Overlapping active leases for a unit are prevented except joint tenants on the same lease.
+- Public address visibility can be configured.
+- MVP uses text/locality search; map UI/provider remains post-MVP.
+
+**E03-S04 — Amenities and inventory**
+As a Manager, I want to record property amenities and unit inventory.
+
+Acceptance criteria:
+- Property amenities can be configured (e.g. parking, lift, security, gym, pool/common areas).
+- Unit furniture/appliances can be recorded with New/Good/Fair/Damaged condition.
+- Inventory can be associated with inspections and damage records.
+- Access is permission-controlled.
+
+Dependencies: E00, E02.
+
+### E04 — Tenant records, invitations and verification
+**Priority:** P0
+
+**E04-S01 — Tenant record creation**
+As a Manager, I want to create a tenant record before the tenant has an account.
+
+Acceptance criteria:
+- Tenant record captures agreed contact/profile details.
+- Tenant can be linked to an existing user or invited to create an account.
+- Duplicate detection warns about likely existing contacts.
+- Tenant data is scoped to organization and visible only to authorized roles.
+
+**E04-S02 — Tenant invitation and account linking**
+As a Manager, I want to invite a tenant by email/mobile.
+
+Acceptance criteria:
+- Tenant invitation is sent to selected contact.
+- Accepting invitation creates or links the tenant's user account.
+- Public self-registration cannot create a tenancy or tenant access without an authorized invitation/link.
+- Invitation expiry, resend, revoke and acceptance are tracked.
+- Tenant can access only their own authorized records after acceptance.
+
+**E04-S03 — Tenant verification workflow**
+As a Manager, I want to review tenant identity/address documents.
+
+Acceptance criteria:
+- Verification states: Pending, In Review, Verified and Rejected.
+- Authorized tenant can submit required documents.
+- Reviewer can add notes and rejection reason.
+- Reviewer identity and timestamps are stored.
+- Documents are private and access-controlled; automated identity/background checks are excluded from MVP.
+
+Dependencies: E01, E02, E05.
+
+### E05 — Document management
+**Priority:** P0
+
+**E05-S01 — Secure document upload and association**
+As an authorized user, I want to upload documents against the relevant business record.
+
+Acceptance criteria:
+- Documents can be associated with supported records (tenant, property, unit, lease, maintenance, inspection and expense as applicable).
+- Metadata includes uploader, timestamp, file type/size and association.
+- File type/size validation and secure storage are enforced.
+- Storage uses the provider-independent adapter.
+- No public/unprotected document URLs are exposed.
+
+**E05-S02 — Document access and history**
+As an authorized user, I want to view/download only documents I am permitted to access.
+
+Acceptance criteria:
+- Server validates organization, record and role access for every operation.
+- Tenant access is limited to documents explicitly shared with their tenancy.
+- Sensitive identity documents are further restricted to authorized reviewers.
+- Upload/version/deletion events are audited; legally required records are retained according to policy.
+- Unauthorized cross-organization and cross-tenant document access tests pass.
+
+Dependencies: E00, E02.
+
+### E06 — Lease lifecycle and draft agreements
+**Priority:** P0
+
+**E06-S01 — Create and manage leases**
+As a Manager, I want to create a lease for a unit and one or more tenants.
+
+Acceptance criteria:
+- Lease links organization, property/unit and one or more tenant records.
+- Single and joint tenancy are supported; primary contact can be identified.
+- Guarantors and non-leaseholder occupants are distinct from legal tenants.
+- Fixed-term, month-to-month and open-ended terms are supported.
+- Start/end dates, rent terms, deposit and payment terms are recorded.
+- Invalid overlapping active leases are rejected.
+
+**E06-S02 — Lease changes, renewal and termination**
+As a Manager, I want to renew, extend or terminate a lease while retaining history.
+
+Acceptance criteria:
+- Renewals/extensions preserve prior versions and dates.
+- Early termination captures date and reason.
+- Lease status and lifecycle transitions are validated.
+- Expiry/renewal dates are available to reminders.
+- Historical leases remain readable to authorized parties.
+
+**E06-S03 — Lease templates and draft generation**
+As an Owner/Admin, I want reusable lease templates and generated draft agreements.
+
+Acceptance criteria:
+- Residential and commercial templates are supported.
+- Clauses and organization-specific templates can be configured.
+- Template version history is retained.
+- Lease/rent/deposit/duration terms populate draft documents.
+- Additional terms and uploaded existing documents are supported.
+- Draft can be previewed and downloaded.
+- Digital approval/signing is explicitly excluded from MVP.
+
+Dependencies: E03, E04, E05.
+
+### E07 — Rent schedules, payment records and deposits
+**Priority:** P0
+
+**E07-S01 — Configure rent schedules**
+As a Manager, I want to define a rent schedule for a lease.
+
+Acceptance criteria:
+- Monthly, weekly, quarterly, half-yearly, annual and custom intervals are supported.
+- Due dates, grace period and late-fee rules are configurable per lease.
+- Scheduled rent increases can be recorded.
+- Schedule uses organization timezone and currency settings.
+- Schedule changes preserve history.
+
+**E07-S02 — Generate rent dues and track balances**
+As a Manager/Tenant, I want rent dues and outstanding balances to be visible.
+
+Acceptance criteria:
+- Rent due records can be generated from schedules.
+- Generation is idempotent and does not create duplicate dues on retry.
+- Full and partial payment records update balances correctly.
+- Shared joint rent applies payments to one lease balance.
+- Split joint rent tracks each tenant responsibility separately.
+- Overdue status and late fee calculations follow configured rules.
+- No gateway or automatic charging is included.
+
+**E07-S03 — Record payments**
+As an authorized Manager, I want to record payments received outside the platform.
+
+Acceptance criteria:
+- Payment amount, date, method/reference and recorder are captured.
+- Partial payments and multiple payments per due are supported.
+- Corrections/voids preserve an audit trail rather than erasing history.
+- Tenant sees only relevant lease/payment information.
+- Currency and decimal precision are respected.
+
+**E07-S04 — Manage security deposits**
+As a Manager, I want to track deposit collection, deductions and refunds separately from rent.
+
+Acceptance criteria:
+- Deposit amount and amount due are recorded per lease.
+- Partial/multiple collections are supported.
+- Full/partial refunds and deductions with reason/evidence are supported.
+- Outstanding deposit/refund balance and status are visible.
+- Complete transaction history is preserved and auditable.
+- Deposit records are not mixed into rent balances.
+
+Dependencies: E06, E02, E05.
+
+### E08 — Tenant portal and tenancy onboarding
+**Priority:** P0
+
+**E08-S01 — Tenant portal**
+As a Tenant, I want a private portal for my tenancy.
+
+Acceptance criteria:
+- Tenant can view own profile, active lease, relevant rent dues/payment history, deposit status, shared documents, maintenance requests and notifications.
+- Tenant cannot enumerate other tenants, units or organization records.
+- Joint tenants see shared lease information and their own permitted payment details.
+- Web and mobile experiences enforce equivalent access rules.
+
+**E08-S02 — Move-in onboarding**
+As a Manager, I want a tracked move-in checklist.
+
+Acceptance criteria:
+- Workflow covers invitation/account, profile/documents, verification, lease association, inspection, inventory, utility readings and portal access.
+- Mandatory steps can be configured.
+- Progress and reminders are visible.
+- Joint tenants complete individual steps independently where applicable.
+- Actor and audit history are retained.
+
+Dependencies: E04, E05, E06, E07, E09.
+
+### E09 — Inspections, move-out and lease closure
+**Priority:** P1 (inspection foundation may be needed for P0 move-in)
+
+**E09-S01 — Move-in, move-out and periodic inspections**
+As a Manager, I want structured inspection records.
+
+Acceptance criteria:
+- Inspection types include move-in, move-out and periodic.
+- Room-by-room condition, notes, photos and supporting documents are captured.
+- Reports can be generated/downloaded.
+- Inspection history is preserved and permission-controlled.
+
+**E09-S02 — Compare condition and record damage**
+As a Manager, I want to compare move-in and move-out condition.
+
+Acceptance criteria:
+- Relevant inspection records can be compared.
+- Damage records include description, evidence and related location/item.
+- Findings can link to maintenance and proposed deposit deductions.
+- Changes and decisions are auditable.
+
+**E09-S03 — Complete move-out and close lease**
+As a Manager, I want to close a tenancy with a traceable final balance.
+
+Acceptance criteria:
+- Move-out date and reason are recorded.
+- Final rent/utility balances, damage, maintenance and deposit deduction/refund are reconciled.
+- Receipts and evidence can be attached.
+- Lease is closed and unit status updated.
+- Joint tenant outcomes are tracked individually where required.
+- No historical tenancy or financial records are deleted.
+
+Dependencies: E06, E07, E05, E09-S01, E10.
+
+### E10 — Property operations
+**Priority:** P1
+
+**E10-S01 — Maintenance requests and work tracking**
+As a Tenant/Manager, I want maintenance requests tracked from submission to closure.
+
+Acceptance criteria:
+- Tenant can submit description, category, priority and photos/documents.
+- Manager can review, approve, reject or request more information.
+- Work can be assigned to internal staff or external vendor.
+- Status flow: Open → Assigned → In Progress → Resolved → Closed.
+- Comments, updates, work notes, cost and completion details are recorded.
+- Emergency priority and reopening a resolved request are supported.
+
+**E10-S02 — Basic vendor directory**
+As a Manager, I want vendor details and assignment history.
+
+Acceptance criteria:
+- Vendor name, company/contact and service categories are stored.
+- Assignments, quotations/invoices, estimated/actual costs and notes are recorded.
+- Vendor can be active/inactive; optional ratings are supported.
+- No vendor self-service portal in MVP.
+
+**E10-S03 — Property expenses**
+As an Owner/Manager, I want basic property/unit expense records.
+
+Acceptance criteria:
+- Property-level and unit-level expenses are supported.
+- Categories include taxes, insurance, utilities, common-area costs, repairs and appliances.
+- One-time and recurring expenses, vendor/reference, attachments, estimated/actual cost and approval status are supported.
+- Reports can summarize expenses.
+- This is not a full accounting/bookkeeping/tax system.
+
+**E10-S04 — Utilities and meter readings**
+As a Manager, I want to track utility meters, consumption and bills.
+
+Acceptance criteria:
+- Electricity, water, gas and internet are supported.
+- Meter details/readings and consumption calculations are recorded.
+- Bills/payment records and history are stored.
+- Tenant-paid, landlord-paid and shared utility arrangements are supported.
+- Manual entry/document upload only; no provider integration.
+
+**E10-S05 — Tasks and recurring work**
+As a Manager, I want operational tasks assigned and tracked.
+
+Acceptance criteria:
+- Tasks cover inspections, preventive maintenance, rent follow-ups, renewals, meter readings and document/insurance expiry.
+- Assignee, due date, priority and Pending/In Progress/Completed/Cancelled status are recorded.
+- Recurrence, overdue alerts and task history are supported.
+- Access respects organization/property assignments.
+
+**E10-S06 — Shared calendar**
+As a team member, I want a calendar of relevant operational dates.
+
+Acceptance criteria:
+- Calendar includes lease dates, rent due, inspections, maintenance/vendor visits, task deadlines, meter readings and deposit deadlines.
+- Day/week/month views and filters are available.
+- Organization timezone is applied.
+- Access is permission-aware and calendar export supports .ics.
+
+Dependencies: E02, E03, E05, E06, E07, E08.
+
+### E11 — Communication and notifications
+**Priority:** P1
+
+**E11-S01 — Announcements and direct communication**
+As a Manager, I want to communicate with tenants and team members.
+
+Acceptance criteria:
+- Organization/property/unit announcements are supported.
+- Direct tenant-manager conversations and maintenance conversations are supported.
+- Read/unread state, attachments and message history are retained.
+- Joint tenants receive shared lease announcements as configured; private conversations remain private.
+- Role and assignment permissions are enforced.
+
+**E11-S02 — Notification preferences and delivery**
+As a user, I want relevant notifications on my preferred channels.
+
+Acceptance criteria:
+- Email, in-app, mobile push and SMS channels are supported through provider adapters.
+- User and organization preferences and templates are configurable.
+- Delivery status, failures and retry are tracked.
+- Critical account/security notifications cannot be disabled.
+- Events include invitations, lease expiry/renewal, rent due/overdue/payment, deposit, maintenance, announcements and document updates.
+
+Dependencies: E01, E02, E06, E07, E10.
+
+### E12 — Enquiries, listings and public discovery
+**Priority:** P1
+
+**E12-S01 — Prospective rental enquiry management**
+As a Leasing/Property Manager, I want to track enquiries through conversion.
+
+Acceptance criteria:
+- Capture contact details, source, visit, feedback, contact attempts and follow-ups.
+- Statuses: New, Contacted, Visit Scheduled, Interested, Application Received, Converted and Rejected.
+- Conversion reuses contact data and detects duplicates.
+- Enquiry belongs to responsible organization and respects management agreement.
+- Visibility, assignment and retention are permission-controlled.
+
+**E12-S02 — Create and publish listings**
+As an Owner/Manager, I want to publish public or private rental listings.
+
+Acceptance criteria:
+- Listing supports photos, rent, deposit, amenities, availability, description and terms.
+- Publish/unpublish, expiry and status are supported.
+- Shareable links can be sent through external channels.
+- Enquiries flow to the responsible organization's dashboard.
+- Tenant/owner private data is not exposed.
+
+**E12-S03 — Public rental discovery**
+As a prospective renter, I want to search published properties.
+
+Acceptance criteria:
+- Search supports city/locality and property type.
+- Filters include rent, bedrooms, amenities and availability.
+- Listing detail includes authorized photos and property information.
+- Visitor can submit an enquiry or visit request.
+- English/Telugu, responsive design and SEO-friendly pages are supported.
+- Only published public listings are discoverable; private listings require authorized sharing.
+- MVP uses structured address and text/locality search, not interactive maps.
+
+**E12-S04 — Listing approval and moderation**
+As an organization approver/Platform Super Admin, I want listings reviewed and moderated.
+
+Acceptance criteria:
+- Organization can configure direct publication or approval-based publication.
+- Approver, comments, rejection reason and history are recorded.
+- Platform Super Admin can review reported listings and unpublish prohibited/fraudulent/misleading content with reason and audit.
+- Organization can correct and resubmit.
+
+Dependencies: E02, E03, E04, E05, E11.
+
+### E13 — Dashboards, reports, activity and automation
+**Priority:** P1
+
+**E13-S01 — Role-based dashboards**
+As a user, I want a dashboard relevant to my role.
+
+Acceptance criteria:
+- Owner/Admin sees portfolio, occupancy, vacancy, outstanding rent, lease expiry and maintenance summaries.
+- Property Manager sees assigned properties, tasks, rent follow-ups, maintenance and inspections.
+- Staff sees assigned tasks and pending work.
+- Tenant sees lease, dues, payment history, maintenance and notifications.
+- Platform Super Admin sees organizations, registrations, usage, support tickets and system health.
+- Every widget is scoped to authorized records.
+
+**E13-S02 — Operational reports and exports**
+As an authorized user, I want reports for property operations.
+
+Acceptance criteria:
+- Reports cover occupancy/vacancy, rent collection/outstanding, lease expiry/renewal, deposit status, maintenance, expenses and tenant/property summaries.
+- Date/property/status filters are supported.
+- Authorized Excel/PDF exports are available.
+- Large exports run asynchronously where appropriate and respect access controls.
+
+**E13-S03 — Organization activity feed**
+As an Owner/Admin/authorized member, I want a feed of recent organization activity.
+
+Acceptance criteria:
+- Feed includes property/tenant/lease changes, rent/deposit updates, maintenance/inspection, invitations/membership and approvals.
+- Actor, date/time and relevant record are displayed.
+- Filters by type/property/user are supported.
+- Feed permissions are role/org-aware and separate from detailed security audit logs.
+
+**E13-S04 — Basic automation**
+As an Owner/Admin, I want routine reminders and records generated automatically.
+
+Acceptance criteria:
+- Supports rent due generation, due/overdue reminders, lease expiry/renewal, maintenance/inspection reminders, recurring tasks, document expiry and meter-reading reminders.
+- Timing and recipients are configurable.
+- Jobs are idempotent, timezone-aware and retryable.
+- Execution history and failures are visible to authorized operators.
+- No payment gateway or automatic rent charging is performed.
+
+Dependencies: E06, E07, E10, E11, E12.
+
+### E14 — Imports, support and help centre
+**Priority:** P1
+
+**E14-S01 — Data import**
+As an Owner/Admin, I want to import existing rental data.
+
+Acceptance criteria:
+- CSV/Excel imports support properties/buildings/units, tenants, active leases, rent schedules/history, deposits and vendors.
+- Downloadable templates and field mapping are available.
+- Validation and preview occur before commit.
+- Duplicate detection and row-level error reports are provided.
+- Import history, actor and organization are recorded.
+- Imports run safely for large files and obey tenant isolation.
+
+**E14-S02 — Bulk operations and export**
+As an authorized user, I want efficient bulk operations.
+
+Acceptance criteria:
+- Bulk tenant invitations, rent schedule generation, notifications and document uploads are supported where applicable.
+- Bulk actions show validation/errors and completion status.
+- Exports are permission-aware and audited.
+- Large operations use background jobs.
+
+**E14-S03 — Support ticket management**
+As a user, I want to raise and track a support request.
+
+Acceptance criteria:
+- Categories: Account, Technical, Property Management, Billing and Other.
+- Ticket supports priority, status and screenshot/document attachments.
+- Platform Super Admin/support staff can assign tickets.
+- Internal notes are hidden from customers.
+- Ticket comments and response history are retained.
+- Email/in-app notifications are sent.
+- Users see own tickets; organization admins see relevant org tickets; support staff see assigned/authorized tickets.
+
+**E14-S04 — Basic bilingual Help Centre**
+As a user, I want searchable help articles.
+
+Acceptance criteria:
+- Getting-started guides for landlords/property managers and tenant portal guides are available.
+- Common workflows have step-by-step guides.
+- FAQs and help articles are searchable in English and Telugu.
+- Contextual help links and create-support-ticket links are provided.
+- Video tutorials and AI support assistant remain deferred.
+
+Dependencies: E02, E05, E11.
+
+### E15 — Privacy, backup, offline mobile and release readiness
+**Priority:** P1
+
+**E15-S01 — Privacy and retention workflows**
+As a user/admin, I want data export and account lifecycle requests handled safely.
+
+Acceptance criteria:
+- User/tenant data export, account deactivation/deletion requests and organization export are supported.
+- Retention and lawful deletion/anonymization policies are configurable.
+- Legally necessary lease/payment records are retained while PII is handled appropriately.
+- Policy/consent acceptance is recorded.
+- Sensitive access and privacy actions are audited.
+
+**E15-S02 — Backup and recovery operations**
+As an operator, I want backup and restore procedures.
+
+Acceptance criteria:
+- Backup frequency/schedule/retention are configurable.
+- Database and file backup strategy is documented.
+- Provider-supported point-in-time recovery is used where available.
+- Organization export, restore test, backup logs and failure notifications are supported.
+- Restore procedures are exercised and results recorded.
+- Production provider/cost remains undecided until production readiness.
+
+**E15-S03 — Limited offline mobile workflows**
+As a Property Manager/Staff member, I want to capture limited work while offline.
+
+Acceptance criteria:
+- Recent property/unit data can be viewed offline within a defined cache limit.
+- Inspection notes/photos and maintenance requests can be drafted offline.
+- Sync state, retry and failure feedback are visible.
+- Duplicate submission prevention and conflict detection/resolution are supported.
+- Permissions are revalidated on sync; actor/timestamps are preserved.
+- Sensitive cache is minimized and drafts are never silently discarded.
+
+**E15-S04 — Accessibility, localization and performance**
+As a user, I want accessible, localized and responsive experiences.
+
+Acceptance criteria:
+- WCAG 2.2 AA is the target for supported workflows.
+- Keyboard, screen-reader, contrast, validation and zoom behavior are tested.
+- English and Telugu are supported across web/mobile and relevant notifications.
+- Default INR and Asia/Kolkata are configurable per organization; formatting is locale-aware.
+- Pagination, indexing, optimized delivery and background processing are used where needed.
+- Performance is tested against representative portfolios with thousands of units.
+
+**E15-S05 — Security and release validation**
+As a product owner, I want release readiness demonstrated before production.
+
+Acceptance criteria:
+- Unit, API integration, frontend component and end-to-end tests cover Owner, Manager, Staff and Tenant workflows.
+- Organization/property/tenant isolation tests cover positive and negative cases.
+- Authentication, MFA, recovery, document access and audit controls are tested.
+- Migration and background-job retry/idempotency tests pass.
+- Android and iOS build validation is performed.
+- Accessibility, performance and security checks are included in release evidence.
+- Open critical/high severity defects and known limitations are documented before release approval.
+
+Dependencies: all relevant epics; hardening is iterative and begins before final release.
+
+## 3. Post-MVP and future backlog (not part of MVP acceptance)
+
+| ID | Capability | Phase |
+|---|---|---|
+| P2-01 | Interactive map discovery, map/radius search, approximate public location and map-based visit planning | Post-MVP |
+| P2-02 | Digital agreement review/approval/signing with versioned party approvals, reminders and complete history | Post-MVP |
+| P2-03 | Advanced e-signature and identity verification | Post-MVP |
+| P2-04 | External rental portal integrations (MagicBricks, 99acres, Housing.com) | Post-MVP |
+| P2-05 | Automated tenant identity/background checks | Post-MVP |
+| P2-06 | AI support assistant and video tutorials | Post-MVP |
+| P3-01 | Payment gateway and automatic rent collection | Future |
+| P3-02 | Full accounting, bookkeeping and tax automation | Future |
+| P3-03 | Vendor self-service portal | Future |
+
+## 4. Cross-cutting definition of done
+
+A story is not complete until applicable items below are satisfied:
+- Acceptance criteria are demonstrably met and reviewed.
+- Server-side authorization and organization/property scoping are implemented and tested.
+- Input validation, safe errors and audit events are included where relevant.
+- Unit/integration/UI tests cover success, failure, boundary and unauthorized cases.
+- API/OpenAPI and user-facing documentation are updated.
+- Web and mobile behavior is considered; platform-specific differences are documented.
+- English/Telugu and timezone/currency behavior are respected where relevant.
+- Loading, empty, error and retry states are usable.
+- Accessibility and responsive behavior are checked.
+- No secrets or sensitive data are logged or committed.
+- CI passes; migrations and background jobs are safe to retry.
+- Feature is merged only through an approved PR; no direct commits to main.
+
+## 5. Open design decisions to resolve before the relevant epic starts
+
+These are implementation questions, not new product commitments:
+1. Detailed organization onboarding fields and any verification required for each organization type.
+2. Exact permission matrix for each role and each module/action.
+3. Tenant-visible versus staff-only document categories and retention rules.
+4. Rent allocation rules for split/shared joint rent, including overpayments, reversals and adjustments.
+5. Supported payment-record methods and correction/void workflow (recordkeeping only; no gateway).
+6. Lease numbering, document numbering and organization-specific templates.
+7. Management agreement fields and which services/permissions are granted by each arrangement.
+8. Offline cache limits, conflict resolution UX and supported offline duration.
+9. Import file limits, supported formats, field mapping and duplicate matching rules.
+10. Notification provider choices and delivery fallback policy; keep provider replaceable.
+11. Exact report definitions and calculations (e.g. occupancy, collection rate, outstanding balance).
+12. Organization-level retention defaults and legal review requirements for target markets.
+
+Resolve each question during detailed design for the associated epic; do not block unrelated foundation work.
+
+## 6. Explicit implementation guardrails
+- This backlog does not authorize application code changes. Obtain explicit approval before coding.
+- Build a modular monolith first; do not introduce microservices prematurely.
+- Keep storage, job processing and hosting provider-independent.
+- Verify InfinityFree-to-Render MySQL connectivity before selecting it for development.
+- Production infrastructure, pricing, payment gateway, finance and cost decisions remain postponed until production readiness.
+- Never commit directly to main/base. Use feature branches and PRs; run CI before review. The user manually approves/merges.
+- Do not implement post-MVP/future items as part of MVP without a later scope decision.
