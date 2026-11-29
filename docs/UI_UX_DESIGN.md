@@ -180,6 +180,7 @@ Dashboard cards must deep-link to the filtered records behind their metric. Do n
 - Partial payments and unapplied amounts are visible and explainable.
 - A recorded payment is a record of an externally received payment; the UI must not imply card/bank collection or automatic charging.
 - Deposit account is a separate area from rent, with collection transactions, deductions, refunds and outstanding amount.
+- Property Manager visibility of rent/deposit amounts follows organization-configured financial permissions. Show masked or operationally limited values when full financial visibility is not granted; enforce the same rule across dashboards, lists, detail views, reports, exports and notifications.
 - Use confirmation and a review summary before recording or changing financial transactions. Corrections should be traceable, not silent overwrites.
 
 ### 4.6 Maintenance, inspections and inventory
@@ -334,8 +335,10 @@ These decisions should be confirmed before high-fidelity visual screens are trea
 - Exact dashboard metrics and ordering by role.
 - Whether organization switching is always in the top bar on desktop and how it appears for single-organization users.
 - D04 is confirmed: tenants see their lease/draft, relevant receipts/statements and explicitly shared lease-party documents; identity and verification documents remain private.
+- D05 is confirmed: Property Manager rent/deposit visibility is organization-configurable, with explicit sensitive-financial permissions and assigned-property scope.
 - Which inspection findings are shared with joint tenants.
 - D03 is confirmed: show payer name on shared-rent transactions visible to all lease parties; do not expose private payment references. Split-rent tenants see payer identity only on their own transactions.
+- D05 is confirmed: Property Manager rent/deposit amount visibility is organization-configurable, explicitly permissioned and scoped to assigned properties.
 - Whether staff may use any expense/vendor screens or only submit assigned evidence.
 - Public listing contact method and whether contact details are masked behind enquiry forms.
 - Whether tablet uses the desktop sidebar or mobile bottom navigation.
