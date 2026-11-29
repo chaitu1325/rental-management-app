@@ -92,7 +92,7 @@ All Property Manager and Staff access in this table is restricted to assigned pr
 
 ## 6. Tenant, lease, rent and deposit permissions
 
-Tenant permissions apply to the tenant's own profile and tenancy. A joint tenant may see the shared lease and shared-rent balance when the lease is configured as shared, but must not see another tenant's private identity documents, private contact information or private conversations.
+Tenant permissions apply to the tenant's own profile and tenancy. For a shared-rent lease, every tenant party may see the full shared lease-level total due, total paid, outstanding balance and shared payment/allocation history. These amounts must be labelled as shared and must not be presented as the tenant's individual contribution. This does not grant access to another tenant's private identity documents, contact details, private profile fields or private conversations. Payer identity and private payment-reference visibility remain subject to the separate D03 decision.
 
 | Capability | Platform Super Admin | Owner | Admin | Property Manager | Staff | Tenant |
 |---|---|---|---|---|---|---|
@@ -159,7 +159,7 @@ It does **not** automatically grant:
 5. A user may hold different roles in different organizations; evaluate the active organization membership on every request.
 6. A user may be both a landlord/Owner in one organization and a tenant in another. These contexts must remain separate.
 7. A tenant's access is based on the tenant-account link and lease-party relationship, not on their email address alone.
-8. Joint tenants receive shared lease information according to the lease's shared/split rent model; private documents, profile fields and one-to-one conversations remain private.
+8. Joint tenants on a shared-rent lease receive the full shared lease balance and shared payment/allocation history; split-rent visibility remains limited to each tenant's own responsibility and permitted aggregate information. Private documents, profile fields, contact details and one-to-one conversations remain private.
 9. Guarantors and occupants do not receive tenant portal access unless a separate explicit access relationship is later approved.
 10. No role may access records from another organization by guessing identifiers or changing request parameters.
 

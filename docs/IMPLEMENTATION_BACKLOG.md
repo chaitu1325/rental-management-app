@@ -348,8 +348,9 @@ Acceptance criteria:
 - Rent due records can be generated from schedules.
 - Generation is idempotent and does not create duplicate dues on retry.
 - Full and partial payment records update balances correctly.
-- Shared joint rent applies payments to one lease balance.
-- Split joint rent tracks each tenant responsibility separately.
+- Shared joint rent applies payments to one lease balance; every tenant party sees the full lease-level total due, total paid and outstanding balance, clearly labelled as shared.
+- Shared-rent payment/allocation history is available to all tenant parties, while payer identity and private payment references follow the approved D03 privacy rule.
+- Split joint rent tracks each tenant responsibility separately and does not expose other tenants' private transactions.
 - Overdue status and late fee calculations follow configured rules.
 - No gateway or automatic charging is included.
 
@@ -384,8 +385,9 @@ As a Tenant, I want a private portal for my tenancy.
 
 Acceptance criteria:
 - Tenant can view own profile, active lease, relevant rent dues/payment history, deposit status, shared documents, maintenance requests and notifications.
-- Tenant cannot enumerate other tenants, units or organization records.
-- Joint tenants see shared lease information and their own permitted payment details.
+- For a shared-rent lease, every tenant party sees the full shared lease-level total due, total paid, outstanding balance and shared payment/allocation history, clearly labelled as shared.
+- Shared-rent amounts are not presented as an individual tenant's contribution; payer identity/private reference visibility follows D03.
+- Tenant cannot enumerate other tenants, units or organization records or access another tenant's private profile, contact details, identity/verification documents or private conversations.
 - Web and mobile experiences enforce equivalent access rules.
 
 **E08-S02 — Move-in onboarding**
