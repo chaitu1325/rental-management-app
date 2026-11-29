@@ -312,7 +312,7 @@ Every major screen must define:
 - Partial/offline state on mobile.
 - Pagination/filter state for large datasets.
 
-Financial workflows additionally define amount precision, currency, date, payer, allocation, remaining balance and correction history. Lease workflows define lifecycle status, parties, effective dates and history. Approval workflows clearly show requester, approver, status, comments and next action.
+Financial workflows additionally define amount precision, currency, date, payer, allocation, remaining balance and correction history. Lease workflows define lifecycle status, parties, effective dates and history. Approval workflows clearly show requester, approver, status, comments and next action. Organization workflow settings must let authorized users configure approval requirements for expenses, rent corrections and deposit refunds by operation, amount threshold and approver. Owner/Admin bypass controls must be available only when explicitly permitted by policy, with the actor, reason and governing rule audited.
 
 ## 10. UI design acceptance criteria
 
