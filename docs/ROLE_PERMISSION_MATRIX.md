@@ -92,7 +92,7 @@ All Property Manager and Staff access in this table is restricted to assigned pr
 
 ## 6. Tenant, lease, rent and deposit permissions
 
-Tenant permissions apply to the tenant's own profile and tenancy. For a shared-rent lease, every tenant party may see the full shared lease-level total due, total paid, outstanding balance and shared payment/allocation history, including the payer's name on each visible transaction. These amounts must be labelled as shared and must not be presented as the tenant's individual contribution. Private payment references and unrelated personal details remain hidden. For split-rent leases, a tenant sees payer identity only on their own visible transactions, alongside the aggregate lease progress allowed by D02. This does not grant access to another tenant's private identity documents, contact details, private profile fields or private conversations.
+Tenant permissions apply to the tenant's own profile and tenancy. Under confirmed D04, each tenant can view the lease/draft, receipts and statements relevant to that tenant, and documents explicitly shared with all lease parties; identity and verification documents uploaded by another tenant remain private to the submitting tenant and authorized reviewers. For a shared-rent lease, every tenant party may see the full shared lease-level total due, total paid, outstanding balance and shared payment/allocation history, including the payer's name on each visible transaction. These amounts must be labelled as shared and must not be presented as the tenant's individual contribution. Private payment references and unrelated personal details remain hidden. For split-rent leases, a tenant sees payer identity only on their own visible transactions, alongside the aggregate lease progress allowed by D02. This does not grant access to another tenant's private identity documents, contact details, private profile fields or private conversations.
 
 | Capability | Platform Super Admin | Owner | Admin | Property Manager | Staff | Tenant |
 |---|---|---|---|---|---|---|
@@ -111,7 +111,7 @@ Tenant permissions apply to the tenant's own profile and tenancy. For a shared-r
 | Edit/void/correct payment record | No* | Full with audit | Manage with audit/approval policy | Request correction; direct edit only if specifically granted | No | Request correction |
 | View rent balance/history | No* | Full | Full | Assigned | Limited if delegated | Own responsibility/transactions plus aggregate lease progress for split rent; full shared lease balance/history for shared rent |
 | Manage deposit collection/refund/deduction | No* | Full | Manage (approval policy may apply) | Assigned; refund/deduction may require approval | Submit evidence only if delegated | View own/shared deposit statement; raise query |
-| View deposit documents/receipts | No* | Full | Full | Assigned | Limited if assigned | Own/shared lease documents only |
+| View deposit documents/receipts | No* | Full | Full | Assigned | Limited if assigned | Relevant receipts/statements for own tenancy plus documents explicitly shared with all lease parties |
 
 Payment records in MVP are manual records only. These permissions do not imply payment gateway, automatic debit or custody of funds.
 
@@ -121,8 +121,8 @@ Payment records in MVP are manual records only. These permissions do not imply p
 |---|---|---|---|---|---|---|
 | Upload organization/property documents | No* | Full | Manage | Assigned | Assigned if delegated | No |
 | View/download organization documents | No* | Full | Full | Assigned | Explicitly shared only | No |
-| View/download lease or tenancy documents | No* | Full (authorized) | Full (authorized) | Assigned | Explicitly shared only | Own/explicitly shared |
-| View/download identity documents | No* | Authorized | Authorized | Only if verification duty granted | No by default | Own |
+| View/download lease or tenancy documents | No* | Full (authorized) | Full (authorized) | Assigned | Explicitly shared only | Own lease/draft, relevant receipts/statements and explicitly shared lease-party documents |
+| View/download identity documents | No* | Authorized | Authorized | Only if verification duty granted | No by default | Own uploaded documents only; never another tenant's |
 | Delete/archive documents | No* | Full with retention safeguards | Manage with safeguards | No by default | No | No |
 | Manage announcements | No* | Full | Manage | Assigned properties if delegated | No | No |
 | Send direct messages to tenants | No* | Full | Full | Assigned tenants | Assigned conversation only | Own conversations |
@@ -133,7 +133,7 @@ Payment records in MVP are manual records only. These permissions do not imply p
 | Assign support tickets / internal notes | Platform support role only | No | No | No | No | No |
 | View internal support notes | Platform support role only | No | No | No | No | No |
 
-Document access is independently authorized by document category, organization, property, tenancy relationship and sharing status. Being able to view a tenant record does not automatically grant access to identity documents.
+Document access is independently authorized by document category, organization, property, tenancy relationship and sharing status. Under D04, a tenant's default document set is their lease/draft, relevant receipts/statements and explicitly shared lease-party documents. Being able to view a tenant record or share a lease does not automatically grant access to another tenant's identity or verification documents.
 
 ## 8. Platform Super Admin permissions
 
@@ -215,7 +215,7 @@ This is a logical model recommendation, not a final physical schema. Table names
 3. Should Property Managers be allowed to view full rent/deposit amounts by default, or should organizations be able to mask financial values while still allowing operational follow-up?
 4. Which Staff capabilities should be enabled by default, versus always requiring explicit delegation? This matrix proposes explicit delegation.
 5. D01–D03 are confirmed: shared-rent tenants see the full shared lease balance/history with payer names on visible shared transactions; split-rent tenants see their own transactions (including payer identity) plus aggregate lease progress, not other tenants' individual transactions. Private payment references remain hidden.
-6. What exact document categories are tenant-visible by default? Identity documents remain private to the submitting tenant and authorized reviewers.
+6. D04 is confirmed: tenants see their lease/draft, relevant receipts/statements and explicitly shared lease-party documents; identity and verification documents remain private.
 
 Until these decisions are confirmed, treat the proposed defaults as conservative design guidance and do not infer broader access.
 
