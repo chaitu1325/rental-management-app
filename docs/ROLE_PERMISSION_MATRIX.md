@@ -85,8 +85,8 @@ Property Manager access is restricted to assigned properties. Staff have task-on
 | Manage amenities and inventory | No* | Full | Manage | Manage assigned | No by default; explicit capability required | Read tenant-relevant inventory |
 | Manage inspections | No* | Full | Manage | Manage assigned | No by default; explicit inspection capability required | Participate/view own reports as shared |
 | Manage maintenance requests | No* | Full | Manage | Manage assigned | No by default; explicit maintenance capability required | Request and view own/shared lease requests |
-| Manage vendors and assignments | No* | Full | Manage | Manage assigned | No by default; task context only; explicit vendor capability required for vendor records | No |
-| Manage property/unit expenses | No* | Full | Manage | Create/update assigned; sensitive cost visibility configurable | No by default; explicit expense-evidence capability required | No |
+| Manage vendors and assignments | No* | Full | Manage | Manage assigned | No by default; task assignment grants no vendor access; explicit scoped capability required for assignment-specific vendor details or records | No |
+| Manage property/unit expenses | No* | Full | Manage | Create/update assigned; sensitive cost visibility configurable | No access by default; expense-evidence submission only with explicit scoped capability; no expense amounts or financial screens | No |
 | Manage utility meters/readings/bills | No* | Full | Manage | Manage assigned | No by default; explicit utility-reading capability required | View own allocated/tenant-responsible details |
 | Manage tasks and calendar | No* | Full | Manage | Manage assigned | View/update assigned tasks only | Own tenant appointments/reminders only |
 | Manage enquiries | No* | Full | Manage | Assigned properties/enquiries | No by default; explicit enquiry-follow-up capability required | No |
