@@ -126,7 +126,7 @@ Tenant forms must not expose internal assignment, vendor pricing or private note
 - When prior inspection data exists, show side-by-side comparison; never overwrite prior findings silently.
 - Drafts can be saved and resumed. Completion records inspector, date/time and a read-only snapshot.
 - Findings can create linked maintenance requests and proposed deposit deductions. Financial actions require their own authorized workflow and evidence.
-- Generate a report with property/unit, parties, checklist, photos, findings and completion metadata.
+- Generate a report with property/unit, parties, checklist, photos, findings and completion metadata.\n- Authorized tenants may open the final report and record an acknowledgement of viewing; capture the tenant account and timestamp. Clearly label it as **Viewed**, never as approved, accepted or signed. The acknowledgement does not change report findings or imply agreement.
 - Tenant-facing sharing: all tenants on the same lease may view the final report and findings relevant to their shared unit/lease only. Keep private conversations, unrelated personal information and individually restricted findings hidden; enforce the same access rules for report links, downloads, notifications and offline copies.
 
 ### Inventory and amenities
@@ -376,7 +376,7 @@ Accessibility and localization:
 ## 12. Proposed defaults for review
 
 1. **Maintenance tenant visibility:** Tenants see requests they submitted and public updates; internal notes, assignment discussion and costs remain staff-only.
-2. **Inspection participation:** Staff/manager complete records; tenants may be invited to view or acknowledge reports. Formal agreement approval/signing remains post-MVP.
+2. **Inspection participation:** Staff/manager complete records; authorized tenants may view the final report and acknowledge viewing. Record account and timestamp; the acknowledgement is not agreement with findings, approval or signing. Formal agreement approval/signing remains post-MVP.
 3. **Expense approvals:** Use configurable organization rules; absent a rule, authorized Owner/Admin may record and approve according to the permission matrix.
 4. **Calendar defaults:** Agenda/week on mobile and month on desktop, with role-scoped events.
 5. **Enquiry privacy:** Only assigned/authorized organization members see prospect contact details; tenants never access the enquiry pipeline.
