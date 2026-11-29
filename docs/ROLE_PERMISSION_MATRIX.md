@@ -92,7 +92,7 @@ All Property Manager and Staff access in this table is restricted to assigned pr
 
 ## 6. Tenant, lease, rent and deposit permissions
 
-Tenant permissions apply to the tenant's own profile and tenancy. For a shared-rent lease, every tenant party may see the full shared lease-level total due, total paid, outstanding balance and shared payment/allocation history. These amounts must be labelled as shared and must not be presented as the tenant's individual contribution. This does not grant access to another tenant's private identity documents, contact details, private profile fields or private conversations. Payer identity and private payment-reference visibility remain subject to the separate D03 decision.
+Tenant permissions apply to the tenant's own profile and tenancy. For a shared-rent lease, every tenant party may see the full shared lease-level total due, total paid, outstanding balance and shared payment/allocation history, including the payer's name on each visible transaction. These amounts must be labelled as shared and must not be presented as the tenant's individual contribution. Private payment references and unrelated personal details remain hidden. For split-rent leases, a tenant sees payer identity only on their own visible transactions, alongside the aggregate lease progress allowed by D02. This does not grant access to another tenant's private identity documents, contact details, private profile fields or private conversations.
 
 | Capability | Platform Super Admin | Owner | Admin | Property Manager | Staff | Tenant |
 |---|---|---|---|---|---|---|
@@ -159,7 +159,7 @@ It does **not** automatically grant:
 5. A user may hold different roles in different organizations; evaluate the active organization membership on every request.
 6. A user may be both a landlord/Owner in one organization and a tenant in another. These contexts must remain separate.
 7. A tenant's access is based on the tenant-account link and lease-party relationship, not on their email address alone.
-8. Joint tenants on a shared-rent lease receive the full shared lease balance and shared payment/allocation history. For split-rent leases, each tenant sees their own responsibility, transactions and outstanding balance plus aggregate lease-level total due, paid and outstanding; other tenants' individual transactions and payment details remain hidden. Private documents, profile fields, contact details and one-to-one conversations remain private.
+8. Joint tenants on a shared-rent lease receive the full shared lease balance and shared payment/allocation history, including payer names on visible shared transactions; private payment references remain hidden. For split-rent leases, each tenant sees their own responsibility, transactions (with payer identity) and outstanding balance plus aggregate lease-level total due, paid and outstanding; other tenants' individual transactions and payment details remain hidden. Private documents, profile fields, contact details and one-to-one conversations remain private.
 9. Guarantors and occupants do not receive tenant portal access unless a separate explicit access relationship is later approved.
 10. No role may access records from another organization by guessing identifiers or changing request parameters.
 
@@ -214,7 +214,7 @@ This is a logical model recommendation, not a final physical schema. Table names
 2. Which financial actions require a second approver, and what default thresholds should apply to expenses, rent corrections and deposit refunds?
 3. Should Property Managers be allowed to view full rent/deposit amounts by default, or should organizations be able to mask financial values while still allowing operational follow-up?
 4. Which Staff capabilities should be enabled by default, versus always requiring explicit delegation? This matrix proposes explicit delegation.
-5. D01 and D02 are confirmed: shared-rent tenants see the full shared lease balance/history; split-rent tenants see their own transactions plus aggregate lease progress, not other tenants' individual transactions. D03 remains open for payer attribution within transactions a tenant is otherwise permitted to see.
+5. D01–D03 are confirmed: shared-rent tenants see the full shared lease balance/history with payer names on visible shared transactions; split-rent tenants see their own transactions (including payer identity) plus aggregate lease progress, not other tenants' individual transactions. Private payment references remain hidden.
 6. What exact document categories are tenant-visible by default? Identity documents remain private to the submitting tenant and authorized reviewers.
 
 Until these decisions are confirmed, treat the proposed defaults as conservative design guidance and do not infer broader access.
