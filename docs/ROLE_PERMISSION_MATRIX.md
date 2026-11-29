@@ -171,7 +171,7 @@ It does **not** automatically grant:
 
 ## 10. Approval-sensitive actions
 
-The following actions should be configurable in the organization approval workflow and should have an immutable audit trail:
+The following actions should be configurable in the organization approval workflow and should have an immutable audit trail. For expenses, rent corrections and deposit refunds, each organization defines approval requirements by operation, amount threshold and approver. Owner/Admin bypass is valid only when explicitly enabled by that organization's policy; the bypass actor, reason and governing rule must be recorded.
 
 | Action | Default policy recommendation |
 |---|---|
@@ -181,13 +181,13 @@ The following actions should be configurable in the organization approval workfl
 | Create or materially change lease terms | Owner/Admin authority; organization may require second approval |
 | Terminate or renew lease | Owner/Admin authority; configurable approval |
 | Change rent amount / scheduled increase | Owner/Admin authority; configurable approval |
-| Correct/void rent payment record | Reason required; approval recommended above configurable thresholds |
-| Record deposit deduction/refund | Reason/evidence required; approval configurable by amount |
-| Approve high-value expenses | Threshold-based configurable approval |
+| Correct/void rent payment record | Organization-configured approval by operation, amount threshold and approver; correction reason required |
+| Record deposit deduction/refund | Organization-configured approval by operation, amount threshold and approver; reason/evidence required as applicable |
+| Approve expenses | Organization-configured approval by operation, amount threshold and approver |
 | Publish listing | Direct publish or configured organization approval |
 | Suspend organization / platform intervention | Platform Super Admin workflow with reason and platform audit |
 
-The matrix defines who may initiate or approve; it does not prescribe legal or financial policy. Approval thresholds and required approvers remain organization-configurable and must be finalized before the relevant feature is implemented.
+The matrix defines who may initiate or approve; it does not prescribe legal or financial policy. Approval requirements for expenses, rent corrections and deposit refunds are organization-configurable by operation, amount threshold and approver. Owner/Admin bypasses require explicit policy permission and immutable audit evidence. Numeric defaults remain unresolved under D11 and must not be assumed.
 
 ## 11. Sensitive data and audit requirements
 
