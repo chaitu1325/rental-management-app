@@ -474,12 +474,12 @@ The tenant home shows only the signed-in tenant's authorized records. For a join
 │ Shared payment history         │
 │ [View rent history]            │
 ├───────────────────────────────┤
-│ Documents shared with you      │
+│ Lease/draft · Your receipts/statements · Shared documents │
 │ Lease draft · Download         │
 └───────────────────────────────┘
 ```
 
-MVP displays a draft agreement/document for review and download as permitted. It does not provide digital approval/signing. The document list must make visibility explicit and must not show internal organization files.
+MVP displays the tenant's lease/draft, receipts and statements relevant to that tenant, and documents explicitly shared with all lease parties. Identity and verification documents uploaded by another tenant remain private to that tenant and authorized reviewers. Clearly label shared documents and do not expose internal organization files. Draft agreements may be reviewed/downloaded as permitted; digital approval/signing remains post-MVP.
 
 ## 9. Critical states and edge cases
 
@@ -529,9 +529,10 @@ Please review these items before high-fidelity screen designs are finalized:
 1. **Dashboard priorities:** Are the proposed metric cards and Needs attention queue the right first view for Owner/Admin?
 2. **Property hierarchy:** Is the property detail tab structure sufficient, or should Buildings & Units be the default landing tab?
 3. **Tenant invitations:** Should a tenant be invited from the Tenant directory, the Unit page, or both? The current design supports both entry points.
-4. **Joint tenancy (D01–D03 confirmed):** Shared-rent tenants see the full shared lease balance and payer names on shared transactions. Split-rent tenants see their own transactions with payer identity plus aggregate lease progress, not other tenants' individual transactions. Private payment references remain hidden.
-5. **Payment attribution (D03 confirmed):** Show payer names on shared-rent transactions visible to all lease parties; split-rent tenants see payer identity only on their own transactions.
-6. **Lease wizard:** Is the five-step flow suitable, or should documents be optional and moved after draft creation?
+4. **Tenant document visibility (D04 confirmed):** Each tenant sees their lease/draft, relevant receipts/statements and documents explicitly shared with all lease parties; identity and verification documents remain private to the submitting tenant and authorized reviewers.
+5. **Joint tenancy (D01–D03 confirmed):** Shared-rent tenants see the full shared lease balance and payer names on shared transactions. Split-rent tenants see their own transactions with payer identity plus aggregate lease progress, not other tenants' individual transactions. Private payment references remain hidden.
+6. **Payment attribution (D03 confirmed):** Show payer names on shared-rent transactions visible to all lease parties; split-rent tenants see payer identity only on their own transactions.
+7. **Lease wizard:** Is the five-step flow suitable, or should documents be optional and moved after draft creation?
 7. **Branding:** Product logo, final palette and light/dark theme remain undecided; this wireframe intentionally uses neutral placeholders.
 8. **Mobile:** Confirm that Owner/Admin mobile should prioritize dashboard and quick operations, while complex bulk/import/report tasks remain web-first.
 
