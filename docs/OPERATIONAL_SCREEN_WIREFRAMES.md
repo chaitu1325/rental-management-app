@@ -127,6 +127,7 @@ Tenant forms must not expose internal assignment, vendor pricing or private note
 - Drafts can be saved and resumed. Completion records inspector, date/time and a read-only snapshot.
 - Findings can create linked maintenance requests and proposed deposit deductions. Financial actions require their own authorized workflow and evidence.
 - Generate a report with property/unit, parties, checklist, photos, findings and completion metadata.
+- Tenant-facing sharing: all tenants on the same lease may view the final report and findings relevant to their shared unit/lease only. Keep private conversations, unrelated personal information and individually restricted findings hidden; enforce the same access rules for report links, downloads, notifications and offline copies.
 
 ### Inventory and amenities
 
