@@ -139,11 +139,15 @@ All tenants linked to the same lease may view the final inspection report and fi
 
 | ID | Decision required | Recommended default | Why it matters |
 |---|---|---|---|
-| D10 | Who approves expenses, rent corrections and deposit refunds? | Configurable organization rules; Owner/Admin authority when no additional approval rule exists. Require reason/evidence for corrections and deductions. | Financial forms and approval inbox |
+| D10 | <escape>CONFIRMED</escape> — Configurable approval rules for expenses, rent corrections and deposit refunds | Each organization configures approval requirements by operation, amount threshold and approver. Owner/Admin bypass is permitted only where the organization's policy explicitly allows it, and every approval, rejection and permitted bypass is audited. Require reasons/evidence for corrections and deductions. | Workflow settings, financial forms and approval inbox |
 | D11 | What are the default approval thresholds? | Leave numeric thresholds unset until the organization configures them; do not invent universal monetary limits. | Approval setup and workflow |
 | D12 | May tenants acknowledge inspection reports? | Allow view/acknowledgement as a record of viewing only; do not treat it as agreement approval or signing. | Inspection report and tenant portal |
 | D13 | Default calendar view by device? | Month on desktop; agenda/week on mobile. | Calendar entry experience |
 | D14 | Tenant maintenance visibility? | Tenant sees requests they submitted and public updates; internal notes, assignments discussion and costs remain staff-only. | Maintenance detail and messages |
+
+### Confirmed decision — D10: Configurable financial approval rules
+
+Each organization configures whether and how expenses, rent corrections and deposit refunds require approval. Rules can vary by operation, amount threshold and designated approver. The workflow must show the applicable rule and required approver before submission, track Pending/Approved/Rejected/Cancelled states, retain requester/approver identity, comments and timestamps, and write an immutable audit record. Owner/Admin bypass is available only when explicitly permitted by that organization's policy; a bypass must record who used it, why, and which rule allowed it. Require a reason for rent corrections and supporting reason/evidence for deposit deductions or refunds as applicable. Do not invent universal monetary thresholds; threshold defaults remain a separate D11 decision/configuration concern.
 
 ### D. Enquiries, listings and public discovery
 
