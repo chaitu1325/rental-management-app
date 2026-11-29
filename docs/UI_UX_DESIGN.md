@@ -114,7 +114,7 @@ Owner-exclusive actions (ownership transfer, guarded organization closure and si
 4. Save assigned-task drafts offline when supported; see pending-sync state and retry outcome.
 5. Escalate blocked work to the responsible manager.
 
-By default, Staff cannot browse properties or access maintenance, inspections, inventory, vendors, utilities, expenses, tenant records or organization documents outside assigned task context. Each additional feature requires a separate explicit capability grant scoped to the relevant properties and actions. A property assignment alone grants no broader access.
+By default, Staff cannot browse properties or access maintenance, inspections, inventory, vendors/vendor directories, utilities, expenses/financial information, tenant records or organization documents outside assigned task context. Vendor information for a specific assignment and expense-evidence submission require separate explicit capability grants scoped to the relevant property and task; these grants do not expose vendor directories, expense amounts or broader financial screens unless separately authorized. A property or task assignment alone grants no vendor or expense access.
 
 ### 3.6 Tenant
 1. Accept an invitation by email/mobile and register or link an existing account.
