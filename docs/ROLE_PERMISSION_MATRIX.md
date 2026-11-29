@@ -51,9 +51,12 @@ A permission must be represented as an action on a resource, not inferred solely
 | Update organization profile/branding | No* | Full | Manage | No | No | No |
 | Manage organization settings | No* | Full | Manage | No | No | No |
 | View organization members | Limited** | Full | Full | Read (operational contacts only) | No | No |
-| Invite members / resend / revoke invitations | No* | Full | Manage | No | No | No |
-| Assign/change organization roles | No* | Full | Manage*** | No | No | No |
-| Deactivate/reactivate membership | No* | Full | Manage*** | No | No | No |
+| Invite Staff/Property Manager members; resend/revoke those invitations | No* | Full | Manage | No | No | No |
+| Invite another Admin / resend or revoke Admin invitation | No* | Full | Request Owner approval | No | No | No |
+| Assign/change Staff or Property Manager roles | No* | Full | Manage | No | No | No |
+| Assign/change another Admin's role | No* | Full | Request Owner approval | No | No | No |
+| Deactivate/reactivate Staff or Property Manager membership | No* | Full | Manage | No | No | No |
+| Deactivate/reactivate another Admin membership | No* | Full | Request Owner approval | No | No | No |
 | Transfer organization ownership | No | Full | No | No | No | No |
 | Delete/close organization | No | Full**** | No | No | No | No |
 | Switch active organization | N/A | Yes | Yes | Yes | Yes | Yes |
@@ -62,7 +65,7 @@ A permission must be represented as an action on a resource, not inferred solely
 
 ** Platform Super Admin sees only the minimum member information needed for platform administration/support. No default access to private tenant documents or sensitive organization records.
 
-*** Admin may manage ordinary memberships and assign approved non-owner roles. Admin cannot create another Owner, remove/demote the Owner, transfer ownership or grant permissions above their own authority.
+*** Admin may directly manage Staff and Property Manager memberships. Inviting, assigning/changing or deactivating another Admin requires Owner approval; the requesting Admin cannot approve their own request. Admins cannot manage Owner memberships or transfer ownership.
 
 **** Organization closure must be a guarded lifecycle workflow with confirmation, retention/legal checks and audit. It must not hard-delete legally required tenancy/financial history.
 
