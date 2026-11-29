@@ -25,7 +25,7 @@ Apply **deny by default**. A permission granted in one organization must never g
 | Organization Owner | One organization | Full organization-level control, including membership, settings, portfolio and organization ownership-sensitive actions. |
 | Organization Admin | One organization | Day-to-day administration of organization users, portfolio and operations. Cannot transfer ownership or perform Owner-exclusive account/organization actions. |
 | Property Manager | Assigned properties within one organization | Manage assigned properties, units, tenants, leases and property operations within granted scope. |
-| Staff | Assigned properties and explicitly granted capabilities | Perform assigned operational tasks. No broad organization administration or unrestricted financial/document access. |
+| Staff | Explicitly assigned tasks, plus separately granted capabilities | Work only on assigned tasks by default, with minimum task context. Property assignment alone grants no browse or operational permissions. Additional features require explicit, scoped capability grants. |
 | Tenant | Own tenant identity, tenancy and explicitly shared lease records | View and manage own portal information, rent/deposit statements, maintenance requests and relevant communications. Never browse the organization's portfolio or other tenants. |
 
 Individual landlords use the Organization Owner role in an organization of type Individual Landlord. No separate authorization model is needed.
@@ -71,25 +71,25 @@ A permission must be represented as an action on a resource, not inferred solely
 
 ## 5. Property and operational permissions
 
-All Property Manager and Staff access in this table is restricted to assigned properties. Owner and Admin access is organization-wide unless a more restrictive policy is configured.
+Property Manager access is restricted to assigned properties. Staff have task-only access by default: they see only assigned tasks and the minimum context needed to complete them. Staff access to any broader property or operational feature requires an explicit capability grant scoped to the relevant property and action. Owner and Admin access is organization-wide unless a more restrictive policy is configured.
 
 | Capability | Platform Super Admin | Owner | Admin | Property Manager | Staff | Tenant |
 |---|---|---|---|---|---|---|
-| View properties/buildings/units | No* | Full | Full | Assigned | Assigned/limited | Own active/past unit only |
+| View properties/buildings/units | No* | Full | Full | Assigned | Task context only; no browse by default | Own active/past unit only |
 | Create/update property, building or unit | No* | Full | Manage | Manage assigned | No | No |
 | Archive property/building/unit | No* | Full | Manage (guarded) | No | No | No |
 | Manage property owners and ownership details | No* | Full | Manage (sensitive fields limited) | Limited | No | No |
 | Manage management agreements/service scope | No* | Full | Manage | Read assigned agreement scope | No | No |
-| View unit availability and occupancy | No* | Full | Full | Assigned | Assigned/limited | Own unit status only |
-| Reserve a unit / manage listing availability | No* | Full | Manage | Manage assigned | Limited if delegated | No |
-| Manage amenities and inventory | No* | Full | Manage | Manage assigned | Assigned update only | Read tenant-relevant inventory |
-| Manage inspections | No* | Full | Manage | Manage assigned | Assigned tasks only | Participate/view own reports as shared |
-| Manage maintenance requests | No* | Full | Manage | Manage assigned | Assigned requests/tasks | Request and view own/shared lease requests |
-| Manage vendors and assignments | No* | Full | Manage | Manage assigned | Read assigned job details | No |
-| Manage property/unit expenses | No* | Full | Manage | Create/update assigned; sensitive cost visibility configurable | Submit expense evidence only if delegated | No |
-| Manage utility meters/readings/bills | No* | Full | Manage | Manage assigned | Capture readings if assigned | View own allocated/tenant-responsible details |
-| Manage tasks and calendar | No* | Full | Manage | Manage assigned | Assigned tasks only | Own tenant appointments/reminders only |
-| Manage enquiries | No* | Full | Manage | Assigned properties/enquiries | Assigned follow-up only | No |
+| View unit availability and occupancy | No* | Full | Full | Assigned | No by default; task context only if needed | Own unit status only |
+| Reserve a unit / manage listing availability | No* | Full | Manage | Manage assigned | No by default; explicit capability required | No |
+| Manage amenities and inventory | No* | Full | Manage | Manage assigned | No by default; explicit capability required | Read tenant-relevant inventory |
+| Manage inspections | No* | Full | Manage | Manage assigned | No by default; explicit inspection capability required | Participate/view own reports as shared |
+| Manage maintenance requests | No* | Full | Manage | Manage assigned | No by default; explicit maintenance capability required | Request and view own/shared lease requests |
+| Manage vendors and assignments | No* | Full | Manage | Manage assigned | No by default; task context only; explicit vendor capability required for vendor records | No |
+| Manage property/unit expenses | No* | Full | Manage | Create/update assigned; sensitive cost visibility configurable | No by default; explicit expense-evidence capability required | No |
+| Manage utility meters/readings/bills | No* | Full | Manage | Manage assigned | No by default; explicit utility-reading capability required | View own allocated/tenant-responsible details |
+| Manage tasks and calendar | No* | Full | Manage | Manage assigned | View/update assigned tasks only | Own tenant appointments/reminders only |
+| Manage enquiries | No* | Full | Manage | Assigned properties/enquiries | No by default; explicit enquiry-follow-up capability required | No |
 | Create/edit/publish listings | No* | Full | Manage | Assigned properties, subject to publish policy | No | No |
 | Export property/operational data | No* | Full | Manage | Assigned data only | No by default | Own portal data only |
 
@@ -114,9 +114,9 @@ Tenant permissions apply to the tenant's own profile and tenancy. Under confirme
 | Generate rent due records | No* | Full | Manage | Assigned if granted | No | No |
 | Record rent payment received (manual recordkeeping) | No* | Full | Manage | Assigned if granted | Submit for review only if delegated | View own/shared lease statement; submit evidence if enabled |
 | Edit/void/correct payment record | No* | Full with audit | Manage with audit/approval policy | Request correction; direct edit only if specifically granted | No | Request correction |
-| View rent balance/history | No* | Full | Full | Assigned; amounts limited by organization-configured financial visibility unless explicit sensitive-financial permission is granted | Limited if delegated | Own responsibility/transactions plus aggregate lease progress for split rent; full shared lease balance/history for shared rent |
+| View rent balance/history | No* | Full | Full | Assigned; amounts limited by organization-configured financial visibility unless explicit sensitive-financial permission is granted | No by default; explicit financial capability required | Own responsibility/transactions plus aggregate lease progress for split rent; full shared lease balance/history for shared rent |
 | Manage deposit collection/refund/deduction | No* | Full | Manage (approval policy may apply) | Assigned; amounts/details limited by organization-configured financial visibility unless explicit sensitive-financial permission is granted; refund/deduction may require approval | Submit evidence only if delegated | View own/shared deposit statement; raise query |
-| View deposit documents/receipts | No* | Full | Full | Assigned | Limited if assigned | Relevant receipts/statements for own tenancy plus documents explicitly shared with all lease parties |
+| View deposit documents/receipts | No* | Full | Full | Assigned | No by default; explicit document capability required | Relevant receipts/statements for own tenancy plus documents explicitly shared with all lease parties |
 
 Payment records in MVP are manual records only. These permissions do not imply payment gateway, automatic debit or custody of funds.
 
@@ -124,14 +124,14 @@ Payment records in MVP are manual records only. These permissions do not imply p
 
 | Capability | Platform Super Admin | Owner | Admin | Property Manager | Staff | Tenant |
 |---|---|---|---|---|---|---|
-| Upload organization/property documents | No* | Full | Manage | Assigned | Assigned if delegated | No |
-| View/download organization documents | No* | Full | Full | Assigned | Explicitly shared only | No |
+| Upload organization/property documents | No* | Full | Manage | Assigned | No by default; explicit upload capability required | No |
+| View/download organization documents | No* | Full | Full | Assigned | No by default; only explicitly shared documents when authorized | No |
 | View/download lease or tenancy documents | No* | Full (authorized) | Full (authorized) | Assigned | Explicitly shared only | Own lease/draft, relevant receipts/statements and explicitly shared lease-party documents |
 | View/download identity documents | No* | Authorized | Authorized | Only if verification duty granted | No by default | Own uploaded documents only; never another tenant's |
 | Delete/archive documents | No* | Full with retention safeguards | Manage with safeguards | No by default | No | No |
 | Manage announcements | No* | Full | Manage | Assigned properties if delegated | No | No |
-| Send direct messages to tenants | No* | Full | Full | Assigned tenants | Assigned conversation only | Own conversations |
-| View organization activity feed | No* | Full | Full | Assigned/operational events | Assigned operational events | Own relevant events only |
+| Send direct messages to tenants | No* | Full | Full | Assigned tenants | No by default; explicit conversation capability required | Own conversations |
+| View organization activity feed | No* | Full | Full | Assigned/operational events | No by default; task-related events only when needed | Own relevant events only |
 | View detailed security audit logs | Platform audit only, controlled | Full | Authorized read | No by default | No | Own security history only |
 | Create support ticket | Platform support | Yes | Yes | Yes | Yes | Yes |
 | View support tickets | Platform support, authorized | Organization tickets | Organization tickets | Own/authorized relevant tickets | Own tickets | Own tickets |
@@ -159,7 +159,7 @@ It does **not** automatically grant:
 
 1. Owner and Admin permissions normally cover all properties in their organization.
 2. Property Manager permissions are limited to explicitly assigned properties. A manager can be assigned to multiple properties.
-3. Staff permissions are limited to assigned properties **and** delegated capabilities/tasks. Property assignment alone does not grant all manager permissions.
+3. Staff can access only explicitly assigned tasks by default, with minimum task context. Property assignment alone grants no broader access; every additional operational capability must be explicitly granted and scoped to properties/actions.
 4. Assignment changes take effect immediately for subsequent requests. Cached/mobile data must be revalidated during sync.
 5. A user may hold different roles in different organizations; evaluate the active organization membership on every request.
 6. A user may be both a landlord/Owner in one organization and a tenant in another. These contexts must remain separate.
