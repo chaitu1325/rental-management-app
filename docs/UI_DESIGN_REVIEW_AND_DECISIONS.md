@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D04 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D05 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -92,7 +92,7 @@ The options below are proposed for review. The recommended default is a conserva
 | D02 | <escape>CONFIRMED</escape> — Split-rent tenants: aggregate lease progress | Each tenant sees their own assigned rent responsibility, payments and outstanding balance, plus aggregate lease-level total paid and outstanding. Other tenants' individual transactions and personal payment details are not shown. | Tenant home, lease and rent screens |
 | D03 | <escape>CONFIRMED</escape> — Show payer identity on visible joint-lease transactions | For shared-rent transactions visible to all lease parties, show the payer's name. Keep private payment references and unrelated personal details hidden. For split rent, payer identity is visible only on the signed-in tenant's own transactions; other tenants' individual transactions remain hidden under D02. | Tenant rent history and lease ledger |
 | D04 | <escape>CONFIRMED</escape> — Tenant-visible lease documents | Each tenant sees the lease/draft, their relevant receipts and statements, and documents explicitly shared with all lease parties. Identity and verification documents remain private to the submitting tenant and authorized reviewers. | Tenant documents and joint leases |
-| D05 | May Property Managers view full rent/deposit amounts by default? | Organization-configurable financial visibility; default to amounts needed for assigned rent/deposit follow-up, with sensitive permissions explicit. | Manager dashboards and financial screens |
+| D05 | <escape>CONFIRMED</escape> — Organization-configurable Property Manager financial visibility | Each organization configures whether Property Managers see full rent/deposit amounts or only operationally necessary financial details. Sensitive financial visibility requires explicit permission and remains limited to assigned properties. | Manager dashboards and financial screens |
 
 ### Confirmed decision — D01: Full shared lease balance
 
@@ -105,6 +105,10 @@ For a lease configured as split rent, each tenant sees their own assigned rent r
 ### Confirmed decision — D04: Own lease documents and relevant receipts
 
 Each tenant may view the lease or draft associated with their tenancy, receipts and statements relevant to that tenant, and documents explicitly shared with all lease parties. Identity and verification documents remain private to the submitting tenant and authorized reviewers; joint tenancy alone does not grant access to another tenant's private documents. Document visibility must be clear in the tenant portal and enforced by document-category and sharing permissions.
+
+### Confirmed decision — D05: Organization-configurable financial visibility
+
+Each organization controls whether Property Managers can view full rent and deposit amounts or only the financial details needed for assigned-property operational follow-up. Access to sensitive financial values must be granted explicitly, scoped to assigned properties and enforced consistently in dashboards, lists, details, reports, exports and APIs. The UI must not reveal masked values through summaries, search, notifications or exports.
 
 ### B. Organization roles and operational permissions
 
@@ -159,6 +163,7 @@ The design package can be marked product-reviewed when:
 - [ ] Remaining tenant invitation and joint-tenancy visibility rules are accepted.
 - [x] D03: Payer identity is shown on shared-rent transactions visible to all lease parties; split-rent payer identity is limited to the tenant's own visible transactions.
 - [x] D04: Tenants see their lease/draft, relevant receipts/statements and explicitly shared lease-party documents; identity and verification documents remain private.
+- [x] D05: Property Manager rent/deposit amount visibility is organization-configurable, with explicit sensitive permissions and assigned-property scope.
 - [ ] Lease creation, rent allocation and deposit visibility are accepted.
 - [ ] Maintenance public/internal conversation boundary is accepted.
 - [ ] Inspection report sharing and acknowledgement behavior are accepted.
