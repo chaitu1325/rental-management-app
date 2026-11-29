@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01, D02 and D03 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D04 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -91,7 +91,7 @@ The options below are proposed for review. The recommended default is a conserva
 | D01 | <escape>CONFIRMED</escape> — Shared-rent tenants: full lease balance | Every tenant party to the shared-rent lease sees the full shared lease balance, clearly labelled as shared, including total due, total paid and outstanding balance. Shared lease payment history/allocations are visible; payer-specific disclosure remains governed by D03. Private profile, contact and identity-document data remain private. | Tenant home, lease and rent screens |
 | D02 | <escape>CONFIRMED</escape> — Split-rent tenants: aggregate lease progress | Each tenant sees their own assigned rent responsibility, payments and outstanding balance, plus aggregate lease-level total paid and outstanding. Other tenants' individual transactions and personal payment details are not shown. | Tenant home, lease and rent screens |
 | D03 | <escape>CONFIRMED</escape> — Show payer identity on visible joint-lease transactions | For shared-rent transactions visible to all lease parties, show the payer's name. Keep private payment references and unrelated personal details hidden. For split rent, payer identity is visible only on the signed-in tenant's own transactions; other tenants' individual transactions remain hidden under D02. | Tenant rent history and lease ledger |
-| D04 | Which lease documents are tenant-visible by default? | Share the tenant's lease/draft and relevant receipts/statements; identity documents remain visible only to the submitting tenant and authorized reviewers. | Tenant documents and joint leases |
+| D04 | <escape>CONFIRMED</escape> — Tenant-visible lease documents | Each tenant sees the lease/draft, their relevant receipts and statements, and documents explicitly shared with all lease parties. Identity and verification documents remain private to the submitting tenant and authorized reviewers. | Tenant documents and joint leases |
 | D05 | May Property Managers view full rent/deposit amounts by default? | Organization-configurable financial visibility; default to amounts needed for assigned rent/deposit follow-up, with sensitive permissions explicit. | Manager dashboards and financial screens |
 
 ### Confirmed decision — D01: Full shared lease balance
@@ -101,6 +101,10 @@ For a lease configured as shared rent, each tenant who is a party to that lease 
 ### Confirmed decision — D02: Aggregate split-rent visibility
 
 For a lease configured as split rent, each tenant sees their own assigned rent responsibility, personal payment transactions and personal outstanding balance. They also see aggregate lease-level progress (total due, total paid and total outstanding) so they can understand the overall lease position. They do not see other tenants' individual rent allocations, payment transactions, payer details or personal payment references. The signed-in tenant's own visible transactions identify the payer.
+
+### Confirmed decision — D04: Own lease documents and relevant receipts
+
+Each tenant may view the lease or draft associated with their tenancy, receipts and statements relevant to that tenant, and documents explicitly shared with all lease parties. Identity and verification documents remain private to the submitting tenant and authorized reviewers; joint tenancy alone does not grant access to another tenant's private documents. Document visibility must be clear in the tenant portal and enforced by document-category and sharing permissions.
 
 ### B. Organization roles and operational permissions
 
@@ -154,6 +158,7 @@ The design package can be marked product-reviewed when:
 - [x] D02: Split-rent tenants see their own transactions plus aggregate lease progress, not other tenants' individual transactions.
 - [ ] Remaining tenant invitation and joint-tenancy visibility rules are accepted.
 - [x] D03: Payer identity is shown on shared-rent transactions visible to all lease parties; split-rent payer identity is limited to the tenant's own visible transactions.
+- [x] D04: Tenants see their lease/draft, relevant receipts/statements and explicitly shared lease-party documents; identity and verification documents remain private.
 - [ ] Lease creation, rent allocation and deposit visibility are accepted.
 - [ ] Maintenance public/internal conversation boundary is accepted.
 - [ ] Inspection report sharing and acknowledgement behavior are accepted.
