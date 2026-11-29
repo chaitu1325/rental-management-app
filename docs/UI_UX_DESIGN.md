@@ -122,7 +122,7 @@ By default, Staff cannot browse properties or access maintenance, inspections, i
 3. View own lease, relevant shared lease parties, rent dues, payment history and deposit statement.
 4. Submit and track maintenance requests with photos and messages.
 5. Read announcements, receive reminders and view appointments.
-6. Review the final move-in/move-out inspection report and findings relevant to the shared unit/lease; private conversations, unrelated personal details and findings restricted to another individual remain hidden.
+6. Review the final move-in/move-out inspection report and findings relevant to the shared unit/lease; private conversations, unrelated personal details and findings restricted to another individual remain hidden. Tenants may acknowledge viewing the report; this records their account and timestamp only and is not agreement, approval or signing.
 7. Raise and track support tickets.
 
 Tenant navigation must not expose other units, tenants, organization reports or internal notes. For joint leases, show whether rent is shared or individually split and explain which records are visible to each party.
@@ -336,7 +336,7 @@ These decisions should be confirmed before high-fidelity visual screens are trea
 - Whether organization switching is always in the top bar on desktop and how it appears for single-organization users.
 - D04 is confirmed: tenants see their lease/draft, relevant receipts/statements and explicitly shared lease-party documents; identity and verification documents remain private.
 - D05 is confirmed: Property Manager rent/deposit visibility is organization-configurable, with explicit sensitive-financial permissions and assigned-property scope.
-- D09 is confirmed: joint tenants see the final inspection report and findings relevant to their shared unit/lease only; private conversations, unrelated personal information and individually restricted findings remain hidden.
+- D09 is confirmed: joint tenants see the final inspection report and findings relevant to their shared unit/lease only; private conversations, unrelated personal information and individually restricted findings remain hidden.\n- D12 is confirmed: tenants may acknowledge viewing an inspection report; record account and timestamp, and never treat acknowledgement as agreement, approval or signing.
 - D03 is confirmed: show payer name on shared-rent transactions visible to all lease parties; do not expose private payment references. Split-rent tenants see payer identity only on their own transactions.
 - D05 is confirmed: Property Manager rent/deposit amount visibility is organization-configurable, explicitly permissioned and scoped to assigned properties.
 - Whether staff may use any expense/vendor screens or only submit assigned evidence.
