@@ -108,13 +108,13 @@ Owner-exclusive actions (ownership transfer, guarded organization closure and si
 7. Track lease expiries, move-in/move-out and unresolved issues.
 
 ### 3.5 Staff
-1. Open My Work and see assigned tasks, due dates and priority.
-2. Open a task or maintenance/inspection assignment with only the necessary property and contact context.
-3. Capture notes, photos, readings or completion details.
-4. Save drafts offline when supported; see pending-sync state and retry outcome.
+1. Open My Work and see only tasks explicitly assigned to them, with due dates and priority.
+2. Open an assigned task and see only the minimum property, unit and contact context needed to complete it; this does not grant general property browsing.
+3. Capture task notes, photos or completion details within the task's permitted actions.
+4. Save assigned-task drafts offline when supported; see pending-sync state and retry outcome.
 5. Escalate blocked work to the responsible manager.
 
-Staff should not see broad financial, owner identity or tenant verification information unless explicitly delegated.
+By default, Staff cannot browse properties or access maintenance, inspections, inventory, vendors, utilities, expenses, tenant records or organization documents outside assigned task context. Each additional feature requires a separate explicit capability grant scoped to the relevant properties and actions. A property assignment alone grants no broader access.
 
 ### 3.6 Tenant
 1. Accept an invitation by email/mobile and register or link an existing account.
