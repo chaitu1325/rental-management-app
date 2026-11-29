@@ -61,7 +61,7 @@ Navigation items are permission-driven. A hidden navigation item is not an autho
 - **Property level:** property overview, buildings, units, occupancy, assigned people, operations and financial summaries.
 - **Unit level:** availability, current/past lease, occupants, inspections, inventory, meters and maintenance history.
 - **Person level:** tenant profile, verification, contact preferences, associated leases, communications and access-controlled documents.
-- **Lease level:** parties, terms, schedule, rent ledger, deposit, documents, lifecycle and history.
+- **Lease level:** parties, terms, schedule, rent ledger, deposit, documents, lifecycle and history. Tenant document views include the lease/draft, relevant receipts/statements and documents explicitly shared with all lease parties; identity and verification documents remain private to the submitting tenant and authorized reviewers.
 - **Work item level:** request/task/inspection/expense with status, owner, due date, activity and attachments.
 
 Use consistent breadcrumbs on web for hierarchical records (e.g. Properties > Property > Building > Unit). Mobile uses a compact title and back navigation rather than long breadcrumb chains.
@@ -333,7 +333,8 @@ These decisions should be confirmed before high-fidelity visual screens are trea
 - Whether Owner/Admin navigation uses a single sidebar or grouped collapsible sections at launch.
 - Exact dashboard metrics and ordering by role.
 - Whether organization switching is always in the top bar on desktop and how it appears for single-organization users.
-- Which tenant documents and inspection findings are shared with joint tenants.
+- D04 is confirmed: tenants see their lease/draft, relevant receipts/statements and explicitly shared lease-party documents; identity and verification documents remain private.
+- Which inspection findings are shared with joint tenants.
 - D03 is confirmed: show payer name on shared-rent transactions visible to all lease parties; do not expose private payment references. Split-rent tenants see payer identity only on their own transactions.
 - Whether staff may use any expense/vendor screens or only submit assigned evidence.
 - Public listing contact method and whether contact details are masked behind enquiry forms.
