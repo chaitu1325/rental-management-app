@@ -427,7 +427,7 @@ For shared rent, the lease balance is the source of truth. Tenant payment attrib
 │ Hello, Tenant A                │
 │ Lakeview · Unit A-101          │
 ├───────────────────────────────┤
-│ NEXT RENT                      │
+│ SHARED LEASE BALANCE           │
 │ ₹ 8,000 outstanding            │
 │ Due 01 Dec 2026                │
 │ [View rent details]            │
@@ -450,7 +450,7 @@ For shared rent, the lease balance is the source of truth. Tenant payment attrib
 └───────────────────────────────┘
 ```
 
-The tenant home shows only the signed-in tenant's authorized records. For a joint shared-rent lease, clarify whether the displayed balance is the full shared lease balance or the tenant's own responsibility. Do not imply the tenant can see another tenant's private contact or verification data.
+The tenant home shows only the signed-in tenant's authorized records. For a joint shared-rent lease, show the full lease-level total due, total paid and outstanding balance to every tenant party, clearly labelled as shared. The displayed balance is not an individual contribution. Do not expose another tenant's private contact, profile or verification data.
 
 ### 8.2 Tenant lease view — mobile
 
@@ -469,8 +469,9 @@ The tenant home shows only the signed-in tenant's authorized records. For a join
 │ Tenant A · Primary contact     │
 │ You                             │
 ├───────────────────────────────┤
-│ Rent summary                   │
-│ Due / paid / outstanding       │
+│ SHARED LEASE RENT SUMMARY      │
+│ Total due / paid / outstanding │
+│ Shared payment history         │
 │ [View rent history]            │
 ├───────────────────────────────┤
 │ Documents shared with you      │
@@ -528,7 +529,7 @@ Please review these items before high-fidelity screen designs are finalized:
 1. **Dashboard priorities:** Are the proposed metric cards and Needs attention queue the right first view for Owner/Admin?
 2. **Property hierarchy:** Is the property detail tab structure sufficient, or should Buildings & Units be the default landing tab?
 3. **Tenant invitations:** Should a tenant be invited from the Tenant directory, the Unit page, or both? The current design supports both entry points.
-4. **Joint tenancy:** For shared rent, should tenants see the full shared lease balance, or only a permitted summary plus their own contribution? This must be decided before final tenant rent screens.
+4. **Joint tenancy (D01 confirmed):** Every tenant party to a shared-rent lease sees the full shared lease balance, clearly labelled as shared. The remaining payment-attribution question is tracked separately under D03.
 5. **Payment attribution:** Should the payer's name always be visible to all joint tenants, or restricted to authorized lease parties?
 6. **Lease wizard:** Is the five-step flow suitable, or should documents be optional and moved after draft creation?
 7. **Branding:** Product logo, final palette and light/dark theme remain undecided; this wireframe intentionally uses neutral placeholders.
