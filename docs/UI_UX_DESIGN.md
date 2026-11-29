@@ -36,6 +36,7 @@
 - Changing organization clears organization-scoped search results, filters, selected records and cached screen state; re-fetch permissions before displaying the destination.
 - Property Manager and Staff views make assigned-property scope clear.
 - Tenant views use tenant-friendly terms and never expose organization portfolio navigation.
+- For a shared-rent lease, every tenant party sees the full lease-level total due, total paid and outstanding balance, clearly labelled as shared. Do not substitute the tenant's individual contribution for the shared balance.
 
 ### 2.2 Proposed web navigation by role
 
@@ -147,7 +148,7 @@ Forms use clear labels, inline validation, field-level error messages and preser
 
 **Staff:** task list grouped by due date/priority, assigned property, quick update and sync status.
 
-**Tenant:** next rent due and balance, lease summary, recent payment records, open maintenance requests, upcoming appointments and notifications.
+**Tenant:** next rent due and balance, lease summary, recent payment records, open maintenance requests, upcoming appointments and notifications. For shared-rent leases, the balance is the full shared lease balance and must be labelled accordingly.
 
 **Platform Super Admin:** organization registrations/status, support backlog, listing reports, usage and service/job health.
 
@@ -168,7 +169,7 @@ Dashboard cards must deep-link to the filtered records behind their metric. Do n
 - Lease list with status, unit, tenant, start/end and rent filters.
 - Lease detail uses tabs/sections: Overview, Parties, Terms, Rent schedule/ledger, Deposit, Documents, Lifecycle and History.
 - Joint lease screens explicitly label primary contact, legal tenants, guarantors and occupants.
-- Shared rent shows one lease balance and allocations; split rent shows each tenant responsibility and balance.
+- Shared rent shows the same full lease balance (total due, total paid and outstanding) to every tenant party, clearly labelled as shared, with shared payment history/allocation details. Split rent shows each tenant's own responsibility and balance; other tenants' transactions remain restricted unless separately authorized.
 - Draft agreement preview/download is available; approval/signing controls are not part of MVP.
 
 ### 4.5 Rent, payment records and deposits
@@ -332,7 +333,7 @@ These decisions should be confirmed before high-fidelity visual screens are trea
 - Exact dashboard metrics and ordering by role.
 - Whether organization switching is always in the top bar on desktop and how it appears for single-organization users.
 - Which tenant documents and inspection findings are shared with joint tenants.
-- Whether tenant payment history shows the full shared lease ledger or only a permitted summary for shared-rent leases.
+- How payer identity and private payment references are displayed to joint tenants (D03 remains open).
 - Whether staff may use any expense/vendor screens or only submit assigned evidence.
 - Public listing contact method and whether contact details are masked behind enquiry forms.
 - Whether tablet uses the desktop sidebar or mobile bottom navigation.
