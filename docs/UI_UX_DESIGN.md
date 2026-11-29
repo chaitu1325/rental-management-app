@@ -90,7 +90,7 @@ The platform role must not have a general tenant-document browser or unrestricte
 
 ### 3.3 Organization Admin
 1. Select active organization and review dashboard.
-2. Manage members/invitations within role boundaries.
+2. Manage Staff and Property Manager memberships directly; submit invitations or membership/role changes involving another Admin for Owner approval. Owner memberships and ownership transfer remain Owner-only.
 3. Maintain properties, tenants, leases and operational settings.
 4. Assign property managers/staff and delegate tasks.
 5. Review operational queues and approval requests.
