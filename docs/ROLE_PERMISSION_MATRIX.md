@@ -92,6 +92,8 @@ All Property Manager and Staff access in this table is restricted to assigned pr
 
 ## 6. Tenant, lease, rent and deposit permissions
 
+Property Manager rent/deposit amount visibility is organization-configurable. By default, managers receive only the financial detail needed for operational follow-up on assigned properties; full rent/deposit values require an explicit sensitive-financial permission. Apply the same policy to dashboards, lists, detail views, reports, exports, search and notifications. Masking in the UI is not a substitute for server-side field authorization.
+
 Tenant permissions apply to the tenant's own profile and tenancy. Under confirmed D04, each tenant can view the lease/draft, receipts and statements relevant to that tenant, and documents explicitly shared with all lease parties; identity and verification documents uploaded by another tenant remain private to the submitting tenant and authorized reviewers. For a shared-rent lease, every tenant party may see the full shared lease-level total due, total paid, outstanding balance and shared payment/allocation history, including the payer's name on each visible transaction. These amounts must be labelled as shared and must not be presented as the tenant's individual contribution. Private payment references and unrelated personal details remain hidden. For split-rent leases, a tenant sees payer identity only on their own visible transactions, alongside the aggregate lease progress allowed by D02. This does not grant access to another tenant's private identity documents, contact details, private profile fields or private conversations.
 
 | Capability | Platform Super Admin | Owner | Admin | Property Manager | Staff | Tenant |
@@ -109,8 +111,8 @@ Tenant permissions apply to the tenant's own profile and tenancy. Under confirme
 | Generate rent due records | No* | Full | Manage | Assigned if granted | No | No |
 | Record rent payment received (manual recordkeeping) | No* | Full | Manage | Assigned if granted | Submit for review only if delegated | View own/shared lease statement; submit evidence if enabled |
 | Edit/void/correct payment record | No* | Full with audit | Manage with audit/approval policy | Request correction; direct edit only if specifically granted | No | Request correction |
-| View rent balance/history | No* | Full | Full | Assigned | Limited if delegated | Own responsibility/transactions plus aggregate lease progress for split rent; full shared lease balance/history for shared rent |
-| Manage deposit collection/refund/deduction | No* | Full | Manage (approval policy may apply) | Assigned; refund/deduction may require approval | Submit evidence only if delegated | View own/shared deposit statement; raise query |
+| View rent balance/history | No* | Full | Full | Assigned; amounts limited by organization-configured financial visibility unless explicit sensitive-financial permission is granted | Limited if delegated | Own responsibility/transactions plus aggregate lease progress for split rent; full shared lease balance/history for shared rent |
+| Manage deposit collection/refund/deduction | No* | Full | Manage (approval policy may apply) | Assigned; amounts/details limited by organization-configured financial visibility unless explicit sensitive-financial permission is granted; refund/deduction may require approval | Submit evidence only if delegated | View own/shared deposit statement; raise query |
 | View deposit documents/receipts | No* | Full | Full | Assigned | Limited if assigned | Relevant receipts/statements for own tenancy plus documents explicitly shared with all lease parties |
 
 Payment records in MVP are manual records only. These permissions do not imply payment gateway, automatic debit or custody of funds.
@@ -212,7 +214,7 @@ This is a logical model recommendation, not a final physical schema. Table names
 
 1. Should Organization Admin be allowed to manage all non-Owner roles, or should selected sensitive roles/actions remain Owner-only? This matrix proposes Owner-only control over Owner/Admin elevation and ownership transfer.
 2. Which financial actions require a second approver, and what default thresholds should apply to expenses, rent corrections and deposit refunds?
-3. Should Property Managers be allowed to view full rent/deposit amounts by default, or should organizations be able to mask financial values while still allowing operational follow-up?
+3. D05 is confirmed: Property Manager rent/deposit amount visibility is organization-configurable; full sensitive amounts require explicit permission and remain scoped to assigned properties.
 4. Which Staff capabilities should be enabled by default, versus always requiring explicit delegation? This matrix proposes explicit delegation.
 5. D01–D03 are confirmed: shared-rent tenants see the full shared lease balance/history with payer names on visible shared transactions; split-rent tenants see their own transactions (including payer identity) plus aggregate lease progress, not other tenants' individual transactions. Private payment references remain hidden.
 6. D04 is confirmed: tenants see their lease/draft, relevant receipts/statements and explicitly shared lease-party documents; identity and verification documents remain private.
