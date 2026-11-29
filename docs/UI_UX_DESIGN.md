@@ -169,7 +169,7 @@ Dashboard cards must deep-link to the filtered records behind their metric. Do n
 - Lease list with status, unit, tenant, start/end and rent filters.
 - Lease detail uses tabs/sections: Overview, Parties, Terms, Rent schedule/ledger, Deposit, Documents, Lifecycle and History.
 - Joint lease screens explicitly label primary contact, legal tenants, guarantors and occupants.
-- Shared rent shows the same full lease balance (total due, total paid and outstanding) to every tenant party, clearly labelled as shared, with shared payment history/allocation details. Split rent shows each tenant's own responsibility and balance; other tenants' transactions remain restricted unless separately authorized.
+- Shared rent shows the same full lease balance (total due, total paid and outstanding) to every tenant party, clearly labelled as shared, with shared payment history/allocation details. Split rent shows each tenant's own responsibility, transactions and outstanding balance, plus aggregate lease-level total due, paid and outstanding; other tenants' individual transactions and payment details remain hidden.
 - Draft agreement preview/download is available; approval/signing controls are not part of MVP.
 
 ### 4.5 Rent, payment records and deposits
