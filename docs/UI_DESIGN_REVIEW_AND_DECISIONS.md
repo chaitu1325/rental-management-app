@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D08 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D09 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -117,7 +117,7 @@ Each organization controls whether Property Managers can view full rent and depo
 | D06 | <escape>CONFIRMED</escape> — Limited Organization Admin role management | Admin can invite, assign, change and deactivate Staff and Property Manager memberships. Any action involving another Admin requires Owner approval. Admins cannot manage Owners or transfer ownership. | Members, invitations and settings |
 | D07 | <escape>CONFIRMED</escape> — Task-only Staff access | Staff can access only tasks explicitly assigned to them by default. Access to property, maintenance, inspection, vendor, utility or other operational features requires a separate explicit capability grant; property assignment alone grants no broader access. | Staff navigation and action controls |
 | D08 | <escape>CONFIRMED</escape> — No expense/vendor access by default | Staff cannot browse vendor records or view expense/financial information by default. Expense evidence submission is allowed only through an explicit, scoped capability grant. | Operations and expense screens |
-| D09 | Which tenant/inspection findings can joint tenants see? | Share the final report and findings relevant to their shared lease/unit; keep private conversations and unrelated personal information private. | Inspection and document views |
+| D09 | <escape>CONFIRMED</escape> — Shared inspection findings only | Joint tenants can view the final inspection report and findings relevant to their shared unit/lease. Private conversations, unrelated personal information and individually restricted findings remain hidden. | Inspection and document views |
 
 ### Confirmed decision — D06: Limited Organization Admin role management
 
@@ -130,6 +130,10 @@ By default, Staff can view and work only on tasks explicitly assigned to them. T
 ### Confirmed decision — D08: No expense/vendor access by default
 
 Staff have no default access to vendor records, vendor directories, expense screens, expense amounts or other financial information. Staff may submit expense evidence only when an Owner or Admin explicitly grants that capability, scoped to the relevant property and task. Any vendor information needed for a particular assignment must likewise be explicitly authorized and limited to the minimum information necessary; an assigned task alone does not grant vendor-directory access. Enforce these restrictions server-side across navigation, search, APIs, notifications, exports and offline/mobile data.
+
+### Confirmed decision — D09: Shared inspection findings only
+
+All tenants linked to the same lease may view the final inspection report and findings relevant to their shared unit/lease. Do not expose private conversations, unrelated personal information, or findings explicitly restricted to another individual. Inspection evidence and report access must be authorized by lease-party relationship, unit/lease relevance and explicit sharing rules; being a joint tenant does not grant unrestricted access to another person's private records. Apply the same rules in web/mobile screens, document downloads, notifications, exports and offline data.
 
 ### C. Workflow and approval behavior
 
@@ -179,6 +183,7 @@ The design package can be marked product-reviewed when:
 - [x] D06: Admins manage Staff and Property Manager memberships; changes involving another Admin require Owner approval; Owners and ownership transfer remain Owner-only.
 - [x] D07: Staff have task-only access by default; additional operational capabilities require explicit grants, and property assignment alone grants no broader access.
 - [x] D08: Staff have no vendor or expense/financial access by default; expense evidence submission and any assignment-specific vendor details require explicit, scoped authorization.
+- [x] D09: Joint tenants can view final inspection reports and findings relevant to their shared unit/lease only; private conversations, unrelated personal details and individually restricted findings remain hidden.
 - [ ] Lease creation, rent allocation and deposit visibility are accepted.
 - [ ] Maintenance public/internal conversation boundary is accepted.
 - [ ] Inspection report sharing and acknowledgement behavior are accepted.
