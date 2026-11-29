@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — awaiting product-owner decisions  
+**Status:** Consolidated review draft — D01 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -88,11 +88,15 @@ The options below are proposed for review. The recommended default is a conserva
 
 | ID | Decision required | Recommended default | Why it matters |
 |---|---|---|---|
-| D01 | Shared-rent tenants: full lease balance or only own contribution? | Show the full shared lease balance and payment allocation to parties on that shared lease; clearly label the total as shared. Do not expose private profile/document data. | Tenant home, lease and rent screens |
+| D01 | <escape>CONFIRMED</escape> — Shared-rent tenants: full lease balance | Every tenant party to the shared-rent lease sees the full shared lease balance, clearly labelled as shared, including total due, total paid and outstanding balance. Shared lease payment history/allocations are visible; payer-specific disclosure remains governed by D03. Private profile, contact and identity-document data remain private. | Tenant home, lease and rent screens |
 | D02 | Split-rent tenants: show other tenants' payment transactions? | Show own responsibility and own transactions; show only aggregate lease-level progress for other parties unless explicitly shared. | Privacy and payment history |
 | D03 | Show payer identity to all joint tenants? | Show payer attribution for shared-rent transactions to lease parties; restrict private payment references and personal details. For split rent, show only permitted shared summary. | Rent ledger and payment history |
 | D04 | Which lease documents are tenant-visible by default? | Share the tenant's lease/draft and relevant receipts/statements; identity documents remain visible only to the submitting tenant and authorized reviewers. | Tenant documents and joint leases |
 | D05 | May Property Managers view full rent/deposit amounts by default? | Organization-configurable financial visibility; default to amounts needed for assigned rent/deposit follow-up, with sensitive permissions explicit. | Manager dashboards and financial screens |
+
+### Confirmed decision — D01: Full shared lease balance
+
+For a lease configured as shared rent, each tenant who is a party to that lease sees the same lease-level financial position: total rent due, total paid, remaining shared balance and the shared payment/ allocation history needed to understand that balance. The tenant UI must label these values as **Shared lease** amounts and must not present them as the individual tenant's personal contribution or responsibility. This decision does not determine whether payer names or private payment references are visible; that remains D03. It does not grant access to another tenant's private profile, contact details, identity/verification documents or private conversations.
 
 ### B. Organization roles and operational permissions
 
@@ -142,7 +146,8 @@ The design package can be marked product-reviewed when:
 - [ ] Role journeys and navigation are accepted for all six roles.
 - [ ] Shared organization switching and scope behavior are accepted.
 - [ ] Property/building/unit hierarchy and entry points are accepted.
-- [ ] Tenant invitation and joint-tenancy visibility rules are accepted.
+- [x] D01: Shared-rent tenants see the full shared lease balance; other joint-tenant private data remains restricted.
+- [ ] Remaining tenant invitation and joint-tenancy visibility rules are accepted.
 - [ ] Lease creation, rent allocation, payment attribution and deposit visibility are accepted.
 - [ ] Maintenance public/internal conversation boundary is accepted.
 - [ ] Inspection report sharing and acknowledgement behavior are accepted.
