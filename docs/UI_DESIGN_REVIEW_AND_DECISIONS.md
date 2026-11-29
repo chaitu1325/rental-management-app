@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D06 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D07 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -115,13 +115,17 @@ Each organization controls whether Property Managers can view full rent and depo
 | ID | Decision required | Recommended default | Why it matters |
 |---|---|---|---|
 | D06 | <escape>CONFIRMED</escape> — Limited Organization Admin role management | Admin can invite, assign, change and deactivate Staff and Property Manager memberships. Any action involving another Admin requires Owner approval. Admins cannot manage Owners or transfer ownership. | Members, invitations and settings |
-| D07 | What Staff capabilities are enabled by default? | No broad capability by property assignment alone; grant explicit task/feature capabilities. | Staff navigation and action controls |
+| D07 | <escape>CONFIRMED</escape> — Task-only Staff access | Staff can access only tasks explicitly assigned to them by default. Access to property, maintenance, inspection, vendor, utility or other operational features requires a separate explicit capability grant; property assignment alone grants no broader access. | Staff navigation and action controls |
 | D08 | Can Staff access expense/vendor screens? | Staff can submit assigned evidence and see job details needed to complete work; no broad financial/vendor directory access by default. | Operations and expense screens |
 | D09 | Which tenant/inspection findings can joint tenants see? | Share the final report and findings relevant to their shared lease/unit; keep private conversations and unrelated personal information private. | Inspection and document views |
 
 ### Confirmed decision — D06: Limited Organization Admin role management
 
 Organization Admins may invite, assign, change and deactivate Staff and Property Manager memberships. Any action to invite, assign, change or deactivate another Organization Admin requires approval from the Organization Owner. Admins cannot create, assign, change or deactivate Owner memberships, and cannot transfer organization ownership. The membership workflow must identify when Owner approval is required, record the requester and approver, and audit the resulting role or membership change. An Admin must not approve their own request to change another Admin's membership.
+
+### Confirmed decision — D07: Task-only Staff access
+
+By default, Staff can view and work only on tasks explicitly assigned to them. They may see the minimum property, unit, contact and task details necessary to complete each assigned task, but this does not create general browse access to the property or its records. Access to maintenance requests, inspections, inventory, vendors, utilities, expenses, tenant records, documents or other operational areas requires a separate explicit capability grant, scoped to the relevant properties and actions. A property assignment alone grants no additional permissions. Apply these restrictions server-side across navigation, search, APIs, notifications, exports and offline/mobile data; revalidate permissions whenever assigned work is accessed or synchronized.
 
 ### C. Workflow and approval behavior
 
@@ -169,6 +173,7 @@ The design package can be marked product-reviewed when:
 - [x] D04: Tenants see their lease/draft, relevant receipts/statements and explicitly shared lease-party documents; identity and verification documents remain private.
 - [x] D05: Property Manager rent/deposit amount visibility is organization-configurable, with explicit sensitive permissions and assigned-property scope.
 - [x] D06: Admins manage Staff and Property Manager memberships; changes involving another Admin require Owner approval; Owners and ownership transfer remain Owner-only.
+- [x] D07: Staff have task-only access by default; additional operational capabilities require explicit grants, and property assignment alone grants no broader access.
 - [ ] Lease creation, rent allocation and deposit visibility are accepted.
 - [ ] Maintenance public/internal conversation boundary is accepted.
 - [ ] Inspection report sharing and acknowledgement behavior are accepted.
