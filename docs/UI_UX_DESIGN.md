@@ -36,7 +36,8 @@
 - Changing organization clears organization-scoped search results, filters, selected records and cached screen state; re-fetch permissions before displaying the destination.
 - Property Manager and Staff views make assigned-property scope clear.
 - Tenant views use tenant-friendly terms and never expose organization portfolio navigation.
-- For a shared-rent lease, every tenant party sees the full lease-level total due, total paid and outstanding balance, clearly labelled as shared. Do not substitute the tenant's individual contribution for the shared balance.
+- For a shared-rent lease, every tenant party sees the full lease-level total due, total paid and outstanding balance, clearly labelled as shared. Do not substitute the tenant's individual contribution for the shared balance. Shared-rent payment history visible to lease parties includes the payer's name, but not private payment references or unrelated personal details.
+- For split-rent leases, tenants see payer identity only on their own transactions; D02 continues to restrict other tenants' individual transactions.
 
 ### 2.2 Proposed web navigation by role
 
@@ -175,7 +176,7 @@ Dashboard cards must deep-link to the filtered records behind their metric. Do n
 ### 4.5 Rent, payment records and deposits
 - Rent ledger clearly separates due, paid, outstanding, overdue and waived/adjusted values.
 - Payment entry shows amount, date, method/reference, payer, notes and allocation before confirmation.
-- Shared-rent allocation shows how the payment reduces the shared balance; split-rent allocation shows which tenant responsibility is reduced.
+- Shared-rent allocation shows how the payment reduces the shared balance and identifies the payer to all lease parties; split-rent allocation shows which tenant responsibility is reduced and identifies the payer only on the signed-in tenant's own visible transactions.
 - Partial payments and unapplied amounts are visible and explainable.
 - A recorded payment is a record of an externally received payment; the UI must not imply card/bank collection or automatic charging.
 - Deposit account is a separate area from rent, with collection transactions, deductions, refunds and outstanding amount.
@@ -333,7 +334,7 @@ These decisions should be confirmed before high-fidelity visual screens are trea
 - Exact dashboard metrics and ordering by role.
 - Whether organization switching is always in the top bar on desktop and how it appears for single-organization users.
 - Which tenant documents and inspection findings are shared with joint tenants.
-- How payer identity and private payment references are displayed to joint tenants (D03 remains open).
+- D03 is confirmed: show payer name on shared-rent transactions visible to all lease parties; do not expose private payment references. Split-rent tenants see payer identity only on their own transactions.
 - Whether staff may use any expense/vendor screens or only submit assigned evidence.
 - Public listing contact method and whether contact details are masked behind enquiry forms.
 - Whether tablet uses the desktop sidebar or mobile bottom navigation.
