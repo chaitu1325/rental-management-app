@@ -109,7 +109,7 @@ Tenant permissions apply to the tenant's own profile and tenancy. For a shared-r
 | Generate rent due records | No* | Full | Manage | Assigned if granted | No | No |
 | Record rent payment received (manual recordkeeping) | No* | Full | Manage | Assigned if granted | Submit for review only if delegated | View own/shared lease statement; submit evidence if enabled |
 | Edit/void/correct payment record | No* | Full with audit | Manage with audit/approval policy | Request correction; direct edit only if specifically granted | No | Request correction |
-| View rent balance/history | No* | Full | Full | Assigned | Limited if delegated | Own; shared lease balance where configured |
+| View rent balance/history | No* | Full | Full | Assigned | Limited if delegated | Own responsibility/transactions plus aggregate lease progress for split rent; full shared lease balance/history for shared rent |
 | Manage deposit collection/refund/deduction | No* | Full | Manage (approval policy may apply) | Assigned; refund/deduction may require approval | Submit evidence only if delegated | View own/shared deposit statement; raise query |
 | View deposit documents/receipts | No* | Full | Full | Assigned | Limited if assigned | Own/shared lease documents only |
 
@@ -159,7 +159,7 @@ It does **not** automatically grant:
 5. A user may hold different roles in different organizations; evaluate the active organization membership on every request.
 6. A user may be both a landlord/Owner in one organization and a tenant in another. These contexts must remain separate.
 7. A tenant's access is based on the tenant-account link and lease-party relationship, not on their email address alone.
-8. Joint tenants on a shared-rent lease receive the full shared lease balance and shared payment/allocation history; split-rent visibility remains limited to each tenant's own responsibility and permitted aggregate information. Private documents, profile fields, contact details and one-to-one conversations remain private.
+8. Joint tenants on a shared-rent lease receive the full shared lease balance and shared payment/allocation history. For split-rent leases, each tenant sees their own responsibility, transactions and outstanding balance plus aggregate lease-level total due, paid and outstanding; other tenants' individual transactions and payment details remain hidden. Private documents, profile fields, contact details and one-to-one conversations remain private.
 9. Guarantors and occupants do not receive tenant portal access unless a separate explicit access relationship is later approved.
 10. No role may access records from another organization by guessing identifiers or changing request parameters.
 
@@ -214,7 +214,7 @@ This is a logical model recommendation, not a final physical schema. Table names
 2. Which financial actions require a second approver, and what default thresholds should apply to expenses, rent corrections and deposit refunds?
 3. Should Property Managers be allowed to view full rent/deposit amounts by default, or should organizations be able to mask financial values while still allowing operational follow-up?
 4. Which Staff capabilities should be enabled by default, versus always requiring explicit delegation? This matrix proposes explicit delegation.
-5. Should tenants see all joint-lease payment transactions or only the shared balance and transactions relevant to their own split responsibility? This matrix proposes shared visibility for shared-rent leases and restricted visibility for split-rent leases.
+5. D01 and D02 are confirmed: shared-rent tenants see the full shared lease balance/history; split-rent tenants see their own transactions plus aggregate lease progress, not other tenants' individual transactions. D03 remains open for payer attribution within transactions a tenant is otherwise permitted to see.
 6. What exact document categories are tenant-visible by default? Identity documents remain private to the submitting tenant and authorized reviewers.
 
 Until these decisions are confirmed, treat the proposed defaults as conservative design guidance and do not infer broader access.
