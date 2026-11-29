@@ -243,7 +243,7 @@ A unit cannot be assigned a second overlapping active lease unless the new lease
 │ Email / mobile (masked if role requires)       │ Primary contact indicator                    │
 │ Emergency contact (restricted)                 │ Linked joint tenants                          │
 ├───────────────────────────────────────────────┴─────────────────────────────────────────────┤
-│ Recent rent and deposit summary (permission gated)                                           │
+│ Recent rent and deposit summary (D05: permission-gated amounts)                              │
 │ Lease / current balance / next due / deposit status                                           │
 ├─────────────────────────────────────────────────────────────────────────────────────────────┤
 │ Verification and documents (authorized roles only)                                           │
@@ -416,6 +416,7 @@ For shared rent, the lease balance is the source of truth. Tenant payment attrib
 - Partial payment updates the balance; it does not mark the rent installment Paid prematurely.
 - Corrections are traceable adjustments/reversals, not silent edits to historical transactions.
 - Deposit collection/refund/deduction is handled in the separate Deposit area.
+- Property Manager rent/deposit amounts are shown according to organization-configured financial visibility; full amounts require explicit sensitive-financial permission and assigned-property scope.
 
 ## 8. Tenant portal — responsive starting point
 
