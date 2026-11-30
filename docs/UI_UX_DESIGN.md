@@ -199,7 +199,7 @@ Dashboard cards must deep-link to the filtered records behind their metric. Do n
 - Read/unread state is visible; private messages and internal notes are never mixed into tenant-visible threads.
 
 ### 4.8 Enquiries, listings and discovery
-- Enquiry pipeline supports status, source, assigned staff, contact attempts, visit schedule and conversion.
+- Enquiry pipeline supports status, source, assigned staff, contact attempts, visit schedule and conversion. Prospect phone/email and other direct contact details are visible only to members explicitly assigned to or otherwise authorized for the specific enquiry; organization membership alone is insufficient, and Staff require an explicit enquiry-follow-up capability. Tenant users cannot access enquiry records or contact details. Enforce this boundary in lists, detail views, search, APIs, notifications, exports, attachments and mobile/offline data.
 - Listing editor uses a guided sequence: property/unit, description, rent/deposit, amenities, photos, visibility, approval and publish preview.
 - Preview should resemble the public listing.
 - Public discovery supports locality/property type/rent/bedroom/amenity filters and clear empty/no-results states.
