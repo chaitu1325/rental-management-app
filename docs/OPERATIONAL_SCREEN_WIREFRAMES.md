@@ -60,7 +60,7 @@ This document extends the core screen wireframes into operational areas. It defi
     MR-102   Door lock        Pine / Unit 2     Low       —         Resolved
 
 - Managers see requests within their organization and assigned property scope.
-- Tenants see only requests they submitted or are explicitly permitted to view for their tenancy.
+- Confirmed tenant boundary (D14): tenants see only requests they personally submitted and updates explicitly marked tenant-visible. Joint tenancy alone does not expose another tenant's requests; any additional sharing requires separate explicit authorization.
 - Staff see assigned requests and the operational details required to complete them.
 - Filters include property, unit, status, priority, category, assignee/vendor and created/due date.
 - Emergency priority must be prominent but never conveyed by color alone.
@@ -73,7 +73,7 @@ This document extends the core screen wireframes into operational areas. It defi
 4. Add photos or documents.
 5. Review contact/availability details and submit.
 
-Tenant forms must not expose internal assignment, vendor pricing or private notes. Validation must preserve the rest of the draft.
+Tenant forms must not expose internal assignment, vendor pricing or private notes. Validation must preserve the rest of the draft.\n\nTenant request lists and details include only the signed-in tenant's submitted requests and tenant-visible status/comments. Internal notes, staff/vendor discussions, assignment details and costs are restricted to authorized organization members. Apply this boundary to attachments, search, notifications, exports and offline/mobile data.
 
 ### Request detail and manager triage
 
