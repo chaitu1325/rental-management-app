@@ -286,7 +286,7 @@ Rules:
 
 - Listings can be public or private/shared by authorized link.
 - Public listing exposes only approved fields; never expose tenant, owner or internal management data.
-- Address visibility is configurable: full address, locality/approximate address or hidden.
+- Public address defaults to locality/approximate address; an authorized organization user may explicitly choose a more precise disclosure level for that listing. The listing editor and public preview must show the selected level. The full structured address remains available to authorized organization workflows only; public pages, search results, metadata, feeds and APIs expose only the approved fields.
 - Statuses: Draft, Pending Approval, Published, Unpublished, Rejected and Expired.
 - Approval-based organizations see reviewer, comments and rejection reason; resubmission creates history.
 - Platform moderation supports reports, review, unpublish reason and audit history.
@@ -306,7 +306,7 @@ Rules:
     │ [View details]           │  │ [View details]           │
     └──────────────────────────┘  └──────────────────────────┘
 
-Listing detail includes photos, description, property type, unit attributes, rent, deposit, availability, amenities and permitted location details. Clearly distinguish advertised information from confirmed availability.
+Listing detail includes photos, description, property type, unit attributes, rent, deposit, availability, amenities and permitted location details. By default, show locality and an approximate address rather than the full street/unit address; reveal more precise location only when the organization explicitly configures that listing to do so. Clearly distinguish advertised information from confirmed availability.
 
 - Provide enquiry and visit-request actions with submission confirmation and next steps.
 - Contact routes through the responsible organization; protect direct owner/tenant details unless explicitly published.
@@ -380,7 +380,7 @@ Accessibility and localization:
 3. **Expense approvals:** Use configurable organization rules; absent a rule, authorized Owner/Admin may record and approve according to the permission matrix.
 4. **Calendar defaults:** Agenda/week on mobile and month on desktop, with role-scoped events.
 5. **Enquiry privacy:** Only assigned/authorized organization members see prospect contact details; tenants never access the enquiry pipeline.
-6. **Listing address:** Default public display to locality/approximate address; organization can choose more precise disclosure.
+6. **Public listing address (confirmed D16):** Locality/approximate address is the default; more precise disclosure requires an explicit organization choice and must be consistently enforced in public pages, search, metadata and APIs.
 7. **Listing approval:** Support direct publish and organization approval; platform moderation remains separate.
 8. **Offline boundary:** Support drafts/capture for assigned inspections and maintenance only; do not cache unrestricted tenant documents or financial records.
 
