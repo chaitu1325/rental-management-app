@@ -172,7 +172,7 @@ Tenant forms must not expose internal assignment, vendor pricing or private note
 - Display dates/times in organization timezone; explain timezone when user profile differs.
 - Reminders follow organization/user preferences; critical notifications remain enabled.
 - Support iCalendar export without exposing records the user cannot access.
-- Proposed default: month view on desktop, agenda/week view on mobile.
+- Confirmed responsive default (D13): open Month view on desktop and Agenda/Week view on mobile. Users can switch among supported views (month, week, day and agenda/list) on either device; the default must not restrict their choice.
 
 ## 5. Expenses and utilities
 
