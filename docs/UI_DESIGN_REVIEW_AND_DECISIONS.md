@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D09 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D13 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -142,7 +142,7 @@ All tenants linked to the same lease may view the final inspection report and fi
 | D10 | <escape>CONFIRMED</escape> — Configurable approval rules for expenses, rent corrections and deposit refunds | Each organization configures approval requirements by operation, amount threshold and approver. Owner/Admin bypass is permitted only where the organization's policy explicitly allows it, and every approval, rejection and permitted bypass is audited. Require reasons/evidence for corrections and deductions. | Workflow settings, financial forms and approval inbox |
 | D11 | <escape>CONFIRMED</escape> — No default approval thresholds | Do not prepopulate monetary thresholds. Each organization must explicitly configure its own thresholds before threshold-based approval rules are used. | Approval setup and workflow |
 | D12 | <escape>CONFIRMED</escape> — Tenant inspection acknowledgement | Tenants may acknowledge that they viewed a report; record the actor and timestamp. Acknowledgement is not agreement with findings, approval or signing. | Inspection report and tenant portal |
-| D13 | Default calendar view by device? | Month on desktop; agenda/week on mobile. | Calendar entry experience |
+| D13 | <escape>CONFIRMED</escape> — Responsive calendar defaults | Month on desktop; agenda/week on mobile. Users can switch to any supported calendar view on either device. | Calendar entry experience |
 | D14 | Tenant maintenance visibility? | Tenant sees requests they submitted and public updates; internal notes, assignments discussion and costs remain staff-only. | Maintenance detail and messages |
 
 ### Confirmed decision — D10: Configurable financial approval rules
@@ -153,7 +153,7 @@ Each organization configures whether and how expenses, rent corrections and depo
 
 The system must not prepopulate monetary approval thresholds or apply universal preset limits. Each organization must explicitly configure its own thresholds before threshold-based approval rules are used. The approval setup should make unconfigured thresholds visible and must not imply that a monetary threshold has been established when none exists.
 
-### Confirmed decision — D12: Tenant inspection acknowledgement\n\nTenants may acknowledge that they have viewed an inspection report. Record the tenant account and acknowledgement timestamp, and display the acknowledgement as a viewing receipt only. It must not imply agreement with the inspection findings, approval, acceptance of liability, or a digital signature. Acknowledgement does not alter the report or its findings. Formal agreement approval/signing remains post-MVP.\n\n### D. Enquiries, listings and public discovery
+### Confirmed decision — D12: Tenant inspection acknowledgement\n\nTenants may acknowledge that they have viewed an inspection report. Record the tenant account and acknowledgement timestamp, and display the acknowledgement as a viewing receipt only. It must not imply agreement with the inspection findings, approval, acceptance of liability, or a digital signature. Acknowledgement does not alter the report or its findings. Formal agreement approval/signing remains post-MVP.\n\n### Confirmed decision — D13: Responsive calendar defaults\n\nThe calendar opens in Month view on desktop and Agenda/Week view on mobile. Users may switch among supported calendar views on either device; the default is a responsive starting point, not a device-enforced restriction.\n\n### D. Enquiries, listings and public discovery
 
 | ID | Decision required | Recommended default | Why it matters |
 |---|---|---|---|
@@ -194,7 +194,7 @@ The design package can be marked product-reviewed when:
 - [x] D09: Joint tenants can view final inspection reports and findings relevant to their shared unit/lease only; private conversations, unrelated personal details and individually restricted findings remain hidden.
 - [ ] Lease creation, rent allocation and deposit visibility are accepted.
 - [ ] Maintenance public/internal conversation boundary is accepted.
-- [x] D12: Tenants may acknowledge viewing an inspection report; the acknowledgement is not agreement, approval or signing.
+- [x] D12: Tenants may acknowledge viewing an inspection report; the acknowledgement is not agreement, approval or signing.\n- [x] D13: Calendar defaults to Month on desktop and Agenda/Week on mobile; users can switch views on either device.
 - [ ] Expense approval and staff financial access rules are accepted.
 - [ ] Enquiry privacy and public listing disclosure are accepted.
 - [ ] Dashboard priorities and responsive navigation are accepted.
