@@ -120,12 +120,12 @@ By default, Staff cannot browse properties or access maintenance, inspections, i
 1. Accept an invitation by email/mobile and register or link an existing account.
 2. Complete profile and submit requested verification documents.
 3. View own lease, relevant shared lease parties, rent dues, payment history and deposit statement.
-4. Submit and track maintenance requests with photos and messages.
+4. Submit and track only maintenance requests personally submitted by the signed-in tenant, with photos, status changes and updates explicitly marked tenant-visible. Internal notes, staff/vendor discussions, assignment details and costs remain private; joint tenancy alone does not expose another tenant's requests (D14).
 5. Read announcements, receive reminders and view appointments.
 6. Review the final move-in/move-out inspection report and findings relevant to the shared unit/lease; private conversations, unrelated personal details and findings restricted to another individual remain hidden. Tenants may acknowledge viewing the report; this records their account and timestamp only and is not agreement, approval or signing.
 7. Raise and track support tickets.
 
-Tenant navigation must not expose other units, tenants, organization reports or internal notes. For joint leases, show whether rent is shared or individually split and explain which records are visible to each party.
+Tenant navigation must not expose other units, tenants, organization reports or internal notes. Maintenance lists, details, attachments, search, notifications, exports and offline/mobile data must include only the signed-in tenant's submitted requests and tenant-visible updates; do not expose another joint tenant's requests by default. For joint leases, show whether rent is shared or individually split and explain which records are visible to each party.
 
 ## 4. Core screen inventory and behavior
 
@@ -185,7 +185,7 @@ Dashboard cards must deep-link to the filtered records behind their metric. Do n
 
 ### 4.6 Maintenance, inspections and inventory
 - Tenant request form: category, description, urgency, location/unit, attachments/photos and preferred access notes.
-- Request detail: status timeline, assigned person/vendor, comments, tenant-visible updates, work notes and cost fields with permissions.
+- Request detail: tenant view shows its status timeline and updates explicitly marked tenant-visible; authorized organization users may additionally see assignment, staff/vendor discussions, internal work notes and cost fields. Tenants cannot see internal notes, staff discussions, assignment details or costs (D14).
 - Inspection flow: choose inspection type, walk through rooms/areas, select condition, add notes/photos, review findings and generate report.
 - Move-in and move-out screens allow side-by-side condition comparison.
 - Inventory records show item, quantity, condition, photos and change history.
