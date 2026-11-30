@@ -259,14 +259,14 @@ Rules:
     Prospect A      Oak / A-102        Website      Meera      Visit scheduled
     Prospect B      Pine / Unit 2      Referral     Anil       New
 
-- Detail includes prospect contact, source, listing/property/unit, message, assigned staff, visit history, contact attempts, feedback and follow-up date.
+- Detail includes prospect contact, source, listing/property/unit, message, assigned staff, visit history, contact attempts, feedback and follow-up date. Prospect phone/email and other direct contact details are returned only to members explicitly assigned to or otherwise authorized for that specific enquiry; organization membership alone is insufficient. Staff need an explicit enquiry-follow-up capability. Tenant users cannot access the enquiry list, detail, pipeline or contact details.
 - Log each contact attempt with channel, timestamp, actor and outcome.
 - Schedule visits with date/time, timezone, host, status and optional notes.
 - Status transitions are explicit and auditable; rejection requires a reason.
 - Conversion reuses or links the existing contact to avoid duplicate tenant identities.
 - Access is restricted to the organization responsible for the listing and authorized assigned members.
 - For managed properties, enforce management agreement and service permissions.
-- Apply configurable retention to enquiries that do not convert.
+- Apply configurable retention to enquiries that do not convert. Enforce enquiry-level authorization server-side across lists, details, search, APIs, notifications, exports, attachments and mobile/offline data; do not cache contact details for users without continuing authorization.
 
 ## 8. Listings and public rental discovery
 
