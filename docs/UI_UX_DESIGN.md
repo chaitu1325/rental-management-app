@@ -194,7 +194,7 @@ Dashboard cards must deep-link to the filtered records behind their metric. Do n
 ### 4.7 Tasks, calendar and communication
 - Task list supports My Tasks, Team/Property tasks, due/overdue, priority and status filters.
 - Task detail has assignee, due date, recurrence, checklist, attachments, comments and activity.
-- Calendar supports day/week/month and filters for lease, rent, inspection, maintenance, task and appointment events.
+- Calendar supports day/week/month and agenda/list views, with filters for lease, rent, inspection, maintenance, task and appointment events. Confirmed responsive default (D13): Month on desktop and Agenda/Week on mobile; users can switch views on either device.
 - Communication centre separates announcements, direct messages and maintenance conversations.
 - Read/unread state is visible; private messages and internal notes are never mixed into tenant-visible threads.
 
