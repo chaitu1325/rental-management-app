@@ -90,7 +90,7 @@ Property Manager access is restricted to assigned properties. Staff have task-on
 | Manage property/unit expenses | No* | Full | Manage | Create/update assigned; sensitive cost visibility configurable | No access by default; expense-evidence submission only with explicit scoped capability; no expense amounts or financial screens | No |
 | Manage utility meters/readings/bills | No* | Full | Manage | Manage assigned | No by default; explicit utility-reading capability required | View own allocated/tenant-responsible details |
 | Manage tasks and calendar | No* | Full | Manage | Manage assigned | View/update assigned tasks only | Own tenant appointments/reminders only |
-| Manage enquiries | No* | Full | Manage | Assigned properties/enquiries | No by default; explicit enquiry-follow-up capability required | No |
+| Manage enquiries | No* | Full | Manage | Assigned properties/enquiries | No by default; explicit enquiry-follow-up capability required | No access to enquiry pipeline or prospect contact details |
 | Create/edit/publish listings | No* | Full | Manage | Assigned properties, subject to publish policy | No | No |
 | Export property/operational data | No* | Full | Manage | Assigned data only | No by default | Own portal data only |
 
@@ -189,7 +189,7 @@ The following actions should be configurable in the organization approval workfl
 
 The matrix defines who may initiate or approve; it does not prescribe legal or financial policy. Approval requirements for expenses, rent corrections and deposit refunds are organization-configurable by operation, amount threshold and approver. Owner/Admin bypasses require explicit policy permission and immutable audit evidence. Numeric defaults remain unresolved under D11 and must not be assumed.
 
-## 11. Sensitive data and audit requirements
+Enquiry contact details (including prospect phone numbers and email addresses) are visible only to organization members explicitly assigned to or otherwise authorized for the specific enquiry. Organization membership alone does not grant access; Staff require an explicit enquiry-follow-up capability, scoped to the relevant enquiry/property and actions. Tenant users cannot access enquiry records or prospect contact details. Enforce these restrictions in list/detail APIs, search, notifications, exports, attachments and mobile/offline data.\n\n## 11. Sensitive data and audit requirements
 
 - Apply field-level restrictions to identity documents, private contact details, owner personal information, financial details and internal support notes.
 - Log role/membership changes, property assignments, sensitive document access, exports, lease changes, rent/deposit corrections, approvals, moderation and platform interventions.
