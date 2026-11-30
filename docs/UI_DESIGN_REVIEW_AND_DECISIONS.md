@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D15 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D16 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -63,7 +63,7 @@ The following baseline should be applied consistently across all screens:
 | Internal vs public content | Internal notes, vendor costs and support notes never leak into tenant/public threads |
 | Inspections | Prior reports remain immutable; comparisons and findings link to follow-up work without silently triggering financial actions |
 | Offline mobile | Only agreed recent authorized property/unit data and inspection/maintenance drafts; revalidate permission at sync |
-| Public listings | Only published and permitted fields are exposed; no tenant/owner personal data |
+| Public listings | Only published and permitted fields are exposed; locality/approximate address is the default, with more precise disclosure only by explicit organization choice; no tenant/owner personal data |
 | Maps | MVP is structured address/locality search; interactive maps and distance filters remain post-MVP |
 | Agreements | Draft preview/download in MVP; formal digital approval/signing remains post-MVP |
 | Localization | English and Telugu MVP; locale-aware values and organization timezone |
@@ -158,11 +158,11 @@ The system must not prepopulate monetary approval thresholds or apply universal 
 | ID | Decision required | Recommended default | Why it matters |
 |---|---|---|---|
 | D15 | <escape>CONFIRMED</escape> — Prospective tenant enquiry contact visibility | Only members explicitly assigned to or otherwise authorized for the enquiry may view prospect contact details; tenant users cannot access enquiry records or contact details. | Enquiry list, profile, search and follow-up |
-| D16 | What address is public by default? | Locality/approximate address; organization may choose more precise disclosure. | Listing editor and public listing |
+| D16 | <escape>CONFIRMED</escape> — Public listing address visibility | Show locality and an approximate address by default. The organization may explicitly choose to disclose a more precise address. | Listing editor, preview, public listing, search and public API |
 | D17 | Does every listing require approval? | Organization can choose direct publish or approval-based publishing; platform moderation remains separate. | Listing lifecycle |
 | D18 | How can public visitors contact the listing organization? | Use an enquiry/visit form routed to the organization; do not expose personal owner/tenant contact details by default. | Public listing detail |
 
-### Confirmed decision — D15: Assigned/authorized enquiry contact visibility\n\nOnly organization members explicitly assigned to an enquiry or otherwise granted the relevant enquiry access may view the prospect's phone number, email address and other direct contact details. Authorization is limited to the relevant enquiry and permitted actions; being a member of the organization, having a tenant account, or being a joint tenant does not itself grant access. Tenant users cannot access the enquiry pipeline or prospective tenant contact details. Enforce this restriction server-side in enquiry lists and details, search, APIs, notifications, exports, attachments and mobile/offline data. Public listing enquiries must route to the responsible organization without exposing private owner, tenant or prospect contact information beyond the explicitly authorized recipients.\n\n### E. Brand, layout and platform behavior
+### Confirmed decision — D15: Assigned/authorized enquiry contact visibility\n\nOnly organization members explicitly assigned to an enquiry or otherwise granted the relevant enquiry access may view the prospect's phone number, email address and other direct contact details. Authorization is limited to the relevant enquiry and permitted actions; being a member of the organization, having a tenant account, or being a joint tenant does not itself grant access. Tenant users cannot access the enquiry pipeline or prospective tenant contact details. Enforce this restriction server-side in enquiry lists and details, search, APIs, notifications, exports, attachments and mobile/offline data. Public listing enquiries must route to the responsible organization without exposing private owner, tenant or prospect contact information beyond the explicitly authorized recipients.\n\n### Confirmed decision — D16: Locality/approximate address by default\n\nPublic rental listings display the property's locality and an approximate address by default, rather than the full street address or exact unit location. An authorized organization user may explicitly choose a more precise level of public disclosure for a listing. The selected disclosure level must be visible in the listing editor and preview, and the public listing must expose only the approved location fields. Enforce the same rule in public detail pages, search results, metadata/SEO output, feeds, exports and public APIs; do not leak the full address through hidden fields, image metadata or client-side payloads. Keep the full structured address available to authorized organization workflows.\n\n### E. Brand, layout and platform behavior
 
 | ID | Decision required | Recommended default | Why it matters |
 |---|---|---|---|
@@ -196,7 +196,7 @@ The design package can be marked product-reviewed when:
 - [ ] Maintenance public/internal conversation boundary is accepted.
 - [x] D12: Tenants may acknowledge viewing an inspection report; the acknowledgement is not agreement, approval or signing.\n- [x] D13: Calendar defaults to Month on desktop and Agenda/Week on mobile; users can switch views on either device.\n- [x] D14: Tenants see only their submitted maintenance requests and tenant-visible updates; internal operational details remain private.
 - [ ] Expense approval and staff financial access rules are accepted.
-- [x] D15: Only assigned/authorized organization members may view prospective tenant contact details; tenant users cannot access enquiry records or contact details.\n- [ ] Remaining public listing disclosure and contact-routing decisions are accepted.
+- [x] D15: Only assigned/authorized organization members may view prospective tenant contact details; tenant users cannot access enquiry records or contact details.\n- [x] D16: Public listings show locality/approximate address by default; more precise address disclosure requires an explicit organization choice.\n- [ ] Remaining public listing contact-routing decision is accepted.
 - [ ] Dashboard priorities and responsive navigation are accepted.
 - [ ] Brand direction, theme scope and visual design system are accepted or explicitly deferred.
 - [ ] English/Telugu, accessibility and limited offline behavior are accepted.
