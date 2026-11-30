@@ -203,7 +203,7 @@ Dashboard cards must deep-link to the filtered records behind their metric. Do n
 - Listing editor uses a guided sequence: property/unit, description, rent/deposit, amenities, photos, visibility, approval and publish preview.
 - Preview should resemble the public listing.
 - Public discovery supports locality/property type/rent/bedroom/amenity filters and clear empty/no-results states.
-- Public address visibility follows organization configuration; do not expose tenant or owner personal details.
+- Public address visibility defaults to locality/approximate address. An authorized organization user may explicitly choose a more precise disclosure level for an individual listing. The listing editor and preview clearly show the selected level; public pages, search results, metadata/SEO output, feeds and APIs expose only the approved location fields. Keep the full structured address restricted to authorized organization workflows, and do not expose tenant or owner personal details.
 - Platform moderation actions show report context, reason, decision and audit history.
 
 ### 4.9 Support, help, reports and administration
