@@ -231,9 +231,12 @@ For expenses, utility bills and vendor invoices, keep business records separate 
 | ListingMedia | Listing photo/media ordering | listing_id, document_id, display order, caption |
 | ListingApproval | Publication approval history | listing_id, requester, approver, status, comments, timestamps |
 | ListingReport | Public report/moderation queue | listing_id, reporter/contact reference, reason, status, moderator, action history |
+| SavedListing | User-owned favorite listing | user_id, listing_id, saved_at; unique (user_id, listing_id) |
 | Enquiry | Prospective renter enquiry | organization_id, listing_id, contact identity, source, status, assigned membership |
 | EnquiryActivity | Contact attempts, visits and follow-ups | enquiry_id, activity type, actor, scheduled/occurred time, notes |
 | EnquiryConversion | Link enquiry to resulting tenant/lease | enquiry_id, tenant_profile_id, lease_id nullable, converted_at |
+
+A user may save only a listing that is currently publicly discoverable. SavedListing is owned by a global User, not by an organization membership or TenantProfile; enforce unique (user_id, listing_id) and user-scoped reads/writes. Users can only see or remove their own favorites. When a listing is unpublished or expires, retain the user's saved reference only as needed to show an unavailable state, and never return private listing content. Favorites do not reserve inventory or establish a tenancy. Prospective-renter accounts are ordinary User identities and do not create TenantProfiles or bypass invitation-based tenant onboarding.
 
 Only published public listings are discoverable without authentication. Private listings require a scoped share token or authenticated permission. Public queries must use a safe listing projection and never expose TenantProfile, PropertyOwnership private contact details or internal management notes.
 
