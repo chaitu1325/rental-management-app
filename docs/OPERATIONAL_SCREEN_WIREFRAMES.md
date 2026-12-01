@@ -309,6 +309,10 @@ Rules:
 Listing detail includes photos, description, property type, unit attributes, rent, deposit, availability, amenities and permitted location details. By default, show locality and an approximate address rather than the full street/unit address; reveal more precise location only when the organization explicitly configures that listing to do so. Clearly distinguish advertised information from confirmed availability.
 
 - Provide enquiry and visit-request forms with clear validation, privacy notice, submission confirmation and next steps.
+- **Request-and-confirm visits (confirmed D22):** The public form collects preferred visit date(s), time window(s), contact details and an optional note. Guests may submit without signing in. Route the request to the listing's responsible organization and restrict prospect contact details to members authorized for that enquiry under D15.
+- In the organization enquiry workflow, an authorized member can confirm a specific proposed time, propose an alternative date/time, or decline with an optional reason. Show request states such as Pending, Alternative Proposed, Confirmed and Declined; preserve request/response history and actor timestamps.
+- Notify the visitor when the organization responds using the existing notification infrastructure and applicable preferences. A visit becomes scheduled only after a specific time is confirmed; submitting a request or receiving an alternative proposal does not book a visit. Display/record times in the organization's timezone.
+- MVP does not provide instant slot booking, a public real-time visit calendar or automatic slot allocation.
 - Allow guests to browse and submit enquiry/visit requests without signing in. Saving a listing requires sign-in or account creation; authenticated prospective renters can manage a private Saved Listings/Favorites list across sessions/devices.
 - Show a clear sign-in prompt when a guest selects Save. A prospective-renter account does not grant tenant portal access; tenant access still requires invitation/linking. Favorites are private to the user and are never disclosed to listing organizations or other users.
 - Saved listings that are unpublished, expired or no longer publicly available show an unavailable state without exposing private listing data; saving never reserves a unit or guarantees availability.
@@ -404,5 +408,6 @@ Accessibility and localization:
 - Responsive web/mobile, English/Telugu, accessibility and limited offline behavior are addressed.
 - Public discovery supports guest browsing/enquiries and account-based private saved listings with unavailable states for listings no longer public.
 - Saved-listing availability alerts respect user notification preferences and are generated once per relevant availability transition.
+- Visit requests support guest submission of preferred dates/time windows, authorized organization confirmation/alternative/decline, response notifications and auditable status history; only a confirmed specific time is a scheduled visit.
 - Individual listing share actions are available only for currently public listings; shared output contains no Favorites collection, account data, private address fields or owner/tenant contact details.
 - This document introduces no implementation code, API contracts, database migrations, provider integrations or map features.
