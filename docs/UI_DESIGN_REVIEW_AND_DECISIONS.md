@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D27 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D28 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -295,6 +295,11 @@ A visitor may withdraw their public enquiry through the D25 secure request link 
 ### Confirmed decision — D27: Separate visitor personal-data deletion request
 
 A visitor may submit a separate personal-data deletion request through the D25 secure request link after verifying control of the email address or mobile number submitted with the enquiry. This request is distinct from withdrawing an enquiry under D26 and must not be treated as an automatic deletion command. The responsible organization reviews the request, verifies its scope and identity, and determines which personal data may be deleted or anonymized and which records must be retained for applicable legal, audit or operational obligations. Track the request through Pending Review, Approved, Rejected/Partially Fulfilled and Completed states, with decision/reason, responsible actor and timestamps; notify the visitor of the outcome. Retain only the minimum audit evidence needed and avoid retaining unnecessary personal data. Where data is controlled by more than one organization or by the platform, route the request to the appropriate controller/processor and communicate its scope. Do not assume statutory deadlines; the handling timeline remains configurable pending legal policy.
+
+
+### Confirmed decision — D28: Deletion request scope is the current enquiry only
+
+A visitor's personal-data deletion request under D27 applies only to personal data associated with the specific enquiry from which the request is submitted. It does not automatically include other enquiries associated with the same email address or mobile number. A visitor who wants other enquiries considered must submit a separate request for each enquiry through its verified secure request flow. The organization reviews and processes each request independently under D27, including applicable retention obligations. Do not search for, disclose, or delete unrelated enquiry records merely because they share a contact identifier.
 
 ## 8. Scope and change control
 
