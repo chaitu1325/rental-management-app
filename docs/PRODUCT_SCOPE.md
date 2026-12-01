@@ -59,6 +59,7 @@ Draft agreement creation, preview and download are in MVP. Digital agreement app
 - Create public/private listings with photos, rent, deposit, amenities, availability, descriptions and terms. Publish/unpublish, expiry and status controls; share links through messaging/email. Enquiries flow to the organization dashboard.
 - Public discovery website: search by city/locality/property type and filters such as rent, bedrooms, amenities and availability; photos/details, enquiries and visit requests; English/Telugu, responsive and SEO-friendly.
 - Only published public listings appear publicly. Private listings require authorized sharing. Do not expose tenant or owner personal data.
+- Public visitors may browse and submit enquiries/visit requests as guests. Saving favorites requires a signed-in user account; saved listings are private to that user and synchronized across authenticated sessions/devices. A prospective-renter account does not grant tenant portal access; tenancy access remains invitation/link based. Unpublished/expired saved listings show an unavailable state without revealing private data. Saving does not reserve a unit or guarantee availability.
 - Listing publication may be direct or approval-based. Record approver, comments, rejection and history. Platform Super Admin can review reports and unpublish fraudulent/misleading/inappropriate listings with reason and audit trail; organizations may correct and resubmit.
 - External listing portal integrations (MagicBricks, 99acres, Housing.com) are deferred.
 
