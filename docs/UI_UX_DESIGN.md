@@ -340,7 +340,7 @@ These decisions should be confirmed before high-fidelity visual screens are trea
 - D03 is confirmed: show payer name on shared-rent transactions visible to all lease parties; do not expose private payment references. Split-rent tenants see payer identity only on their own transactions.
 - D05 is confirmed: Property Manager rent/deposit amount visibility is organization-configurable, explicitly permissioned and scoped to assigned properties.
 - Whether staff may use any expense/vendor screens or only submit assigned evidence.
-- Public listing contact method and whether contact details are masked behind enquiry forms.
+- D18 is confirmed: public visitors use enquiry/visit-request forms routed to the responsible organization; personal owner/tenant contact details are not displayed by default, and prospect contact details remain restricted under D15.
 - Whether tablet uses the desktop sidebar or mobile bottom navigation.
 - Final component library choice and exact token values (to be selected during implementation setup, not assumed here).
 
