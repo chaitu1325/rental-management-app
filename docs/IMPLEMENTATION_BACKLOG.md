@@ -572,6 +572,12 @@ Acceptance criteria:
 - Allow a visitor to withdraw their enquiry from the secure request page after verifying the submitted email/mobile; require an explicit confirmation step.
 - On withdrawal, set the enquiry to Withdrawn, record actor and timestamp, notify the responsible organization, and suppress routine follow-ups/reminders. Preserve the enquiry and withdrawal history under applicable retention/privacy rules; do not automatically erase records.
 - Enquiry withdrawal must not silently cancel an already confirmed visit. Require a separate visit-cancellation request under D23 and apply the configured organization decision/approval permissions under D24.
+
+- Allow visitors to submit a separate personal-data deletion request through the verified D25 secure request page; distinguish it clearly from D26 enquiry withdrawal.
+- Require contact verification and explicit confirmation. Submission creates a Pending Review request and must not automatically erase enquiry data.
+- Route the request to the responsible organization for scope/identity review and assessment of applicable retention obligations; delete or anonymize eligible personal data and retain legally required records plus minimal audit evidence.
+- Track Pending Review, Approved, Rejected/Partially Fulfilled and Completed states, decision/reason, responsible actor and timestamps; notify the visitor of the outcome.
+- Where multiple organizations or the platform control relevant data, route the request to the appropriate controller/processor and communicate its scope. Do not hard-code statutory deadlines before legal policy is established.
 - Guest browsing and enquiry/visit-request submission do not require an account.
 - Saving a listing requires sign-in or creation of a prospective-renter user account; users can view/remove their own saved listings across authenticated sessions/devices.
 - Favorites are private to the user and inaccessible to listing organizations/other users; server-side ownership checks are enforced.
