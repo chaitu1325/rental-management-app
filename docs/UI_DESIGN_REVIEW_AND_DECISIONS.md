@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D25 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D26 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -178,6 +178,7 @@ Each organization can configure its listing publication policy:
 | D23 | <escape>CONFIRMED</escape> — Organization-approved visit changes | Visitors request cancellation or rescheduling; the organization must confirm the change. The original confirmed visit remains in effect until the change is confirmed. | Confirmed visit details and organization enquiry workflow |
 | D24 | <escape>CONFIRMED</escape> — Organization-configurable visit permissions | Each organization configures which roles or members can confirm, reschedule and decline visits, and whether an additional approval step is required. | Organization visit settings and enquiry workflow |
 | D25 | <escape>CONFIRMED</escape> — Visitor reference and secure request access | Give every enquiry/visit request a unique reference code and secure link; require contact verification to view status or request changes. | Public submission confirmation and visitor request-status page |
+| D26 | <escape>CONFIRMED</escape> — Visitor enquiry withdrawal | Visitors can withdraw their enquiry through the secure request link after contact verification; mark it Withdrawn, stop routine follow-ups and retain required audit/retention records. | Visitor request-status page and organization enquiry workflow |
 
 ### Confirmed decision — D20: Saved-listing availability notifications
 
@@ -285,6 +286,10 @@ Each organization configures which roles and/or specifically designated members 
 ### Confirmed decision — D25: Visitor reference code and secure request access
 
 Every public enquiry/visit request receives a unique, non-sequential reference code and a secure access link delivered to the visitor's submitted contact channel(s). The link must use a high-entropy, unguessable token; apply expiry and revocation controls and avoid exposing the token in logs or analytics. Before revealing request details or accepting a cancellation/reschedule request, verify control of the submitted email address or mobile number using an appropriate one-time verification challenge. The reference code alone is not an authentication credential and must not grant access. Visitors can view their own request status and submit permitted follow-up/change requests through this flow; organization confirmation and D24 permissions still govern whether any visit change takes effect. Expose only visitor-safe status, dates/times and responses. Never expose internal notes, staff/vendor discussions, other enquiries or private organization data. Rate-limit verification attempts and access requests, audit sensitive actions, and allow secure link revocation/reissue. Preserve guest access; no account is required.
+
+### Confirmed decision — D26: Visitor enquiry withdrawal
+
+A visitor may withdraw their public enquiry through the D25 secure request link after verifying control of the contact address/mobile number submitted with the enquiry. Record the enquiry as Withdrawn, record the withdrawal actor and timestamp, notify the responsible organization and stop routine follow-ups and reminders for that enquiry. Preserve the enquiry and withdrawal event in the organization's audit/history; withdrawal is not an automatic request to erase personal data or legally required records. Apply the existing retention and privacy rules, including any separately applicable deletion-request process. If the enquiry has an already confirmed property visit, withdrawing the enquiry does not silently cancel that appointment: the visitor must separately submit a cancellation request under D23, which is handled under D24 permissions. Do not permit withdrawn enquiries to be treated as active or converted without an explicitly authorized reopening process and audit trail.
 
 ## 8. Scope and change control
 
