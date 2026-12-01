@@ -368,3 +368,9 @@ These decisions should be confirmed before high-fidelity visual screens are trea
 - Show request status and the organization's response without exposing internal notes or other prospects' information.
 - The responsible organization reviews scope and applicable retention obligations, then deletes or anonymizes eligible personal data; retain only legally or operationally required records and minimal audit evidence.
 - Notify the visitor of progress/outcome through the verified contact channel. Do not promise a statutory completion deadline until the applicable legal policy is established.
+
+
+## Deletion request scope (confirmed D28)
+- State on the visitor request page and confirmation that a personal-data deletion request covers only the current enquiry.
+- Do not display or automatically include other enquiries associated with the same email/mobile.
+- Explain that each additional enquiry requires its own secure, verified deletion request and is reviewed independently under the D27 process.
