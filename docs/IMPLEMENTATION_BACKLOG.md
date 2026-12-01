@@ -560,6 +560,9 @@ Acceptance criteria:
 - Favorites are private to the user and inaccessible to listing organizations/other users; server-side ownership checks are enforced.
 - Prospective-renter account creation does not create a tenant profile or grant tenant portal access; tenancy access remains invitation/link based.
 - Unpublished/expired listings in a user's favorites show an unavailable state without exposing private listing data; saving does not reserve a unit.
+- Notify the saved-list owner when a favorited listing becomes unavailable/expires and when it becomes publicly available again.
+- Use enabled in-app/email/mobile-push preferences; do not bypass user preferences or send duplicate alerts for the same availability transition.
+- Do not send alerts for price changes or unrelated listing edits; notifications do not reserve a unit or guarantee availability.
 - English/Telugu, responsive design and SEO-friendly pages are supported.
 - Only published public listings are discoverable; private listings require authorized sharing.
 - MVP uses structured address and text/locality search, not interactive maps.
