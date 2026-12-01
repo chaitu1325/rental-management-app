@@ -32,6 +32,7 @@
 - Public listings must not reveal tenant or owner personal data. Public address visibility is configurable.
 - Enquiry visibility and retention must respect the responsible organization, role permissions and property management agreement.
 - Public enquiry visitors may submit a separate personal-data deletion request through the verified secure request link. The responsible organization reviews identity, scope and applicable retention obligations; eligible personal data is deleted or anonymized while required records and minimal audit evidence are retained. Submission is not automatic deletion and is distinct from enquiry withdrawal. Route requests involving multiple controllers/processors appropriately and communicate scope; do not assume statutory deadlines before legal policy is established.
+- Each visitor deletion request is scoped to one specific enquiry. Other enquiries linked to the same email/mobile are outside its scope and require separate verified requests; do not disclose or delete unrelated enquiries based solely on a shared contact identifier.
 
 ## Documents and backups
 - Store documents using a provider-independent storage adapter. Do not depend on Render local disk for persistent uploads.
