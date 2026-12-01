@@ -359,3 +359,12 @@ These decisions should be confirmed before high-fidelity visual screens are trea
 - Public rental discovery remains an MVP web experience; authenticated tenant and organization experiences are separate.
 - Payment gateway and automatic rent collection are not represented as MVP capabilities.
 - High-fidelity visual mockups and interactive prototypes are a subsequent design deliverable after review of this information architecture and the open decisions above.
+
+
+## Visitor privacy request experience (confirmed D27)
+- On the verified visitor request page, offer a distinct personal-data deletion request action alongside (not as a substitute for) enquiry withdrawal.
+- Require verification of control of the submitted email/mobile and an explicit confirmation before submitting the request.
+- Explain that the request is reviewed and does not immediately delete the enquiry or cancel a confirmed visit.
+- Show request status and the organization's response without exposing internal notes or other prospects' information.
+- The responsible organization reviews scope and applicable retention obligations, then deletes or anonymizes eligible personal data; retain only legally or operationally required records and minimal audit evidence.
+- Notify the visitor of progress/outcome through the verified contact channel. Do not promise a statutory completion deadline until the applicable legal policy is established.
