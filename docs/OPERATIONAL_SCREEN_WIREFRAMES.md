@@ -313,6 +313,7 @@ Listing detail includes photos, description, property type, unit attributes, ren
 - Show a clear sign-in prompt when a guest selects Save. A prospective-renter account does not grant tenant portal access; tenant access still requires invitation/linking. Favorites are private to the user and are never disclosed to listing organizations or other users.
 - Saved listings that are unpublished, expired or no longer publicly available show an unavailable state without exposing private listing data; saving never reserves a unit or guarantees availability.
 - Notify the saved-list owner when a favorited listing becomes unavailable/expires and when it becomes publicly available again. Deliver through the user's enabled in-app/email/push channels; respect notification preferences and avoid duplicate transition alerts. No price-change or general-edit alerts are included.
+- **Individual listing sharing (confirmed D21):** On a currently public listing detail page and on each available item in Saved Listings/Favorites, offer individual-link sharing through WhatsApp, email or the device's native share menu. Do not offer sharing of the Favorites collection. Share only the current public listing URL and D16-approved public fields; hide/disable sharing for unpublished, expired or otherwise non-public listings.
 - Route submissions to the organization responsible for the listing; do not expose personal owner/tenant phone numbers, email addresses or other direct contact details by default. Enquiry contact details remain restricted to assigned/authorized handlers under D15.
 - Support English and Telugu, responsive pages and SEO-friendly public content.
 - MVP uses locality/text search and structured addresses. Interactive maps, distance/radius search and map-based visit planning are post-MVP.
@@ -403,4 +404,5 @@ Accessibility and localization:
 - Responsive web/mobile, English/Telugu, accessibility and limited offline behavior are addressed.
 - Public discovery supports guest browsing/enquiries and account-based private saved listings with unavailable states for listings no longer public.
 - Saved-listing availability alerts respect user notification preferences and are generated once per relevant availability transition.
+- Individual listing share actions are available only for currently public listings; shared output contains no Favorites collection, account data, private address fields or owner/tenant contact details.
 - This document introduces no implementation code, API contracts, database migrations, provider integrations or map features.
