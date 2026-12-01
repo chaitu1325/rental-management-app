@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D26 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D27 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -290,6 +290,11 @@ Every public enquiry/visit request receives a unique, non-sequential reference c
 ### Confirmed decision — D26: Visitor enquiry withdrawal
 
 A visitor may withdraw their public enquiry through the D25 secure request link after verifying control of the contact address/mobile number submitted with the enquiry. Record the enquiry as Withdrawn, record the withdrawal actor and timestamp, notify the responsible organization and stop routine follow-ups and reminders for that enquiry. Preserve the enquiry and withdrawal event in the organization's audit/history; withdrawal is not an automatic request to erase personal data or legally required records. Apply the existing retention and privacy rules, including any separately applicable deletion-request process. If the enquiry has an already confirmed property visit, withdrawing the enquiry does not silently cancel that appointment: the visitor must separately submit a cancellation request under D23, which is handled under D24 permissions. Do not permit withdrawn enquiries to be treated as active or converted without an explicitly authorized reopening process and audit trail.
+
+
+### Confirmed decision — D27: Separate visitor personal-data deletion request
+
+A visitor may submit a separate personal-data deletion request through the D25 secure request link after verifying control of the email address or mobile number submitted with the enquiry. This request is distinct from withdrawing an enquiry under D26 and must not be treated as an automatic deletion command. The responsible organization reviews the request, verifies its scope and identity, and determines which personal data may be deleted or anonymized and which records must be retained for applicable legal, audit or operational obligations. Track the request through Pending Review, Approved, Rejected/Partially Fulfilled and Completed states, with decision/reason, responsible actor and timestamps; notify the visitor of the outcome. Retain only the minimum audit evidence needed and avoid retaining unnecessary personal data. Where data is controlled by more than one organization or by the platform, route the request to the appropriate controller/processor and communicate its scope. Do not assume statutory deadlines; the handling timeline remains configurable pending legal policy.
 
 ## 8. Scope and change control
 
