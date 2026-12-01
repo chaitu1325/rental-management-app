@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D20 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D21 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -173,6 +173,7 @@ Each organization can configure its listing publication policy:
 | D18 | <escape>CONFIRMED</escape> — Public enquiry and visit-request forms only | Visitors contact the responsible organization through enquiry/visit-request forms; do not display personal owner/tenant contact details by default. | Public listing detail and enquiry intake |
 | D19 | <escape>CONFIRMED</escape> — Account-based saved listings | Registered prospective renters can save listings to a private favorites list; guest browsing remains available, but saving requires sign-in. | Public discovery and account experience |
 | D20 | <escape>CONFIRMED</escape> — Saved-listing availability notifications | Notify a user when a saved listing becomes unavailable/expires or becomes publicly available again, using their notification preferences. | Saved listings and notifications |
+| D21 | <escape>CONFIRMED</escape> — Share individual public listings only | Share a currently public listing link through WhatsApp, email or the device's native share menu; do not share a user's Favorites collection. | Listing details and Saved Listings/Favorites |
 
 ### Confirmed decision — D20: Saved-listing availability notifications
 
@@ -260,6 +261,10 @@ UI implementation should not start solely because wireframe documents exist. Bef
 - Web/mobile differences and iOS compatibility are reviewed.
 - Accessibility and localization requirements are included in acceptance criteria.
 - User explicitly authorizes application implementation.
+
+### Confirmed decision — D21: Share individual public listings only
+
+Users may share an individual listing that is currently publicly available from its public listing detail page or from Saved Listings/Favorites. Provide the platform's native share menu and convenient WhatsApp/email sharing where supported. Do not provide a share action for an entire Favorites collection or expose the user's saved-list membership. A shared link must resolve only to the listing's current public presentation and expose only fields approved for public disclosure under D16; it must not expose private Favorites, account data, owner/tenant contact details or hidden address fields. Sharing is unavailable for unpublished, expired or otherwise non-public listings; do not generate a public share link that bypasses listing visibility or moderation.
 
 ## 8. Scope and change control
 
