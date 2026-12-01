@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D22 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D23 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -175,6 +175,7 @@ Each organization can configure its listing publication policy:
 | D20 | <escape>CONFIRMED</escape> — Saved-listing availability notifications | Notify a user when a saved listing becomes unavailable/expires or becomes publicly available again, using their notification preferences. | Saved listings and notifications |
 | D21 | <escape>CONFIRMED</escape> — Share individual public listings only | Share a currently public listing link through WhatsApp, email or the device's native share menu; do not share a user's Favorites collection. | Listing details and Saved Listings/Favorites |
 | D22 | <escape>CONFIRMED</escape> — Request-and-confirm property visits | Visitors submit preferred visit dates/times; the organization confirms, proposes an alternative or declines. A visit is scheduled only after confirmation. | Public listing visit request and organization enquiry workflow |
+| D23 | <escape>CONFIRMED</escape> — Organization-approved visit changes | Visitors request cancellation or rescheduling; the organization must confirm the change. The original confirmed visit remains in effect until the change is confirmed. | Confirmed visit details and organization enquiry workflow |
 
 ### Confirmed decision — D20: Saved-listing availability notifications
 
@@ -270,6 +271,10 @@ Users may share an individual listing that is currently publicly available from 
 ### Confirmed decision — D22: Request-and-confirm property visit scheduling
 
 Public visitors may submit a visit request from a public listing without creating an account. The request captures the visitor's preferred date(s) and time window(s), contact details and any optional note, with clear validation and privacy notice. It is routed to the organization responsible for the listing and handled by members authorized for that enquiry under D15. An authorized member may confirm the requested time, propose an alternative date/time, or decline the request with an optional reason. The visitor is notified of the decision through the existing notification system. A visit is considered scheduled only after the organization confirms a specific date/time; a submitted request or proposed alternative is not a booking. MVP does not include instant slot booking, a public real-time availability calendar or automatic conflict-free slot allocation. Apply the organization's timezone when displaying and recording visit times.
+
+### Confirmed decision — D23: Organization-approved visit cancellation and rescheduling
+
+For a confirmed visit, visitors may submit a cancellation request or propose alternative date(s)/time window(s). Requests are routed to the organization responsible for the listing and handled only by members authorized for that enquiry under D15. An authorized member reviews each request and confirms or declines it; an optional reason may be provided when declining. For rescheduling, the new date/time becomes effective only when the organization confirms a specific time. Until a cancellation or reschedule is confirmed, the original confirmed visit remains in effect. Preserve the original visit details and the complete request/response history, including requester, responding actor and timestamps. Notify the visitor of the decision through existing notification infrastructure and preferences. Apply the organization's timezone. This is a request-and-confirm workflow, not direct self-service cancellation or booking changes.
 
 ## 8. Scope and change control
 
