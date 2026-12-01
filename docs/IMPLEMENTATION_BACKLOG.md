@@ -555,6 +555,11 @@ Acceptance criteria:
 - Filters include rent, bedrooms, amenities and availability.
 - Listing detail includes authorized photos and property information.
 - Visitor can submit an enquiry or visit request.
+- Public visit requests capture preferred date(s), time window(s), visitor contact details and optional note; guests may submit without signing in.
+- Route visit requests to the listing's responsible organization. Only members authorized for that enquiry can access prospect contact details under D15.
+- Authorized organization members can confirm a specific time, propose an alternative date/time or decline with an optional reason; retain status, actor, timestamp and response history.
+- Notify the visitor of the organization's response through existing notification preferences. A visit is scheduled only after a specific time is confirmed; a proposed alternative is not yet a booking.
+- Display and record visit times using the organization's timezone. No instant slot booking, public real-time availability calendar or automatic slot allocation is required for MVP.
 - Guest browsing and enquiry/visit-request submission do not require an account.
 - Saving a listing requires sign-in or creation of a prospective-renter user account; users can view/remove their own saved listings across authenticated sessions/devices.
 - Favorites are private to the user and inaccessible to listing organizations/other users; server-side ownership checks are enforced.
