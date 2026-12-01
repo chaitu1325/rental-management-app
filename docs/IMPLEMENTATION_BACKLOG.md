@@ -569,6 +569,9 @@ Acceptance criteria:
 - Provide a visitor request-status page showing only visitor-safe status, visit dates/times and organization responses; allow permitted follow-up/cancellation/reschedule requests without requiring an account.
 - Verify control of the submitted email/mobile before disclosing request details or accepting change requests. A reference code alone must not grant access.
 - Apply secure-token expiry, revocation/reissue, rate limiting, verification-attempt protection and audit logging; never expose internal notes, staff/vendor discussions, other enquiries or private organization data.
+- Allow a visitor to withdraw their enquiry from the secure request page after verifying the submitted email/mobile; require an explicit confirmation step.
+- On withdrawal, set the enquiry to Withdrawn, record actor and timestamp, notify the responsible organization, and suppress routine follow-ups/reminders. Preserve the enquiry and withdrawal history under applicable retention/privacy rules; do not automatically erase records.
+- Enquiry withdrawal must not silently cancel an already confirmed visit. Require a separate visit-cancellation request under D23 and apply the configured organization decision/approval permissions under D24.
 - Guest browsing and enquiry/visit-request submission do not require an account.
 - Saving a listing requires sign-in or creation of a prospective-renter user account; users can view/remove their own saved listings across authenticated sessions/devices.
 - Favorites are private to the user and inaccessible to listing organizations/other users; server-side ownership checks are enforced.
