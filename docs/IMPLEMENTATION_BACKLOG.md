@@ -563,6 +563,8 @@ Acceptance criteria:
 - For confirmed visits, visitors can request cancellation or propose rescheduling; they cannot directly change or cancel the visit.
 - An authorized organization member confirms or declines each change request. For rescheduling, confirm a specific new date/time; the original confirmed visit remains current until the new time is confirmed. For cancellation, the visit remains confirmed until cancellation is confirmed.
 - Preserve original visit details and the full change-request/response history, including requester, responding actor and timestamps. Notify the visitor of the outcome using existing notification preferences.
+- Provide organization-level configuration for eligible roles and/or named members who may confirm visits, decide cancellation/reschedule requests and decline requests; support an optional additional approval step with configured approver role(s)/user(s).
+- Keep enquiry visibility/work assignment permissions separate from visit-decision permissions. Enforce configured visit authority server-side across web/mobile/API and record every decision and approval with actor, approver where applicable and timestamps.
 - Guest browsing and enquiry/visit-request submission do not require an account.
 - Saving a listing requires sign-in or creation of a prospective-renter user account; users can view/remove their own saved listings across authenticated sessions/devices.
 - Favorites are private to the user and inaccessible to listing organizations/other users; server-side ownership checks are enforced.
