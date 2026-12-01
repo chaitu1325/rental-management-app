@@ -251,6 +251,7 @@ The MVP address model is structured text/locality data. Do not add map-provider-
 | Message | Message content and author | conversation_id, author identity, body, created_at, edited/deleted metadata |
 | MessageReadState | Per-participant read position/state | message_id or conversation participant, read_at |
 | Notification | User-targeted notification | user_id, organization_id nullable, event type, payload reference, read_at, created_at |
+| SavedListingAvailabilityEvent (logical event; may be represented by Notification/AuditEvent payload) | Idempotent availability transition for a favorited listing | listing_id, transition (UNAVAILABLE / PUBLIC_AGAIN), transition key/version, occurred_at; resolve current SavedListing owners at dispatch time |
 | NotificationDelivery | Channel delivery attempt | notification_id, channel, provider key, status, retry count, delivered_at, error code |
 | NotificationPreference | User/org channel preferences | user_id, organization_id nullable, event/channel, enabled |
 | NotificationTemplate | Localized message template | organization_id nullable, event type, locale, channel, version |
@@ -258,6 +259,8 @@ The MVP address model is structured text/locality data. Do not add map-provider-
 | SupportComment | Customer-visible response/comment | ticket_id, author, body, created_at |
 | SupportInternalNote | Private support note | ticket_id, support actor, body, created_at |
 | HelpArticle | Searchable help content | locale, category, status, slug, content, version |
+
+Saved-listing availability notifications reuse Notification and NotificationDelivery, honor each user's enabled channel preferences, and must be idempotent per listing availability transition. Resolve current SavedListing owners when dispatching so users who removed a favorite are not notified. Unavailable notifications must reference only a safe public listing projection; restored-availability notifications are sent only after the listing is publicly discoverable again. Do not emit these notifications for price changes or unrelated edits.
 
 Conversation participant rules must preserve private one-to-one conversations even where participants share a lease. Shared lease announcements should be modeled as explicitly addressed organization/lease communication, not inferred from group membership alone. Internal support notes must be structurally separated or have explicit visibility that cannot accidentally be returned in customer APIs.
 
