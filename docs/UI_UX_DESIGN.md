@@ -342,6 +342,7 @@ These decisions should be confirmed before high-fidelity visual screens are trea
 - Whether staff may use any expense/vendor screens or only submit assigned evidence.
 - D18 is confirmed: public visitors use enquiry/visit-request forms routed to the responsible organization; personal owner/tenant contact details are not displayed by default, and prospect contact details remain restricted under D15.
 - D19 is confirmed: guests may browse and submit enquiries/visit requests; saving listings requires sign-in/account creation and uses a private, cross-session Favorites list. A prospective-renter account does not grant tenant portal access.
+- D20 is confirmed: notify users when saved listings become unavailable/expire or become publicly available again, using enabled in-app/email/push preferences. Do not send duplicate transition alerts or alerts for price changes/general edits.
 - Whether tablet uses the desktop sidebar or mobile bottom navigation.
 - Final component library choice and exact token values (to be selected during implementation setup, not assumed here).
 
