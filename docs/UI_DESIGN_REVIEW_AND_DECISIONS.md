@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D18 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D19 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -171,6 +171,13 @@ Each organization can configure its listing publication policy:
 | D16 | <escape>CONFIRMED</escape> — Public listing address visibility | Show locality and an approximate address by default. The organization may explicitly choose to disclose a more precise address. | Listing editor, preview, public listing, search and public API |
 | D17 | <escape>CONFIRMED</escape> — Organization-configurable listing publication approval | Each organization chooses direct publishing or approval-based publishing, with designated approver rules; platform moderation remains separate. | Listing lifecycle, organization settings and moderation |
 | D18 | <escape>CONFIRMED</escape> — Public enquiry and visit-request forms only | Visitors contact the responsible organization through enquiry/visit-request forms; do not display personal owner/tenant contact details by default. | Public listing detail and enquiry intake |
+| D19 | <escape>CONFIRMED</escape> — Account-based saved listings | Registered prospective renters can save listings to a private favorites list; guest browsing remains available, but saving requires sign-in. | Public discovery and account experience |
+
+### Confirmed decision — D19: Account-based saved listings
+
+Public rental discovery remains browseable without signing in. A visitor must sign in to an existing user account or create a prospective-renter account to save a listing to Favorites. Guest visitors can continue to browse and submit the enquiry/visit-request forms under D18 without creating an account. A prospective-renter account is a general user identity and does not create a tenancy, tenant profile or access to any organization's private portal; tenant access continues to require the established invitation/linking process.
+
+Favorites are private to the signed-in user, synchronized across that user's authenticated sessions/devices, and never visible to listing organizations or other users. Users can add/remove favorites and view them in a dedicated Saved Listings/Favorites area. If a listing is unpublished, expired or otherwise no longer publicly available, show an unavailable state in the user's saved list where appropriate and do not expose private listing data. Enforce ownership server-side; do not rely on client-side filtering. Saving a listing does not reserve a unit, submit an enquiry, or guarantee availability.
 
 ### Confirmed decision — D18: Public enquiry and visit-request forms only
 
