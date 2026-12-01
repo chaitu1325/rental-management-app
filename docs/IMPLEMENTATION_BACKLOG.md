@@ -555,6 +555,11 @@ Acceptance criteria:
 - Filters include rent, bedrooms, amenities and availability.
 - Listing detail includes authorized photos and property information.
 - Visitor can submit an enquiry or visit request.
+- Guest browsing and enquiry/visit-request submission do not require an account.
+- Saving a listing requires sign-in or creation of a prospective-renter user account; users can view/remove their own saved listings across authenticated sessions/devices.
+- Favorites are private to the user and inaccessible to listing organizations/other users; server-side ownership checks are enforced.
+- Prospective-renter account creation does not create a tenant profile or grant tenant portal access; tenancy access remains invitation/link based.
+- Unpublished/expired listings in a user's favorites show an unavailable state without exposing private listing data; saving does not reserve a unit.
 - English/Telugu, responsive design and SEO-friendly pages are supported.
 - Only published public listings are discoverable; private listings require authorized sharing.
 - MVP uses structured address and text/locality search, not interactive maps.
