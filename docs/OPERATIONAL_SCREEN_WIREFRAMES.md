@@ -308,8 +308,8 @@ Rules:
 
 Listing detail includes photos, description, property type, unit attributes, rent, deposit, availability, amenities and permitted location details. By default, show locality and an approximate address rather than the full street/unit address; reveal more precise location only when the organization explicitly configures that listing to do so. Clearly distinguish advertised information from confirmed availability.
 
-- Provide enquiry and visit-request actions with submission confirmation and next steps.
-- Contact routes through the responsible organization; protect direct owner/tenant details unless explicitly published.
+- Provide enquiry and visit-request forms with clear validation, privacy notice, submission confirmation and next steps.
+- Route submissions to the organization responsible for the listing; do not expose personal owner/tenant phone numbers, email addresses or other direct contact details by default. Enquiry contact details remain restricted to assigned/authorized handlers under D15.
 - Support English and Telugu, responsive pages and SEO-friendly public content.
 - MVP uses locality/text search and structured addresses. Interactive maps, distance/radius search and map-based visit planning are post-MVP.
 
@@ -382,7 +382,8 @@ Accessibility and localization:
 5. **Enquiry privacy:** Only assigned/authorized organization members see prospect contact details; tenants never access the enquiry pipeline.
 6. **Public listing address (confirmed D16):** Locality/approximate address is the default; more precise disclosure requires an explicit organization choice and must be consistently enforced in public pages, search, metadata and APIs.
 7. **Listing approval (confirmed D17):** Each organization chooses direct publishing or approval-based publishing with designated approver role/user rules. Approval-based submissions remain Pending Approval until approved; direct publishing is available only to authorized publishers. Platform moderation remains a separate platform-level process and can act on reported listings regardless of organization policy.
-8. **Offline boundary:** Support drafts/capture for assigned inspections and maintenance only; do not cache unrestricted tenant documents or financial records.
+8. **Public contact (confirmed D18):** Public visitors use enquiry/visit-request forms routed to the responsible organization. Do not display personal owner/tenant phone numbers or email addresses by default; prospect contact details are available only to assigned/authorized enquiry handlers under D15.
+9. **Offline boundary:** Support drafts/capture for assigned inspections and maintenance only; do not cache unrestricted tenant documents or financial records.
 
 ## 13. Acceptance criteria
 
