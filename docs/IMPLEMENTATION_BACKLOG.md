@@ -560,6 +560,9 @@ Acceptance criteria:
 - Authorized organization members can confirm a specific time, propose an alternative date/time or decline with an optional reason; retain status, actor, timestamp and response history.
 - Notify the visitor of the organization's response through existing notification preferences. A visit is scheduled only after a specific time is confirmed; a proposed alternative is not yet a booking.
 - Display and record visit times using the organization's timezone. No instant slot booking, public real-time availability calendar or automatic slot allocation is required for MVP.
+- For confirmed visits, visitors can request cancellation or propose rescheduling; they cannot directly change or cancel the visit.
+- An authorized organization member confirms or declines each change request. For rescheduling, confirm a specific new date/time; the original confirmed visit remains current until the new time is confirmed. For cancellation, the visit remains confirmed until cancellation is confirmed.
+- Preserve original visit details and the full change-request/response history, including requester, responding actor and timestamps. Notify the visitor of the outcome using existing notification preferences.
 - Guest browsing and enquiry/visit-request submission do not require an account.
 - Saving a listing requires sign-in or creation of a prospective-renter user account; users can view/remove their own saved listings across authenticated sessions/devices.
 - Favorites are private to the user and inaccessible to listing organizations/other users; server-side ownership checks are enforced.
