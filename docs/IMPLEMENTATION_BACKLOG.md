@@ -565,6 +565,10 @@ Acceptance criteria:
 - Preserve original visit details and the full change-request/response history, including requester, responding actor and timestamps. Notify the visitor of the outcome using existing notification preferences.
 - Provide organization-level configuration for eligible roles and/or named members who may confirm visits, decide cancellation/reschedule requests and decline requests; support an optional additional approval step with configured approver role(s)/user(s).
 - Keep enquiry visibility/work assignment permissions separate from visit-decision permissions. Enforce configured visit authority server-side across web/mobile/API and record every decision and approval with actor, approver where applicable and timestamps.
+- Generate a unique, non-sequential reference code and high-entropy secure access link for every guest enquiry/visit request; deliver the link to the submitted contact channel.
+- Provide a visitor request-status page showing only visitor-safe status, visit dates/times and organization responses; allow permitted follow-up/cancellation/reschedule requests without requiring an account.
+- Verify control of the submitted email/mobile before disclosing request details or accepting change requests. A reference code alone must not grant access.
+- Apply secure-token expiry, revocation/reissue, rate limiting, verification-attempt protection and audit logging; never expose internal notes, staff/vendor discussions, other enquiries or private organization data.
 - Guest browsing and enquiry/visit-request submission do not require an account.
 - Saving a listing requires sign-in or creation of a prospective-renter user account; users can view/remove their own saved listings across authenticated sessions/devices.
 - Favorites are private to the user and inaccessible to listing organizations/other users; server-side ownership checks are enforced.
