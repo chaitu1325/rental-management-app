@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D21 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D22 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -174,6 +174,7 @@ Each organization can configure its listing publication policy:
 | D19 | <escape>CONFIRMED</escape> — Account-based saved listings | Registered prospective renters can save listings to a private favorites list; guest browsing remains available, but saving requires sign-in. | Public discovery and account experience |
 | D20 | <escape>CONFIRMED</escape> — Saved-listing availability notifications | Notify a user when a saved listing becomes unavailable/expires or becomes publicly available again, using their notification preferences. | Saved listings and notifications |
 | D21 | <escape>CONFIRMED</escape> — Share individual public listings only | Share a currently public listing link through WhatsApp, email or the device's native share menu; do not share a user's Favorites collection. | Listing details and Saved Listings/Favorites |
+| D22 | <escape>CONFIRMED</escape> — Request-and-confirm property visits | Visitors submit preferred visit dates/times; the organization confirms, proposes an alternative or declines. A visit is scheduled only after confirmation. | Public listing visit request and organization enquiry workflow |
 
 ### Confirmed decision — D20: Saved-listing availability notifications
 
@@ -265,6 +266,10 @@ UI implementation should not start solely because wireframe documents exist. Bef
 ### Confirmed decision — D21: Share individual public listings only
 
 Users may share an individual listing that is currently publicly available from its public listing detail page or from Saved Listings/Favorites. Provide the platform's native share menu and convenient WhatsApp/email sharing where supported. Do not provide a share action for an entire Favorites collection or expose the user's saved-list membership. A shared link must resolve only to the listing's current public presentation and expose only fields approved for public disclosure under D16; it must not expose private Favorites, account data, owner/tenant contact details or hidden address fields. Sharing is unavailable for unpublished, expired or otherwise non-public listings; do not generate a public share link that bypasses listing visibility or moderation.
+
+### Confirmed decision — D22: Request-and-confirm property visit scheduling
+
+Public visitors may submit a visit request from a public listing without creating an account. The request captures the visitor's preferred date(s) and time window(s), contact details and any optional note, with clear validation and privacy notice. It is routed to the organization responsible for the listing and handled by members authorized for that enquiry under D15. An authorized member may confirm the requested time, propose an alternative date/time, or decline the request with an optional reason. The visitor is notified of the decision through the existing notification system. A visit is considered scheduled only after the organization confirms a specific date/time; a submitted request or proposed alternative is not a booking. MVP does not include instant slot booking, a public real-time availability calendar or automatic conflict-free slot allocation. Apply the organization's timezone when displaying and recording visit times.
 
 ## 8. Scope and change control
 
