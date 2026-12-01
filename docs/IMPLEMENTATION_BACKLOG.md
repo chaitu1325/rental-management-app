@@ -574,6 +574,7 @@ Acceptance criteria:
 - Enquiry withdrawal must not silently cancel an already confirmed visit. Require a separate visit-cancellation request under D23 and apply the configured organization decision/approval permissions under D24.
 
 - Allow visitors to submit a separate personal-data deletion request through the verified D25 secure request page; distinguish it clearly from D26 enquiry withdrawal.
+- Scope each deletion request to its current enquiry only. Do not automatically search for or include other enquiries sharing the same contact identifier; require a separate verified request for each additional enquiry and process them independently.
 - Require contact verification and explicit confirmation. Submission creates a Pending Review request and must not automatically erase enquiry data.
 - Route the request to the responsible organization for scope/identity review and assessment of applicable retention obligations; delete or anonymize eligible personal data and retain legally required records plus minimal audit evidence.
 - Track Pending Review, Approved, Rejected/Partially Fulfilled and Completed states, decision/reason, responsible actor and timestamps; notify the visitor of the outcome.
