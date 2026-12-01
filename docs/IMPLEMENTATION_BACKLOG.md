@@ -563,6 +563,9 @@ Acceptance criteria:
 - Notify the saved-list owner when a favorited listing becomes unavailable/expires and when it becomes publicly available again.
 - Use enabled in-app/email/mobile-push preferences; do not bypass user preferences or send duplicate alerts for the same availability transition.
 - Do not send alerts for price changes or unrelated listing edits; notifications do not reserve a unit or guarantee availability.
+- Users can share an individual currently public listing from its detail page or Saved Listings/Favorites through WhatsApp, email or the device's native share menu; do not provide collection-wide Favorites sharing.
+- Shared links resolve only to the current public listing view and expose only D16-approved public fields; they do not reveal Favorites membership, account data, private address fields or owner/tenant contact details.
+- Disable sharing for unpublished, expired or otherwise non-public listings; sharing must not bypass publication approval or platform moderation.
 - English/Telugu, responsive design and SEO-friendly pages are supported.
 - Only published public listings are discoverable; private listings require authorized sharing.
 - MVP uses structured address and text/locality search, not interactive maps.
