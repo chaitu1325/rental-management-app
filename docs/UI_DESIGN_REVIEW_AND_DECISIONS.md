@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D19 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D20 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -172,6 +172,11 @@ Each organization can configure its listing publication policy:
 | D17 | <escape>CONFIRMED</escape> — Organization-configurable listing publication approval | Each organization chooses direct publishing or approval-based publishing, with designated approver rules; platform moderation remains separate. | Listing lifecycle, organization settings and moderation |
 | D18 | <escape>CONFIRMED</escape> — Public enquiry and visit-request forms only | Visitors contact the responsible organization through enquiry/visit-request forms; do not display personal owner/tenant contact details by default. | Public listing detail and enquiry intake |
 | D19 | <escape>CONFIRMED</escape> — Account-based saved listings | Registered prospective renters can save listings to a private favorites list; guest browsing remains available, but saving requires sign-in. | Public discovery and account experience |
+| D20 | <escape>CONFIRMED</escape> — Saved-listing availability notifications | Notify a user when a saved listing becomes unavailable/expires or becomes publicly available again, using their notification preferences. | Saved listings and notifications |
+
+### Confirmed decision — D20: Saved-listing availability notifications
+
+Notify a signed-in user when a listing in their Favorites changes public availability: when it becomes unavailable (including unpublishing or expiry) and when it becomes publicly available again. Use the application's existing notification infrastructure and the user's enabled channels/preferences (in-app, email and mobile push where enabled); do not introduce a new provider or bypass notification preferences. Notifications must identify the listing safely and link to its current public detail or the user's Saved Listings page. If it is unavailable, show an unavailable state without exposing private listing content. Do not send duplicate alerts for repeated processing of the same status transition, and do not notify users who have removed the listing from Favorites before the event is processed. These are informational notifications, not reservations or guarantees of availability. D20 does not add alerts for price changes or unrelated listing edits.
 
 ### Confirmed decision — D19: Account-based saved listings
 
