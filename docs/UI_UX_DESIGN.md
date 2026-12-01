@@ -344,6 +344,7 @@ These decisions should be confirmed before high-fidelity visual screens are trea
 - D19 is confirmed: guests may browse and submit enquiries/visit requests; saving listings requires sign-in/account creation and uses a private, cross-session Favorites list. A prospective-renter account does not grant tenant portal access.
 - D20 is confirmed: notify users when saved listings become unavailable/expire or become publicly available again, using enabled in-app/email/push preferences. Do not send duplicate transition alerts or alerts for price changes/general edits.
 - D21 is confirmed: users can share an individual currently public listing from its detail page or Saved Listings/Favorites through WhatsApp, email or the device's native share menu. Sharing the entire Favorites collection is not supported; shared links expose only D16-approved public fields and are unavailable for unpublished/expired listings.
+- D22 is confirmed: public visitors submit preferred visit dates/time windows; authorized organization members confirm a specific time, propose an alternative or decline. Notify the visitor through existing preferences. A visit is scheduled only after confirmation; instant slot booking and a public real-time availability calendar are out of MVP scope.
 - Whether tablet uses the desktop sidebar or mobile bottom navigation.
 - Final component library choice and exact token values (to be selected during implementation setup, not assumed here).
 
