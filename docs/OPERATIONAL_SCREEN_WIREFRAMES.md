@@ -288,7 +288,7 @@ Rules:
 - Public listing exposes only approved fields; never expose tenant, owner or internal management data.
 - Public address defaults to locality/approximate address; an authorized organization user may explicitly choose a more precise disclosure level for that listing. The listing editor and public preview must show the selected level. The full structured address remains available to authorized organization workflows only; public pages, search results, metadata, feeds and APIs expose only the approved fields.
 - Statuses: Draft, Pending Approval, Published, Unpublished, Rejected and Expired.
-- Approval-based organizations see reviewer, comments and rejection reason; resubmission creates history.
+- The organization setting explicitly selects Direct Publish or Approval Required and identifies eligible approvers. Under approval-required policy, submissions remain Pending Approval until an authorized approver approves; rejection records reviewer, comments and reason, and resubmission creates a new auditable decision history. Under direct-publish policy, only members with listing-publish permission can publish. Platform moderation is independent: reported listings can be reviewed, unpublished or returned for correction with a platform reason and audit record, without changing the organization's approval setting.
 - Platform moderation supports reports, review, unpublish reason and audit history.
 - External rental portal syndication is not in MVP.
 
@@ -381,7 +381,7 @@ Accessibility and localization:
 4. **Calendar defaults:** Agenda/week on mobile and month on desktop, with role-scoped events.
 5. **Enquiry privacy:** Only assigned/authorized organization members see prospect contact details; tenants never access the enquiry pipeline.
 6. **Public listing address (confirmed D16):** Locality/approximate address is the default; more precise disclosure requires an explicit organization choice and must be consistently enforced in public pages, search, metadata and APIs.
-7. **Listing approval:** Support direct publish and organization approval; platform moderation remains separate.
+7. **Listing approval (confirmed D17):** Each organization chooses direct publishing or approval-based publishing with designated approver role/user rules. Approval-based submissions remain Pending Approval until approved; direct publishing is available only to authorized publishers. Platform moderation remains a separate platform-level process and can act on reported listings regardless of organization policy.
 8. **Offline boundary:** Support drafts/capture for assigned inspections and maintenance only; do not cache unrestricted tenant documents or financial records.
 
 ## 13. Acceptance criteria
