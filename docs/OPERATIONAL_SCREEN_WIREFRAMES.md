@@ -312,6 +312,7 @@ Listing detail includes photos, description, property type, unit attributes, ren
 - Allow guests to browse and submit enquiry/visit requests without signing in. Saving a listing requires sign-in or account creation; authenticated prospective renters can manage a private Saved Listings/Favorites list across sessions/devices.
 - Show a clear sign-in prompt when a guest selects Save. A prospective-renter account does not grant tenant portal access; tenant access still requires invitation/linking. Favorites are private to the user and are never disclosed to listing organizations or other users.
 - Saved listings that are unpublished, expired or no longer publicly available show an unavailable state without exposing private listing data; saving never reserves a unit or guarantees availability.
+- Notify the saved-list owner when a favorited listing becomes unavailable/expires and when it becomes publicly available again. Deliver through the user's enabled in-app/email/push channels; respect notification preferences and avoid duplicate transition alerts. No price-change or general-edit alerts are included.
 - Route submissions to the organization responsible for the listing; do not expose personal owner/tenant phone numbers, email addresses or other direct contact details by default. Enquiry contact details remain restricted to assigned/authorized handlers under D15.
 - Support English and Telugu, responsive pages and SEO-friendly public content.
 - MVP uses locality/text search and structured addresses. Interactive maps, distance/radius search and map-based visit planning are post-MVP.
@@ -387,7 +388,8 @@ Accessibility and localization:
 7. **Listing approval (confirmed D17):** Each organization chooses direct publishing or approval-based publishing with designated approver role/user rules. Approval-based submissions remain Pending Approval until approved; direct publishing is available only to authorized publishers. Platform moderation remains a separate platform-level process and can act on reported listings regardless of organization policy.
 8. **Public contact (confirmed D18):** Public visitors use enquiry/visit-request forms routed to the responsible organization. Do not display personal owner/tenant phone numbers or email addresses by default; prospect contact details are available only to assigned/authorized enquiry handlers under D15.
 9. **Saved listings (confirmed D19):** Browsing and enquiry forms remain guest-accessible; saving requires an authenticated user account. Favorites are private to the user, synchronized across sessions/devices, and do not grant tenant portal access or reserve a unit.
-10. **Offline boundary:** Support drafts/capture for assigned inspections and maintenance only; do not cache unrestricted tenant documents or financial records.
+10. **Saved-listing alerts (confirmed D20):** Notify the owner on unavailable/expired and restored-public-availability transitions, using enabled notification channels/preferences; deduplicate transitions and do not send price-change/general-edit alerts.
+11. **Offline boundary:** Support drafts/capture for assigned inspections and maintenance only; do not cache unrestricted tenant documents or financial records.
 
 ## 13. Acceptance criteria
 
@@ -400,4 +402,5 @@ Accessibility and localization:
 - Listing publishing and moderation have distinct statuses and actor history.
 - Responsive web/mobile, English/Telugu, accessibility and limited offline behavior are addressed.
 - Public discovery supports guest browsing/enquiries and account-based private saved listings with unavailable states for listings no longer public.
+- Saved-listing availability alerts respect user notification preferences and are generated once per relevant availability transition.
 - This document introduces no implementation code, API contracts, database migrations, provider integrations or map features.
