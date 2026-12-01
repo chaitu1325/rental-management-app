@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D23 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D24 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -176,6 +176,7 @@ Each organization can configure its listing publication policy:
 | D21 | <escape>CONFIRMED</escape> — Share individual public listings only | Share a currently public listing link through WhatsApp, email or the device's native share menu; do not share a user's Favorites collection. | Listing details and Saved Listings/Favorites |
 | D22 | <escape>CONFIRMED</escape> — Request-and-confirm property visits | Visitors submit preferred visit dates/times; the organization confirms, proposes an alternative or declines. A visit is scheduled only after confirmation. | Public listing visit request and organization enquiry workflow |
 | D23 | <escape>CONFIRMED</escape> — Organization-approved visit changes | Visitors request cancellation or rescheduling; the organization must confirm the change. The original confirmed visit remains in effect until the change is confirmed. | Confirmed visit details and organization enquiry workflow |
+| D24 | <escape>CONFIRMED</escape> — Organization-configurable visit permissions | Each organization configures which roles or members can confirm, reschedule and decline visits, and whether an additional approval step is required. | Organization visit settings and enquiry workflow |
 
 ### Confirmed decision — D20: Saved-listing availability notifications
 
@@ -275,6 +276,10 @@ Public visitors may submit a visit request from a public listing without creatin
 ### Confirmed decision — D23: Organization-approved visit cancellation and rescheduling
 
 For a confirmed visit, visitors may submit a cancellation request or propose alternative date(s)/time window(s). Requests are routed to the organization responsible for the listing and handled only by members authorized for that enquiry under D15. An authorized member reviews each request and confirms or declines it; an optional reason may be provided when declining. For rescheduling, the new date/time becomes effective only when the organization confirms a specific time. Until a cancellation or reschedule is confirmed, the original confirmed visit remains in effect. Preserve the original visit details and the complete request/response history, including requester, responding actor and timestamps. Notify the visitor of the decision through existing notification infrastructure and preferences. Apply the organization's timezone. This is a request-and-confirm workflow, not direct self-service cancellation or booking changes.
+
+### Confirmed decision — D24: Organization-configurable visit confirmation permissions
+
+Each organization configures which roles and/or specifically designated members may confirm a requested visit, confirm a reschedule or cancellation, and decline requests. The organization may require an additional approval step before a visit or requested change becomes final; the approval rule identifies the eligible approver role(s)/user(s). These visit-specific permissions are separate from permission to view or work an enquiry under D15. Enforce the configured policy server-side for web, mobile, APIs, notifications and any exports. The workflow must clearly show pending confirmation/approval versus a confirmed visit, prevent an unauthorized member from finalizing a change, and record requester, acting member, approver (when applicable), decision and timestamps in the visit history. Do not assume a universal role is authorized; each organization must configure its policy.
 
 ## 8. Scope and change control
 
