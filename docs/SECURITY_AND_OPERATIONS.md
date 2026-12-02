@@ -112,3 +112,12 @@
 - Validate authorization server-side for every settings read/write; do not rely on hidden UI controls.
 - Audit each change with organization, actor, changed values and timestamp.
 - Apply the configured policy consistently across the organization's deletion requests.
+
+
+### Reminder frequency controls and abuse prevention (D34)
+
+- Permit only Organization Owner/Admin to configure organization-wide reminder intervals and maximum reminder count.
+- Enforce server-side platform-defined lower/upper bounds for intervals and reminder count; reject unbounded or excessive schedules.
+- Prevent duplicate reminder dispatch for the same scheduled occurrence and record attempts, timestamps and delivery outcomes.
+- Respect visitor notification preferences; do not use disabled channels.
+- Individual reviewers cannot override the organization-wide policy. Audit all configuration changes with actor, organization, changed values and timestamp.
