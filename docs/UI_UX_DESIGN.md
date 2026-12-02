@@ -330,7 +330,7 @@ The design phase is ready for implementation planning only when:
 ## 11. Open design decisions for review
 
 These decisions should be confirmed before high-fidelity visual screens are treated as final:
-- Brand name/logo and final color palette; light-only or light/dark theme for MVP.
+- Final logo/brand assets, exact color palette and hex tokens, typography family, and light/dark theme policy; the approved direction is modern professional SaaS (D41).
 - Whether Owner/Admin navigation uses a single sidebar or grouped collapsible sections at launch.
 - Exact dashboard metrics and ordering by role.
 - Whether organization switching is always in the top bar on desktop and how it appears for single-organization users.
@@ -429,3 +429,16 @@ On the verified visitor request-status page, offer an Appeal action only when th
 ### Successful appeal automatically approves the original deletion request (D39)
 
 When an Owner/Admin upholds the visitor's one permitted appeal, show the appeal as upheld and automatically update the original deletion request to Approved. The approved scope is the full original enquiry-only request, including previously rejected or unfulfilled portions; no new request or additional approval is required. Show that fulfillment is subject to applicable retention obligations and provide a visitor-safe explanation for any data that must be retained. Preserve the original decision and appeal/approval history rather than replacing prior events. Update the verified status page and send a notification through enabled existing channels.
+
+
+## Approved visual direction (D41)
+
+Use a modern professional SaaS visual direction across web and mobile. The experience should feel clean, trustworthy and contemporary for individual landlords and property-management companies.
+
+- Use a restrained, coherent palette and semantic design tokens rather than decorative or competing colors.
+- Establish clear typographic hierarchy, consistent spacing and purposeful use of cards, tables and status treatments.
+- Keep operational screens calm, readable and information-focused.
+- Maintain accessible contrast and never communicate status through color alone.
+- Apply the same visual language across Owner/Admin, Property Manager, Staff and Tenant experiences while preserving their distinct workflows.
+
+This decision approves the overall direction only. The final logo/brand assets, exact palette and hex values, typography family, and light/dark theme policy remain open for high-fidelity design review. Do not infer or invent final brand tokens from this direction.
