@@ -130,3 +130,12 @@
 - Recalculate only future eligible reminder events under the new settings and enforce idempotency/deduplication.
 - Do not silently alter an existing request's response deadline; deadline-policy changes must be explicit and audited.
 - Record organization, actor, changed values and effective timestamp; ensure background jobs use the latest authorized configuration consistently.
+
+
+### Authorization for final visitor deletion-request decisions (D36)
+
+- Enforce server-side that only the Organization Owner or Organization Admin can approve or reject visitor deletion requests.
+- Other authorized reviewers may investigate and recommend but cannot execute final status transitions.
+- Validate current organization membership and role at decision time; do not rely on cached UI permissions.
+- Audit the final approver identity, organization, outcome, rationale and timestamp.
+- Preserve request scope and applicable retention controls regardless of approver.
