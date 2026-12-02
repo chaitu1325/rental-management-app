@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D45 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D46 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -394,3 +394,8 @@ Tablet navigation adapts to available viewport space. In landscape orientation, 
 ### Confirmed decision — D45: Role-specific dashboard priorities
 
 Dashboards use role-specific priorities rather than presenting an identical metric layout to every user. Owner/Admin dashboards prioritize portfolio and organization oversight; Property Manager dashboards prioritize assigned properties and operational follow-up; Staff dashboards prioritize assigned work; Tenant dashboards prioritize their own tenancy, rent, requests and notifications; Platform Super Admin dashboards prioritize platform organizations, usage, support and system health. Preserve the previously agreed dashboard metric categories. Where appropriate, users may configure or reorder supported widgets, but full unrestricted dashboard customization is not an MVP requirement. Exact widget order, layout and configuration controls are refined during high-fidelity design. All metrics and widgets remain subject to organization, role, assignment and record-level permissions.
+
+
+### Confirmed decision — D46: Limited dashboard widget customization
+
+Users may reorder, show or hide approved dashboard widgets within their role-specific dashboard. Essential role-specific metrics and required operational/security information remain available and cannot be removed; where a widget is hidden or moved, those essential metrics must remain accessible in an appropriate dashboard location. Only widgets approved for the user's role and permissions may be configured. Full unrestricted customization, including arbitrary widget creation or adding unauthorized data sources, is not an MVP requirement. Persist preferences per user and organization context, without changing underlying access permissions.
