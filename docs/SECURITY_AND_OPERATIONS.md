@@ -95,3 +95,11 @@
 - Require verification of the submitted email/mobile before the visitor can view the clarification or respond.
 - Record visitor response and timestamp in the same request history; return the request to Pending Review for renewed organization review.
 - Do not expose internal notes or unrelated enquiries, and do not expand the original enquiry-only deletion scope.
+
+
+### Unanswered deletion-request clarification reminders (D32)
+- Configure response deadlines and reminder timing for Pending Information requests.
+- If the visitor does not respond by the deadline, retain Pending Information; do not automatically approve, reject or close the request.
+- Send reminders through the visitor's enabled existing notification channels, linking to the verified secure request page.
+- Record reminder attempts and delivery outcomes; deduplicate reminders and keep sensitive details out of notification previews.
+- An authorized reviewer decides the next step; keep the request limited to its original enquiry.
