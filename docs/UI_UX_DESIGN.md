@@ -379,3 +379,8 @@ These decisions should be confirmed before high-fidelity visual screens are trea
 ## Secure visitor deletion-request tracking (D29)
 
 The verified visitor request experience supports status tracking for personal-data deletion requests. Present the current status, visitor-safe outcome/explanation and submitted/updated timestamps. Keep internal review notes, reviewer-only details and unrelated enquiries out of the visitor interface. Status-change notifications use existing channel preferences, are deduplicated and contain no sensitive details in previews; the secure page may require renewed verification.
+
+
+## Deletion requests after enquiry conversion (D30)
+
+When a visitor submits a deletion request from an enquiry that has become a tenancy, clearly distinguish the original enquiry data from tenant/tenancy records. The request covers only eligible enquiry data and must not automatically delete or deactivate the tenant account, tenancy or lease. Explain that tenant-related privacy requests require a separate authenticated process and review.
