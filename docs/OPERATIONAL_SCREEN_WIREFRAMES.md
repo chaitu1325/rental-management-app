@@ -449,3 +449,11 @@ If the enquiry has since been converted into a tenancy, the secure visitor page 
 - Send reminders through the visitor's enabled existing notification channels, linking to the secure request page.
 - Record reminder attempts and delivery outcomes; deduplicate scheduled reminders and keep sensitive details out of notification previews.
 - An authorized reviewer decides the next step; the visitor can still respond through the verified secure flow.
+
+
+### Organization settings — deletion clarification reminders (D33)
+
+- Organization Owner and Organization Admin can configure organization-wide response deadlines and reminder schedules for Pending Information deletion requests.
+- Individual reviewers can process requests and ask clarification questions but cannot override the organization-wide schedule.
+- Show the active policy to authorized reviewers when handling a request.
+- Record setting changes with actor and timestamp in organization audit history; apply changes consistently to relevant requests.
