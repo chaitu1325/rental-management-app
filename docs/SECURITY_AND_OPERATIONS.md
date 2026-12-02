@@ -121,3 +121,12 @@
 - Prevent duplicate reminder dispatch for the same scheduled occurrence and record attempts, timestamps and delivery outcomes.
 - Respect visitor notification preferences; do not use disabled channels.
 - Individual reviewers cannot override the organization-wide policy. Audit all configuration changes with actor, organization, changed values and timestamp.
+
+
+### Safe application of reminder-setting changes (D35)
+
+- Apply authorized organization reminder-setting changes to existing Pending Information requests and future requests.
+- Preserve immutable records of reminders already sent; never replay sent reminders because configuration changed.
+- Recalculate only future eligible reminder events under the new settings and enforce idempotency/deduplication.
+- Do not silently alter an existing request's response deadline; deadline-policy changes must be explicit and audited.
+- Record organization, actor, changed values and effective timestamp; ensure background jobs use the latest authorized configuration consistently.
