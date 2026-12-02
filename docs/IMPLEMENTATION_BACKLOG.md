@@ -828,3 +828,13 @@ Resolve each question during detailed design for the associated epic; do not blo
 - Review eligible enquiry data for deletion/anonymization subject to applicable retention obligations.
 - Do not automatically delete/deactivate the tenant account, tenancy, lease, rent/payment history or other legally/operationally required tenancy records.
 - Tenant-account or tenancy-related privacy requests use a separate authenticated process and review.
+
+
+### Visitor deletion-request clarification — confirmed product requirement (D31)
+
+- An authorized organization reviewer may request clarification while reviewing a visitor deletion request.
+- Move the request to Pending Information and notify the visitor through the existing verified secure request page and enabled notification channels.
+- Require contact verification before the visitor views/responds; append the response to the same request history with actor and timestamp.
+- Return the request to Pending Review for organization review after the response.
+- Keep internal reviewer notes private; do not change the original enquiry-only request scope or automatically delete data.
+- Expose Pending Information as a visitor-safe status alongside existing deletion-request statuses.
