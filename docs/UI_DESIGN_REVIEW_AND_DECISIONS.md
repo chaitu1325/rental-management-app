@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D47 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D48 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -404,3 +404,8 @@ Users may reorder, show or hide approved dashboard widgets within their role-spe
 ### Confirmed decision — D47: Dashboard date-range defaults with user control
 
 Each dashboard uses a sensible default date range appropriate to its metrics and purpose. Users may change the date range using clear, consistent controls. Remember the selected range per user and active organization so preferences do not leak or carry incorrectly when switching organizations. Different dashboards may use different defaults where the data requires it; a single global date range is not imposed across all dashboards. Date-range selection changes the reporting view only and does not change access permissions or underlying records.
+
+
+### Confirmed decision — D48: Automatic and manual dashboard refresh
+
+While a dashboard is open, periodically refresh key metrics and provide a clear manual refresh action. Refreshes must preserve the user's current dashboard context, including selected date range, filters, widget arrangement and scroll position where practical; avoid disruptive full-page reloads. Show a discreet refreshing or last-updated indicator and communicate refresh failures without clearing usable data. Refresh intervals and metric eligibility should be designed to avoid unnecessary load. Full real-time streaming updates for every dashboard metric are not an MVP requirement. All refreshed data remains subject to the same authorization and tenant-isolation rules as initial loads.
