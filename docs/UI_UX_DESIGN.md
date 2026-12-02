@@ -424,3 +424,8 @@ The final rejection or partial-fulfillment form must require a visitor-safe expl
 ### One-time appeal experience for deletion decisions (D38)
 
 On the verified visitor request-status page, offer an Appeal action only when the deletion request was rejected or partially fulfilled and no appeal has already been submitted. Require contact verification and a clear appeal reason. Show the original decision and visitor-safe explanation for context, then display the appeal as a separate pending/reviewed event without replacing the original outcome. Only an Organization Owner/Admin may finalize the appeal; the visitor sees the final visitor-safe outcome and receives a notification through enabled existing channels. After one appeal is submitted, remove/disable the appeal action and show its status. Keep the appeal within the original enquiry-only scope.
+
+
+### Successful appeal automatically approves the original deletion request (D39)
+
+When an Owner/Admin upholds the visitor's one permitted appeal, show the appeal as upheld and automatically update the original deletion request to Approved. The approved scope is the full original enquiry-only request, including previously rejected or unfulfilled portions; no new request or additional approval is required. Show that fulfillment is subject to applicable retention obligations and provide a visitor-safe explanation for any data that must be retained. Preserve the original decision and appeal/approval history rather than replacing prior events. Update the verified status page and send a notification through enabled existing channels.
