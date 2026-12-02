@@ -504,3 +504,12 @@ If the enquiry has since been converted into a tenancy, the secure visitor page 
 - Preserve the original decision and explanation, appeal reason, reviewer/decision-maker, rationale, timestamps and final appeal outcome as separate history entries.
 - Show the visitor-safe appeal outcome on the verified page and notify through enabled existing channels.
 - Do not allow a second appeal for the same request or bypass applicable retention obligations.
+
+
+### Successful appeal outcome — automatic approval (D39)
+
+- When the Organization Owner/Admin upholds the one permitted appeal, automatically set the original deletion request to Approved.
+- Apply approval to the full original enquiry-only request scope, including any portion previously rejected or not fulfilled; do not create a new request or require a second approval.
+- Proceed with deletion/anonymization of eligible data, subject to legal and operational retention requirements; record any retained categories and visitor-safe reasons.
+- Preserve the original decision, appeal decision, resulting approval and fulfillment events as linked history with actors and timestamps.
+- Update the verified visitor page and notify through enabled existing channels.
