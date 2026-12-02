@@ -142,3 +142,8 @@ Organization Owner and Organization Admin can configure reminder intervals and a
 ### Applying updated reminder settings (D35)
 
 Changes to an organization's clarification reminder intervals or maximum reminder count apply to existing Pending Information deletion requests and future requests. Previously sent reminders are not repeated; retain reminder history and recalculate future eligible reminders under the updated settings. Existing request deadlines remain unchanged unless the organization explicitly changes the deadline policy. Audit the settings change and its effective time.
+
+
+### Final decision authority for visitor deletion requests (D36)
+
+Authorized organization reviewers may investigate deletion requests, request clarification and recommend an outcome. Only the Organization Owner or Organization Admin may approve or reject the request. Record the final decision-maker, outcome, rationale and timestamp, and enforce this restriction server-side across web, mobile and APIs.
