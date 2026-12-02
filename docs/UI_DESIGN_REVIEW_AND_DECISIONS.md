@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D34 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D35 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -339,3 +339,8 @@ The Organization Owner and Organization Admin may configure organization-wide re
 ### Confirmed decision — D34: Configurable clarification reminder intervals and limits
 
 The Organization Owner and Organization Admin can configure reminder intervals and a maximum reminder count for deletion requests awaiting visitor clarification. Configuration must enforce sensible platform-defined bounds so reminders cannot be scheduled excessively or without limit. Send reminders only through the visitor's enabled existing notification channels, respect the configured response deadline and D32 Pending Information behavior, deduplicate each scheduled reminder, and retain reminder attempts and delivery outcomes. Individual reviewers cannot override the organization-wide schedule.
+
+
+### Confirmed decision — D35: Apply reminder-setting changes to pending requests
+
+When an Organization Owner or Admin changes the organization's clarification reminder intervals or maximum reminder count, the latest settings apply to all existing Pending Information deletion requests as well as future requests. Do not resend reminders that were already sent; preserve prior reminder attempts and delivery outcomes. Recalculate only future eligible reminders under the updated schedule, deduplicate scheduled occurrences, and retain the original request deadline unless the organization explicitly changes the deadline policy. Record the settings change and its effective time in the audit history.
