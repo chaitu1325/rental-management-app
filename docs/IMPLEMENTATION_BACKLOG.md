@@ -892,3 +892,14 @@ Resolve each question during detailed design for the associated epic; do not blo
 - Show the explanation on the visitor's verified request-status page and notify through enabled existing channels.
 - Keep internal reviewer notes private and separate from the visitor-facing explanation.
 - Persist decision, explanation, decision-maker and timestamp in request history/audit.
+
+
+### One-time appeal for visitor deletion requests — confirmed product requirement (D38)
+
+- Allow one appeal when a visitor deletion request is rejected or partially fulfilled.
+- Submit the appeal through the existing verified secure request page; require contact verification and a non-empty appeal reason.
+- Keep the appeal scoped to the original enquiry and preserve the original decision/explanation as immutable history.
+- Route appeal review to the responsible organization; only Organization Owner/Admin may record the final appeal decision and rationale.
+- Record appeal submission, reviewer/decision-maker, timestamps, outcome and visitor-safe explanation/history as applicable.
+- Show the visitor-safe appeal status/outcome on the verified page and notify through enabled existing channels.
+- Prevent a second appeal for the same deletion request; do not bypass applicable legal or operational retention rules.
