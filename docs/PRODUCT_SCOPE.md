@@ -117,3 +117,8 @@ Visitors can track the status of a personal-data deletion request through the ex
 ### Deletion requests after enquiry conversion (confirmed D30)
 
 A deletion request submitted from a converted enquiry is reviewed for the original enquiry data only. Eligible enquiry data may be deleted or anonymized subject to applicable retention requirements. The request does not automatically delete/deactivate the tenant account, tenancy, lease or legally required tenancy records; tenant-related privacy requests follow a separate authenticated process and review.
+
+
+### Visitor deletion-request clarification (D31)
+
+During review of a visitor's personal-data deletion request, an authorized organization reviewer may request clarification. The request enters Pending Information; the visitor is notified through the existing secure request page and enabled notification channels, verifies contact ownership, and submits a response. Preserve the clarification and response with actors/timestamps in request history, then return the request for organization review. Internal notes remain private and the request remains scoped to the originating enquiry.
