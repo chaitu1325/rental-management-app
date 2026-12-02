@@ -107,3 +107,8 @@ MVP stores structured address fields (address, locality, city, state, postal cod
 - Post-MVP: interactive map discovery, digital agreement approvals/signing, advanced e-signature/identity verification, external rental portal integrations, AI support assistant and video tutorials, automated tenant/background checks.
 - Future phase: payment gateway/automatic rent collection, full accounting/bookkeeping/tax automation and vendor portal.
 - Production pricing, financial decisions and infrastructure costs are intentionally postponed until production readiness.
+
+
+### Visitor personal-data deletion progress (confirmed D29)
+
+Visitors can track the status of a personal-data deletion request through the existing verified secure request page and receive status-change notifications through enabled existing notification channels/preferences. Show visitor-safe status, outcome/explanation and timestamps only. Do not expose internal notes, reviewer-only details or other enquiries. Notifications are deduplicated and avoid sensitive content in previews.
