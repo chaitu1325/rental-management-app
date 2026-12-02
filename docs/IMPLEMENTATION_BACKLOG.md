@@ -812,3 +812,11 @@ Resolve each question during detailed design for the associated epic; do not blo
 - Production infrastructure, pricing, payment gateway, finance and cost decisions remain postponed until production readiness.
 - Never commit directly to main/base. Use feature branches and PRs; run CI before review. The user manually approves/merges.
 - Do not implement post-MVP/future items as part of MVP without a later scope decision.
+
+
+### Visitor deletion-request tracking — confirmed product requirement (D29)
+
+- Provide status tracking on the existing verified secure visitor request page for Pending Review, Approved, Rejected/Partially Fulfilled and Completed.
+- Show visitor-safe outcome/explanation and submitted/updated timestamps; never expose internal notes, reviewer-only details or unrelated enquiries.
+- Notify the visitor on status changes using enabled existing notification channels/preferences; deduplicate events and keep sensitive information out of notification previews.
+- Link notifications to the secure page and require verification again where appropriate.
