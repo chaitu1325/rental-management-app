@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D41 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D43 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -379,3 +379,8 @@ Adopt a modern, professional SaaS visual direction: clean, trustworthy, contempo
 ### Confirmed decision — D42: Light theme for MVP, dark-theme ready
 
 Launch the MVP with the light theme only. Define semantic color and surface tokens so a dark theme can be added later without redesigning screens or rewriting component-specific colors. Dark theme is not an MVP launch requirement. Keep the final light-theme token values aligned with the approved modern professional SaaS brand direction and validate accessible contrast; do not treat future dark-theme readiness as a commitment to deliver dark mode in MVP.
+
+
+### Confirmed decision — D43: Collapsible grouped desktop navigation
+
+The Owner/Admin desktop experience uses a left sidebar with expandable/collapsible groups for Properties, People, Leasing, Operations, Insights and Administration. Keep frequently used destinations easy to reach and preserve clear labels and accessible names when the sidebar is collapsed. Navigation items and available actions remain role-, organization- and permission-aware; this desktop structure does not grant access beyond the user's authorization. Other roles may receive a tailored navigation subset while retaining consistent navigation patterns.
