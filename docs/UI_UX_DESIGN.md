@@ -497,3 +497,12 @@ Provide limited customization for approved dashboard widgets:
 - Persist widget preferences per user and organization context so switching organizations does not carry an inappropriate layout or expose another organization's information.
 - Preferences affect presentation only; they never grant or expand data access.
 - Do not include arbitrary widget creation, custom data sources or unrestricted dashboard composition in MVP.
+
+
+## Dashboard date-range preferences (D47)
+
+- Provide sensible default date ranges appropriate to each dashboard and its metrics.
+- Allow users to change the selected date range through clear, consistent controls.
+- Remember the selected range per user and organization context; switching organizations must not apply another organization's preference.
+- Different dashboards may use different defaults where appropriate rather than forcing one global range across every dashboard.
+- Date-range controls affect the reporting period only; they do not alter source records or bypass role, organization, property or field-level authorization.
