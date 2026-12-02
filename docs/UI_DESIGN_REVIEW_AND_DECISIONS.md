@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D30 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D31 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -319,3 +319,8 @@ Visitors can use the existing verified secure request page to track the status o
 ### Confirmed decision — D30: Separate review for deletion requests after enquiry conversion
 
 If an enquiry has been converted into a tenancy, a deletion request submitted from that enquiry's secure visitor link is reviewed against the original enquiry data only. Eligible enquiry personal data may be deleted or anonymized subject to applicable retention obligations. Tenancy, lease, rent/payment and other legally or operationally required records remain governed by their separate retention rules. The request must not automatically delete or deactivate the tenant account, tenancy or lease. Any tenant-account or tenancy-related privacy request follows its own authenticated process and review.
+
+
+### Confirmed decision — D31: Request clarification during deletion review
+
+An organization reviewer may request clarification when a visitor's personal-data deletion request needs more information. The request moves to **Pending Information** and the visitor is notified through the existing verified secure request page and enabled notification channels. The visitor must verify control of the submitted contact channel before responding. Their response is added to the same request history with actor and timestamp, after which the organization resumes review. Keep internal review notes private. This does not change the request's scope: it remains limited to the original enquiry. Include Pending Information as a visitor-safe status alongside Pending Review, Approved, Rejected/Partially Fulfilled and Completed.
