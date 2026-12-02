@@ -838,3 +838,12 @@ Resolve each question during detailed design for the associated epic; do not blo
 - Return the request to Pending Review for organization review after the response.
 - Keep internal reviewer notes private; do not change the original enquiry-only request scope or automatically delete data.
 - Expose Pending Information as a visitor-safe status alongside existing deletion-request statuses.
+
+
+### Unanswered deletion-request clarification reminders — confirmed product requirement (D32)
+
+- Allow configuration of clarification response deadlines and reminder timing.
+- If the visitor has not responded by the deadline, retain Pending Information; do not automatically approve, reject or close the request.
+- Send reminders through enabled existing notification channels and link to the verified secure request page.
+- Deduplicate reminder events and record attempts/delivery outcomes.
+- Keep sensitive details out of notification previews; an authorized reviewer determines the next step.
