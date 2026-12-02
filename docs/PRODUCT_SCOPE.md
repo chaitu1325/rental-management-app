@@ -112,3 +112,8 @@ MVP stores structured address fields (address, locality, city, state, postal cod
 ### Visitor personal-data deletion progress (confirmed D29)
 
 Visitors can track the status of a personal-data deletion request through the existing verified secure request page and receive status-change notifications through enabled existing notification channels/preferences. Show visitor-safe status, outcome/explanation and timestamps only. Do not expose internal notes, reviewer-only details or other enquiries. Notifications are deduplicated and avoid sensitive content in previews.
+
+
+### Deletion requests after enquiry conversion (confirmed D30)
+
+A deletion request submitted from a converted enquiry is reviewed for the original enquiry data only. Eligible enquiry data may be deleted or anonymized subject to applicable retention requirements. The request does not automatically delete/deactivate the tenant account, tenancy, lease or legally required tenancy records; tenant-related privacy requests follow a separate authenticated process and review.
