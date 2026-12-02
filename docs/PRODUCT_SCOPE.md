@@ -132,3 +132,8 @@ Organizations may configure a response deadline and reminder schedule for deleti
 ### Organization configuration for deletion clarification reminders (D33)
 
 The Organization Owner and Organization Admin may configure organization-wide response deadlines and reminder schedules for deletion requests awaiting visitor clarification. Individual reviewers may handle requests and ask clarification questions but cannot override the organization-wide settings. Audit configuration changes with actor and timestamp and apply the policy consistently across the organization.
+
+
+### Configurable clarification reminder frequency (D34)
+
+Organization Owner and Organization Admin can configure reminder intervals and a maximum reminder count for deletion requests awaiting visitor clarification. Enforce sensible platform-defined limits to prevent excessive or unbounded reminders. Reminders use the visitor's enabled existing channels, are deduplicated, and have recorded attempts and delivery outcomes. Individual reviewers cannot override organization-wide settings.
