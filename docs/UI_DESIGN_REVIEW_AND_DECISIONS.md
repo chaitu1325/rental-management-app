@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D37 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D38 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -354,3 +354,8 @@ Only the Organization Owner or Organization Admin may make the final approval or
 ### Confirmed decision — D37: Mandatory explanation for rejected or partially fulfilled deletion requests
 
 When an Organization Owner or Admin rejects a visitor deletion request or approves only partial fulfillment, they must provide a clear visitor-safe explanation before finalizing the decision. For partial fulfillment, identify the categories or scope that could not be fulfilled and explain the applicable reason without exposing internal notes, security-sensitive details or other people's information. Show the explanation to the visitor on the verified request-status page and notify them through enabled existing channels. Keep internal reviewer notes separate and private; record the final decision, explanation, decision-maker and timestamp in the audit history.
+
+
+### Confirmed decision — D38: One appeal for a rejected or partially fulfilled deletion request
+
+A visitor may submit one appeal for a rejected or partially fulfilled deletion request through the existing verified secure request page. Require the visitor to verify control of the submitted email/mobile and provide an appeal reason. The Organization Owner or Organization Admin reviews the appeal and records the final appeal decision and rationale. Preserve the original decision and explanation alongside the appeal submission, review, final outcome, actors and timestamps; do not overwrite the original history. The appeal remains limited to the original enquiry and does not bypass applicable legal or operational retention requirements. Notify the visitor through enabled existing channels and show the visitor-safe appeal outcome on the verified page. No second appeal is permitted for the same deletion request.
