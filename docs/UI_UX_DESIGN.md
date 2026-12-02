@@ -394,3 +394,8 @@ Support a visitor-safe **Pending Information** state in the existing secure dele
 ### Pending Information reminder behavior (D32)
 
 For deletion requests awaiting visitor clarification, support configurable response deadlines and reminder timing. An unanswered request remains Pending Information after the deadline; never automatically approve, reject or close it. Send reminders through enabled existing channels, show the visitor-safe pending state, and retain reminder/delivery history for authorized reviewers.
+
+
+### Organization controls for clarification reminders (D33)
+
+Provide organization-level settings for the Pending Information response deadline and reminder schedule. Only Organization Owner and Organization Admin can edit these settings. Reviewers can see the active policy and process requests, but cannot override it per request. Show save/validation feedback and retain an audit history of setting changes.
