@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D35 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D36 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -344,3 +344,8 @@ The Organization Owner and Organization Admin can configure reminder intervals a
 ### Confirmed decision — D35: Apply reminder-setting changes to pending requests
 
 When an Organization Owner or Admin changes the organization's clarification reminder intervals or maximum reminder count, the latest settings apply to all existing Pending Information deletion requests as well as future requests. Do not resend reminders that were already sent; preserve prior reminder attempts and delivery outcomes. Recalculate only future eligible reminders under the updated schedule, deduplicate scheduled occurrences, and retain the original request deadline unless the organization explicitly changes the deadline policy. Record the settings change and its effective time in the audit history.
+
+
+### Confirmed decision — D36: Authority to approve visitor deletion requests
+
+Only the Organization Owner or Organization Admin may make the final approval or rejection decision on a visitor personal-data deletion request. Other members who have been explicitly authorized to review the request may investigate, request clarification, gather evidence and submit a recommendation, but cannot finalize the outcome. Enforce this authority server-side, show the required final approver in the workflow, and record the decision-maker, decision, rationale and timestamp. Existing retention obligations and request scope remain unchanged.
