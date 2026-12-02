@@ -484,3 +484,12 @@ If the enquiry has since been converted into a tenancy, the secure visitor page 
 - Clearly distinguish reviewer recommendation from the final decision and identify the required approver.
 - Record final decision-maker, outcome, rationale and timestamp in request history/audit.
 - Enforce final-decision permission server-side; unauthorized users cannot finalize through UI or API.
+
+
+### Rejection and partial-fulfillment explanation (D37)
+
+- Require the Owner/Admin final approver to enter a visitor-safe explanation before rejecting or partially fulfilling a deletion request.
+- For partial fulfillment, identify what was fulfilled and what could not be fulfilled, with a clear reason.
+- Display the explanation on the visitor's verified request page and send a status notification through enabled channels.
+- Keep internal reviewer notes separate and hidden from the visitor.
+- Record the final outcome, visitor-safe explanation, decision-maker and timestamp.
