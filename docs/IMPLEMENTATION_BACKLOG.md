@@ -820,3 +820,11 @@ Resolve each question during detailed design for the associated epic; do not blo
 - Show visitor-safe outcome/explanation and submitted/updated timestamps; never expose internal notes, reviewer-only details or unrelated enquiries.
 - Notify the visitor on status changes using enabled existing notification channels/preferences; deduplicate events and keep sensitive information out of notification previews.
 - Link notifications to the secure page and require verification again where appropriate.
+
+
+### Converted-enquiry deletion handling — confirmed product requirement (D30)
+
+- If an enquiry has been converted into a tenancy, a deletion request submitted through that enquiry's secure visitor link applies to the original enquiry data only.
+- Review eligible enquiry data for deletion/anonymization subject to applicable retention obligations.
+- Do not automatically delete/deactivate the tenant account, tenancy, lease, rent/payment history or other legally/operationally required tenancy records.
+- Tenant-account or tenancy-related privacy requests use a separate authenticated process and review.
