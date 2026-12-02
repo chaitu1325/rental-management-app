@@ -883,3 +883,12 @@ Resolve each question during detailed design for the associated epic; do not blo
 - Distinguish reviewer recommendation from final decision in workflow and status transitions.
 - Enforce authorization server-side for all final-decision actions.
 - Record decision-maker, outcome, rationale and timestamp in immutable request/audit history.
+
+
+### Mandatory explanation for rejected/partially fulfilled deletion requests — confirmed product requirement (D37)
+
+- Require Organization Owner/Admin to provide a visitor-safe explanation before final rejection or partial-fulfillment decision.
+- For partial fulfillment, record what was completed and what could not be fulfilled, with the reason.
+- Show the explanation on the visitor's verified request-status page and notify through enabled existing channels.
+- Keep internal reviewer notes private and separate from the visitor-facing explanation.
+- Persist decision, explanation, decision-maker and timestamp in request history/audit.
