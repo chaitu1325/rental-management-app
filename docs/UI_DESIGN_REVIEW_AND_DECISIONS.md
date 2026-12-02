@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D44 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D45 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -389,3 +389,8 @@ The Owner/Admin desktop experience uses a left sidebar with expandable/collapsib
 ### Confirmed decision — D44: Responsive tablet navigation
 
 Tablet navigation adapts to available viewport space. In landscape orientation, use a compact sidebar or navigation rail to preserve access to role-relevant destinations without consuming excessive content width. In narrow portrait orientation, use the mobile-style bottom navigation pattern. Preserve consistent destination labels, active-state indication, accessible names and organization/role context. The responsive layout changes presentation only; it does not change permissions or grant access to additional features.
+
+
+### Confirmed decision — D45: Role-specific dashboard priorities
+
+Dashboards use role-specific priorities rather than presenting an identical metric layout to every user. Owner/Admin dashboards prioritize portfolio and organization oversight; Property Manager dashboards prioritize assigned properties and operational follow-up; Staff dashboards prioritize assigned work; Tenant dashboards prioritize their own tenancy, rent, requests and notifications; Platform Super Admin dashboards prioritize platform organizations, usage, support and system health. Preserve the previously agreed dashboard metric categories. Where appropriate, users may configure or reorder supported widgets, but full unrestricted dashboard customization is not an MVP requirement. Exact widget order, layout and configuration controls are refined during high-fidelity design. All metrics and widgets remain subject to organization, role, assignment and record-level permissions.
