@@ -425,3 +425,8 @@ Accessibility and localization:
 ## Visitor deletion-request status (D29)
 
 Within the existing verified secure visitor request page, provide a deletion-request status view showing Pending Review, Approved, Rejected/Partially Fulfilled or Completed, plus visitor-safe outcome/explanation and submitted/updated timestamps. Send deduplicated status-change notifications through the visitor's enabled existing channels. Keep internal notes, reviewer-only details and unrelated enquiries hidden; notification previews must not contain sensitive information and links must return to the secure page with verification as appropriate.
+
+
+## Converted enquiry deletion requests (D30)
+
+If the enquiry has since been converted into a tenancy, the secure visitor page must explain that the request is reviewed for the original enquiry data only. Eligible enquiry data may be deleted/anonymized subject to retention requirements. Do not automatically delete the tenant account, tenancy, lease or related legally required records; those follow separate authenticated privacy-request and retention workflows.
