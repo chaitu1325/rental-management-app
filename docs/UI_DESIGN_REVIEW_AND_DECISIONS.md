@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D40 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D41 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -369,3 +369,8 @@ When the Organization Owner or Admin upholds a visitor's one permitted appeal, a
 ### Confirmed decision — D40: Rejected appeal is final
 
 If the Organization Owner or Admin rejects the visitor's one permitted appeal, the original rejection or partial-fulfillment decision remains final. Show the appeal outcome and a visitor-safe explanation on the verified request page and notify the visitor through enabled existing channels. No second appeal or automatic escalation to Platform Super Admin is available. Preserve the original decision and appeal outcome as separate linked history events, including decision-maker, rationale and timestamps. The original enquiry-only scope and applicable legal/operational retention obligations remain unchanged.
+
+
+### Confirmed decision — D41: Modern professional SaaS brand direction
+
+Adopt a modern, professional SaaS visual direction: clean, trustworthy, contemporary and suitable for both individual landlords and property-management companies. Use a restrained, coherent palette, clear typography, consistent spacing and purposeful visual hierarchy. Keep screens calm and operationally focused rather than decorative; prioritize readability, clear status communication and accessible contrast across web and mobile. Treat this as the approved visual direction, not approval of exact brand assets or token values: the final logo, specific palette/hex values, typography family and light/dark theme policy remain to be selected and reviewed during high-fidelity design.
