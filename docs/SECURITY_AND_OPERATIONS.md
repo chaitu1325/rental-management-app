@@ -73,3 +73,9 @@
 - The user manually approves and merges PRs.
 - Do not make application code changes without explicit user approval.
 - CI should include lint/format, type checking, unit tests, API integration, frontend tests, migration validation, end-to-end owner/manager/tenant flows, authorization and tenant-isolation tests, security checks, accessibility and appropriate performance checks.
+
+
+### Visitor deletion-request status access and notifications (D29)
+- Visitors may track deletion-request status through the existing verified secure request page and receive status-change notifications through enabled existing channels/preferences.
+- Expose only visitor-safe status, outcome/explanation and timestamps; never expose internal review notes, reviewer-only details or unrelated enquiries.
+- Deduplicate status notifications, exclude sensitive details from message previews, link to the secure page and require renewed verification where appropriate.
