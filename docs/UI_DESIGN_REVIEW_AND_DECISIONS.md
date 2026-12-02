@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D36 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D37 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -349,3 +349,8 @@ When an Organization Owner or Admin changes the organization's clarification rem
 ### Confirmed decision — D36: Authority to approve visitor deletion requests
 
 Only the Organization Owner or Organization Admin may make the final approval or rejection decision on a visitor personal-data deletion request. Other members who have been explicitly authorized to review the request may investigate, request clarification, gather evidence and submit a recommendation, but cannot finalize the outcome. Enforce this authority server-side, show the required final approver in the workflow, and record the decision-maker, decision, rationale and timestamp. Existing retention obligations and request scope remain unchanged.
+
+
+### Confirmed decision — D37: Mandatory explanation for rejected or partially fulfilled deletion requests
+
+When an Organization Owner or Admin rejects a visitor deletion request or approves only partial fulfillment, they must provide a clear visitor-safe explanation before finalizing the decision. For partial fulfillment, identify the categories or scope that could not be fulfilled and explain the applicable reason without exposing internal notes, security-sensitive details or other people's information. Show the explanation to the visitor on the verified request-status page and notify them through enabled existing channels. Keep internal reviewer notes separate and private; record the final decision, explanation, decision-maker and timestamp in the audit history.
