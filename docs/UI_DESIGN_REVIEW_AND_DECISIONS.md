@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D29 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D30 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -314,3 +314,8 @@ A visitor's personal-data deletion request under D27 applies only to personal da
 ### Confirmed decision — D29: Deletion-request progress tracking and notifications
 
 Visitors can use the existing verified secure request page to track the status of their personal-data deletion request and receive a notification when its status changes. The page shows the visitor-safe status (Pending Review, Approved, Rejected/Partially Fulfilled or Completed), outcome, safe explanation where applicable, and submitted/updated timestamps. It must not expose internal notes, reviewer-only details or other enquiries. Notifications use the visitor's enabled existing channels/preferences, are deduplicated, avoid sensitive details in previews, and link to the secure page; verification is required again when appropriate.
+
+
+### Confirmed decision — D30: Separate review for deletion requests after enquiry conversion
+
+If an enquiry has been converted into a tenancy, a deletion request submitted from that enquiry's secure visitor link is reviewed against the original enquiry data only. Eligible enquiry personal data may be deleted or anonymized subject to applicable retention obligations. Tenancy, lease, rent/payment and other legally or operationally required records remain governed by their separate retention rules. The request must not automatically delete or deactivate the tenant account, tenancy or lease. Any tenant-account or tenancy-related privacy request follows its own authenticated process and review.
