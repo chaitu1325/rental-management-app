@@ -374,3 +374,8 @@ If the Organization Owner or Admin rejects the visitor's one permitted appeal, t
 ### Confirmed decision — D41: Modern professional SaaS brand direction
 
 Adopt a modern, professional SaaS visual direction: clean, trustworthy, contemporary and suitable for both individual landlords and property-management companies. Use a restrained, coherent palette, clear typography, consistent spacing and purposeful visual hierarchy. Keep screens calm and operationally focused rather than decorative; prioritize readability, clear status communication and accessible contrast across web and mobile. Treat this as the approved visual direction, not approval of exact brand assets or token values: the final logo, specific palette/hex values, typography family and light/dark theme policy remain to be selected and reviewed during high-fidelity design.
+
+
+### Confirmed decision — D42: Light theme for MVP, dark-theme ready
+
+Launch the MVP with the light theme only. Define semantic color and surface tokens so a dark theme can be added later without redesigning screens or rewriting component-specific colors. Dark theme is not an MVP launch requirement. Keep the final light-theme token values aligned with the approved modern professional SaaS brand direction and validate accessible contrast; do not treat future dark-theme readiness as a commitment to deliver dark mode in MVP.
