@@ -404,3 +404,8 @@ Provide organization-level settings for the Pending Information response deadlin
 ### Reminder interval and count controls (D34)
 
 In organization settings, provide controls for reminder intervals and maximum reminder count for Pending Information deletion requests. Validate values against platform-defined bounds and explain invalid values clearly. Display the active schedule to authorized reviewers, but do not offer per-request overrides. Respect visitor notification preferences and show reminder history/delivery outcomes to authorized users.
+
+
+### Reminder-setting changes for in-progress requests (D35)
+
+Explain that changing organization reminder settings affects both existing Pending Information requests and future requests. Show the effective updated schedule to authorized reviewers. Previously sent reminders remain in history and are not repeated; future reminders follow the updated schedule. Do not silently change an existing request's response deadline unless the organization explicitly changes the deadline policy.
