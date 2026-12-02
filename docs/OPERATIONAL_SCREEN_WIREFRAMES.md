@@ -475,3 +475,12 @@ If the enquiry has since been converted into a tenancy, the secure visitor page 
 - Recalculate future eligible reminders under the updated schedule and prevent duplicate dispatch.
 - Retain each request's existing response deadline unless the organization explicitly changes the deadline policy.
 - Show the effective schedule to authorized reviewers and audit the settings change/effective time.
+
+
+### Deletion-request review and final decision (D36)
+
+- Authorized reviewers may investigate, request clarification and prepare a recommendation.
+- Only Organization Owner or Organization Admin can approve or reject the deletion request.
+- Clearly distinguish reviewer recommendation from the final decision and identify the required approver.
+- Record final decision-maker, outcome, rationale and timestamp in request history/audit.
+- Enforce final-decision permission server-side; unauthorized users cannot finalize through UI or API.
