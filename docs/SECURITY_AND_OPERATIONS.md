@@ -79,3 +79,10 @@
 - Visitors may track deletion-request status through the existing verified secure request page and receive status-change notifications through enabled existing channels/preferences.
 - Expose only visitor-safe status, outcome/explanation and timestamps; never expose internal review notes, reviewer-only details or unrelated enquiries.
 - Deduplicate status notifications, exclude sensitive details from message previews, link to the secure page and require renewed verification where appropriate.
+
+
+### Deletion requests for enquiries converted into tenancies (D30)
+- A visitor deletion request submitted from a converted enquiry is scoped to the original enquiry data only.
+- Review eligible enquiry personal data for deletion/anonymization subject to applicable legal and operational retention obligations.
+- Do not automatically delete or deactivate the tenant account, tenancy, lease or legally required rent/payment and tenancy records.
+- Tenant-account or tenancy-related privacy requests must follow a separate authenticated process and review; preserve the audit trail for both workflows.
