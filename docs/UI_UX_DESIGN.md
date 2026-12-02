@@ -414,3 +414,8 @@ Explain that changing organization reminder settings affects both existing Pendi
 ### Final approval controls for visitor deletion requests (D36)
 
 Separate request investigation/recommendation from final approval. Authorized reviewers can work the request and submit a recommendation, while only Organization Owner/Admin see and can use the final approve/reject controls. Clearly display the pending approver state and preserve the final decision, rationale and timestamp. Do not imply that a reviewer's recommendation has completed the request.
+
+
+### Visitor-facing explanation for deletion outcomes (D37)
+
+The final rejection or partial-fulfillment form must require a visitor-safe explanation before submission. For partial fulfillment, provide a clear way to describe what was completed and what could not be completed. Preview the visitor-facing explanation separately from private internal notes. Display the explanation on the verified status page and include only a safe summary in notifications.
