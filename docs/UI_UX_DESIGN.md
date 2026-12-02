@@ -419,3 +419,8 @@ Separate request investigation/recommendation from final approval. Authorized re
 ### Visitor-facing explanation for deletion outcomes (D37)
 
 The final rejection or partial-fulfillment form must require a visitor-safe explanation before submission. For partial fulfillment, provide a clear way to describe what was completed and what could not be completed. Preview the visitor-facing explanation separately from private internal notes. Display the explanation on the verified status page and include only a safe summary in notifications.
+
+
+### One-time appeal experience for deletion decisions (D38)
+
+On the verified visitor request-status page, offer an Appeal action only when the deletion request was rejected or partially fulfilled and no appeal has already been submitted. Require contact verification and a clear appeal reason. Show the original decision and visitor-safe explanation for context, then display the appeal as a separate pending/reviewed event without replacing the original outcome. Only an Organization Owner/Admin may finalize the appeal; the visitor sees the final visitor-safe outcome and receives a notification through enabled existing channels. After one appeal is submitted, remove/disable the appeal action and show its status. Keep the appeal within the original enquiry-only scope.
