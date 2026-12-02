@@ -472,3 +472,16 @@ Use responsive navigation rather than forcing a single desktop or mobile pattern
 - **Narrow portrait:** use the mobile-style bottom navigation pattern with the most relevant destinations for the active role.
 - Keep labels, active states, organization context and accessibility semantics consistent when changing presentation.
 - Navigation remains role-, organization- and permission-aware. A layout change never grants additional access; server-side authorization remains authoritative.
+
+
+## Dashboard prioritization (D45)
+
+Use role-specific dashboard priorities and retain the metric categories already agreed for the product:
+
+- **Organization Owner / Admin:** portfolio overview, occupancy and vacancies, outstanding rent, upcoming lease expiries and maintenance overview.
+- **Property Manager:** assigned-property overview, tasks, rent follow-ups, maintenance and inspections.
+- **Staff:** assigned tasks and pending activities relevant to explicitly granted capabilities.
+- **Tenant:** own lease details, rent dues, payment history, maintenance requests and notifications.
+- **Platform Super Admin:** organizations, registrations, usage, support tickets and system health.
+
+Do not force the same dashboard layout or metric ordering on every role. Where useful, support configuration or reordering of approved widgets; unrestricted dashboard customization is not required for MVP. Final widget order, layout and available controls will be refined during high-fidelity design. Dashboard data must obey active organization, role, property assignment, tenant relationship and field-level permissions. A widget must not reveal data that the user could not otherwise access through the corresponding authorized workflow.
