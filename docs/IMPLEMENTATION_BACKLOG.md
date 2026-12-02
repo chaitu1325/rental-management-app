@@ -847,3 +847,12 @@ Resolve each question during detailed design for the associated epic; do not blo
 - Send reminders through enabled existing notification channels and link to the verified secure request page.
 - Deduplicate reminder events and record attempts/delivery outcomes.
 - Keep sensitive details out of notification previews; an authorized reviewer determines the next step.
+
+
+### Organization configuration for deletion clarification reminders — confirmed product requirement (D33)
+
+- Organization Owner and Organization Admin can configure organization-wide response deadlines and reminder schedules for Pending Information deletion requests.
+- Individual reviewers may review requests and request clarification but cannot override organization-wide settings.
+- Make the active policy visible to authorized reviewers.
+- Audit each settings change with actor and timestamp.
+- Apply settings consistently to requests handled by the organization.
