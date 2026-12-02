@@ -466,3 +466,12 @@ If the enquiry has since been converted into a tenancy, the secure visitor page 
 - Show the configured schedule and remaining reminder count to authorized reviewers.
 - Send only through visitor-enabled existing channels, deduplicate scheduled reminders, and record attempts/delivery outcomes.
 - Individual reviewers cannot override the organization-wide schedule.
+
+
+### Applying reminder-setting changes to pending requests (D35)
+
+- When Owner/Admin updates the organization reminder schedule or maximum count, apply the new settings to all existing Pending Information requests and future requests.
+- Preserve already-sent reminder history and never resend a reminder solely because settings changed.
+- Recalculate future eligible reminders under the updated schedule and prevent duplicate dispatch.
+- Retain each request's existing response deadline unless the organization explicitly changes the deadline policy.
+- Show the effective schedule to authorized reviewers and audit the settings change/effective time.
