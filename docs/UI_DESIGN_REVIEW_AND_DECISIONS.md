@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D46 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D47 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -399,3 +399,8 @@ Dashboards use role-specific priorities rather than presenting an identical metr
 ### Confirmed decision — D46: Limited dashboard widget customization
 
 Users may reorder, show or hide approved dashboard widgets within their role-specific dashboard. Essential role-specific metrics and required operational/security information remain available and cannot be removed; where a widget is hidden or moved, those essential metrics must remain accessible in an appropriate dashboard location. Only widgets approved for the user's role and permissions may be configured. Full unrestricted customization, including arbitrary widget creation or adding unauthorized data sources, is not an MVP requirement. Persist preferences per user and organization context, without changing underlying access permissions.
+
+
+### Confirmed decision — D47: Dashboard date-range defaults with user control
+
+Each dashboard uses a sensible default date range appropriate to its metrics and purpose. Users may change the date range using clear, consistent controls. Remember the selected range per user and active organization so preferences do not leak or carry incorrectly when switching organizations. Different dashboards may use different defaults where the data requires it; a single global date range is not imposed across all dashboards. Date-range selection changes the reporting view only and does not change access permissions or underlying records.
