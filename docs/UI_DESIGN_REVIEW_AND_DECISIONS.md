@@ -309,3 +309,8 @@ A visitor's personal-data deletion request under D27 applies only to personal da
 - Any approved decision that changes data visibility, authorization or financial behavior must be reflected in the role/permission matrix, UI/UX specification, relevant wireframes and implementation acceptance criteria.
 - Digital agreement approval/signing, interactive map discovery, external rental portal integrations, vendor portal and AI support remain deferred as previously agreed.
 - No application code or production infrastructure work is authorized by this document.
+
+
+### Confirmed decision — D29: Deletion-request progress tracking and notifications
+
+Visitors can use the existing verified secure request page to track the status of their personal-data deletion request and receive a notification when its status changes. The page shows the visitor-safe status (Pending Review, Approved, Rejected/Partially Fulfilled or Completed), outcome, safe explanation where applicable, and submitted/updated timestamps. It must not expose internal notes, reviewer-only details or other enquiries. Notifications use the visitor's enabled existing channels/preferences, are deduplicated, avoid sensitive details in previews, and link to the secure page; verification is required again when appropriate.
