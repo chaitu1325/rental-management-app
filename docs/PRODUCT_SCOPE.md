@@ -147,3 +147,8 @@ Changes to an organization's clarification reminder intervals or maximum reminde
 ### Final decision authority for visitor deletion requests (D36)
 
 Authorized organization reviewers may investigate deletion requests, request clarification and recommend an outcome. Only the Organization Owner or Organization Admin may approve or reject the request. Record the final decision-maker, outcome, rationale and timestamp, and enforce this restriction server-side across web, mobile and APIs.
+
+
+### Explanation for rejected or partially fulfilled deletion requests (D37)
+
+An Organization Owner/Admin must provide a mandatory visitor-safe explanation when rejecting a deletion request or approving only partial fulfillment. For partial fulfillment, explain what could not be fulfilled and why. Show the explanation on the visitor's verified request page and notify through enabled existing channels. Internal reviewer notes remain private. Preserve the explanation with the final decision and audit history.
