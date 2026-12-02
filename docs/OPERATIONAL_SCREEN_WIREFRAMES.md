@@ -440,3 +440,12 @@ If the enquiry has since been converted into a tenancy, the secure visitor page 
 - Visitor response is appended to the same request history with timestamp; status returns to Pending Review for organization review.
 - Visitor sees only the clarification request, their own response and visitor-safe status. Internal notes and reviewer-only discussion remain hidden.
 - Clarification does not expand the request beyond the specific enquiry and does not trigger automatic deletion.
+
+
+### Unanswered deletion-request clarification reminders (D32)
+
+- Configure the response deadline and reminder timing for Pending Information requests.
+- If the deadline passes without a visitor response, keep the request Pending Information; do not automatically reject, approve or close it.
+- Send reminders through the visitor's enabled existing notification channels, linking to the secure request page.
+- Record reminder attempts and delivery outcomes; deduplicate scheduled reminders and keep sensitive details out of notification previews.
+- An authorized reviewer decides the next step; the visitor can still respond through the verified secure flow.
