@@ -856,3 +856,12 @@ Resolve each question during detailed design for the associated epic; do not blo
 - Make the active policy visible to authorized reviewers.
 - Audit each settings change with actor and timestamp.
 - Apply settings consistently to requests handled by the organization.
+
+
+### Configurable clarification reminder frequency — confirmed product requirement (D34)
+
+- Allow Organization Owner/Admin to configure reminder intervals and a maximum reminder count for Pending Information deletion requests.
+- Enforce platform-defined bounds for valid intervals and reminder count; do not allow excessive or unbounded schedules.
+- Respect the visitor's enabled existing notification channels and the configured response deadline.
+- Deduplicate scheduled reminders and record each attempt and delivery outcome.
+- Expose the active organization schedule to authorized reviewers; do not allow per-request overrides.
