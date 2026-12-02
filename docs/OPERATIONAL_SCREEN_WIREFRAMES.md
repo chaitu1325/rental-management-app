@@ -513,3 +513,12 @@ If the enquiry has since been converted into a tenancy, the secure visitor page 
 - Proceed with deletion/anonymization of eligible data, subject to legal and operational retention requirements; record any retained categories and visitor-safe reasons.
 - Preserve the original decision, appeal decision, resulting approval and fulfillment events as linked history with actors and timestamps.
 - Update the verified visitor page and notify through enabled existing channels.
+
+
+### Rejected visitor deletion-request appeal — final outcome (D40)
+
+- If the Organization Owner/Admin rejects the visitor's one permitted appeal, retain the original rejection or partial-fulfillment decision as final.
+- Show the appeal outcome and a visitor-safe explanation on the verified request-status page; notify the visitor through enabled existing channels.
+- Do not offer a second appeal or automatically escalate to Platform Super Admin.
+- Preserve the original decision and appeal outcome as separate linked history events, including decision-maker, rationale and timestamps.
+- Keep the request limited to the original enquiry and continue to honor applicable legal/operational retention obligations.
