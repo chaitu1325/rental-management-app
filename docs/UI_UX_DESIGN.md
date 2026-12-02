@@ -516,3 +516,13 @@ Provide limited customization for approved dashboard widgets:
 - Choose sensible refresh intervals and metric eligibility to avoid unnecessary requests or backend load.
 - Full real-time updates for every metric are not required for MVP.
 - Reapply organization, role, property assignment, tenant relationship and field-level authorization on every refresh; cached data must not outlive permission changes.
+
+
+## Progressive dashboard loading (D49)
+
+- Render the dashboard shell, page title and widget layout immediately.
+- Load essential role-specific metrics first; load secondary widgets progressively and independently.
+- Use skeleton placeholders that reserve the expected layout and communicate loading state without causing disruptive layout shifts.
+- Handle each widget's failure independently with a clear error state and retry action; one failed widget must not block the rest of the dashboard.
+- Preserve the user's date range, filters, widget preferences and current context through loading and retries.
+- Apply authorization and organization scoping to every widget request; placeholders, errors and cached responses must not leak restricted data.
