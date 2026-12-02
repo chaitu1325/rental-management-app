@@ -127,3 +127,8 @@ During review of a visitor's personal-data deletion request, an authorized organ
 ### Reminders for unanswered deletion-request clarification (D32)
 
 Organizations may configure a response deadline and reminder schedule for deletion requests in Pending Information. If the visitor does not respond by the deadline, the request remains Pending Information and reminders are sent through enabled existing notification channels. The system must not automatically approve, reject or close the request; an authorized reviewer decides the next step. Record reminder attempts and delivery outcomes.
+
+
+### Organization configuration for deletion clarification reminders (D33)
+
+The Organization Owner and Organization Admin may configure organization-wide response deadlines and reminder schedules for deletion requests awaiting visitor clarification. Individual reviewers may handle requests and ask clarification questions but cannot override the organization-wide settings. Audit configuration changes with actor and timestamp and apply the policy consistently across the organization.
