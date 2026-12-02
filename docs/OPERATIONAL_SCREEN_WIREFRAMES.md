@@ -420,3 +420,8 @@ Accessibility and localization:
 - Visitors cannot directly cancel or reschedule confirmed visits. Cancellation/reschedule requests require an authorized organization response; the original visit remains confirmed until a change is confirmed. Preserve request/response history and notify the visitor.
 - Individual listing share actions are available only for currently public listings; shared output contains no Favorites collection, account data, private address fields or owner/tenant contact details.
 - This document introduces no implementation code, API contracts, database migrations, provider integrations or map features.
+
+
+## Visitor deletion-request status (D29)
+
+Within the existing verified secure visitor request page, provide a deletion-request status view showing Pending Review, Approved, Rejected/Partially Fulfilled or Completed, plus visitor-safe outcome/explanation and submitted/updated timestamps. Send deduplicated status-change notifications through the visitor's enabled existing channels. Keep internal notes, reviewer-only details and unrelated enquiries hidden; notification previews must not contain sensitive information and links must return to the secure page with verification as appropriate.
