@@ -103,3 +103,12 @@
 - Send reminders through the visitor's enabled existing notification channels, linking to the verified secure request page.
 - Record reminder attempts and delivery outcomes; deduplicate reminders and keep sensitive details out of notification previews.
 - An authorized reviewer decides the next step; keep the request limited to its original enquiry.
+
+
+### Authorization and audit for deletion clarification settings (D33)
+
+- Restrict organization-wide clarification response deadlines and reminder schedule configuration to Organization Owner and Organization Admin.
+- Individual reviewers cannot override these settings per request.
+- Validate authorization server-side for every settings read/write; do not rely on hidden UI controls.
+- Audit each change with organization, actor, changed values and timestamp.
+- Apply the configured policy consistently across the organization's deletion requests.
