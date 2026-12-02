@@ -374,3 +374,8 @@ These decisions should be confirmed before high-fidelity visual screens are trea
 - State on the visitor request page and confirmation that a personal-data deletion request covers only the current enquiry.
 - Do not display or automatically include other enquiries associated with the same email/mobile.
 - Explain that each additional enquiry requires its own secure, verified deletion request and is reviewed independently under the D27 process.
+
+
+## Secure visitor deletion-request tracking (D29)
+
+The verified visitor request experience supports status tracking for personal-data deletion requests. Present the current status, visitor-safe outcome/explanation and submitted/updated timestamps. Keep internal review notes, reviewer-only details and unrelated enquiries out of the visitor interface. Status-change notifications use existing channel preferences, are deduplicated and contain no sensitive details in previews; the secure page may require renewed verification.
