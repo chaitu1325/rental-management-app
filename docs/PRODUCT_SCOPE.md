@@ -157,3 +157,8 @@ An Organization Owner/Admin must provide a mandatory visitor-safe explanation wh
 ### One-time appeal of visitor deletion decisions (D38)
 
 Visitors may submit one appeal of a rejected or partially fulfilled deletion request through the verified secure request page. Require contact verification and an appeal reason. An Organization Owner or Admin reviews and records the final appeal decision and rationale. Preserve the original decision and full appeal history; notify the visitor through enabled existing channels and show the visitor-safe outcome on the verified page. The appeal does not expand the original enquiry-only scope or override legal/operational retention requirements. No second appeal is allowed for the same request.
+
+
+### Successful appeal automatically approves the original deletion request (D39)
+
+If the Organization Owner/Admin upholds the visitor's one permitted appeal, automatically approve the original deletion request for its full original enquiry-only scope, including portions previously rejected or left unfulfilled. No replacement request or additional approval is required. The organization proceeds with deletion/anonymization of eligible data subject to legal and operational retention obligations, records any retained data and reason, preserves the original decision and linked appeal/approval/fulfillment history, and notifies the visitor through enabled existing channels.
