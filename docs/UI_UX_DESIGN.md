@@ -389,3 +389,8 @@ When a visitor submits a deletion request from an enquiry that has become a tena
 ### Visitor deletion-request clarification state (D31)
 
 Support a visitor-safe **Pending Information** state in the existing secure deletion-request experience. Show the clarification request, provide a verified response flow, and display submitted/updated timestamps. Notify through existing enabled channels. Keep reviewer notes private, retain the request and response history, and return the request to organization review after the visitor responds. The clarification process must not alter the original enquiry-only scope.
+
+
+### Pending Information reminder behavior (D32)
+
+For deletion requests awaiting visitor clarification, support configurable response deadlines and reminder timing. An unanswered request remains Pending Information after the deadline; never automatically approve, reject or close it. Send reminders through enabled existing channels, show the visitor-safe pending state, and retain reminder/delivery history for authorized reviewers.
