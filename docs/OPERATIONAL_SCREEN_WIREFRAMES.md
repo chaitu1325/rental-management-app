@@ -493,3 +493,14 @@ If the enquiry has since been converted into a tenancy, the secure visitor page 
 - Display the explanation on the visitor's verified request page and send a status notification through enabled channels.
 - Keep internal reviewer notes separate and hidden from the visitor.
 - Record the final outcome, visitor-safe explanation, decision-maker and timestamp.
+
+
+### One-time visitor appeal for deletion decisions (D38)
+
+- For a rejected or partially fulfilled deletion request, show an Appeal action on the verified visitor request page.
+- Permit only one appeal per deletion request; require renewed contact verification and a non-empty reason.
+- Show the original decision and visitor-safe explanation as context; do not allow the appeal to expand the original enquiry-only scope.
+- Route the appeal to the responsible organization for review; only an Organization Owner/Admin can record the final appeal decision.
+- Preserve the original decision and explanation, appeal reason, reviewer/decision-maker, rationale, timestamps and final appeal outcome as separate history entries.
+- Show the visitor-safe appeal outcome on the verified page and notify through enabled existing channels.
+- Do not allow a second appeal for the same request or bypass applicable retention obligations.
