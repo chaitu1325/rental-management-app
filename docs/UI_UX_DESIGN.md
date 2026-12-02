@@ -409,3 +409,8 @@ In organization settings, provide controls for reminder intervals and maximum re
 ### Reminder-setting changes for in-progress requests (D35)
 
 Explain that changing organization reminder settings affects both existing Pending Information requests and future requests. Show the effective updated schedule to authorized reviewers. Previously sent reminders remain in history and are not repeated; future reminders follow the updated schedule. Do not silently change an existing request's response deadline unless the organization explicitly changes the deadline policy.
+
+
+### Final approval controls for visitor deletion requests (D36)
+
+Separate request investigation/recommendation from final approval. Authorized reviewers can work the request and submit a recommendation, while only Organization Owner/Admin see and can use the final approve/reject controls. Clearly display the pending approver state and preserve the final decision, rationale and timestamp. Do not imply that a reviewer's recommendation has completed the request.
