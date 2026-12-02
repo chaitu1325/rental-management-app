@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D31 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D32 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -324,3 +324,8 @@ If an enquiry has been converted into a tenancy, a deletion request submitted fr
 ### Confirmed decision — D31: Request clarification during deletion review
 
 An organization reviewer may request clarification when a visitor's personal-data deletion request needs more information. The request moves to **Pending Information** and the visitor is notified through the existing verified secure request page and enabled notification channels. The visitor must verify control of the submitted contact channel before responding. Their response is added to the same request history with actor and timestamp, after which the organization resumes review. Keep internal review notes private. This does not change the request's scope: it remains limited to the original enquiry. Include Pending Information as a visitor-safe status alongside Pending Review, Approved, Rejected/Partially Fulfilled and Completed.
+
+
+### Confirmed decision — D32: Reminders for unanswered clarification requests
+
+If a visitor does not respond to a deletion-request clarification by the configured deadline, keep the request in **Pending Information** and send configurable reminders through the visitor's enabled existing notification channels. Do not automatically reject, approve or close the request. An authorized organization reviewer decides the next step. Record reminder attempts and delivery outcomes; deduplicate reminders and avoid sensitive details in notification previews.
