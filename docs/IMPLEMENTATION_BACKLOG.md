@@ -874,3 +874,12 @@ Resolve each question during detailed design for the associated epic; do not blo
 - Recalculate future eligible reminders under the latest settings and deduplicate dispatch.
 - Keep existing request deadlines unchanged unless the organization explicitly changes the deadline policy.
 - Audit the configuration change, actor and effective timestamp.
+
+
+### Final decision authority for visitor deletion requests — confirmed product requirement (D36)
+
+- Allow explicitly authorized reviewers to investigate, request clarification and submit recommendations.
+- Restrict final approval/rejection to Organization Owner or Organization Admin.
+- Distinguish reviewer recommendation from final decision in workflow and status transitions.
+- Enforce authorization server-side for all final-decision actions.
+- Record decision-maker, outcome, rationale and timestamp in immutable request/audit history.
