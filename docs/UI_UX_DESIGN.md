@@ -399,3 +399,8 @@ For deletion requests awaiting visitor clarification, support configurable respo
 ### Organization controls for clarification reminders (D33)
 
 Provide organization-level settings for the Pending Information response deadline and reminder schedule. Only Organization Owner and Organization Admin can edit these settings. Reviewers can see the active policy and process requests, but cannot override it per request. Show save/validation feedback and retain an audit history of setting changes.
+
+
+### Reminder interval and count controls (D34)
+
+In organization settings, provide controls for reminder intervals and maximum reminder count for Pending Information deletion requests. Validate values against platform-defined bounds and explain invalid values clearly. Display the active schedule to authorized reviewers, but do not offer per-request overrides. Respect visitor notification preferences and show reminder history/delivery outcomes to authorized users.
