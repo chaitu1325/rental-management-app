@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D39 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D40 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -364,3 +364,8 @@ A visitor may submit one appeal for a rejected or partially fulfilled deletion r
 ### Confirmed decision — D39: Successful appeal automatically approves the original deletion request
 
 When the Organization Owner or Admin upholds a visitor's one permitted appeal, automatically change the original deletion request to Approved; do not create a separate replacement request or require another approval step. The approval covers the original request's full enquiry-only scope, including any portion previously rejected or left unfulfilled, subject to applicable legal and operational retention obligations. The organization must proceed with deletion or anonymization of eligible data and record any data that must be retained with the applicable reason. Preserve the original decision, appeal decision, resulting approval, execution/outcome details, actors and timestamps as separate linked history events. Notify the visitor through enabled existing channels and show the updated visitor-safe status on the verified page.
+
+
+### Confirmed decision — D40: Rejected appeal is final
+
+If the Organization Owner or Admin rejects the visitor's one permitted appeal, the original rejection or partial-fulfillment decision remains final. Show the appeal outcome and a visitor-safe explanation on the verified request page and notify the visitor through enabled existing channels. No second appeal or automatic escalation to Platform Super Admin is available. Preserve the original decision and appeal outcome as separate linked history events, including decision-maker, rationale and timestamps. The original enquiry-only scope and applicable legal/operational retention obligations remain unchanged.
