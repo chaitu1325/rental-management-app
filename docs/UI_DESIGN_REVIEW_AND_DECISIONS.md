@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D43 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D44 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -384,3 +384,8 @@ Launch the MVP with the light theme only. Define semantic color and surface toke
 ### Confirmed decision — D43: Collapsible grouped desktop navigation
 
 The Owner/Admin desktop experience uses a left sidebar with expandable/collapsible groups for Properties, People, Leasing, Operations, Insights and Administration. Keep frequently used destinations easy to reach and preserve clear labels and accessible names when the sidebar is collapsed. Navigation items and available actions remain role-, organization- and permission-aware; this desktop structure does not grant access beyond the user's authorization. Other roles may receive a tailored navigation subset while retaining consistent navigation patterns.
+
+
+### Confirmed decision — D44: Responsive tablet navigation
+
+Tablet navigation adapts to available viewport space. In landscape orientation, use a compact sidebar or navigation rail to preserve access to role-relevant destinations without consuming excessive content width. In narrow portrait orientation, use the mobile-style bottom navigation pattern. Preserve consistent destination labels, active-state indication, accessible names and organization/role context. The responsive layout changes presentation only; it does not change permissions or grant access to additional features.
