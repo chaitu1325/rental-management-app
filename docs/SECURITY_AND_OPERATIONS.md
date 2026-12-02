@@ -139,3 +139,12 @@
 - Validate current organization membership and role at decision time; do not rely on cached UI permissions.
 - Audit the final approver identity, organization, outcome, rationale and timestamp.
 - Preserve request scope and applicable retention controls regardless of approver.
+
+
+### Safe explanations for deletion-request outcomes (D37)
+
+- Enforce a non-empty visitor-safe explanation server-side before final rejection or partial-fulfillment transitions.
+- For partial fulfillment, capture fulfilled and unfulfilled scope and the reason for the unfulfilled portion.
+- Prevent internal notes, security-sensitive details and third-party personal data from appearing in visitor-facing explanations or notification previews.
+- Expose the explanation only through the visitor's verified request flow; notifications link to that flow and avoid sensitive details.
+- Preserve the final explanation, decision-maker, outcome and timestamp in protected audit history.
