@@ -485,3 +485,15 @@ Use role-specific dashboard priorities and retain the metric categories already 
 - **Platform Super Admin:** organizations, registrations, usage, support tickets and system health.
 
 Do not force the same dashboard layout or metric ordering on every role. Where useful, support configuration or reordering of approved widgets; unrestricted dashboard customization is not required for MVP. Final widget order, layout and available controls will be refined during high-fidelity design. Dashboard data must obey active organization, role, property assignment, tenant relationship and field-level permissions. A widget must not reveal data that the user could not otherwise access through the corresponding authorized workflow.
+
+
+## Dashboard widget customization (D46)
+
+Provide limited customization for approved dashboard widgets:
+
+- Users may reorder widgets and show or hide widgets that are optional for their role.
+- Essential role-specific metrics and required operational/security information cannot be removed; hiding or reordering a widget must not make essential information inaccessible.
+- The available widget catalogue is filtered by the active role, organization, assignments and explicit permissions.
+- Persist widget preferences per user and organization context so switching organizations does not carry an inappropriate layout or expose another organization's information.
+- Preferences affect presentation only; they never grant or expand data access.
+- Do not include arbitrary widget creation, custom data sources or unrestricted dashboard composition in MVP.
