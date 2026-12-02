@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D48 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D49 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -409,3 +409,8 @@ Each dashboard uses a sensible default date range appropriate to its metrics and
 ### Confirmed decision — D48: Automatic and manual dashboard refresh
 
 While a dashboard is open, periodically refresh key metrics and provide a clear manual refresh action. Refreshes must preserve the user's current dashboard context, including selected date range, filters, widget arrangement and scroll position where practical; avoid disruptive full-page reloads. Show a discreet refreshing or last-updated indicator and communicate refresh failures without clearing usable data. Refresh intervals and metric eligibility should be designed to avoid unnecessary load. Full real-time streaming updates for every dashboard metric are not an MVP requirement. All refreshed data remains subject to the same authorization and tenant-isolation rules as initial loads.
+
+
+### Confirmed decision — D49: Progressive dashboard loading
+
+Render the dashboard shell and page structure immediately. Load essential role-specific metrics first, then load secondary widgets progressively and independently. Use skeleton placeholders that preserve layout and communicate loading state. A failure in one widget must not block or erase successfully loaded dashboard content; show a clear widget-level error and an appropriate retry action. Preserve dashboard context during loading and retries, and ensure placeholders/errors do not reveal data the user is not authorized to access.
