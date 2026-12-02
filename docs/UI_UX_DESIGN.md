@@ -237,7 +237,7 @@ This is a neutral starting point, not a final brand palette. The visual identity
 | Elevation | Minimal; reserve shadows for overlays and floating surfaces | Avoid visual clutter |
 | Motion | Short, purposeful transitions; respect reduced-motion preference | Feedback and navigation |
 
-Color tokens should be semantic and centrally defined: background, surface, surface-muted, text-primary, text-secondary, border, brand, brand-contrast, success, warning, danger, info, focus. Exact hex values and light/dark theme policy remain to be reviewed before UI implementation.
+Color tokens should be semantic and centrally defined: background, surface, surface-muted, text-primary, text-secondary, border, brand, brand-contrast, success, warning, danger, info, focus. Exact light-theme token values remain to be reviewed before UI implementation. MVP launches with light theme only; semantic tokens must keep a future dark theme possible without requiring a screen redesign.
 
 ### 5.3 Component standards
 - Buttons: primary, secondary, tertiary/ghost, destructive; consistent loading/disabled states.
@@ -330,7 +330,7 @@ The design phase is ready for implementation planning only when:
 ## 11. Open design decisions for review
 
 These decisions should be confirmed before high-fidelity visual screens are treated as final:
-- Final logo/brand assets, exact color palette and hex tokens, typography family, and light/dark theme policy; the approved direction is modern professional SaaS (D41).
+- Final logo/brand assets, exact light-theme palette and hex tokens, and typography family; the approved direction is modern professional SaaS (D41). MVP launches light-theme only, with semantic tokens designed to support a future dark theme (D42).
 - Whether Owner/Admin navigation uses a single sidebar or grouped collapsible sections at launch.
 - Exact dashboard metrics and ordering by role.
 - Whether organization switching is always in the top bar on desktop and how it appears for single-organization users.
@@ -442,3 +442,8 @@ Use a modern professional SaaS visual direction across web and mobile. The exper
 - Apply the same visual language across Owner/Admin, Property Manager, Staff and Tenant experiences while preserving their distinct workflows.
 
 This decision approves the overall direction only. The final logo/brand assets, exact palette and hex values, typography family, and light/dark theme policy remain open for high-fidelity design review. Do not infer or invent final brand tokens from this direction.
+
+
+## MVP theme policy (D42)
+
+The MVP launches with the light theme only. Use semantic design tokens for backgrounds, surfaces, text, borders, brand colors, status colors and focus states; avoid hard-coded component-specific colors that would make a future theme difficult to introduce. The token architecture should permit a future dark theme without redesigning screens, but dark mode is not part of MVP launch scope. Final light-theme values must meet the product's accessibility contrast requirements.
