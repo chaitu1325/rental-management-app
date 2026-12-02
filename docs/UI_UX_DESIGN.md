@@ -18,7 +18,8 @@
 ### 2.1 Shared application shell
 
 **Web shell**
-- Left navigation rail/sidebar with expandable labels; collapse to icons only when the user chooses and retain accessible names.
+- Owner/Admin desktop navigation uses a left sidebar with expandable/collapsible groups for Properties, People, Leasing, Operations, Insights and Administration. Keep frequently used destinations easy to reach. Users may collapse the sidebar; icon-only mode must retain accessible names and clear focus/tooltips.
+- Navigation groups and items are role-, organization- and permission-aware. Property Manager and Staff receive tailored subsets; hidden navigation is not an authorization boundary and all access is enforced server-side.
 - Top bar: active organization switcher, global search, contextual help, notifications, language preference and account menu.
 - Main content: page title, concise description, primary action, breadcrumbs where hierarchy is meaningful, then content.
 - Optional right-side detail panel for quick view/edit flows where it does not compromise the main workspace.
@@ -447,3 +448,17 @@ This decision approves the overall direction only. The final logo/brand assets, 
 ## MVP theme policy (D42)
 
 The MVP launches with the light theme only. Use semantic design tokens for backgrounds, surfaces, text, borders, brand colors, status colors and focus states; avoid hard-coded component-specific colors that would make a future theme difficult to introduce. The token architecture should permit a future dark theme without redesigning screens, but dark mode is not part of MVP launch scope. Final light-theme values must meet the product's accessibility contrast requirements.
+
+
+## Desktop navigation grouping (D43)
+
+For Owner/Admin, organize the desktop sidebar into expandable/collapsible groups:
+
+- **Properties** — properties, buildings and units.
+- **People** — tenants, organization members and invitations.
+- **Leasing** — enquiries, leases, rent and deposits.
+- **Operations** — maintenance, inspections, inventory, utilities, vendors, expenses, tasks and calendar.
+- **Insights** — dashboards, reports and activity.
+- **Administration** — organization settings, roles/permissions, approvals, imports/exports and other administrative controls.
+
+Keep high-frequency destinations easy to reach and use clear group labels. The sidebar may collapse, but icon-only navigation must preserve accessible names and discoverable focus/tooltips. The displayed groups and actions are filtered by active organization, role, assignments and explicit permissions. Property Manager and Staff receive tailored subsets rather than Owner/Admin access. Navigation visibility never replaces server-side authorization.
