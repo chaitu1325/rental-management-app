@@ -148,3 +148,14 @@
 - Prevent internal notes, security-sensitive details and third-party personal data from appearing in visitor-facing explanations or notification previews.
 - Expose the explanation only through the visitor's verified request flow; notifications link to that flow and avoid sensitive details.
 - Preserve the final explanation, decision-maker, outcome and timestamp in protected audit history.
+
+
+### One-time appeal security and audit for visitor deletion decisions (D38)
+
+- Permit at most one appeal per deletion request, and only for a rejected or partially fulfilled outcome.
+- Require renewed verification of the visitor's submitted email/mobile and a non-empty appeal reason before accepting the appeal.
+- Enforce server-side uniqueness/idempotency so concurrent submissions cannot create multiple appeals.
+- Restrict final appeal decisions to the Organization Owner or Organization Admin; validate current membership and role at decision time.
+- Preserve the original decision, explanation and audit history; append appeal events rather than overwriting prior records.
+- Keep the appeal within the original enquiry-only scope and retain applicable legal/operational retention controls.
+- Audit appeal requester, submission time, reviewer/decision-maker, decision, rationale and timestamps; notify through enabled existing channels without exposing sensitive details.
