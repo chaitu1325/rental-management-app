@@ -457,3 +457,12 @@ If the enquiry has since been converted into a tenancy, the secure visitor page 
 - Individual reviewers can process requests and ask clarification questions but cannot override the organization-wide schedule.
 - Show the active policy to authorized reviewers when handling a request.
 - Record setting changes with actor and timestamp in organization audit history; apply changes consistently to relevant requests.
+
+
+### Reminder schedule settings (D34)
+
+- Allow Organization Owner/Admin to set reminder intervals and a maximum reminder count for Pending Information deletion requests.
+- Validate intervals and reminder count against sensible platform-defined limits; reject excessive or unbounded schedules.
+- Show the configured schedule and remaining reminder count to authorized reviewers.
+- Send only through visitor-enabled existing channels, deduplicate scheduled reminders, and record attempts/delivery outcomes.
+- Individual reviewers cannot override the organization-wide schedule.
