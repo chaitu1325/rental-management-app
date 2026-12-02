@@ -903,3 +903,12 @@ Resolve each question during detailed design for the associated epic; do not blo
 - Record appeal submission, reviewer/decision-maker, timestamps, outcome and visitor-safe explanation/history as applicable.
 - Show the visitor-safe appeal status/outcome on the verified page and notify through enabled existing channels.
 - Prevent a second appeal for the same deletion request; do not bypass applicable legal or operational retention rules.
+
+
+### Successful deletion-request appeal automatically approves original request — confirmed product requirement (D39)
+
+- When the Organization Owner/Admin upholds the visitor's one permitted appeal, automatically transition the original deletion request to Approved.
+- Approval covers the full original enquiry-only scope, including previously rejected or unfulfilled portions; do not create a replacement request or require another approval.
+- Fulfill by deleting/anonymizing eligible data subject to legal and operational retention requirements; record retained categories and reasons.
+- Preserve original decision, appeal decision, resulting approval and fulfillment outcomes as linked, append-only history with actors and timestamps.
+- Update the verified visitor status page and notify through enabled existing channels.
