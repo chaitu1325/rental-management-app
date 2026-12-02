@@ -506,3 +506,13 @@ Provide limited customization for approved dashboard widgets:
 - Remember the selected range per user and organization context; switching organizations must not apply another organization's preference.
 - Different dashboards may use different defaults where appropriate rather than forcing one global range across every dashboard.
 - Date-range controls affect the reporting period only; they do not alter source records or bypass role, organization, property or field-level authorization.
+
+
+## Dashboard refresh behavior (D48)
+
+- Periodically refresh key dashboard metrics while the dashboard is open and provide a manual refresh control.
+- Preserve the user's selected date range, filters, widget visibility/order and current context during refresh; avoid full-page reloads.
+- Use a discreet refreshing/last-updated indicator and communicate failures without discarding currently displayed usable data.
+- Choose sensible refresh intervals and metric eligibility to avoid unnecessary requests or backend load.
+- Full real-time updates for every metric are not required for MVP.
+- Reapply organization, role, property assignment, tenant relationship and field-level authorization on every refresh; cached data must not outlive permission changes.
