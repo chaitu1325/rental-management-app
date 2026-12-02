@@ -384,3 +384,8 @@ The verified visitor request experience supports status tracking for personal-da
 ## Deletion requests after enquiry conversion (D30)
 
 When a visitor submits a deletion request from an enquiry that has become a tenancy, clearly distinguish the original enquiry data from tenant/tenancy records. The request covers only eligible enquiry data and must not automatically delete or deactivate the tenant account, tenancy or lease. Explain that tenant-related privacy requests require a separate authenticated process and review.
+
+
+### Visitor deletion-request clarification state (D31)
+
+Support a visitor-safe **Pending Information** state in the existing secure deletion-request experience. Show the clarification request, provide a verified response flow, and display submitted/updated timestamps. Notify through existing enabled channels. Keep reviewer notes private, retain the request and response history, and return the request to organization review after the visitor responds. The clarification process must not alter the original enquiry-only scope.
