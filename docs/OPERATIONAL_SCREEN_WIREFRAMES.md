@@ -430,3 +430,13 @@ Within the existing verified secure visitor request page, provide a deletion-req
 ## Converted enquiry deletion requests (D30)
 
 If the enquiry has since been converted into a tenancy, the secure visitor page must explain that the request is reviewed for the original enquiry data only. Eligible enquiry data may be deleted/anonymized subject to retention requirements. Do not automatically delete the tenant account, tenancy, lease or related legally required records; those follow separate authenticated privacy-request and retention workflows.
+
+
+### Deletion request — clarification loop (D31)
+
+- Authorized organization reviewer can request clarification on a deletion request that is Pending Review.
+- Request status becomes **Pending Information**; capture the clarification question, reviewer and timestamp in the internal request history.
+- Notify the visitor using the existing secure request link and enabled notification channels. The visitor verifies contact ownership before viewing/responding.
+- Visitor response is appended to the same request history with timestamp; status returns to Pending Review for organization review.
+- Visitor sees only the clarification request, their own response and visitor-safe status. Internal notes and reviewer-only discussion remain hidden.
+- Clarification does not expand the request beyond the specific enquiry and does not trigger automatic deletion.
