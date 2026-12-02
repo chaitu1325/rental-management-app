@@ -137,3 +137,8 @@ The Organization Owner and Organization Admin may configure organization-wide re
 ### Configurable clarification reminder frequency (D34)
 
 Organization Owner and Organization Admin can configure reminder intervals and a maximum reminder count for deletion requests awaiting visitor clarification. Enforce sensible platform-defined limits to prevent excessive or unbounded reminders. Reminders use the visitor's enabled existing channels, are deduplicated, and have recorded attempts and delivery outcomes. Individual reviewers cannot override organization-wide settings.
+
+
+### Applying updated reminder settings (D35)
+
+Changes to an organization's clarification reminder intervals or maximum reminder count apply to existing Pending Information deletion requests and future requests. Previously sent reminders are not repeated; retain reminder history and recalculate future eligible reminders under the updated settings. Existing request deadlines remain unchanged unless the organization explicitly changes the deadline policy. Audit the settings change and its effective time.
