@@ -122,3 +122,8 @@ A deletion request submitted from a converted enquiry is reviewed for the origin
 ### Visitor deletion-request clarification (D31)
 
 During review of a visitor's personal-data deletion request, an authorized organization reviewer may request clarification. The request enters Pending Information; the visitor is notified through the existing secure request page and enabled notification channels, verifies contact ownership, and submits a response. Preserve the clarification and response with actors/timestamps in request history, then return the request for organization review. Internal notes remain private and the request remains scoped to the originating enquiry.
+
+
+### Reminders for unanswered deletion-request clarification (D32)
+
+Organizations may configure a response deadline and reminder schedule for deletion requests in Pending Information. If the visitor does not respond by the deadline, the request remains Pending Information and reminders are sent through enabled existing notification channels. The system must not automatically approve, reject or close the request; an authorized reviewer decides the next step. Record reminder attempts and delivery outcomes.
