@@ -152,3 +152,8 @@ Authorized organization reviewers may investigate deletion requests, request cla
 ### Explanation for rejected or partially fulfilled deletion requests (D37)
 
 An Organization Owner/Admin must provide a mandatory visitor-safe explanation when rejecting a deletion request or approving only partial fulfillment. For partial fulfillment, explain what could not be fulfilled and why. Show the explanation on the visitor's verified request page and notify through enabled existing channels. Internal reviewer notes remain private. Preserve the explanation with the final decision and audit history.
+
+
+### One-time appeal of visitor deletion decisions (D38)
+
+Visitors may submit one appeal of a rejected or partially fulfilled deletion request through the verified secure request page. Require contact verification and an appeal reason. An Organization Owner or Admin reviews and records the final appeal decision and rationale. Preserve the original decision and full appeal history; notify the visitor through enabled existing channels and show the visitor-safe outcome on the verified page. The appeal does not expand the original enquiry-only scope or override legal/operational retention requirements. No second appeal is allowed for the same request.
