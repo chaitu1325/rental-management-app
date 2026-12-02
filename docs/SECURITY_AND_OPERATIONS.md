@@ -159,3 +159,13 @@
 - Preserve the original decision, explanation and audit history; append appeal events rather than overwriting prior records.
 - Keep the appeal within the original enquiry-only scope and retain applicable legal/operational retention controls.
 - Audit appeal requester, submission time, reviewer/decision-maker, decision, rationale and timestamps; notify through enabled existing channels without exposing sensitive details.
+
+
+### Automatic approval after a successful visitor deletion-request appeal (D39)
+
+- When an authorized Organization Owner/Admin upholds the single appeal, transition the original deletion request to Approved through a server-side, atomic and idempotent operation.
+- Apply approval only to the original enquiry scope; include previously rejected/unfulfilled portions without expanding to other enquiries or tenant-account/tenancy records.
+- Trigger or schedule deletion/anonymization of eligible data while enforcing legal and operational retention obligations; record retained data categories and reasons.
+- Preserve original decision, appeal outcome, resulting approval and fulfillment events as linked append-only audit history; never overwrite the original decision.
+- Prevent duplicate approval/fulfillment jobs and audit actor, timestamps, scope and execution outcome.
+- Update visitor-safe status and notify through enabled existing channels without disclosing internal notes or sensitive data.
