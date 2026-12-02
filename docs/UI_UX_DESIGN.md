@@ -258,7 +258,7 @@ Use content-driven breakpoints as initial implementation guidance; adjust after 
 |---|---:|---|
 | Small mobile | < 480 px | Single column, bottom navigation, stacked forms, cards instead of wide tables |
 | Large mobile | 480–767 px | Single column with selective two-column summary groups |
-| Tablet | 768–1023 px | Compact navigation, two-column layouts where useful, horizontally scrollable tables only as a fallback |
+| Tablet | 768–1023 px | Compact sidebar/navigation rail in landscape; mobile-style bottom navigation in narrow portrait; two-column layouts where useful; horizontally scrollable tables only as a fallback |
 | Desktop | 1024–1439 px | Sidebar + top bar, content grid, full data tables |
 | Wide desktop | ≥ 1440 px | Bounded content width; optional detail panel; avoid stretching forms |
 
@@ -462,3 +462,13 @@ For Owner/Admin, organize the desktop sidebar into expandable/collapsible groups
 - **Administration** — organization settings, roles/permissions, approvals, imports/exports and other administrative controls.
 
 Keep high-frequency destinations easy to reach and use clear group labels. The sidebar may collapse, but icon-only navigation must preserve accessible names and discoverable focus/tooltips. The displayed groups and actions are filtered by active organization, role, assignments and explicit permissions. Property Manager and Staff receive tailored subsets rather than Owner/Admin access. Navigation visibility never replaces server-side authorization.
+
+
+## Tablet navigation behavior (D44)
+
+Use responsive navigation rather than forcing a single desktop or mobile pattern across all tablet sizes:
+
+- **Landscape:** show a compact sidebar or navigation rail, preserving role-relevant destinations while leaving sufficient width for the main workspace.
+- **Narrow portrait:** use the mobile-style bottom navigation pattern with the most relevant destinations for the active role.
+- Keep labels, active states, organization context and accessibility semantics consistent when changing presentation.
+- Navigation remains role-, organization- and permission-aware. A layout change never grants additional access; server-side authorization remains authoritative.
