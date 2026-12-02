@@ -865,3 +865,12 @@ Resolve each question during detailed design for the associated epic; do not blo
 - Respect the visitor's enabled existing notification channels and the configured response deadline.
 - Deduplicate scheduled reminders and record each attempt and delivery outcome.
 - Expose the active organization schedule to authorized reviewers; do not allow per-request overrides.
+
+
+### Applying updated reminder settings to pending requests — confirmed product requirement (D35)
+
+- Apply updated organization reminder intervals and maximum reminder count to all existing Pending Information requests and future requests.
+- Preserve sent reminder history; never resend an already-sent reminder solely due to a settings change.
+- Recalculate future eligible reminders under the latest settings and deduplicate dispatch.
+- Keep existing request deadlines unchanged unless the organization explicitly changes the deadline policy.
+- Audit the configuration change, actor and effective timestamp.
