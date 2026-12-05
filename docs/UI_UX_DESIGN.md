@@ -730,3 +730,13 @@ Provide limited customization for approved dashboard widgets:
 - Do not add an MVP-specific retry strategy, failure alerting workflow, administrator recovery controls or additional operational infrastructure for notification cleanup.
 - Revisit failure detection, retry behavior, logging/alerting and recovery procedures after MVP.
 - This deferral applies only to cleanup failure handling. The confirmed D68 retention period and D69 daily cleanup requirement remain recorded separately; implementation/reliability details must be reviewed during post-MVP operational planning.
+
+
+## User notification channel preferences (D71)
+
+- Provide a simple notification-preferences area with independent on/off controls for supported channels: in-app, email and push.
+- Apply the user's channel choices to optional notifications across web and mobile. Enforce preferences server-side during delivery; client-side hiding alone is not sufficient.
+- Keep MVP settings channel-based. Do not add per-category preference matrices, custom rules, schedules or advanced notification controls.
+- Critical account-security and account-related messages remain mandatory and cannot be disabled through ordinary channel preferences.
+- Preferences are personal to the signed-in user. A change must not affect other users, including other members of the same organization.
+- Reuse existing notification records and delivery infrastructure. Do not duplicate notification content or introduce unnecessary notification-specific persistence.
