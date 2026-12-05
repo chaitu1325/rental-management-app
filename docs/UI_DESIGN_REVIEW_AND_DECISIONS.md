@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D69 and D71–D77 confirmed; D70 deferred; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D69 and D71–D78 confirmed; D70 deferred; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -559,3 +559,8 @@ Manage the user's push-notification preference at user level rather than limitin
 ### Confirmed decision — D77: Automatic invalid push-token deactivation (MVP)
 
 When a push provider reports a device token as invalid, expired or permanently unregistered, automatically deactivate that token so future delivery attempts do not target it. Keep the user's user-level push preference unchanged. Continue push delivery to the user's other registered devices with valid tokens and granted OS notification permission. Token invalidation is handled internally; no device-management UI or user action is required. Transient provider failures must not be treated as permanent token invalidation.
+
+
+### Confirmed decision — D78: Push delivery when all device tokens are invalid (MVP)
+
+If all of a user's registered push-device tokens become invalid, expired or permanently unregistered, pause push delivery because there are no valid destinations. Keep the user's user-level push preference enabled and unchanged. Resume push delivery automatically when a valid device token is registered again and that device's OS notification permission allows delivery. In-app and email delivery continue independently throughout. Do not treat temporary provider/network failures as proof that all tokens are invalid.
