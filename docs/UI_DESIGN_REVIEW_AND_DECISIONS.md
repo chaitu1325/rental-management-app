@@ -514,3 +514,8 @@ Opening the dashboard notification panel does not mark notifications as read. Cl
 ### Confirmed decision — D67: Chronological notification list
 
 Display notifications in a simple chronological list, newest first, with a clear unread indicator. Do not introduce category-based sections, date/category grouping or complex notification filters in MVP. Keep the same ordering and unread-state behavior in the compact dashboard preview and full notifications page; the dashboard preview remains limited to the latest three unread notifications under D65.
+
+
+### Confirmed decision — D68: 90-day notification retention
+
+Retain read and unread notification records for 90 days, then automatically delete expired notification records through routine cleanup. This policy applies only to notification records and does not change retention for leases, payment records, audit history or other business records, which follow their own applicable retention requirements. Do not duplicate notification content in dashboard-specific storage or preserve expired notifications solely for dashboard previews.
