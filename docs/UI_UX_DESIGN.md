@@ -740,3 +740,12 @@ Provide limited customization for approved dashboard widgets:
 - Critical account-security and account-related messages remain mandatory and cannot be disabled through ordinary channel preferences.
 - Preferences are personal to the signed-in user. A change must not affect other users, including other members of the same organization.
 - Reuse existing notification records and delivery infrastructure. Do not duplicate notification content or introduce unnecessary notification-specific persistence.
+
+
+## Default notification channel preferences (D72)
+
+- For a new user, default in-app notifications to enabled.
+- Default email notifications to enabled; allow the user to turn this channel off for optional notifications.
+- Enable push delivery only after the user grants the device/OS notification permission. Request permission through the platform-appropriate flow and respect denial or revocation.
+- Let users change channel preferences at any time. Do not overwrite existing users' saved preferences when defaults or settings are updated.
+- Critical account-security and account-related messages remain mandatory and are not disabled by ordinary channel preferences.
