@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D69 and D71–D84 confirmed; D70 deferred; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D69 and D71–D84 confirmed; D70 and D85 deferred; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -594,3 +594,8 @@ Retain internal push delivery diagnostic records for 30 days, then automatically
 ### Confirmed decision — D84: Push diagnostics cleanup schedule (MVP)
 
 Run internal push delivery diagnostics cleanup daily. Each run deletes only diagnostic records older than the 30-day retention period defined in D83. Cleanup must be bounded so each run processes a limited batch, and idempotent so reruns are safe. Keep this job independent from the existing 90-day in-app notification cleanup (D69–D70); it must not delete, modify or delay notification cleanup or notification records. No user-facing cleanup controls or archive are required in MVP.
+
+
+### Deferred decision — D85: Push diagnostics cleanup failure handling (post-MVP)
+
+Defer push diagnostics cleanup failure handling until after MVP. Retry strategies, failure alerts, administrator recovery and related operational procedures are not defined for MVP. The daily bounded, idempotent cleanup schedule and 30-day diagnostics retention in D83–D84 remain the intended MVP behavior; this deferral does not remove or change those requirements. Revisit the failure-handling design during post-MVP operational planning.
