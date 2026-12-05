@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D69 and D71–D83 confirmed; D70 deferred; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D69 and D71–D84 confirmed; D70 deferred; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -589,3 +589,8 @@ Do not create a separate user-facing push delivery history or push-channel statu
 ### Confirmed decision — D83: Internal push delivery diagnostics retention (MVP)
 
 Retain internal push delivery diagnostic records for 30 days, then automatically delete expired records using scheduled cleanup. This retention is independent of the 90-day in-app notification retention policy; deleting diagnostics must not delete or alter notification records. Diagnostic records may contain only the minimum operational metadata needed to investigate delivery (for example, timestamps, outcome category and non-sensitive provider error classification). Do not store notification message content, sensitive notification payloads or unnecessary personal data in diagnostics. Do not expose diagnostic records to users or provide a diagnostics-retention control in the MVP UI.
+
+
+### Confirmed decision — D84: Push diagnostics cleanup schedule (MVP)
+
+Run internal push delivery diagnostics cleanup daily. Each run deletes only diagnostic records older than the 30-day retention period defined in D83. Cleanup must be bounded so each run processes a limited batch, and idempotent so reruns are safe. Keep this job independent from the existing 90-day in-app notification cleanup (D69–D70); it must not delete, modify or delay notification cleanup or notification records. No user-facing cleanup controls or archive are required in MVP.
