@@ -858,3 +858,13 @@ Provide limited customization for approved dashboard widgets:
 - Retry strategies, failure alerts, administrator recovery and related operational procedures are out of MVP scope and remain undecided.
 - This deferral does not change the MVP requirements for 30-day diagnostics retention (D83) or daily bounded, idempotent cleanup (D84).
 - Revisit these operational safeguards during post-MVP planning, consistently with the notification cleanup failure-handling deferral in D70.
+
+
+## Privacy-safe push notification content (D86)
+
+- Use concise, generic and privacy-safe push notification text by default across Android and iOS.
+- Do not include rent amounts, tenant details, personal/contact information, property addresses, payment information, private message content, or other sensitive business/personal data in lock-screen previews or OS-level notification content.
+- Require the user to authenticate in the app before displaying protected notification details or navigating to protected records. Re-check current authorization when the destination is opened.
+- Apply the privacy rule consistently to notification title, body, preview, expanded notification, wearable/connected-device surfaces where supported, and any platform-generated preview.
+- Do not depend on the user changing OS lock-screen preview settings as the application's privacy control. Generic content is the MVP default.
+- Preserve useful notification context without exposing protected values; detailed information remains available only inside the authenticated, authorized app experience.
