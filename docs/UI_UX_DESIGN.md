@@ -824,3 +824,11 @@ Provide limited customization for approved dashboard widgets:
 - Continue to display the corresponding in-app notification normally, subject to existing in-app preferences and notification retention behavior.
 - A push failure must not hide, delete, suppress or change the read/unread state of the in-app notification.
 - Do not add push-failure warning banners, status indicators or user-facing troubleshooting controls in MVP.
+
+
+## Push notification delivery history (D82)
+
+- Do not add a separate user-facing push delivery history, push status page or delivery-log screen in MVP.
+- Users continue to use the existing in-app notification history; do not duplicate notifications into a separate push-history store or view.
+- Retain push-channel delivery outcomes internally for operational diagnostics only. Do not expose provider responses, retry details or delivery logs to users.
+- This decision does not change the existing notification retention policy or the independent preference and delivery behavior of in-app, email and push channels.
