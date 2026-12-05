@@ -526,3 +526,12 @@ Provide limited customization for approved dashboard widgets:
 - Handle each widget's failure independently with a clear error state and retry action; one failed widget must not block the rest of the dashboard.
 - Preserve the user's date range, filters, widget preferences and current context through loading and retries.
 - Apply authorization and organization scoping to every widget request; placeholders, errors and cached responses must not leak restricted data.
+
+
+## Dashboard empty states (D50)
+
+- When a widget has no applicable data, explain the reason in a concise, contextual empty state.
+- Offer a relevant next action when the user is authorized and the action is meaningful (for example, adding a property, creating a lease or inviting a tenant).
+- Show zero values only when the underlying metric is genuinely zero for the selected scope and period; do not represent missing, unavailable or unconfigured data as zero.
+- Distinguish empty states from loading, widget errors, unavailable services and permission-denied states.
+- Suggested actions and explanatory text must respect role, organization, property assignment and explicit permissions; never reveal restricted records or counts.
