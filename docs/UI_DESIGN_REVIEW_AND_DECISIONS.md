@@ -504,3 +504,8 @@ Show a compact unread-notification panel near the dashboard profile area, with a
 ### Confirmed decision — D65: Three-item unread notification preview
 
 The compact dashboard notification panel (D64) displays at most the latest three unread notifications and provides a “View all” link to the full notifications page. Do not automatically load older notifications or expand the dashboard panel into a full notification feed. Reuse the existing notification data and authorization rules; retrieve only the small preview needed for the panel and avoid duplicate storage or dashboard-specific notification persistence.
+
+
+### Confirmed decision — D66: Explicit notification read actions
+
+Opening the dashboard notification panel does not mark notifications as read. Clicking an individual notification marks only that notification as read, while a separate “Mark all as read” action lets the user intentionally mark all currently eligible unread notifications as read. Apply the same clear, explicit behavior in the full notifications page. Enforce user ownership/authorization server-side and update unread counts consistently; do not infer read status from panel visibility or preview loading.
