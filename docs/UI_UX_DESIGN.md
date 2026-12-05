@@ -815,3 +815,12 @@ Provide limited customization for approved dashboard widgets:
 - Retain the underlying notification in in-app notification history, subject to the existing 90-day retention and cleanup decisions (D68–D70). A failed push attempt must not delete, hide or mark the in-app notification as read.
 - Keep in-app and email delivery independent of the push attempt's final outcome; each channel follows its own user preference and delivery result.
 - Record the final push delivery outcome for operational diagnostics. Do not expose retry controls or a push-failure management screen in the MVP UI.
+
+
+## User visibility of push delivery failures (D81)
+
+- Do not display push delivery failure details, retry status, provider responses or technical diagnostics in the MVP user interface.
+- Keep push delivery failure information internal for operational diagnostics.
+- Continue to display the corresponding in-app notification normally, subject to existing in-app preferences and notification retention behavior.
+- A push failure must not hide, delete, suppress or change the read/unread state of the in-app notification.
+- Do not add push-failure warning banners, status indicators or user-facing troubleshooting controls in MVP.
