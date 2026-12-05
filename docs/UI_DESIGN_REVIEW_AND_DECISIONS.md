@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D57 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D58 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -454,3 +454,8 @@ Dashboard customizations remain personal to each user. MVP does not support shar
 ### Confirmed decision — D57: Independent dashboard widget refresh
 
 Each dashboard widget loads and refreshes independently. A slow, unavailable or failed widget must not block other widgets from rendering or refreshing. Preserve per-widget loading, error and retry states, and keep the dashboard shell and other successful widgets usable. Respect D48's automatic and manual refresh behavior while applying refresh status and retry independently per widget.
+
+
+### Confirmed decision — D58: Configurable dashboard refresh interval
+
+Use a sensible default automatic refresh interval of 60 seconds for dashboard widgets, with organization-level configuration and a manual refresh option. Apply the configured interval consistently to eligible widgets while preserving D57's independent widget refresh and failure handling. Avoid unnecessary polling when the dashboard is not actively visible; resume refresh safely when it becomes active. The interval is a dashboard data-refresh setting, not a guarantee of real-time data.
