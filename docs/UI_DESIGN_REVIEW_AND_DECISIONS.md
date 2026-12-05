@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D69 and D71–D75 confirmed; D70 deferred; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D69 and D71–D76 confirmed; D70 deferred; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -551,6 +551,6 @@ Apply a user's notification channel preference changes immediately to future not
 Do not provide an in-app control or self-service workflow for revoking push notification preferences in MVP. A user who wants push notifications disabled through the application's support process must email the designated rental-app support address; the support contact address must be configured/published before launch. Support staff handle and record the request through the agreed support process. This product limitation does not override device/OS controls: users can independently revoke notification permission in Android or iOS settings, and the app must respect the resulting permission state and stop push delivery to that device. In-app and email preferences remain independent and unchanged by a push-specific request unless the user separately requests otherwise.
 
 
-### Confirmed decision — D75: One push-enabled device per user (MVP)
+### Confirmed decision — D76: User-level push notification preference (MVP)
 
-Limit each user to one registered push-enabled device at a time in MVP. Registering a new device replaces the user's previous push-device registration so push delivery targets only the currently registered device. Do not implement multi-device push registration or device-selection management in MVP; defer that capability until post-MVP. In-app and email notification access/preferences remain independent and are not limited by this push-device cap. Respect the active device's Android/iOS notification permission state.
+Manage the user's push-notification preference at user level rather than limiting push registration to one device. The preference applies across all devices belonging to that user: when enabled, deliver push notifications to the user's registered device tokens where each device's Android/iOS notification permission allows delivery; when disabled, stop optional push delivery across the user's devices. Maintain device-level push tokens internally because delivery providers issue tokens per device, but do not provide device-management screens or a one-device restriction in MVP. In-app and email preferences remain independent. Respect OS-level permission independently on every device.
