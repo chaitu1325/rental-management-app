@@ -509,3 +509,8 @@ The compact dashboard notification panel (D64) displays at most the latest three
 ### Confirmed decision — D66: Explicit notification read actions
 
 Opening the dashboard notification panel does not mark notifications as read. Clicking an individual notification marks only that notification as read, while a separate “Mark all as read” action lets the user intentionally mark all currently eligible unread notifications as read. Apply the same clear, explicit behavior in the full notifications page. Enforce user ownership/authorization server-side and update unread counts consistently; do not infer read status from panel visibility or preview loading.
+
+
+### Confirmed decision — D67: Chronological notification list
+
+Display notifications in a simple chronological list, newest first, with a clear unread indicator. Do not introduce category-based sections, date/category grouping or complex notification filters in MVP. Keep the same ordering and unread-state behavior in the compact dashboard preview and full notifications page; the dashboard preview remains limited to the latest three unread notifications under D65.
