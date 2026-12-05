@@ -602,3 +602,13 @@ Provide limited customization for approved dashboard widgets:
 - Preserve D48's automatic refresh and manual refresh control, with refresh status managed independently for each widget.
 - Preserve the user's active organization, filters, date range and layout during refresh.
 - Apply current authorization checks to every widget data request and refresh; failures must not reveal cached data the user is no longer authorized to access.
+
+
+## Dashboard automatic refresh interval (D58)
+
+- Use 60 seconds as the default automatic refresh interval for dashboard widgets.
+- Allow the organization to configure the interval; provide a manual refresh action as well.
+- Apply the configured interval consistently while retaining D57's independent per-widget loading, refresh, error and retry behavior.
+- Avoid unnecessary polling while the dashboard is not actively visible; resume refresh safely when it becomes active.
+- Make clear that periodic refresh is not real-time streaming and that displayed data may be delayed between refreshes.
+- Preserve the user's active organization, filters, date range and layout during refresh.
