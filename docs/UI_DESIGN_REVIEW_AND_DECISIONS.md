@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D58 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D59 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -459,3 +459,13 @@ Each dashboard widget loads and refreshes independently. A slow, unavailable or 
 ### Confirmed decision — D58: Configurable dashboard refresh interval
 
 Use a sensible default automatic refresh interval of 60 seconds for dashboard widgets, with organization-level configuration and a manual refresh option. Apply the configured interval consistently to eligible widgets while preserving D57's independent widget refresh and failure handling. Avoid unnecessary polling when the dashboard is not actively visible; resume refresh safely when it becomes active. The interval is a dashboard data-refresh setting, not a guarantee of real-time data.
+
+
+### Confirmed decision — D59: Pause dashboard refresh while inactive
+
+- Pause automatic dashboard widget refresh when the browser tab or mobile app is in the background, or when the dashboard is not visible.
+- Resume automatic refresh when the dashboard becomes active/visible again, using the configured organization interval (D58).
+- Preserve the user's active organization, filters, date range, widget selection and layout when pausing and resuming.
+- Keep manual refresh available while the dashboard is active.
+- Resume safely with current authorization checks and independent per-widget refresh behavior (D57); do not display cached data the user is no longer authorized to access.
+- Do not perform unnecessary background polling while the dashboard is inactive.
