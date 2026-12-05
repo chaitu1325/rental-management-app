@@ -778,3 +778,13 @@ Provide limited customization for approved dashboard widgets:
 - Do not impose a one-device registration limit or provide device-management/device-selection screens in MVP. Multi-device delivery is supported subject to valid tokens and OS permissions.
 - Keep in-app and email preferences independent from the user-level push preference.
 - Respect OS-level permission independently on every device; a denied or revoked permission blocks delivery to that device even when the user's push preference is enabled.
+
+
+## Automatic invalid push-token deactivation (D77)
+
+- When the push provider explicitly reports a device token as invalid, expired or permanently unregistered, deactivate that token automatically and exclude it from future delivery attempts.
+- Do not change the user's user-level push preference when an individual device token is invalidated.
+- Continue delivering eligible push notifications to the user's other registered devices with valid tokens and granted Android/iOS notification permission.
+- Treat token invalidation as internal delivery maintenance; do not require user action or expose device-management controls in MVP.
+- Distinguish permanent token-invalid responses from transient provider/network failures. A transient failure must not deactivate a token; handle it under the existing delivery-failure behavior without expanding D70's deferred notification-cleanup scope.
+- Keep in-app and email preferences and delivery independent of push-token validity.
