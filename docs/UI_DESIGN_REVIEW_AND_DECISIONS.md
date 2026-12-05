@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D69 and D71–D84 and D86–D87 confirmed; D70 and D85 deferred; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D69 and D71–D84 and D86–D88 confirmed; D70 and D85 deferred; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -609,3 +609,8 @@ Push notifications use generic, privacy-safe content by default. Lock-screen pre
 ### Confirmed decision — D87: Push notification tap behavior
 
 Tapping a push notification opens its intended destination only after the app has authenticated the user and verified current authorization to access that destination. If the session has expired, require sign-in first; after successful authentication, continue to the intended destination only if access is still permitted. Re-check authorization at navigation time and do not expose protected data in notification links, deep-link parameters or unauthenticated previews. If access is no longer permitted or the destination is unavailable, show a safe fallback rather than protected content.
+
+
+### Confirmed decision — D88: Safe fallback for inaccessible notification destinations
+
+If a notification destination is no longer accessible because the user's authorization has been revoked or the target record has been deleted or archived, show a generic safe message such as “This notification is no longer available.” Do not reveal protected record details or confirm whether a restricted record exists. Apply the same safe behavior after authentication and authorization checks on Android, iOS and web.
