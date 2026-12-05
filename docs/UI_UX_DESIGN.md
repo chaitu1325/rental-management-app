@@ -850,3 +850,11 @@ Provide limited customization for approved dashboard widgets:
 - Process records in bounded batches so a cleanup run has a predictable workload; make the operation idempotent so reruns do not cause unintended effects.
 - Run independently of the daily 90-day in-app notification cleanup (D69–D70). Push diagnostics cleanup must not delete, modify, delay or block notification cleanup or notification records.
 - Do not add user-facing cleanup controls or a diagnostics archive in MVP.
+
+
+## Push diagnostics cleanup failure handling (D85 — post-MVP)
+
+- Defer cleanup failure-handling design until after MVP.
+- Retry strategies, failure alerts, administrator recovery and related operational procedures are out of MVP scope and remain undecided.
+- This deferral does not change the MVP requirements for 30-day diagnostics retention (D83) or daily bounded, idempotent cleanup (D84).
+- Revisit these operational safeguards during post-MVP planning, consistently with the notification cleanup failure-handling deferral in D70.
