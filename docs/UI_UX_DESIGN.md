@@ -622,3 +622,13 @@ Provide limited customization for approved dashboard widgets:
 - Keep manual refresh available while the dashboard is active.
 - On resume, refresh widgets independently under D57 and revalidate current organization, role, assignment and field-level permissions before returning data.
 - Do not rely on stale cached data after permissions change, and avoid unnecessary background network activity.
+
+
+## Per-widget data freshness indicator (D60)
+
+- Display a discreet **Last updated** timestamp on each dashboard widget, maintained independently from other widgets.
+- Show a subtle loading/refreshing indicator while that widget fetches updated data.
+- Change the timestamp only after a successful refresh. On failure, retain the last successful timestamp and present the widget's own error and retry controls; never label stale data as newly updated.
+- Make the timestamp understandable in the user's locale and organization timezone, with an accessible full date/time where needed.
+- Keep the indicator visually quiet and avoid implying real-time streaming.
+- Respect the configured refresh interval (D58), inactive pause/resume behavior (D59), and independent widget refresh behavior (D57).
