@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D69 and D71–D84 confirmed; D70 and D85 deferred; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D69 and D71–D84 and D86 confirmed; D70 and D85 deferred; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -599,3 +599,8 @@ Run internal push delivery diagnostics cleanup daily. Each run deletes only diag
 ### Deferred decision — D85: Push diagnostics cleanup failure handling (post-MVP)
 
 Defer push diagnostics cleanup failure handling until after MVP. Retry strategies, failure alerts, administrator recovery and related operational procedures are not defined for MVP. The daily bounded, idempotent cleanup schedule and 30-day diagnostics retention in D83–D84 remain the intended MVP behavior; this deferral does not remove or change those requirements. Revisit the failure-handling design during post-MVP operational planning.
+
+
+### Confirmed decision — D86: Privacy-safe push notification content
+
+Push notifications use generic, privacy-safe content by default. Lock-screen previews and other OS-level notification surfaces must not disclose rent amounts, tenant or other personal details, property addresses, payment information, private messages or other sensitive information. Users must authenticate in the app before viewing protected details. Apply this consistently across supported Android and iOS clients and notification presentation surfaces; do not rely on users configuring device preview settings to protect sensitive content.
