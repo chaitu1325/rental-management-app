@@ -758,3 +758,12 @@ Provide limited customization for approved dashboard widgets:
 - Keep existing notification history and read/unread state intact; normal retention continues under D68.
 - Continue delivering mandatory critical account-security and account-related messages regardless of ordinary optional-notification channel preferences.
 - Enforce the effective preference at the server-side delivery boundary so web and mobile behavior remains consistent.
+
+
+## Push notification revocation support process (D74)
+
+- MVP does not include an in-app push-revocation control or self-service revocation workflow.
+- Direct users who want push notifications disabled through the app's support process to email the designated rental-app support address. Configure and publish that support address before launch; do not hardcode an unrelated product's support contact.
+- Support staff handle and record push-revocation requests using the agreed support process.
+- This support process cannot prevent users from revoking OS-level notification permission themselves. Respect Android/iOS permission state; if permission is denied or revoked in device settings, stop push delivery to that device.
+- A push-specific request must not change the user's in-app or email notification preferences.
