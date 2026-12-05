@@ -723,3 +723,10 @@ Provide limited customization for approved dashboard widgets:
 - Do not create a separate notification archive or retain expired notification copies for dashboard previews.
 - Restrict the cleanup scope to notification records only. Never apply this job to leases, payment records, audit history or other business records, which retain their own policies.
 - Keep this as a scheduled backend maintenance responsibility; no dashboard-specific storage or user-facing cleanup control is required in MVP.
+
+
+## Notification cleanup failure handling — deferred until post-MVP (D70)
+
+- Do not add an MVP-specific retry strategy, failure alerting workflow, administrator recovery controls or additional operational infrastructure for notification cleanup.
+- Revisit failure detection, retry behavior, logging/alerting and recovery procedures after MVP.
+- This deferral applies only to cleanup failure handling. The confirmed D68 retention period and D69 daily cleanup requirement remain recorded separately; implementation/reliability details must be reviewed during post-MVP operational planning.
