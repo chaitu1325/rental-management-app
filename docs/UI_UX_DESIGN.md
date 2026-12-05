@@ -767,3 +767,12 @@ Provide limited customization for approved dashboard widgets:
 - Support staff handle and record push-revocation requests using the agreed support process.
 - This support process cannot prevent users from revoking OS-level notification permission themselves. Respect Android/iOS permission state; if permission is denied or revoked in device settings, stop push delivery to that device.
 - A push-specific request must not change the user's in-app or email notification preferences.
+
+
+## One push-enabled device per user (D75)
+
+- MVP supports one registered push-enabled device per user at a time.
+- When a user registers a new push-enabled device, replace/deactivate the previous push-device registration; future push delivery targets only the current registered device.
+- Do not provide a multi-device push-device list, device-selection UI or simultaneous push delivery to multiple devices in MVP. Revisit multi-device support post-MVP.
+- This limit applies only to push delivery. In-app and email notifications remain available according to the user's preferences across their signed-in devices.
+- Respect Android/iOS OS notification permission on the currently registered device; a denied or revoked OS permission means push delivery to that device must stop.
