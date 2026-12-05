@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D69 and D71–D82 confirmed; D70 deferred; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D69 and D71–D83 confirmed; D70 deferred; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -584,3 +584,8 @@ Do not expose push delivery failure details, retry status or technical diagnosti
 ### Confirmed decision — D82: Push notification delivery history (MVP)
 
 Do not create a separate user-facing push delivery history or push-channel status screen in the MVP. Users use the existing in-app notification history as their notification history. Retain push-channel delivery outcomes internally for operational diagnostics, without exposing provider responses, retry details or delivery logs to users. This does not change the existing notification retention policy or the independent behavior of in-app, email and push channels.
+
+
+### Confirmed decision — D83: Internal push delivery diagnostics retention (MVP)
+
+Retain internal push delivery diagnostic records for 30 days, then automatically delete expired records using scheduled cleanup. This retention is independent of the 90-day in-app notification retention policy; deleting diagnostics must not delete or alter notification records. Diagnostic records may contain only the minimum operational metadata needed to investigate delivery (for example, timestamps, outcome category and non-sensitive provider error classification). Do not store notification message content, sensitive notification payloads or unnecessary personal data in diagnostics. Do not expose diagnostic records to users or provide a diagnostics-retention control in the MVP UI.
