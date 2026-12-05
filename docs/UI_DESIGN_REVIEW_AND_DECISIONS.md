@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D56 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D57 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -449,3 +449,8 @@ Synchronize optional widget selection across the user's devices for each organiz
 ### Confirmed decision — D56: No dashboard layout sharing in MVP
 
 Dashboard customizations remain personal to each user. MVP does not support sharing layouts with selected members or publishing organization-wide/role-wide layouts. This does not change role-based default dashboards or the per-user preference behavior defined in D46 and D53–D55. Organization-wide default layouts may be considered in a later phase.
+
+
+### Confirmed decision — D57: Independent dashboard widget refresh
+
+Each dashboard widget loads and refreshes independently. A slow, unavailable or failed widget must not block other widgets from rendering or refreshing. Preserve per-widget loading, error and retry states, and keep the dashboard shell and other successful widgets usable. Respect D48's automatic and manual refresh behavior while applying refresh status and retry independently per widget.
