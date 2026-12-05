@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D69 and D71–D78 confirmed; D70 deferred; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D69 and D71–D79 confirmed; D70 deferred; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -564,3 +564,8 @@ When a push provider reports a device token as invalid, expired or permanently u
 ### Confirmed decision — D78: Push delivery when all device tokens are invalid (MVP)
 
 If all of a user's registered push-device tokens become invalid, expired or permanently unregistered, pause push delivery because there are no valid destinations. Keep the user's user-level push preference enabled and unchanged. Resume push delivery automatically when a valid device token is registered again and that device's OS notification permission allows delivery. In-app and email delivery continue independently throughout. Do not treat temporary provider/network failures as proof that all tokens are invalid.
+
+
+### Confirmed decision — D79: Temporary push delivery failure retries (MVP)
+
+For temporary push-provider or network failures, retry delivery a limited number of times using increasing delays (bounded backoff). Stop retrying when the configured retry limit is reached. Do not retry tokens that the provider has explicitly identified as invalid, expired or permanently unregistered; deactivate those tokens under D77. A temporary failure must not deactivate a token. Push delivery failures and retries must not block or delay in-app or email delivery, which continue independently according to their own preferences. Exact retry counts, delay values and provider-specific response mapping are implementation configuration details to be set during technical design; do not expose retry controls in the MVP UI.
