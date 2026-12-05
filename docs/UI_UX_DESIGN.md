@@ -894,3 +894,12 @@ Provide limited customization for approved dashboard widgets:
 - The action returns the user to the existing notifications list, not a new or duplicate notification-history screen.
 - Preserve the notification's existing read/unread state when destination navigation fails. Do not mark it read merely because the user tapped it or the destination could not be opened; apply the explicit read behavior already defined in D66.
 - Require normal authentication and authorization before showing the notification list. Do not expose protected notification content in the fallback screen.
+
+## Notification list preserves read state (D90)
+
+- Opening or loading the full notifications list must not automatically mark any notification as read.
+- Returning to the notifications list through the D89 “Return to Notifications” action must preserve every notification's existing read/unread state.
+- Only explicit user actions change read state: successfully opening an individual notification, or selecting the separate “Mark all as read” action, as defined in D66.
+- Failed destination navigation, an unavailable destination message, and merely viewing/returning to the list must never mark a notification read.
+- Update read state and unread counts only after the corresponding explicit action succeeds; handle failures without showing a false read state.
+- Enforce notification ownership and authorization server-side across web, Android and iOS.
