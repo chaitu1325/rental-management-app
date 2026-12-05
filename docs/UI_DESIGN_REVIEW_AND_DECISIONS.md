@@ -534,3 +534,8 @@ Defer the cleanup failure-handling policy until after MVP. Do not decide or impl
 ### Confirmed decision — D71: Simple user notification channel preferences
 
 Provide each user with simple independent enable/disable preferences for supported notification channels: in-app, email and push. Keep MVP controls at the channel level rather than introducing per-category preference matrices or advanced notification rules. Mandatory critical account-security and account-related messages cannot be disabled through ordinary channel preferences. Apply preferences to optional notifications consistently across supported clients and enforce them server-side when dispatching notifications. Preferences belong to the individual user; changing them must not alter another user's settings. Reuse the existing notification and delivery infrastructure without adding duplicate notification content stores or unnecessary preference data.
+
+
+### Confirmed decision — D72: Default notification channel preferences
+
+For new users, enable in-app and email notifications by default. Enable push notifications only after the user grants the relevant device/OS notification permission; do not treat account creation or a stored preference as a substitute for OS permission. Users can change their channel preferences at any time. Mandatory critical account-security and account-related messages remain enabled regardless of ordinary optional-notification preferences. Apply these defaults to new user preferences only; do not overwrite existing users' saved choices.
