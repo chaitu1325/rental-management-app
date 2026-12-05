@@ -807,3 +807,11 @@ Provide limited customization for approved dashboard widgets:
 - A transient failure must not deactivate a token or change the user's user-level push preference.
 - Push retries/failures must not block, delay or suppress in-app and email delivery; those channels continue independently according to their preferences.
 - Set exact retry counts, delay values and provider-specific response mapping during technical design. Do not expose retry configuration in the MVP user interface.
+
+
+## Push delivery retry exhaustion (D80)
+
+- When a push delivery attempt reaches its configured retry limit without success, mark that push-channel attempt as failed and stop further retries for that attempt; do not retry indefinitely.
+- Retain the underlying notification in in-app notification history, subject to the existing 90-day retention and cleanup decisions (D68–D70). A failed push attempt must not delete, hide or mark the in-app notification as read.
+- Keep in-app and email delivery independent of the push attempt's final outcome; each channel follows its own user preference and delivery result.
+- Record the final push delivery outcome for operational diagnostics. Do not expose retry controls or a push-failure management screen in the MVP UI.
