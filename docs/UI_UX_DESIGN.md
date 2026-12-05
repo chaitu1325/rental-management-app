@@ -584,3 +584,11 @@ Provide limited customization for approved dashboard widgets:
 - Essential role-specific widgets remain mandatory and are not made optional through synchronization.
 - Revalidate role, organization membership, property assignments and permissions on every device before displaying a synchronized widget or requesting its data. A synchronized selection never grants access.
 - Apply dashboard reset (D54) consistently with this split: reset the synchronized widget selection to the active role's defaults, and reset ordering/date-range preferences to defaults on the device where the user initiated the reset. Other devices' local ordering and date ranges remain unchanged.
+
+
+## Dashboard layout sharing (D56)
+
+- Dashboard customizations are personal to each user in the MVP.
+- Do not provide sharing of customized layouts with selected members or organization-wide/role-wide publishing of layouts in MVP.
+- Preserve role-based default dashboards and user-specific customization, including the synchronization boundaries defined in D55.
+- Organization-wide default layouts may be evaluated as a later-phase enhancement; they are not part of MVP scope.
