@@ -575,3 +575,12 @@ Provide limited customization for approved dashboard widgets:
 - Ask for explicit confirmation before replacing saved preferences.
 - Reset only the current user's dashboard preferences in the active organization; do not alter other organizations, other users' dashboards, organization-wide settings, permissions or underlying records.
 - After reset, save the resulting defaults using the automatic preference-saving behavior in D53.
+
+
+## Dashboard preference synchronization (D55)
+
+- Synchronize optional widget selection across the user's authenticated devices, scoped to the user and organization.
+- Keep widget ordering and dashboard date-range preferences device-specific; changing either on one device must not overwrite another device's local preferences.
+- Essential role-specific widgets remain mandatory and are not made optional through synchronization.
+- Revalidate role, organization membership, property assignments and permissions on every device before displaying a synchronized widget or requesting its data. A synchronized selection never grants access.
+- Apply dashboard reset (D54) consistently with this split: reset the synchronized widget selection to the active role's defaults, and reset ordering/date-range preferences to defaults on the device where the user initiated the reset. Other devices' local ordering and date ranges remain unchanged.
