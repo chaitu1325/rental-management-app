@@ -749,3 +749,12 @@ Provide limited customization for approved dashboard widgets:
 - Enable push delivery only after the user grants the device/OS notification permission. Request permission through the platform-appropriate flow and respect denial or revocation.
 - Let users change channel preferences at any time. Do not overwrite existing users' saved preferences when defaults or settings are updated.
 - Critical account-security and account-related messages remain mandatory and are not disabled by ordinary channel preferences.
+
+
+## Applying notification preference changes (D73)
+
+- Apply channel preference changes immediately to future notification delivery after the change is successfully saved.
+- Do not retroactively delete, rewrite, hide or modify notifications already created or delivered when a preference changes.
+- Keep existing notification history and read/unread state intact; normal retention continues under D68.
+- Continue delivering mandatory critical account-security and account-related messages regardless of ordinary optional-notification channel preferences.
+- Enforce the effective preference at the server-side delivery boundary so web and mobile behavior remains consistent.
