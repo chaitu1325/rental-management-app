@@ -841,3 +841,12 @@ Provide limited customization for approved dashboard widgets:
 - Store only minimum operational metadata needed for delivery troubleshooting, such as attempt timestamp, outcome category and non-sensitive provider error classification.
 - Do not store notification message content, sensitive notification payloads or unnecessary personal data in push diagnostics.
 - Keep diagnostics internal; do not expose delivery logs or diagnostic retention controls in the MVP user interface.
+
+
+## Push diagnostics cleanup schedule (D84)
+
+- Run internal push delivery diagnostics cleanup once daily.
+- Delete only diagnostic records older than the 30-day retention period defined in D83.
+- Process records in bounded batches so a cleanup run has a predictable workload; make the operation idempotent so reruns do not cause unintended effects.
+- Run independently of the daily 90-day in-app notification cleanup (D69–D70). Push diagnostics cleanup must not delete, modify, delay or block notification cleanup or notification records.
+- Do not add user-facing cleanup controls or a diagnostics archive in MVP.
