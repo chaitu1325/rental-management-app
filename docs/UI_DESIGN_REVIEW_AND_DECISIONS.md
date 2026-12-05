@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D69 and D71–D84 and D86–D89 confirmed; D70 and D85 deferred; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D69 and D71–D84 and D86–D90 confirmed; D70 and D85 deferred; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -619,3 +619,7 @@ If a notification destination is no longer accessible because the user's authori
 ### Confirmed decision — D89: Fallback navigation after notification destination failure
 
 When a notification destination is unavailable, provide a “Return to Notifications” action that navigates to the user's existing notification list. Preserve the notification's current read/unread state; an unsuccessful destination navigation must not automatically mark it as read. The action must respect normal authentication and authorization requirements.
+
+### Confirmed decision — D90: Notification list preserves read state
+
+Opening or returning to the full notifications list never automatically marks notifications as read. This applies when the user opens the list normally and when returning through the D89 fallback after an unavailable notification destination. Read state changes only through an explicit user action: successfully opening an individual notification or selecting “Mark all as read,” consistent with D66. Failed navigation and list viewing preserve the existing read/unread state. Enforce notification ownership and read-state updates server-side.
