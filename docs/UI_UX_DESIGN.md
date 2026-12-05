@@ -788,3 +788,12 @@ Provide limited customization for approved dashboard widgets:
 - Treat token invalidation as internal delivery maintenance; do not require user action or expose device-management controls in MVP.
 - Distinguish permanent token-invalid responses from transient provider/network failures. A transient failure must not deactivate a token; handle it under the existing delivery-failure behavior without expanding D70's deferred notification-cleanup scope.
 - Keep in-app and email preferences and delivery independent of push-token validity.
+
+
+## Push delivery when all device tokens are invalid (D78)
+
+- If every registered device push token for a user has been deactivated as invalid, expired or permanently unregistered, there are no eligible push destinations; pause push delivery until a valid token is registered again.
+- Preserve the user's user-level push preference as enabled; absence of a valid token must not silently turn the preference off.
+- When a device registers a valid push token again, automatically resume eligible push delivery to that device, provided its Android/iOS notification permission is granted.
+- Continue in-app and email notification delivery according to their independent preferences while push delivery is paused.
+- Do not interpret transient provider/network errors as proof that all device tokens are invalid or use them to deactivate tokens.
