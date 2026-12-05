@@ -549,3 +549,8 @@ Apply a user's notification channel preference changes immediately to future not
 ### Confirmed decision — D74: Push notification revocation support process (MVP)
 
 Do not provide an in-app control or self-service workflow for revoking push notification preferences in MVP. A user who wants push notifications disabled through the application's support process must email the designated rental-app support address; the support contact address must be configured/published before launch. Support staff handle and record the request through the agreed support process. This product limitation does not override device/OS controls: users can independently revoke notification permission in Android or iOS settings, and the app must respect the resulting permission state and stop push delivery to that device. In-app and email preferences remain independent and unchanged by a push-specific request unless the user separately requests otherwise.
+
+
+### Confirmed decision — D75: One push-enabled device per user (MVP)
+
+Limit each user to one registered push-enabled device at a time in MVP. Registering a new device replaces the user's previous push-device registration so push delivery targets only the currently registered device. Do not implement multi-device push registration or device-selection management in MVP; defer that capability until post-MVP. In-app and email notification access/preferences remain independent and are not limited by this push-device cap. Respect the active device's Android/iOS notification permission state.
