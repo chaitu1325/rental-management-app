@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D69 and D71–D84 and D86–D88 confirmed; D70 and D85 deferred; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D69 and D71–D84 and D86–D89 confirmed; D70 and D85 deferred; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -614,3 +614,8 @@ Tapping a push notification opens its intended destination only after the app ha
 ### Confirmed decision — D88: Safe fallback for inaccessible notification destinations
 
 If a notification destination is no longer accessible because the user's authorization has been revoked or the target record has been deleted or archived, show a generic safe message such as “This notification is no longer available.” Do not reveal protected record details or confirm whether a restricted record exists. Apply the same safe behavior after authentication and authorization checks on Android, iOS and web.
+
+
+### Confirmed decision — D89: Fallback navigation after notification destination failure
+
+When a notification destination is unavailable, provide a “Return to Notifications” action that navigates to the user's existing notification list. Preserve the notification's current read/unread state; an unsuccessful destination navigation must not automatically mark it as read. The action must respect normal authentication and authorization requirements.
