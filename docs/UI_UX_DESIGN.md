@@ -769,10 +769,12 @@ Provide limited customization for approved dashboard widgets:
 - A push-specific request must not change the user's in-app or email notification preferences.
 
 
-## One push-enabled device per user (D75)
+## User-level push notification preference (D76)
 
-- MVP supports one registered push-enabled device per user at a time.
-- When a user registers a new push-enabled device, replace/deactivate the previous push-device registration; future push delivery targets only the current registered device.
-- Do not provide a multi-device push-device list, device-selection UI or simultaneous push delivery to multiple devices in MVP. Revisit multi-device support post-MVP.
-- This limit applies only to push delivery. In-app and email notifications remain available according to the user's preferences across their signed-in devices.
-- Respect Android/iOS OS notification permission on the currently registered device; a denied or revoked OS permission means push delivery to that device must stop.
+- Manage the user's push-notification preference once at user level; the enabled/disabled choice applies across all devices associated with that user.
+- When push is enabled, deliver eligible push notifications to the user's registered device token(s), subject to each device's Android/iOS notification permission state.
+- When push is disabled, stop optional push delivery to all of the user's devices. Apply preference changes immediately to future deliveries under D73; do not alter existing notification history.
+- Keep device-level push tokens internally because push providers issue and require a token per device. Token registration, refresh, invalidation and delivery routing remain implementation details, not user-facing preference controls.
+- Do not impose a one-device registration limit or provide device-management/device-selection screens in MVP. Multi-device delivery is supported subject to valid tokens and OS permissions.
+- Keep in-app and email preferences independent from the user-level push preference.
+- Respect OS-level permission independently on every device; a denied or revoked permission blocks delivery to that device even when the user's push preference is enabled.
