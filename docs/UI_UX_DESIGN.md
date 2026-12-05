@@ -797,3 +797,13 @@ Provide limited customization for approved dashboard widgets:
 - When a device registers a valid push token again, automatically resume eligible push delivery to that device, provided its Android/iOS notification permission is granted.
 - Continue in-app and email notification delivery according to their independent preferences while push delivery is paused.
 - Do not interpret transient provider/network errors as proof that all device tokens are invalid or use them to deactivate tokens.
+
+
+## Temporary push delivery failure retries (D79)
+
+- Retry temporary push-provider or network delivery failures a limited number of times, using increasing delays with a bounded backoff schedule.
+- Stop retrying after the configured retry limit is reached; record the final delivery outcome for operational diagnostics.
+- Do not retry tokens explicitly reported by the provider as invalid, expired or permanently unregistered. Deactivate those tokens under D77.
+- A transient failure must not deactivate a token or change the user's user-level push preference.
+- Push retries/failures must not block, delay or suppress in-app and email delivery; those channels continue independently according to their preferences.
+- Set exact retry counts, delay values and provider-specific response mapping during technical design. Do not expose retry configuration in the MVP user interface.
