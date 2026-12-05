@@ -704,3 +704,12 @@ Provide limited customization for approved dashboard widgets:
 - Use the same chronological ordering and read/unread semantics in the dashboard preview and full notifications page.
 - Keep the dashboard preview limited to the latest three unread notifications as specified in D65.
 - Do not add category-based sections, date/category grouping or complex notification filters in MVP.
+
+
+## Notification retention (D68)
+
+- Retain read and unread notification records for 90 days from their creation time.
+- Automatically delete notification records after the 90-day retention period through routine cleanup; expired notifications must no longer appear in the dashboard preview or full notifications page.
+- Apply this rule only to notification records. It does not shorten or replace retention requirements for leases, payment records, audit history or other business records.
+- Keep any legally or operationally required business/audit evidence in its appropriate record system and retention policy; do not use notification storage as the system of record for those records.
+- Avoid duplicate notification archives or dashboard-specific copies that would defeat the retention policy.
