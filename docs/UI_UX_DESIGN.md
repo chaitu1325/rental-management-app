@@ -566,3 +566,12 @@ Provide limited customization for approved dashboard widgets:
 - Handle save failures without silently discarding the user's current interaction; communicate the issue and retry safely where appropriate.
 - Revalidate widget availability and authorization when loading or applying preferences. A stale preference must not expose a widget or data the user is no longer permitted to access.
 - Preference persistence changes presentation only and never grants access to records or capabilities.
+
+
+## Dashboard reset to role defaults (D54)
+
+- Provide a clearly discoverable user-initiated option to reset the dashboard to its default widget set, ordering and date-range defaults.
+- Defaults are determined by the user's active role and organization, and only include widgets the user is currently authorized to access.
+- Ask for explicit confirmation before replacing saved preferences.
+- Reset only the current user's dashboard preferences in the active organization; do not alter other organizations, other users' dashboards, organization-wide settings, permissions or underlying records.
+- After reset, save the resulting defaults using the automatic preference-saving behavior in D53.
