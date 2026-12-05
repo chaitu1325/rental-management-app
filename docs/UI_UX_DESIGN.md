@@ -886,3 +886,11 @@ Provide limited customization for approved dashboard widgets:
 - Do not disclose protected record details, sensitive values, or whether a restricted/deleted record exists.
 - Do not bypass authorization or offer a link that exposes the underlying record. Return the user to a safe, authorized screen.
 - Apply consistently across web, Android and iOS, including after a sign-in redirect from an expired session.
+
+
+## Fallback navigation after notification destination failure (D89)
+
+- When a notification destination cannot be opened, show the safe unavailable message defined in D88 and provide a clear “Return to Notifications” action.
+- The action returns the user to the existing notifications list, not a new or duplicate notification-history screen.
+- Preserve the notification's existing read/unread state when destination navigation fails. Do not mark it read merely because the user tapped it or the destination could not be opened; apply the explicit read behavior already defined in D66.
+- Require normal authentication and authorization before showing the notification list. Do not expose protected notification content in the fallback screen.
