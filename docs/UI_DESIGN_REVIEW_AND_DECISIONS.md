@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D69 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D71 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -529,3 +529,8 @@ Run one lightweight scheduled cleanup job daily to delete notification records o
 ### Deferred decision — D70: Notification cleanup failure handling (post-MVP)
 
 Defer the cleanup failure-handling policy until after MVP. Do not decide or implement automatic retries, failure alerts, administrator recovery controls or additional cleanup operations infrastructure as part of MVP. Revisit this decision during post-MVP operational readiness. This deferral does not change the confirmed D68 90-day notification retention policy or D69 daily cleanup requirement; the detailed failure/recovery behavior remains undecided.
+
+
+### Confirmed decision — D71: Simple user notification channel preferences
+
+Provide each user with simple independent enable/disable preferences for supported notification channels: in-app, email and push. Keep MVP controls at the channel level rather than introducing per-category preference matrices or advanced notification rules. Mandatory critical account-security and account-related messages cannot be disabled through ordinary channel preferences. Apply preferences to optional notifications consistently across supported clients and enforce them server-side when dispatching notifications. Preferences belong to the individual user; changing them must not alter another user's settings. Reuse the existing notification and delivery infrastructure without adding duplicate notification content stores or unnecessary preference data.
