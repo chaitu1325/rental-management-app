@@ -544,3 +544,14 @@ Provide limited customization for approved dashboard widgets:
 - Adapt card sizing, columns, spacing and information presentation to tablet and mobile widths; do not force desktop density onto smaller screens.
 - Preserve essential role-specific metrics, required controls and clear status communication at every breakpoint.
 - Responsive density is a presentation behavior, not a permission or feature-availability change.
+
+
+## Role-based dashboard widget catalogue (D52)
+
+- Provide a catalogue of optional widgets appropriate to the active user's role and operational responsibilities.
+- Filter the catalogue by active organization, role, property assignments and explicit capabilities/permissions.
+- Allow users to add or remove optional widgets from their approved catalogue, consistent with D46's reorder/show/hide controls.
+- Keep essential role-specific widgets mandatory and available; users cannot remove or disable them.
+- Widget configuration changes presentation only and never grants data access.
+- Enforce authorization server-side for widget discovery, configuration, data requests, refreshes and exports. Do not rely on hiding a widget in the client to protect its data.
+- Keep saved widget selections scoped to the user and organization context.
