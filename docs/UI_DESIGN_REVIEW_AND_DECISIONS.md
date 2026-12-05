@@ -524,3 +524,8 @@ Retain read and unread notification records for 90 days, then automatically dele
 ### Confirmed decision — D69: Daily notification cleanup
 
 Run one lightweight scheduled cleanup job daily to delete notification records older than the 90-day retention period defined in D68. Do not wait for a user to open the notifications page to trigger cleanup, and do not add a separate notification archive. Keep the job bounded and idempotent so repeated runs are safe; cleanup affects notification records only and must not delete leases, payment records, audit history or other business records.
+
+
+### Deferred decision — D70: Notification cleanup failure handling (post-MVP)
+
+Defer the cleanup failure-handling policy until after MVP. Do not decide or implement automatic retries, failure alerts, administrator recovery controls or additional cleanup operations infrastructure as part of MVP. Revisit this decision during post-MVP operational readiness. This deferral does not change the confirmed D68 90-day notification retention policy or D69 daily cleanup requirement; the detailed failure/recovery behavior remains undecided.
