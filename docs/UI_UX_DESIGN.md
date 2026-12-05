@@ -664,3 +664,14 @@ Provide limited customization for approved dashboard widgets:
 - Treat the search query and selected filters as transient interaction state. Do not persist search history or create saved-search records.
 - Reuse the existing dashboard preference approach from D53–D55 only where already applicable; do not add a separate search-preferences store or database solely for search.
 - Enforce D62's active-organization, role, assignment, tenant-relationship and field-level authorization on every filtered query and result.
+
+
+## Compact dashboard notification panel (D64)
+
+- Place a small unread-notification panel near the profile/user area of the dashboard.
+- Show a concise unread summary and a clear link to the full notifications page; keep the dashboard's primary operational content dominant.
+- Do not create a dedicated notification dashboard widget or embed the full notification center in the dashboard.
+- Reuse existing notification records and notification-center navigation. The panel is a lightweight summary, not a separate notification store or duplicate notification system.
+- Do not add dashboard-specific persistence for notification content or panel state in MVP.
+- Enforce the existing user, organization and role permissions when retrieving and displaying notification summaries. Avoid exposing sensitive details in previews.
+- Keep the panel responsive and accessible, with a clear empty state when there are no unread notifications.
