@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D53 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D54 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -434,3 +434,8 @@ Provide a catalogue of optional dashboard widgets filtered by the user's active 
 ### Confirmed decision — D53: Automatically save dashboard preferences
 
 Automatically persist dashboard widget selection, visibility, ordering and date-range preferences when the user changes them. Restore preferences when the user returns, scoped independently to the user and organization. Switching organizations must load that organization's preferences and must not carry over another organization's layout or date range. Saving preferences changes presentation only and does not grant data access; validate widget availability and permissions whenever preferences are loaded or applied.
+
+
+### Confirmed decision — D54: Reset dashboard to role defaults
+
+Provide a user-initiated reset option that restores the dashboard's default widget set, ordering and date-range defaults for the active role and organization. Require explicit confirmation before applying the reset. The reset affects only the current user's dashboard preferences in the active organization; it does not change organization settings, permissions, underlying records or other users' dashboards. Revalidate role and permissions when applying defaults.
