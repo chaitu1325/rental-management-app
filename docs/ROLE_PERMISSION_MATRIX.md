@@ -25,7 +25,7 @@ Apply **deny by default**. A permission granted in one organization must never g
 | Organization Owner | One organization | Full organization-level control, including membership, settings, portfolio and organization ownership-sensitive actions. |
 | Organization Admin | One organization | Day-to-day administration of organization users, portfolio and operations. Cannot transfer ownership or perform Owner-exclusive account/organization actions. |
 | Property Manager | Assigned properties within one organization | Manage assigned properties, units, tenants, leases and property operations within granted scope. |
-| Staff | Assigned properties and explicitly granted capabilities | Perform assigned operational tasks. No broad organization administration or unrestricted financial/document access. |
+| Staff | Explicitly assigned tasks, plus separately granted capabilities | Work only on assigned tasks by default, with minimum task context. Property assignment alone grants no browse or operational permissions. Additional features require explicit, scoped capability grants. |
 | Tenant | Own tenant identity, tenancy and explicitly shared lease records | View and manage own portal information, rent/deposit statements, maintenance requests and relevant communications. Never browse the organization's portfolio or other tenants. |
 
 Individual landlords use the Organization Owner role in an organization of type Individual Landlord. No separate authorization model is needed.
@@ -51,9 +51,12 @@ A permission must be represented as an action on a resource, not inferred solely
 | Update organization profile/branding | No* | Full | Manage | No | No | No |
 | Manage organization settings | No* | Full | Manage | No | No | No |
 | View organization members | Limited** | Full | Full | Read (operational contacts only) | No | No |
-| Invite members / resend / revoke invitations | No* | Full | Manage | No | No | No |
-| Assign/change organization roles | No* | Full | Manage*** | No | No | No |
-| Deactivate/reactivate membership | No* | Full | Manage*** | No | No | No |
+| Invite Staff/Property Manager members; resend/revoke those invitations | No* | Full | Manage | No | No | No |
+| Invite another Admin / resend or revoke Admin invitation | No* | Full | Request Owner approval | No | No | No |
+| Assign/change Staff or Property Manager roles | No* | Full | Manage | No | No | No |
+| Assign/change another Admin's role | No* | Full | Request Owner approval | No | No | No |
+| Deactivate/reactivate Staff or Property Manager membership | No* | Full | Manage | No | No | No |
+| Deactivate/reactivate another Admin membership | No* | Full | Request Owner approval | No | No | No |
 | Transfer organization ownership | No | Full | No | No | No | No |
 | Delete/close organization | No | Full**** | No | No | No | No |
 | Switch active organization | N/A | Yes | Yes | Yes | Yes | Yes |
@@ -62,37 +65,40 @@ A permission must be represented as an action on a resource, not inferred solely
 
 ** Platform Super Admin sees only the minimum member information needed for platform administration/support. No default access to private tenant documents or sensitive organization records.
 
-*** Admin may manage ordinary memberships and assign approved non-owner roles. Admin cannot create another Owner, remove/demote the Owner, transfer ownership or grant permissions above their own authority.
+*** Admin may directly manage Staff and Property Manager memberships. Inviting, assigning/changing or deactivating another Admin requires Owner approval; the requesting Admin cannot approve their own request. Admins cannot manage Owner memberships or transfer ownership.
 
 **** Organization closure must be a guarded lifecycle workflow with confirmation, retention/legal checks and audit. It must not hard-delete legally required tenancy/financial history.
 
 ## 5. Property and operational permissions
 
-All Property Manager and Staff access in this table is restricted to assigned properties. Owner and Admin access is organization-wide unless a more restrictive policy is configured.
+Property Manager access is restricted to assigned properties. Staff have task-only access by default: they see only assigned tasks and the minimum context needed to complete them. Staff access to any broader property or operational feature requires an explicit capability grant scoped to the relevant property and action. Owner and Admin access is organization-wide unless a more restrictive policy is configured.
 
 | Capability | Platform Super Admin | Owner | Admin | Property Manager | Staff | Tenant |
 |---|---|---|---|---|---|---|
-| View properties/buildings/units | No* | Full | Full | Assigned | Assigned/limited | Own active/past unit only |
+| View properties/buildings/units | No* | Full | Full | Assigned | Task context only; no browse by default | Own active/past unit only |
 | Create/update property, building or unit | No* | Full | Manage | Manage assigned | No | No |
 | Archive property/building/unit | No* | Full | Manage (guarded) | No | No | No |
 | Manage property owners and ownership details | No* | Full | Manage (sensitive fields limited) | Limited | No | No |
 | Manage management agreements/service scope | No* | Full | Manage | Read assigned agreement scope | No | No |
-| View unit availability and occupancy | No* | Full | Full | Assigned | Assigned/limited | Own unit status only |
-| Reserve a unit / manage listing availability | No* | Full | Manage | Manage assigned | Limited if delegated | No |
-| Manage amenities and inventory | No* | Full | Manage | Manage assigned | Assigned update only | Read tenant-relevant inventory |
-| Manage inspections | No* | Full | Manage | Manage assigned | Assigned tasks only | Participate/view own reports as shared |
-| Manage maintenance requests | No* | Full | Manage | Manage assigned | Assigned requests/tasks | Request and view own/shared lease requests |
-| Manage vendors and assignments | No* | Full | Manage | Manage assigned | Read assigned job details | No |
-| Manage property/unit expenses | No* | Full | Manage | Create/update assigned; sensitive cost visibility configurable | Submit expense evidence only if delegated | No |
-| Manage utility meters/readings/bills | No* | Full | Manage | Manage assigned | Capture readings if assigned | View own allocated/tenant-responsible details |
-| Manage tasks and calendar | No* | Full | Manage | Manage assigned | Assigned tasks only | Own tenant appointments/reminders only |
-| Manage enquiries | No* | Full | Manage | Assigned properties/enquiries | Assigned follow-up only | No |
+| View unit availability and occupancy | No* | Full | Full | Assigned | No by default; task context only if needed | Own unit status only |
+| Reserve a unit / manage listing availability | No* | Full | Manage | Manage assigned | No by default; explicit capability required | No |
+| Manage amenities and inventory | No* | Full | Manage | Manage assigned | No by default; explicit capability required | Read tenant-relevant inventory |
+| Manage inspections | No* | Full | Manage | Manage assigned | No by default; explicit inspection capability required | Participate/view own reports as shared |
+| View final inspection report/findings | No* | Full (authorized) | Full (authorized) | Assigned properties, authorized | No by default; task context only if explicitly shared | Final report and findings relevant to shared lease/unit only; private or individually restricted findings hidden |
+| Manage maintenance requests | No* | Full | Manage | Manage assigned | No by default; explicit maintenance capability required | Request and view own/shared lease requests |
+| Manage vendors and assignments | No* | Full | Manage | Manage assigned | No by default; task assignment grants no vendor access; explicit scoped capability required for assignment-specific vendor details or records | No |
+| Manage property/unit expenses | No* | Full | Manage | Create/update assigned; sensitive cost visibility configurable | No access by default; expense-evidence submission only with explicit scoped capability; no expense amounts or financial screens | No |
+| Manage utility meters/readings/bills | No* | Full | Manage | Manage assigned | No by default; explicit utility-reading capability required | View own allocated/tenant-responsible details |
+| Manage tasks and calendar | No* | Full | Manage | Manage assigned | View/update assigned tasks only | Own tenant appointments/reminders only |
+| Manage enquiries | No* | Full | Manage | Assigned properties/enquiries | No by default; explicit enquiry-follow-up capability required | No access to enquiry pipeline or prospect contact details |
 | Create/edit/publish listings | No* | Full | Manage | Assigned properties, subject to publish policy | No | No |
 | Export property/operational data | No* | Full | Manage | Assigned data only | No by default | Own portal data only |
 
 ## 6. Tenant, lease, rent and deposit permissions
 
-Tenant permissions apply to the tenant's own profile and tenancy. For a shared-rent lease, every tenant party may see the full shared lease-level total due, total paid, outstanding balance and shared payment/allocation history. These amounts must be labelled as shared and must not be presented as the tenant's individual contribution. This does not grant access to another tenant's private identity documents, contact details, private profile fields or private conversations. Payer identity and private payment-reference visibility remain subject to the separate D03 decision.
+Property Manager rent/deposit amount visibility is organization-configurable. By default, managers receive only the financial detail needed for operational follow-up on assigned properties; full rent/deposit values require an explicit sensitive-financial permission. Apply the same policy to dashboards, lists, detail views, reports, exports, search and notifications. Masking in the UI is not a substitute for server-side field authorization.
+
+Tenant permissions apply to the tenant's own profile and tenancy. Under confirmed D04, each tenant can view the lease/draft, receipts and statements relevant to that tenant, and documents explicitly shared with all lease parties; identity and verification documents uploaded by another tenant remain private to the submitting tenant and authorized reviewers. Under confirmed D09, joint tenants may view the final inspection report and findings relevant to their shared unit/lease only; private conversations, unrelated personal information and findings explicitly restricted to another individual remain hidden. For a shared-rent lease, every tenant party may see the full shared lease-level total due, total paid, outstanding balance and shared payment/allocation history, including the payer's name on each visible transaction. These amounts must be labelled as shared and must not be presented as the tenant's individual contribution. Private payment references and unrelated personal details remain hidden. For split-rent leases, a tenant sees payer identity only on their own visible transactions, alongside the aggregate lease progress allowed by D02. This does not grant access to another tenant's private identity documents, contact details, private profile fields or private conversations.
 
 | Capability | Platform Super Admin | Owner | Admin | Property Manager | Staff | Tenant |
 |---|---|---|---|---|---|---|
@@ -109,9 +115,9 @@ Tenant permissions apply to the tenant's own profile and tenancy. For a shared-r
 | Generate rent due records | No* | Full | Manage | Assigned if granted | No | No |
 | Record rent payment received (manual recordkeeping) | No* | Full | Manage | Assigned if granted | Submit for review only if delegated | View own/shared lease statement; submit evidence if enabled |
 | Edit/void/correct payment record | No* | Full with audit | Manage with audit/approval policy | Request correction; direct edit only if specifically granted | No | Request correction |
-| View rent balance/history | No* | Full | Full | Assigned | Limited if delegated | Own; shared lease balance where configured |
-| Manage deposit collection/refund/deduction | No* | Full | Manage (approval policy may apply) | Assigned; refund/deduction may require approval | Submit evidence only if delegated | View own/shared deposit statement; raise query |
-| View deposit documents/receipts | No* | Full | Full | Assigned | Limited if assigned | Own/shared lease documents only |
+| View rent balance/history | No* | Full | Full | Assigned; amounts limited by organization-configured financial visibility unless explicit sensitive-financial permission is granted | No by default; explicit financial capability required | Own responsibility/transactions plus aggregate lease progress for split rent; full shared lease balance/history for shared rent |
+| Manage deposit collection/refund/deduction | No* | Full | Manage (approval policy may apply) | Assigned; amounts/details limited by organization-configured financial visibility unless explicit sensitive-financial permission is granted; refund/deduction may require approval | Submit evidence only if delegated | View own/shared deposit statement; raise query |
+| View deposit documents/receipts | No* | Full | Full | Assigned | No by default; explicit document capability required | Relevant receipts/statements for own tenancy plus documents explicitly shared with all lease parties |
 
 Payment records in MVP are manual records only. These permissions do not imply payment gateway, automatic debit or custody of funds.
 
@@ -119,21 +125,21 @@ Payment records in MVP are manual records only. These permissions do not imply p
 
 | Capability | Platform Super Admin | Owner | Admin | Property Manager | Staff | Tenant |
 |---|---|---|---|---|---|---|
-| Upload organization/property documents | No* | Full | Manage | Assigned | Assigned if delegated | No |
-| View/download organization documents | No* | Full | Full | Assigned | Explicitly shared only | No |
-| View/download lease or tenancy documents | No* | Full (authorized) | Full (authorized) | Assigned | Explicitly shared only | Own/explicitly shared |
-| View/download identity documents | No* | Authorized | Authorized | Only if verification duty granted | No by default | Own |
+| Upload organization/property documents | No* | Full | Manage | Assigned | No by default; explicit upload capability required | No |
+| View/download organization documents | No* | Full | Full | Assigned | No by default; only explicitly shared documents when authorized | No |
+| View/download lease or tenancy documents | No* | Full (authorized) | Full (authorized) | Assigned | Explicitly shared only | Own lease/draft, relevant receipts/statements and explicitly shared lease-party documents |
+| View/download identity documents | No* | Authorized | Authorized | Only if verification duty granted | No by default | Own uploaded documents only; never another tenant's |
 | Delete/archive documents | No* | Full with retention safeguards | Manage with safeguards | No by default | No | No |
 | Manage announcements | No* | Full | Manage | Assigned properties if delegated | No | No |
-| Send direct messages to tenants | No* | Full | Full | Assigned tenants | Assigned conversation only | Own conversations |
-| View organization activity feed | No* | Full | Full | Assigned/operational events | Assigned operational events | Own relevant events only |
+| Send direct messages to tenants | No* | Full | Full | Assigned tenants | No by default; explicit conversation capability required | Own conversations |
+| View organization activity feed | No* | Full | Full | Assigned/operational events | No by default; task-related events only when needed | Own relevant events only |
 | View detailed security audit logs | Platform audit only, controlled | Full | Authorized read | No by default | No | Own security history only |
 | Create support ticket | Platform support | Yes | Yes | Yes | Yes | Yes |
 | View support tickets | Platform support, authorized | Organization tickets | Organization tickets | Own/authorized relevant tickets | Own tickets | Own tickets |
 | Assign support tickets / internal notes | Platform support role only | No | No | No | No | No |
 | View internal support notes | Platform support role only | No | No | No | No | No |
 
-Document access is independently authorized by document category, organization, property, tenancy relationship and sharing status. Being able to view a tenant record does not automatically grant access to identity documents.
+Document access is independently authorized by document category, organization, property, tenancy relationship and sharing status. Under D04, a tenant's default document set is their lease/draft, relevant receipts/statements and explicitly shared lease-party documents. Being able to view a tenant record or share a lease does not automatically grant access to another tenant's identity or verification documents.
 
 ## 8. Platform Super Admin permissions
 
@@ -154,18 +160,18 @@ It does **not** automatically grant:
 
 1. Owner and Admin permissions normally cover all properties in their organization.
 2. Property Manager permissions are limited to explicitly assigned properties. A manager can be assigned to multiple properties.
-3. Staff permissions are limited to assigned properties **and** delegated capabilities/tasks. Property assignment alone does not grant all manager permissions.
+3. Staff can access only explicitly assigned tasks by default, with minimum task context. Property assignment alone grants no broader access; every additional operational capability must be explicitly granted and scoped to properties/actions.
 4. Assignment changes take effect immediately for subsequent requests. Cached/mobile data must be revalidated during sync.
 5. A user may hold different roles in different organizations; evaluate the active organization membership on every request.
 6. A user may be both a landlord/Owner in one organization and a tenant in another. These contexts must remain separate.
 7. A tenant's access is based on the tenant-account link and lease-party relationship, not on their email address alone.
-8. Joint tenants on a shared-rent lease receive the full shared lease balance and shared payment/allocation history; split-rent visibility remains limited to each tenant's own responsibility and permitted aggregate information. Private documents, profile fields, contact details and one-to-one conversations remain private.
+8. Joint tenants on a shared-rent lease receive the full shared lease balance and shared payment/allocation history, including payer names on visible shared transactions; private payment references remain hidden. For split-rent leases, each tenant sees their own responsibility, transactions (with payer identity) and outstanding balance plus aggregate lease-level total due, paid and outstanding; other tenants' individual transactions and payment details remain hidden. Private documents, profile fields, contact details and one-to-one conversations remain private.
 9. Guarantors and occupants do not receive tenant portal access unless a separate explicit access relationship is later approved.
 10. No role may access records from another organization by guessing identifiers or changing request parameters.
 
 ## 10. Approval-sensitive actions
 
-The following actions should be configurable in the organization approval workflow and should have an immutable audit trail:
+The following actions should be configurable in the organization approval workflow and should have an immutable audit trail. For expenses, rent corrections and deposit refunds, each organization defines approval requirements by operation, amount threshold and approver. Owner/Admin bypass is valid only when explicitly enabled by that organization's policy; the bypass actor, reason and governing rule must be recorded.
 
 | Action | Default policy recommendation |
 |---|---|
@@ -175,15 +181,17 @@ The following actions should be configurable in the organization approval workfl
 | Create or materially change lease terms | Owner/Admin authority; organization may require second approval |
 | Terminate or renew lease | Owner/Admin authority; configurable approval |
 | Change rent amount / scheduled increase | Owner/Admin authority; configurable approval |
-| Correct/void rent payment record | Reason required; approval recommended above configurable thresholds |
-| Record deposit deduction/refund | Reason/evidence required; approval configurable by amount |
-| Approve high-value expenses | Threshold-based configurable approval |
+| Correct/void rent payment record | Organization-configured approval by operation, amount threshold and approver; correction reason required |
+| Record deposit deduction/refund | Organization-configured approval by operation, amount threshold and approver; reason/evidence required as applicable |
+| Approve expenses | Organization-configured approval by operation, amount threshold and approver |
 | Publish listing | Direct publish or configured organization approval |
 | Suspend organization / platform intervention | Platform Super Admin workflow with reason and platform audit |
 
-The matrix defines who may initiate or approve; it does not prescribe legal or financial policy. Approval thresholds and required approvers remain organization-configurable and must be finalized before the relevant feature is implemented.
+Listing publication follows confirmed D17. Each organization configures either direct publishing or approval-based publishing and designates the eligible approver role(s) or user(s). In direct-publish mode, only members with the listing-publish permission may publish; in approval-based mode, publication remains blocked in Pending Approval until an authorized organization approver approves it. Record submitter, approver, decision, timestamps, comments/rejection reason and resubmission history. Platform Super Admin moderation is a separate platform-level authority for reported public listings; it may review, unpublish or require correction with a recorded reason regardless of the organization's publication setting. This moderation authority does not grant routine access to private tenant or organization records.
 
-## 11. Sensitive data and audit requirements
+The matrix defines who may initiate or approve; it does not prescribe legal or financial policy. Approval requirements for expenses, rent corrections and deposit refunds are organization-configurable by operation, amount threshold and approver. Owner/Admin bypasses require explicit policy permission and immutable audit evidence. Numeric defaults remain unresolved under D11 and must not be assumed.
+
+Enquiry contact details (including prospect phone numbers and email addresses) are visible only to organization members explicitly assigned to or otherwise authorized for the specific enquiry. Organization membership alone does not grant access; Staff require an explicit enquiry-follow-up capability, scoped to the relevant enquiry/property and actions. Tenant users cannot access enquiry records or prospect contact details. Enforce these restrictions in list/detail APIs, search, notifications, exports, attachments and mobile/offline data.\n\n## 11. Sensitive data and audit requirements
 
 - Apply field-level restrictions to identity documents, private contact details, owner personal information, financial details and internal support notes.
 - Log role/membership changes, property assignments, sensitive document access, exports, lease changes, rent/deposit corrections, approvals, moderation and platform interventions.
@@ -212,10 +220,10 @@ This is a logical model recommendation, not a final physical schema. Table names
 
 1. Should Organization Admin be allowed to manage all non-Owner roles, or should selected sensitive roles/actions remain Owner-only? This matrix proposes Owner-only control over Owner/Admin elevation and ownership transfer.
 2. Which financial actions require a second approver, and what default thresholds should apply to expenses, rent corrections and deposit refunds?
-3. Should Property Managers be allowed to view full rent/deposit amounts by default, or should organizations be able to mask financial values while still allowing operational follow-up?
+3. D05 is confirmed: Property Manager rent/deposit amount visibility is organization-configurable; full sensitive amounts require explicit permission and remain scoped to assigned properties.
 4. Which Staff capabilities should be enabled by default, versus always requiring explicit delegation? This matrix proposes explicit delegation.
-5. Should tenants see all joint-lease payment transactions or only the shared balance and transactions relevant to their own split responsibility? This matrix proposes shared visibility for shared-rent leases and restricted visibility for split-rent leases.
-6. What exact document categories are tenant-visible by default? Identity documents remain private to the submitting tenant and authorized reviewers.
+5. D01–D03 are confirmed: shared-rent tenants see the full shared lease balance/history with payer names on visible shared transactions; split-rent tenants see their own transactions (including payer identity) plus aggregate lease progress, not other tenants' individual transactions. Private payment references remain hidden.
+6. D04 is confirmed: tenants see their lease/draft, relevant receipts/statements and explicitly shared lease-party documents; identity and verification documents remain private.
 
 Until these decisions are confirmed, treat the proposed defaults as conservative design guidance and do not infer broader access.
 

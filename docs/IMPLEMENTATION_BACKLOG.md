@@ -555,6 +555,41 @@ Acceptance criteria:
 - Filters include rent, bedrooms, amenities and availability.
 - Listing detail includes authorized photos and property information.
 - Visitor can submit an enquiry or visit request.
+- Public visit requests capture preferred date(s), time window(s), visitor contact details and optional note; guests may submit without signing in.
+- Route visit requests to the listing's responsible organization. Only members authorized for that enquiry can access prospect contact details under D15.
+- Authorized organization members can confirm a specific time, propose an alternative date/time or decline with an optional reason; retain status, actor, timestamp and response history.
+- Notify the visitor of the organization's response through existing notification preferences. A visit is scheduled only after a specific time is confirmed; a proposed alternative is not yet a booking.
+- Display and record visit times using the organization's timezone. No instant slot booking, public real-time availability calendar or automatic slot allocation is required for MVP.
+- For confirmed visits, visitors can request cancellation or propose rescheduling; they cannot directly change or cancel the visit.
+- An authorized organization member confirms or declines each change request. For rescheduling, confirm a specific new date/time; the original confirmed visit remains current until the new time is confirmed. For cancellation, the visit remains confirmed until cancellation is confirmed.
+- Preserve original visit details and the full change-request/response history, including requester, responding actor and timestamps. Notify the visitor of the outcome using existing notification preferences.
+- Provide organization-level configuration for eligible roles and/or named members who may confirm visits, decide cancellation/reschedule requests and decline requests; support an optional additional approval step with configured approver role(s)/user(s).
+- Keep enquiry visibility/work assignment permissions separate from visit-decision permissions. Enforce configured visit authority server-side across web/mobile/API and record every decision and approval with actor, approver where applicable and timestamps.
+- Generate a unique, non-sequential reference code and high-entropy secure access link for every guest enquiry/visit request; deliver the link to the submitted contact channel.
+- Provide a visitor request-status page showing only visitor-safe status, visit dates/times and organization responses; allow permitted follow-up/cancellation/reschedule requests without requiring an account.
+- Verify control of the submitted email/mobile before disclosing request details or accepting change requests. A reference code alone must not grant access.
+- Apply secure-token expiry, revocation/reissue, rate limiting, verification-attempt protection and audit logging; never expose internal notes, staff/vendor discussions, other enquiries or private organization data.
+- Allow a visitor to withdraw their enquiry from the secure request page after verifying the submitted email/mobile; require an explicit confirmation step.
+- On withdrawal, set the enquiry to Withdrawn, record actor and timestamp, notify the responsible organization, and suppress routine follow-ups/reminders. Preserve the enquiry and withdrawal history under applicable retention/privacy rules; do not automatically erase records.
+- Enquiry withdrawal must not silently cancel an already confirmed visit. Require a separate visit-cancellation request under D23 and apply the configured organization decision/approval permissions under D24.
+
+- Allow visitors to submit a separate personal-data deletion request through the verified D25 secure request page; distinguish it clearly from D26 enquiry withdrawal.
+- Scope each deletion request to its current enquiry only. Do not automatically search for or include other enquiries sharing the same contact identifier; require a separate verified request for each additional enquiry and process them independently.
+- Require contact verification and explicit confirmation. Submission creates a Pending Review request and must not automatically erase enquiry data.
+- Route the request to the responsible organization for scope/identity review and assessment of applicable retention obligations; delete or anonymize eligible personal data and retain legally required records plus minimal audit evidence.
+- Track Pending Review, Approved, Rejected/Partially Fulfilled and Completed states, decision/reason, responsible actor and timestamps; notify the visitor of the outcome.
+- Where multiple organizations or the platform control relevant data, route the request to the appropriate controller/processor and communicate its scope. Do not hard-code statutory deadlines before legal policy is established.
+- Guest browsing and enquiry/visit-request submission do not require an account.
+- Saving a listing requires sign-in or creation of a prospective-renter user account; users can view/remove their own saved listings across authenticated sessions/devices.
+- Favorites are private to the user and inaccessible to listing organizations/other users; server-side ownership checks are enforced.
+- Prospective-renter account creation does not create a tenant profile or grant tenant portal access; tenancy access remains invitation/link based.
+- Unpublished/expired listings in a user's favorites show an unavailable state without exposing private listing data; saving does not reserve a unit.
+- Notify the saved-list owner when a favorited listing becomes unavailable/expires and when it becomes publicly available again.
+- Use enabled in-app/email/mobile-push preferences; do not bypass user preferences or send duplicate alerts for the same availability transition.
+- Do not send alerts for price changes or unrelated listing edits; notifications do not reserve a unit or guarantee availability.
+- Users can share an individual currently public listing from its detail page or Saved Listings/Favorites through WhatsApp, email or the device's native share menu; do not provide collection-wide Favorites sharing.
+- Shared links resolve only to the current public listing view and expose only D16-approved public fields; they do not reveal Favorites membership, account data, private address fields or owner/tenant contact details.
+- Disable sharing for unpublished, expired or otherwise non-public listings; sharing must not bypass publication approval or platform moderation.
 - English/Telugu, responsive design and SEO-friendly pages are supported.
 - Only published public listings are discoverable; private listings require authorized sharing.
 - MVP uses structured address and text/locality search, not interactive maps.
@@ -777,3 +812,103 @@ Resolve each question during detailed design for the associated epic; do not blo
 - Production infrastructure, pricing, payment gateway, finance and cost decisions remain postponed until production readiness.
 - Never commit directly to main/base. Use feature branches and PRs; run CI before review. The user manually approves/merges.
 - Do not implement post-MVP/future items as part of MVP without a later scope decision.
+
+
+### Visitor deletion-request tracking — confirmed product requirement (D29)
+
+- Provide status tracking on the existing verified secure visitor request page for Pending Review, Approved, Rejected/Partially Fulfilled and Completed.
+- Show visitor-safe outcome/explanation and submitted/updated timestamps; never expose internal notes, reviewer-only details or unrelated enquiries.
+- Notify the visitor on status changes using enabled existing notification channels/preferences; deduplicate events and keep sensitive information out of notification previews.
+- Link notifications to the secure page and require verification again where appropriate.
+
+
+### Converted-enquiry deletion handling — confirmed product requirement (D30)
+
+- If an enquiry has been converted into a tenancy, a deletion request submitted through that enquiry's secure visitor link applies to the original enquiry data only.
+- Review eligible enquiry data for deletion/anonymization subject to applicable retention obligations.
+- Do not automatically delete/deactivate the tenant account, tenancy, lease, rent/payment history or other legally/operationally required tenancy records.
+- Tenant-account or tenancy-related privacy requests use a separate authenticated process and review.
+
+
+### Visitor deletion-request clarification — confirmed product requirement (D31)
+
+- An authorized organization reviewer may request clarification while reviewing a visitor deletion request.
+- Move the request to Pending Information and notify the visitor through the existing verified secure request page and enabled notification channels.
+- Require contact verification before the visitor views/responds; append the response to the same request history with actor and timestamp.
+- Return the request to Pending Review for organization review after the response.
+- Keep internal reviewer notes private; do not change the original enquiry-only request scope or automatically delete data.
+- Expose Pending Information as a visitor-safe status alongside existing deletion-request statuses.
+
+
+### Unanswered deletion-request clarification reminders — confirmed product requirement (D32)
+
+- Allow configuration of clarification response deadlines and reminder timing.
+- If the visitor has not responded by the deadline, retain Pending Information; do not automatically approve, reject or close the request.
+- Send reminders through enabled existing notification channels and link to the verified secure request page.
+- Deduplicate reminder events and record attempts/delivery outcomes.
+- Keep sensitive details out of notification previews; an authorized reviewer determines the next step.
+
+
+### Organization configuration for deletion clarification reminders — confirmed product requirement (D33)
+
+- Organization Owner and Organization Admin can configure organization-wide response deadlines and reminder schedules for Pending Information deletion requests.
+- Individual reviewers may review requests and request clarification but cannot override organization-wide settings.
+- Make the active policy visible to authorized reviewers.
+- Audit each settings change with actor and timestamp.
+- Apply settings consistently to requests handled by the organization.
+
+
+### Configurable clarification reminder frequency — confirmed product requirement (D34)
+
+- Allow Organization Owner/Admin to configure reminder intervals and a maximum reminder count for Pending Information deletion requests.
+- Enforce platform-defined bounds for valid intervals and reminder count; do not allow excessive or unbounded schedules.
+- Respect the visitor's enabled existing notification channels and the configured response deadline.
+- Deduplicate scheduled reminders and record each attempt and delivery outcome.
+- Expose the active organization schedule to authorized reviewers; do not allow per-request overrides.
+
+
+### Applying updated reminder settings to pending requests — confirmed product requirement (D35)
+
+- Apply updated organization reminder intervals and maximum reminder count to all existing Pending Information requests and future requests.
+- Preserve sent reminder history; never resend an already-sent reminder solely due to a settings change.
+- Recalculate future eligible reminders under the latest settings and deduplicate dispatch.
+- Keep existing request deadlines unchanged unless the organization explicitly changes the deadline policy.
+- Audit the configuration change, actor and effective timestamp.
+
+
+### Final decision authority for visitor deletion requests — confirmed product requirement (D36)
+
+- Allow explicitly authorized reviewers to investigate, request clarification and submit recommendations.
+- Restrict final approval/rejection to Organization Owner or Organization Admin.
+- Distinguish reviewer recommendation from final decision in workflow and status transitions.
+- Enforce authorization server-side for all final-decision actions.
+- Record decision-maker, outcome, rationale and timestamp in immutable request/audit history.
+
+
+### Mandatory explanation for rejected/partially fulfilled deletion requests — confirmed product requirement (D37)
+
+- Require Organization Owner/Admin to provide a visitor-safe explanation before final rejection or partial-fulfillment decision.
+- For partial fulfillment, record what was completed and what could not be fulfilled, with the reason.
+- Show the explanation on the visitor's verified request-status page and notify through enabled existing channels.
+- Keep internal reviewer notes private and separate from the visitor-facing explanation.
+- Persist decision, explanation, decision-maker and timestamp in request history/audit.
+
+
+### One-time appeal for visitor deletion requests — confirmed product requirement (D38)
+
+- Allow one appeal when a visitor deletion request is rejected or partially fulfilled.
+- Submit the appeal through the existing verified secure request page; require contact verification and a non-empty appeal reason.
+- Keep the appeal scoped to the original enquiry and preserve the original decision/explanation as immutable history.
+- Route appeal review to the responsible organization; only Organization Owner/Admin may record the final appeal decision and rationale.
+- Record appeal submission, reviewer/decision-maker, timestamps, outcome and visitor-safe explanation/history as applicable.
+- Show the visitor-safe appeal status/outcome on the verified page and notify through enabled existing channels.
+- Prevent a second appeal for the same deletion request; do not bypass applicable legal or operational retention rules.
+
+
+### Successful deletion-request appeal automatically approves original request — confirmed product requirement (D39)
+
+- When the Organization Owner/Admin upholds the visitor's one permitted appeal, automatically transition the original deletion request to Approved.
+- Approval covers the full original enquiry-only scope, including previously rejected or unfulfilled portions; do not create a replacement request or require another approval.
+- Fulfill by deleting/anonymizing eligible data subject to legal and operational retention requirements; record retained categories and reasons.
+- Preserve original decision, appeal decision, resulting approval and fulfillment outcomes as linked, append-only history with actors and timestamps.
+- Update the verified visitor status page and notify through enabled existing channels.

@@ -58,7 +58,14 @@ Draft agreement creation, preview and download are in MVP. Digital agreement app
 - Enquiries belong to the responsible organization; restrict visibility, assignment and conversion by role and management agreement. Apply configurable retention and privacy controls.
 - Create public/private listings with photos, rent, deposit, amenities, availability, descriptions and terms. Publish/unpublish, expiry and status controls; share links through messaging/email. Enquiries flow to the organization dashboard.
 - Public discovery website: search by city/locality/property type and filters such as rent, bedrooms, amenities and availability; photos/details, enquiries and visit requests; English/Telugu, responsive and SEO-friendly.
+- Property visits use request-and-confirm scheduling: visitors submit preferred dates/time windows; the responsible organization confirms a specific time, proposes an alternative or declines. Guests may request without an account; the visit is scheduled only when the organization confirms. Use existing notifications and organization timezone. Instant booking and a public real-time availability calendar are deferred.
+- For confirmed visits, visitors request cancellation or propose new dates/times; the responsible organization confirms or declines. The original confirmed visit remains in effect until a cancellation or specific rescheduled time is confirmed. Retain request/response history and notify the visitor through existing preferences. Direct visitor cancellation/rescheduling is not supported.
+- Each organization configures which roles or designated members may confirm, reschedule/cancel or decline visit requests, and whether an additional approval step is required. Enquiry access alone does not grant authority to finalize visits; enforce visit permissions server-side and audit decisions and approvals.
+- Each public enquiry/visit request receives a unique reference code and secure access link. Visitors can check visitor-safe status and submit permitted follow-up/change requests without an account, after verifying control of the submitted email/mobile. The reference code alone does not authenticate; protect links with high-entropy tokens, expiry/revocation, rate limits and audit controls. Do not expose internal notes or other prospects' data.
+- Visitors may withdraw their enquiry through the secure request link after verifying their submitted contact. Mark it Withdrawn, notify the responsible organization, stop routine follow-ups/reminders and retain the enquiry/withdrawal history under applicable retention rules; withdrawal does not automatically delete records. If a visit is already confirmed, enquiry withdrawal does not cancel the appointment; a separate cancellation request is required.
 - Only published public listings appear publicly. Private listings require authorized sharing. Do not expose tenant or owner personal data.
+- Public visitors may browse and submit enquiries/visit requests as guests. Saving favorites requires a signed-in user account; saved listings are private to that user and synchronized across authenticated sessions/devices. A prospective-renter account does not grant tenant portal access; tenancy access remains invitation/link based. Unpublished/expired saved listings show an unavailable state without revealing private data. Saving does not reserve a unit or guarantee availability. Notify users when a saved listing becomes unavailable/expires or becomes publicly available again, through their enabled notification channels/preferences; deduplicate alerts and exclude price-change/general-edit notifications.
+- Users may share individual currently public listing links from listing details or Saved Listings/Favorites through WhatsApp, email or the device's native share menu. Sharing the full Favorites collection is not supported. Shared links expose only approved public listing fields; unpublished/expired listings cannot be shared as public listings.
 - Listing publication may be direct or approval-based. Record approver, comments, rejection and history. Platform Super Admin can review reports and unpublish fraudulent/misleading/inappropriate listings with reason and audit trail; organizations may correct and resubmit.
 - External listing portal integrations (MagicBricks, 99acres, Housing.com) are deferred.
 
@@ -88,6 +95,9 @@ MVP stores structured address fields (address, locality, city, state, postal cod
 - Approval workflows configurable by operation, role/user approver, status, comments/reasons, requester and audit; owner/admin bypass only where allowed and audited.
 - Platform Super Admin manages organizations, activation/suspension, registration/usage, support intervention, platform audit, system health/jobs, global config and support requests. No default access to private tenant documents or sensitive organization data; exceptional access requires explicit authorization and audit.
 - Privacy: user/tenant data export, account deactivation/deletion requests, configurable retention, consent/policy acceptance records, organization export, lawful deletion/anonymization and masking. Retain legally necessary lease/payment records while handling PII appropriately.
+
+- Public enquiry visitors can submit a separate personal-data deletion request through their verified secure request link. The responsible organization reviews scope and applicable retention obligations; eligible data is deleted or anonymized, while required records and minimal audit evidence are retained. Submission is not automatic deletion and is distinct from enquiry withdrawal.
+- A deletion request applies only to the specific enquiry from which it is submitted. Other enquiries sharing the same email/mobile are not included and require separate verified requests; process each independently.
 - Backup/recovery: configurable schedule/frequency/retention, file backups, provider-supported point-in-time recovery, organization export, tested restore, logs and failure alerts. Provider/cost decisions are deferred until production readiness.
 - Accessibility target WCAG 2.2 AA; responsive, keyboard/screen-reader support, contrast, validation, zoom and accessible controls; include accessibility testing in CI.
 - Performance: server pagination, indexes, efficient APIs, compression/optimized assets, background imports/exports/notifications/reports, reference-data caching and monitoring; support portfolios with thousands of units.
@@ -97,3 +107,58 @@ MVP stores structured address fields (address, locality, city, state, postal cod
 - Post-MVP: interactive map discovery, digital agreement approvals/signing, advanced e-signature/identity verification, external rental portal integrations, AI support assistant and video tutorials, automated tenant/background checks.
 - Future phase: payment gateway/automatic rent collection, full accounting/bookkeeping/tax automation and vendor portal.
 - Production pricing, financial decisions and infrastructure costs are intentionally postponed until production readiness.
+
+
+### Visitor personal-data deletion progress (confirmed D29)
+
+Visitors can track the status of a personal-data deletion request through the existing verified secure request page and receive status-change notifications through enabled existing notification channels/preferences. Show visitor-safe status, outcome/explanation and timestamps only. Do not expose internal notes, reviewer-only details or other enquiries. Notifications are deduplicated and avoid sensitive content in previews.
+
+
+### Deletion requests after enquiry conversion (confirmed D30)
+
+A deletion request submitted from a converted enquiry is reviewed for the original enquiry data only. Eligible enquiry data may be deleted or anonymized subject to applicable retention requirements. The request does not automatically delete/deactivate the tenant account, tenancy, lease or legally required tenancy records; tenant-related privacy requests follow a separate authenticated process and review.
+
+
+### Visitor deletion-request clarification (D31)
+
+During review of a visitor's personal-data deletion request, an authorized organization reviewer may request clarification. The request enters Pending Information; the visitor is notified through the existing secure request page and enabled notification channels, verifies contact ownership, and submits a response. Preserve the clarification and response with actors/timestamps in request history, then return the request for organization review. Internal notes remain private and the request remains scoped to the originating enquiry.
+
+
+### Reminders for unanswered deletion-request clarification (D32)
+
+Organizations may configure a response deadline and reminder schedule for deletion requests in Pending Information. If the visitor does not respond by the deadline, the request remains Pending Information and reminders are sent through enabled existing notification channels. The system must not automatically approve, reject or close the request; an authorized reviewer decides the next step. Record reminder attempts and delivery outcomes.
+
+
+### Organization configuration for deletion clarification reminders (D33)
+
+The Organization Owner and Organization Admin may configure organization-wide response deadlines and reminder schedules for deletion requests awaiting visitor clarification. Individual reviewers may handle requests and ask clarification questions but cannot override the organization-wide settings. Audit configuration changes with actor and timestamp and apply the policy consistently across the organization.
+
+
+### Configurable clarification reminder frequency (D34)
+
+Organization Owner and Organization Admin can configure reminder intervals and a maximum reminder count for deletion requests awaiting visitor clarification. Enforce sensible platform-defined limits to prevent excessive or unbounded reminders. Reminders use the visitor's enabled existing channels, are deduplicated, and have recorded attempts and delivery outcomes. Individual reviewers cannot override organization-wide settings.
+
+
+### Applying updated reminder settings (D35)
+
+Changes to an organization's clarification reminder intervals or maximum reminder count apply to existing Pending Information deletion requests and future requests. Previously sent reminders are not repeated; retain reminder history and recalculate future eligible reminders under the updated settings. Existing request deadlines remain unchanged unless the organization explicitly changes the deadline policy. Audit the settings change and its effective time.
+
+
+### Final decision authority for visitor deletion requests (D36)
+
+Authorized organization reviewers may investigate deletion requests, request clarification and recommend an outcome. Only the Organization Owner or Organization Admin may approve or reject the request. Record the final decision-maker, outcome, rationale and timestamp, and enforce this restriction server-side across web, mobile and APIs.
+
+
+### Explanation for rejected or partially fulfilled deletion requests (D37)
+
+An Organization Owner/Admin must provide a mandatory visitor-safe explanation when rejecting a deletion request or approving only partial fulfillment. For partial fulfillment, explain what could not be fulfilled and why. Show the explanation on the visitor's verified request page and notify through enabled existing channels. Internal reviewer notes remain private. Preserve the explanation with the final decision and audit history.
+
+
+### One-time appeal of visitor deletion decisions (D38)
+
+Visitors may submit one appeal of a rejected or partially fulfilled deletion request through the verified secure request page. Require contact verification and an appeal reason. An Organization Owner or Admin reviews and records the final appeal decision and rationale. Preserve the original decision and full appeal history; notify the visitor through enabled existing channels and show the visitor-safe outcome on the verified page. The appeal does not expand the original enquiry-only scope or override legal/operational retention requirements. No second appeal is allowed for the same request.
+
+
+### Successful appeal automatically approves the original deletion request (D39)
+
+If the Organization Owner/Admin upholds the visitor's one permitted appeal, automatically approve the original deletion request for its full original enquiry-only scope, including portions previously rejected or left unfulfilled. No replacement request or additional approval is required. The organization proceeds with deletion/anonymization of eligible data subject to legal and operational retention obligations, records any retained data and reason, preserves the original decision and linked appeal/approval/fulfillment history, and notifies the visitor through enabled existing channels.

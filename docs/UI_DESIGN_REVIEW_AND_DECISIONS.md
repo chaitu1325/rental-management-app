@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D69 and D71–D84 and D86–D90 confirmed; D70 and D85 deferred; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -63,7 +63,7 @@ The following baseline should be applied consistently across all screens:
 | Internal vs public content | Internal notes, vendor costs and support notes never leak into tenant/public threads |
 | Inspections | Prior reports remain immutable; comparisons and findings link to follow-up work without silently triggering financial actions |
 | Offline mobile | Only agreed recent authorized property/unit data and inspection/maintenance drafts; revalidate permission at sync |
-| Public listings | Only published and permitted fields are exposed; no tenant/owner personal data |
+| Public listings | Only published and permitted fields are exposed; locality/approximate address is the default, with more precise disclosure only by explicit organization choice; no tenant/owner personal data |
 | Maps | MVP is structured address/locality search; interactive maps and distance filters remain post-MVP |
 | Agreements | Draft preview/download in MVP; formal digital approval/signing remains post-MVP |
 | Localization | English and Telugu MVP; locale-aware values and organization timezone |
@@ -89,44 +89,112 @@ The options below are proposed for review. The recommended default is a conserva
 | ID | Decision required | Recommended default | Why it matters |
 |---|---|---|---|
 | D01 | <escape>CONFIRMED</escape> — Shared-rent tenants: full lease balance | Every tenant party to the shared-rent lease sees the full shared lease balance, clearly labelled as shared, including total due, total paid and outstanding balance. Shared lease payment history/allocations are visible; payer-specific disclosure remains governed by D03. Private profile, contact and identity-document data remain private. | Tenant home, lease and rent screens |
-| D02 | Split-rent tenants: show other tenants' payment transactions? | Show own responsibility and own transactions; show only aggregate lease-level progress for other parties unless explicitly shared. | Privacy and payment history |
-| D03 | Show payer identity to all joint tenants? | Show payer attribution for shared-rent transactions to lease parties; restrict private payment references and personal details. For split rent, show only permitted shared summary. | Rent ledger and payment history |
-| D04 | Which lease documents are tenant-visible by default? | Share the tenant's lease/draft and relevant receipts/statements; identity documents remain visible only to the submitting tenant and authorized reviewers. | Tenant documents and joint leases |
-| D05 | May Property Managers view full rent/deposit amounts by default? | Organization-configurable financial visibility; default to amounts needed for assigned rent/deposit follow-up, with sensitive permissions explicit. | Manager dashboards and financial screens |
+| D02 | <escape>CONFIRMED</escape> — Split-rent tenants: aggregate lease progress | Each tenant sees their own assigned rent responsibility, payments and outstanding balance, plus aggregate lease-level total paid and outstanding. Other tenants' individual transactions and personal payment details are not shown. | Tenant home, lease and rent screens |
+| D03 | <escape>CONFIRMED</escape> — Show payer identity on visible joint-lease transactions | For shared-rent transactions visible to all lease parties, show the payer's name. Keep private payment references and unrelated personal details hidden. For split rent, payer identity is visible only on the signed-in tenant's own transactions; other tenants' individual transactions remain hidden under D02. | Tenant rent history and lease ledger |
+| D04 | <escape>CONFIRMED</escape> — Tenant-visible lease documents | Each tenant sees the lease/draft, their relevant receipts and statements, and documents explicitly shared with all lease parties. Identity and verification documents remain private to the submitting tenant and authorized reviewers. | Tenant documents and joint leases |
+| D05 | <escape>CONFIRMED</escape> — Organization-configurable Property Manager financial visibility | Each organization configures whether Property Managers see full rent/deposit amounts or only operationally necessary financial details. Sensitive financial visibility requires explicit permission and remains limited to assigned properties. | Manager dashboards and financial screens |
 
 ### Confirmed decision — D01: Full shared lease balance
 
-For a lease configured as shared rent, each tenant who is a party to that lease sees the same lease-level financial position: total rent due, total paid, remaining shared balance and the shared payment/ allocation history needed to understand that balance. The tenant UI must label these values as **Shared lease** amounts and must not present them as the individual tenant's personal contribution or responsibility. This decision does not determine whether payer names or private payment references are visible; that remains D03. It does not grant access to another tenant's private profile, contact details, identity/verification documents or private conversations.
+For a lease configured as shared rent, each tenant who is a party to that lease sees the same lease-level financial position: total rent due, total paid, remaining shared balance and the shared payment/allocation history needed to understand that balance. The tenant UI must label these values as **Shared lease** amounts and must not present them as the individual tenant's personal contribution or responsibility. D03 separately determines payer attribution on transactions visible to the lease parties. This does not grant access to another tenant's private profile, contact details, identity/verification documents or private conversations.
+
+### Confirmed decision — D02: Aggregate split-rent visibility
+
+For a lease configured as split rent, each tenant sees their own assigned rent responsibility, personal payment transactions and personal outstanding balance. They also see aggregate lease-level progress (total due, total paid and total outstanding) so they can understand the overall lease position. They do not see other tenants' individual rent allocations, payment transactions, payer details or personal payment references. The signed-in tenant's own visible transactions identify the payer.
+
+### Confirmed decision — D04: Own lease documents and relevant receipts
+
+Each tenant may view the lease or draft associated with their tenancy, receipts and statements relevant to that tenant, and documents explicitly shared with all lease parties. Identity and verification documents remain private to the submitting tenant and authorized reviewers; joint tenancy alone does not grant access to another tenant's private documents. Document visibility must be clear in the tenant portal and enforced by document-category and sharing permissions.
+
+### Confirmed decision — D05: Organization-configurable financial visibility
+
+Each organization controls whether Property Managers can view full rent and deposit amounts or only the financial details needed for assigned-property operational follow-up. Access to sensitive financial values must be granted explicitly, scoped to assigned properties and enforced consistently in dashboards, lists, details, reports, exports and APIs. The UI must not reveal masked values through summaries, search, notifications or exports.
 
 ### B. Organization roles and operational permissions
 
 | ID | Decision required | Recommended default | Why it matters |
 |---|---|---|---|
-| D06 | Can Organization Admin manage all non-Owner roles? | Admin may manage ordinary roles but cannot create, demote or remove Owner, transfer ownership or grant authority above their own. | Members, invitations and settings |
-| D07 | What Staff capabilities are enabled by default? | No broad capability by property assignment alone; grant explicit task/feature capabilities. | Staff navigation and action controls |
-| D08 | Can Staff access expense/vendor screens? | Staff can submit assigned evidence and see job details needed to complete work; no broad financial/vendor directory access by default. | Operations and expense screens |
-| D09 | Which tenant/inspection findings can joint tenants see? | Share the final report and findings relevant to their shared lease/unit; keep private conversations and unrelated personal information private. | Inspection and document views |
+| D06 | <escape>CONFIRMED</escape> — Limited Organization Admin role management | Admin can invite, assign, change and deactivate Staff and Property Manager memberships. Any action involving another Admin requires Owner approval. Admins cannot manage Owners or transfer ownership. | Members, invitations and settings |
+| D07 | <escape>CONFIRMED</escape> — Task-only Staff access | Staff can access only tasks explicitly assigned to them by default. Access to property, maintenance, inspection, vendor, utility or other operational features requires a separate explicit capability grant; property assignment alone grants no broader access. | Staff navigation and action controls |
+| D08 | <escape>CONFIRMED</escape> — No expense/vendor access by default | Staff cannot browse vendor records or view expense/financial information by default. Expense evidence submission is allowed only through an explicit, scoped capability grant. | Operations and expense screens |
+| D09 | <escape>CONFIRMED</escape> — Shared inspection findings only | Joint tenants can view the final inspection report and findings relevant to their shared unit/lease. Private conversations, unrelated personal information and individually restricted findings remain hidden. | Inspection and document views |
+
+### Confirmed decision — D06: Limited Organization Admin role management
+
+Organization Admins may invite, assign, change and deactivate Staff and Property Manager memberships. Any action to invite, assign, change or deactivate another Organization Admin requires approval from the Organization Owner. Admins cannot create, assign, change or deactivate Owner memberships, and cannot transfer organization ownership. The membership workflow must identify when Owner approval is required, record the requester and approver, and audit the resulting role or membership change. An Admin must not approve their own request to change another Admin's membership.
+
+### Confirmed decision — D07: Task-only Staff access
+
+By default, Staff can view and work only on tasks explicitly assigned to them. They may see the minimum property, unit, contact and task details necessary to complete each assigned task, but this does not create general browse access to the property or its records. Access to maintenance requests, inspections, inventory, vendors, utilities, expenses, tenant records, documents or other operational areas requires a separate explicit capability grant, scoped to the relevant properties and actions. A property assignment alone grants no additional permissions. Apply these restrictions server-side across navigation, search, APIs, notifications, exports and offline/mobile data; revalidate permissions whenever assigned work is accessed or synchronized.
+
+### Confirmed decision — D08: No expense/vendor access by default
+
+Staff have no default access to vendor records, vendor directories, expense screens, expense amounts or other financial information. Staff may submit expense evidence only when an Owner or Admin explicitly grants that capability, scoped to the relevant property and task. Any vendor information needed for a particular assignment must likewise be explicitly authorized and limited to the minimum information necessary; an assigned task alone does not grant vendor-directory access. Enforce these restrictions server-side across navigation, search, APIs, notifications, exports and offline/mobile data.
+
+### Confirmed decision — D09: Shared inspection findings only
+
+All tenants linked to the same lease may view the final inspection report and findings relevant to their shared unit/lease. Do not expose private conversations, unrelated personal information, or findings explicitly restricted to another individual. Inspection evidence and report access must be authorized by lease-party relationship, unit/lease relevance and explicit sharing rules; being a joint tenant does not grant unrestricted access to another person's private records. Apply the same rules in web/mobile screens, document downloads, notifications, exports and offline data.
 
 ### C. Workflow and approval behavior
 
 | ID | Decision required | Recommended default | Why it matters |
 |---|---|---|---|
-| D10 | Who approves expenses, rent corrections and deposit refunds? | Configurable organization rules; Owner/Admin authority when no additional approval rule exists. Require reason/evidence for corrections and deductions. | Financial forms and approval inbox |
-| D11 | What are the default approval thresholds? | Leave numeric thresholds unset until the organization configures them; do not invent universal monetary limits. | Approval setup and workflow |
-| D12 | May tenants acknowledge inspection reports? | Allow view/acknowledgement as a record of viewing only; do not treat it as agreement approval or signing. | Inspection report and tenant portal |
-| D13 | Default calendar view by device? | Month on desktop; agenda/week on mobile. | Calendar entry experience |
-| D14 | Tenant maintenance visibility? | Tenant sees requests they submitted and public updates; internal notes, assignments discussion and costs remain staff-only. | Maintenance detail and messages |
+| D10 | <escape>CONFIRMED</escape> — Configurable approval rules for expenses, rent corrections and deposit refunds | Each organization configures approval requirements by operation, amount threshold and approver. Owner/Admin bypass is permitted only where the organization's policy explicitly allows it, and every approval, rejection and permitted bypass is audited. Require reasons/evidence for corrections and deductions. | Workflow settings, financial forms and approval inbox |
+| D11 | <escape>CONFIRMED</escape> — No default approval thresholds | Do not prepopulate monetary thresholds. Each organization must explicitly configure its own thresholds before threshold-based approval rules are used. | Approval setup and workflow |
+| D12 | <escape>CONFIRMED</escape> — Tenant inspection acknowledgement | Tenants may acknowledge that they viewed a report; record the actor and timestamp. Acknowledgement is not agreement with findings, approval or signing. | Inspection report and tenant portal |
+| D13 | <escape>CONFIRMED</escape> — Responsive calendar defaults | Month on desktop; agenda/week on mobile. Users can switch to any supported calendar view on either device. | Calendar entry experience |
+| D14 | <escape>CONFIRMED</escape> — Tenant maintenance visibility | Tenants see only maintenance requests they submitted and tenant-visible updates. Internal notes, staff discussions, assignments and costs remain private. Joint tenancy does not automatically expose another tenant's requests. | Maintenance list, detail and messages |
+
+### Confirmed decision — D10: Configurable financial approval rules
+
+Each organization configures whether and how expenses, rent corrections and deposit refunds require approval. Rules can vary by operation, amount threshold and designated approver. The workflow must show the applicable rule and required approver before submission, track Pending/Approved/Rejected/Cancelled states, retain requester/approver identity, comments and timestamps, and write an immutable audit record. Owner/Admin bypass is available only when explicitly permitted by that organization's policy; a bypass must record who used it, why, and which rule allowed it. Require a reason for rent corrections and supporting reason/evidence for deposit deductions or refunds as applicable. Do not invent universal monetary thresholds; D11 confirms that no thresholds are prepopulated and each organization must explicitly configure its own.
+
+### Confirmed decision — D11: No default approval thresholds
+
+The system must not prepopulate monetary approval thresholds or apply universal preset limits. Each organization must explicitly configure its own thresholds before threshold-based approval rules are used. The approval setup should make unconfigured thresholds visible and must not imply that a monetary threshold has been established when none exists.
+
+### Confirmed decision — D12: Tenant inspection acknowledgement\n\nTenants may acknowledge that they have viewed an inspection report. Record the tenant account and acknowledgement timestamp, and display the acknowledgement as a viewing receipt only. It must not imply agreement with the inspection findings, approval, acceptance of liability, or a digital signature. Acknowledgement does not alter the report or its findings. Formal agreement approval/signing remains post-MVP.\n\n### Confirmed decision — D13: Responsive calendar defaults\n\nThe calendar opens in Month view on desktop and Agenda/Week view on mobile. Users may switch among supported calendar views on either device; the default is a responsive starting point, not a device-enforced restriction.\n\n### Confirmed decision — D14: Tenant maintenance visibility\n\nTenants may view and track only maintenance requests they personally submitted, together with status changes and updates explicitly marked as tenant-visible. Internal notes, staff/vendor discussions, assignment details and maintenance costs remain restricted to authorized organization members. A joint tenant does not automatically gain access to another tenant's submitted requests; any explicit sharing must be separately authorized and scoped. Enforce this boundary in lists, search, detail screens, attachments, notifications, exports and offline/mobile data.\n\n### Confirmed decision — D17: Organization-configurable listing publication approval
+
+Each organization can configure its listing publication policy:
+
+- **Direct publishing:** authorized members with listing-publish permission may publish a listing without a separate organization approval.
+- **Approval-based publishing:** a listing submitted by an authorized member enters Pending Approval and becomes public only after the designated organization approver approves it. The organization configures the eligible approver role(s) or user(s); approval actions and decisions are recorded in listing history.
+- The policy is organization-specific. The listing editor must clearly show the active policy and the resulting next step before submission.
+- Platform moderation is a separate platform-level process. The Platform Super Admin may review reported public listings and unpublish or require correction for policy/safety reasons regardless of the organization's publication policy. Platform moderation is not a substitute for organization approval and does not grant routine access to private organization or tenant data.
+- Direct publication does not bypass public-field disclosure rules, listing validation, audit history or platform moderation.
 
 ### D. Enquiries, listings and public discovery
 
 | ID | Decision required | Recommended default | Why it matters |
 |---|---|---|---|
-| D15 | Who sees prospect contact details? | Assigned/authorized organization members only; never tenant users. | Enquiry list and profile |
-| D16 | What address is public by default? | Locality/approximate address; organization may choose more precise disclosure. | Listing editor and public listing |
-| D17 | Does every listing require approval? | Organization can choose direct publish or approval-based publishing; platform moderation remains separate. | Listing lifecycle |
-| D18 | How can public visitors contact the listing organization? | Use an enquiry/visit form routed to the organization; do not expose personal owner/tenant contact details by default. | Public listing detail |
+| D15 | <escape>CONFIRMED</escape> — Prospective tenant enquiry contact visibility | Only members explicitly assigned to or otherwise authorized for the enquiry may view prospect contact details; tenant users cannot access enquiry records or contact details. | Enquiry list, profile, search and follow-up |
+| D16 | <escape>CONFIRMED</escape> — Public listing address visibility | Show locality and an approximate address by default. The organization may explicitly choose to disclose a more precise address. | Listing editor, preview, public listing, search and public API |
+| D17 | <escape>CONFIRMED</escape> — Organization-configurable listing publication approval | Each organization chooses direct publishing or approval-based publishing, with designated approver rules; platform moderation remains separate. | Listing lifecycle, organization settings and moderation |
+| D18 | <escape>CONFIRMED</escape> — Public enquiry and visit-request forms only | Visitors contact the responsible organization through enquiry/visit-request forms; do not display personal owner/tenant contact details by default. | Public listing detail and enquiry intake |
+| D19 | <escape>CONFIRMED</escape> — Account-based saved listings | Registered prospective renters can save listings to a private favorites list; guest browsing remains available, but saving requires sign-in. | Public discovery and account experience |
+| D20 | <escape>CONFIRMED</escape> — Saved-listing availability notifications | Notify a user when a saved listing becomes unavailable/expires or becomes publicly available again, using their notification preferences. | Saved listings and notifications |
+| D21 | <escape>CONFIRMED</escape> — Share individual public listings only | Share a currently public listing link through WhatsApp, email or the device's native share menu; do not share a user's Favorites collection. | Listing details and Saved Listings/Favorites |
+| D22 | <escape>CONFIRMED</escape> — Request-and-confirm property visits | Visitors submit preferred visit dates/times; the organization confirms, proposes an alternative or declines. A visit is scheduled only after confirmation. | Public listing visit request and organization enquiry workflow |
+| D23 | <escape>CONFIRMED</escape> — Organization-approved visit changes | Visitors request cancellation or rescheduling; the organization must confirm the change. The original confirmed visit remains in effect until the change is confirmed. | Confirmed visit details and organization enquiry workflow |
+| D24 | <escape>CONFIRMED</escape> — Organization-configurable visit permissions | Each organization configures which roles or members can confirm, reschedule and decline visits, and whether an additional approval step is required. | Organization visit settings and enquiry workflow |
+| D25 | <escape>CONFIRMED</escape> — Visitor reference and secure request access | Give every enquiry/visit request a unique reference code and secure link; require contact verification to view status or request changes. | Public submission confirmation and visitor request-status page |
+| D26 | <escape>CONFIRMED</escape> — Visitor enquiry withdrawal | Visitors can withdraw their enquiry through the secure request link after contact verification; mark it Withdrawn, stop routine follow-ups and retain required audit/retention records. | Visitor request-status page and organization enquiry workflow |
 
-### E. Brand, layout and platform behavior
+### Confirmed decision — D20: Saved-listing availability notifications
+
+Notify a signed-in user when a listing in their Favorites changes public availability: when it becomes unavailable (including unpublishing or expiry) and when it becomes publicly available again. Use the application's existing notification infrastructure and the user's enabled channels/preferences (in-app, email and mobile push where enabled); do not introduce a new provider or bypass notification preferences. Notifications must identify the listing safely and link to its current public detail or the user's Saved Listings page. If it is unavailable, show an unavailable state without exposing private listing content. Do not send duplicate alerts for repeated processing of the same status transition, and do not notify users who have removed the listing from Favorites before the event is processed. These are informational notifications, not reservations or guarantees of availability. D20 does not add alerts for price changes or unrelated listing edits.
+
+### Confirmed decision — D19: Account-based saved listings
+
+Public rental discovery remains browseable without signing in. A visitor must sign in to an existing user account or create a prospective-renter account to save a listing to Favorites. Guest visitors can continue to browse and submit the enquiry/visit-request forms under D18 without creating an account. A prospective-renter account is a general user identity and does not create a tenancy, tenant profile or access to any organization's private portal; tenant access continues to require the established invitation/linking process.
+
+Favorites are private to the signed-in user, synchronized across that user's authenticated sessions/devices, and never visible to listing organizations or other users. Users can add/remove favorites and view them in a dedicated Saved Listings/Favorites area. If a listing is unpublished, expired or otherwise no longer publicly available, show an unavailable state in the user's saved list where appropriate and do not expose private listing data. Enforce ownership server-side; do not rely on client-side filtering. Saving a listing does not reserve a unit, submit an enquiry, or guarantee availability.
+
+### Confirmed decision — D18: Public enquiry and visit-request forms only
+
+Public visitors contact the responsible organization through enquiry and/or visit-request forms on the public listing experience. Do not display personal owner or tenant phone numbers, email addresses or other direct contact details by default. Submissions are routed to the organization responsible for the listing and become enquiry records for authorized follow-up. Show a clear submission confirmation and explain the expected next step without promising a response time unless the organization has configured one. Prospect contact details remain visible only to members assigned to or otherwise authorized for that enquiry under D15. The public form must not reveal private organization, owner or tenant data in page markup, search metadata, client payloads or responses. Organizations may respond using their authorized internal workflow; public direct-contact disclosure is not part of this confirmed MVP behavior.
+
+### Confirmed decision — D15: Assigned/authorized enquiry contact visibility\n\nOnly organization members explicitly assigned to an enquiry or otherwise granted the relevant enquiry access may view the prospect's phone number, email address and other direct contact details. Authorization is limited to the relevant enquiry and permitted actions; being a member of the organization, having a tenant account, or being a joint tenant does not itself grant access. Tenant users cannot access the enquiry pipeline or prospective tenant contact details. Enforce this restriction server-side in enquiry lists and details, search, APIs, notifications, exports, attachments and mobile/offline data. Public listing enquiries must route to the responsible organization without exposing private owner, tenant or prospect contact information beyond the explicitly authorized recipients.\n\n### Confirmed decision — D16: Locality/approximate address by default\n\nPublic rental listings display the property's locality and an approximate address by default, rather than the full street address or exact unit location. An authorized organization user may explicitly choose a more precise level of public disclosure for a listing. The selected disclosure level must be visible in the listing editor and preview, and the public listing must expose only the approved location fields. Enforce the same rule in public detail pages, search results, metadata/SEO output, feeds, exports and public APIs; do not leak the full address through hidden fields, image metadata or client-side payloads. Keep the full structured address available to authorized organization workflows.\n\n### E. Brand, layout and platform behavior
 
 | ID | Decision required | Recommended default | Why it matters |
 |---|---|---|---|
@@ -147,12 +215,20 @@ The design package can be marked product-reviewed when:
 - [ ] Shared organization switching and scope behavior are accepted.
 - [ ] Property/building/unit hierarchy and entry points are accepted.
 - [x] D01: Shared-rent tenants see the full shared lease balance; other joint-tenant private data remains restricted.
+- [x] D02: Split-rent tenants see their own transactions plus aggregate lease progress, not other tenants' individual transactions.
 - [ ] Remaining tenant invitation and joint-tenancy visibility rules are accepted.
-- [ ] Lease creation, rent allocation, payment attribution and deposit visibility are accepted.
+- [x] D03: Payer identity is shown on shared-rent transactions visible to all lease parties; split-rent payer identity is limited to the tenant's own visible transactions.
+- [x] D04: Tenants see their lease/draft, relevant receipts/statements and explicitly shared lease-party documents; identity and verification documents remain private.
+- [x] D05: Property Manager rent/deposit amount visibility is organization-configurable, with explicit sensitive permissions and assigned-property scope.
+- [x] D06: Admins manage Staff and Property Manager memberships; changes involving another Admin require Owner approval; Owners and ownership transfer remain Owner-only.
+- [x] D07: Staff have task-only access by default; additional operational capabilities require explicit grants, and property assignment alone grants no broader access.
+- [x] D08: Staff have no vendor or expense/financial access by default; expense evidence submission and any assignment-specific vendor details require explicit, scoped authorization.
+- [x] D09: Joint tenants can view final inspection reports and findings relevant to their shared unit/lease only; private conversations, unrelated personal details and individually restricted findings remain hidden.
+- [ ] Lease creation, rent allocation and deposit visibility are accepted.
 - [ ] Maintenance public/internal conversation boundary is accepted.
-- [ ] Inspection report sharing and acknowledgement behavior are accepted.
+- [x] D12: Tenants may acknowledge viewing an inspection report; the acknowledgement is not agreement, approval or signing.\n- [x] D13: Calendar defaults to Month on desktop and Agenda/Week on mobile; users can switch views on either device.\n- [x] D14: Tenants see only their submitted maintenance requests and tenant-visible updates; internal operational details remain private.
 - [ ] Expense approval and staff financial access rules are accepted.
-- [ ] Enquiry privacy and public listing disclosure are accepted.
+- [x] D15: Only assigned/authorized organization members may view prospective tenant contact details; tenant users cannot access enquiry records or contact details.\n- [x] D16: Public listings show locality/approximate address by default; more precise address disclosure requires an explicit organization choice.\n- [ ] Remaining public listing contact-routing decision is accepted.
 - [ ] Dashboard priorities and responsive navigation are accepted.
 - [ ] Brand direction, theme scope and visual design system are accepted or explicitly deferred.
 - [ ] English/Telugu, accessibility and limited offline behavior are accepted.
@@ -191,6 +267,40 @@ UI implementation should not start solely because wireframe documents exist. Bef
 - Accessibility and localization requirements are included in acceptance criteria.
 - User explicitly authorizes application implementation.
 
+### Confirmed decision — D21: Share individual public listings only
+
+Users may share an individual listing that is currently publicly available from its public listing detail page or from Saved Listings/Favorites. Provide the platform's native share menu and convenient WhatsApp/email sharing where supported. Do not provide a share action for an entire Favorites collection or expose the user's saved-list membership. A shared link must resolve only to the listing's current public presentation and expose only fields approved for public disclosure under D16; it must not expose private Favorites, account data, owner/tenant contact details or hidden address fields. Sharing is unavailable for unpublished, expired or otherwise non-public listings; do not generate a public share link that bypasses listing visibility or moderation.
+
+### Confirmed decision — D22: Request-and-confirm property visit scheduling
+
+Public visitors may submit a visit request from a public listing without creating an account. The request captures the visitor's preferred date(s) and time window(s), contact details and any optional note, with clear validation and privacy notice. It is routed to the organization responsible for the listing and handled by members authorized for that enquiry under D15. An authorized member may confirm the requested time, propose an alternative date/time, or decline the request with an optional reason. The visitor is notified of the decision through the existing notification system. A visit is considered scheduled only after the organization confirms a specific date/time; a submitted request or proposed alternative is not a booking. MVP does not include instant slot booking, a public real-time availability calendar or automatic conflict-free slot allocation. Apply the organization's timezone when displaying and recording visit times.
+
+### Confirmed decision — D23: Organization-approved visit cancellation and rescheduling
+
+For a confirmed visit, visitors may submit a cancellation request or propose alternative date(s)/time window(s). Requests are routed to the organization responsible for the listing and handled only by members authorized for that enquiry under D15. An authorized member reviews each request and confirms or declines it; an optional reason may be provided when declining. For rescheduling, the new date/time becomes effective only when the organization confirms a specific time. Until a cancellation or reschedule is confirmed, the original confirmed visit remains in effect. Preserve the original visit details and the complete request/response history, including requester, responding actor and timestamps. Notify the visitor of the decision through existing notification infrastructure and preferences. Apply the organization's timezone. This is a request-and-confirm workflow, not direct self-service cancellation or booking changes.
+
+### Confirmed decision — D24: Organization-configurable visit confirmation permissions
+
+Each organization configures which roles and/or specifically designated members may confirm a requested visit, confirm a reschedule or cancellation, and decline requests. The organization may require an additional approval step before a visit or requested change becomes final; the approval rule identifies the eligible approver role(s)/user(s). These visit-specific permissions are separate from permission to view or work an enquiry under D15. Enforce the configured policy server-side for web, mobile, APIs, notifications and any exports. The workflow must clearly show pending confirmation/approval versus a confirmed visit, prevent an unauthorized member from finalizing a change, and record requester, acting member, approver (when applicable), decision and timestamps in the visit history. Do not assume a universal role is authorized; each organization must configure its policy.
+
+### Confirmed decision — D25: Visitor reference code and secure request access
+
+Every public enquiry/visit request receives a unique, non-sequential reference code and a secure access link delivered to the visitor's submitted contact channel(s). The link must use a high-entropy, unguessable token; apply expiry and revocation controls and avoid exposing the token in logs or analytics. Before revealing request details or accepting a cancellation/reschedule request, verify control of the submitted email address or mobile number using an appropriate one-time verification challenge. The reference code alone is not an authentication credential and must not grant access. Visitors can view their own request status and submit permitted follow-up/change requests through this flow; organization confirmation and D24 permissions still govern whether any visit change takes effect. Expose only visitor-safe status, dates/times and responses. Never expose internal notes, staff/vendor discussions, other enquiries or private organization data. Rate-limit verification attempts and access requests, audit sensitive actions, and allow secure link revocation/reissue. Preserve guest access; no account is required.
+
+### Confirmed decision — D26: Visitor enquiry withdrawal
+
+A visitor may withdraw their public enquiry through the D25 secure request link after verifying control of the contact address/mobile number submitted with the enquiry. Record the enquiry as Withdrawn, record the withdrawal actor and timestamp, notify the responsible organization and stop routine follow-ups and reminders for that enquiry. Preserve the enquiry and withdrawal event in the organization's audit/history; withdrawal is not an automatic request to erase personal data or legally required records. Apply the existing retention and privacy rules, including any separately applicable deletion-request process. If the enquiry has an already confirmed property visit, withdrawing the enquiry does not silently cancel that appointment: the visitor must separately submit a cancellation request under D23, which is handled under D24 permissions. Do not permit withdrawn enquiries to be treated as active or converted without an explicitly authorized reopening process and audit trail.
+
+
+### Confirmed decision — D27: Separate visitor personal-data deletion request
+
+A visitor may submit a separate personal-data deletion request through the D25 secure request link after verifying control of the email address or mobile number submitted with the enquiry. This request is distinct from withdrawing an enquiry under D26 and must not be treated as an automatic deletion command. The responsible organization reviews the request, verifies its scope and identity, and determines which personal data may be deleted or anonymized and which records must be retained for applicable legal, audit or operational obligations. Track the request through Pending Review, Approved, Rejected/Partially Fulfilled and Completed states, with decision/reason, responsible actor and timestamps; notify the visitor of the outcome. Retain only the minimum audit evidence needed and avoid retaining unnecessary personal data. Where data is controlled by more than one organization or by the platform, route the request to the appropriate controller/processor and communicate its scope. Do not assume statutory deadlines; the handling timeline remains configurable pending legal policy.
+
+
+### Confirmed decision — D28: Deletion request scope is the current enquiry only
+
+A visitor's personal-data deletion request under D27 applies only to personal data associated with the specific enquiry from which the request is submitted. It does not automatically include other enquiries associated with the same email address or mobile number. A visitor who wants other enquiries considered must submit a separate request for each enquiry through its verified secure request flow. The organization reviews and processes each request independently under D27, including applicable retention obligations. Do not search for, disclose, or delete unrelated enquiry records merely because they share a contact identifier.
+
 ## 8. Scope and change control
 
 - This is a design review and decision register only.
@@ -199,3 +309,317 @@ UI implementation should not start solely because wireframe documents exist. Bef
 - Any approved decision that changes data visibility, authorization or financial behavior must be reflected in the role/permission matrix, UI/UX specification, relevant wireframes and implementation acceptance criteria.
 - Digital agreement approval/signing, interactive map discovery, external rental portal integrations, vendor portal and AI support remain deferred as previously agreed.
 - No application code or production infrastructure work is authorized by this document.
+
+
+### Confirmed decision — D29: Deletion-request progress tracking and notifications
+
+Visitors can use the existing verified secure request page to track the status of their personal-data deletion request and receive a notification when its status changes. The page shows the visitor-safe status (Pending Review, Approved, Rejected/Partially Fulfilled or Completed), outcome, safe explanation where applicable, and submitted/updated timestamps. It must not expose internal notes, reviewer-only details or other enquiries. Notifications use the visitor's enabled existing channels/preferences, are deduplicated, avoid sensitive details in previews, and link to the secure page; verification is required again when appropriate.
+
+
+### Confirmed decision — D30: Separate review for deletion requests after enquiry conversion
+
+If an enquiry has been converted into a tenancy, a deletion request submitted from that enquiry's secure visitor link is reviewed against the original enquiry data only. Eligible enquiry personal data may be deleted or anonymized subject to applicable retention obligations. Tenancy, lease, rent/payment and other legally or operationally required records remain governed by their separate retention rules. The request must not automatically delete or deactivate the tenant account, tenancy or lease. Any tenant-account or tenancy-related privacy request follows its own authenticated process and review.
+
+
+### Confirmed decision — D31: Request clarification during deletion review
+
+An organization reviewer may request clarification when a visitor's personal-data deletion request needs more information. The request moves to **Pending Information** and the visitor is notified through the existing verified secure request page and enabled notification channels. The visitor must verify control of the submitted contact channel before responding. Their response is added to the same request history with actor and timestamp, after which the organization resumes review. Keep internal review notes private. This does not change the request's scope: it remains limited to the original enquiry. Include Pending Information as a visitor-safe status alongside Pending Review, Approved, Rejected/Partially Fulfilled and Completed.
+
+
+### Confirmed decision — D32: Reminders for unanswered clarification requests
+
+If a visitor does not respond to a deletion-request clarification by the configured deadline, keep the request in **Pending Information** and send configurable reminders through the visitor's enabled existing notification channels. Do not automatically reject, approve or close the request. An authorized organization reviewer decides the next step. Record reminder attempts and delivery outcomes; deduplicate reminders and avoid sensitive details in notification previews.
+
+
+### Confirmed decision — D33: Organization-level clarification reminder settings
+
+The Organization Owner and Organization Admin may configure organization-wide response deadlines and reminder schedules for visitor deletion requests in Pending Information. Individual reviewers may review requests and issue clarification questions, but cannot override these organization-wide settings. Setting changes must be recorded in the organization audit history, including actor and timestamp. Apply the same settings consistently to requests handled by the organization.
+
+
+### Confirmed decision — D34: Configurable clarification reminder intervals and limits
+
+The Organization Owner and Organization Admin can configure reminder intervals and a maximum reminder count for deletion requests awaiting visitor clarification. Configuration must enforce sensible platform-defined bounds so reminders cannot be scheduled excessively or without limit. Send reminders only through the visitor's enabled existing notification channels, respect the configured response deadline and D32 Pending Information behavior, deduplicate each scheduled reminder, and retain reminder attempts and delivery outcomes. Individual reviewers cannot override the organization-wide schedule.
+
+
+### Confirmed decision — D35: Apply reminder-setting changes to pending requests
+
+When an Organization Owner or Admin changes the organization's clarification reminder intervals or maximum reminder count, the latest settings apply to all existing Pending Information deletion requests as well as future requests. Do not resend reminders that were already sent; preserve prior reminder attempts and delivery outcomes. Recalculate only future eligible reminders under the updated schedule, deduplicate scheduled occurrences, and retain the original request deadline unless the organization explicitly changes the deadline policy. Record the settings change and its effective time in the audit history.
+
+
+### Confirmed decision — D36: Authority to approve visitor deletion requests
+
+Only the Organization Owner or Organization Admin may make the final approval or rejection decision on a visitor personal-data deletion request. Other members who have been explicitly authorized to review the request may investigate, request clarification, gather evidence and submit a recommendation, but cannot finalize the outcome. Enforce this authority server-side, show the required final approver in the workflow, and record the decision-maker, decision, rationale and timestamp. Existing retention obligations and request scope remain unchanged.
+
+
+### Confirmed decision — D37: Mandatory explanation for rejected or partially fulfilled deletion requests
+
+When an Organization Owner or Admin rejects a visitor deletion request or approves only partial fulfillment, they must provide a clear visitor-safe explanation before finalizing the decision. For partial fulfillment, identify the categories or scope that could not be fulfilled and explain the applicable reason without exposing internal notes, security-sensitive details or other people's information. Show the explanation to the visitor on the verified request-status page and notify them through enabled existing channels. Keep internal reviewer notes separate and private; record the final decision, explanation, decision-maker and timestamp in the audit history.
+
+
+### Confirmed decision — D38: One appeal for a rejected or partially fulfilled deletion request
+
+A visitor may submit one appeal for a rejected or partially fulfilled deletion request through the existing verified secure request page. Require the visitor to verify control of the submitted email/mobile and provide an appeal reason. The Organization Owner or Organization Admin reviews the appeal and records the final appeal decision and rationale. Preserve the original decision and explanation alongside the appeal submission, review, final outcome, actors and timestamps; do not overwrite the original history. The appeal remains limited to the original enquiry and does not bypass applicable legal or operational retention requirements. Notify the visitor through enabled existing channels and show the visitor-safe appeal outcome on the verified page. No second appeal is permitted for the same deletion request.
+
+
+### Confirmed decision — D39: Successful appeal automatically approves the original deletion request
+
+When the Organization Owner or Admin upholds a visitor's one permitted appeal, automatically change the original deletion request to Approved; do not create a separate replacement request or require another approval step. The approval covers the original request's full enquiry-only scope, including any portion previously rejected or left unfulfilled, subject to applicable legal and operational retention obligations. The organization must proceed with deletion or anonymization of eligible data and record any data that must be retained with the applicable reason. Preserve the original decision, appeal decision, resulting approval, execution/outcome details, actors and timestamps as separate linked history events. Notify the visitor through enabled existing channels and show the updated visitor-safe status on the verified page.
+
+
+### Confirmed decision — D40: Rejected appeal is final
+
+If the Organization Owner or Admin rejects the visitor's one permitted appeal, the original rejection or partial-fulfillment decision remains final. Show the appeal outcome and a visitor-safe explanation on the verified request page and notify the visitor through enabled existing channels. No second appeal or automatic escalation to Platform Super Admin is available. Preserve the original decision and appeal outcome as separate linked history events, including decision-maker, rationale and timestamps. The original enquiry-only scope and applicable legal/operational retention obligations remain unchanged.
+
+
+### Confirmed decision — D41: Modern professional SaaS brand direction
+
+Adopt a modern, professional SaaS visual direction: clean, trustworthy, contemporary and suitable for both individual landlords and property-management companies. Use a restrained, coherent palette, clear typography, consistent spacing and purposeful visual hierarchy. Keep screens calm and operationally focused rather than decorative; prioritize readability, clear status communication and accessible contrast across web and mobile. Treat this as the approved visual direction, not approval of exact brand assets or token values: the final logo, specific palette/hex values, typography family and light/dark theme policy remain to be selected and reviewed during high-fidelity design.
+
+
+### Confirmed decision — D42: Light theme for MVP, dark-theme ready
+
+Launch the MVP with the light theme only. Define semantic color and surface tokens so a dark theme can be added later without redesigning screens or rewriting component-specific colors. Dark theme is not an MVP launch requirement. Keep the final light-theme token values aligned with the approved modern professional SaaS brand direction and validate accessible contrast; do not treat future dark-theme readiness as a commitment to deliver dark mode in MVP.
+
+
+### Confirmed decision — D43: Collapsible grouped desktop navigation
+
+The Owner/Admin desktop experience uses a left sidebar with expandable/collapsible groups for Properties, People, Leasing, Operations, Insights and Administration. Keep frequently used destinations easy to reach and preserve clear labels and accessible names when the sidebar is collapsed. Navigation items and available actions remain role-, organization- and permission-aware; this desktop structure does not grant access beyond the user's authorization. Other roles may receive a tailored navigation subset while retaining consistent navigation patterns.
+
+
+### Confirmed decision — D44: Responsive tablet navigation
+
+Tablet navigation adapts to available viewport space. In landscape orientation, use a compact sidebar or navigation rail to preserve access to role-relevant destinations without consuming excessive content width. In narrow portrait orientation, use the mobile-style bottom navigation pattern. Preserve consistent destination labels, active-state indication, accessible names and organization/role context. The responsive layout changes presentation only; it does not change permissions or grant access to additional features.
+
+
+### Confirmed decision — D45: Role-specific dashboard priorities
+
+Dashboards use role-specific priorities rather than presenting an identical metric layout to every user. Owner/Admin dashboards prioritize portfolio and organization oversight; Property Manager dashboards prioritize assigned properties and operational follow-up; Staff dashboards prioritize assigned work; Tenant dashboards prioritize their own tenancy, rent, requests and notifications; Platform Super Admin dashboards prioritize platform organizations, usage, support and system health. Preserve the previously agreed dashboard metric categories. Where appropriate, users may configure or reorder supported widgets, but full unrestricted dashboard customization is not an MVP requirement. Exact widget order, layout and configuration controls are refined during high-fidelity design. All metrics and widgets remain subject to organization, role, assignment and record-level permissions.
+
+
+### Confirmed decision — D46: Limited dashboard widget customization
+
+Users may reorder, show or hide approved dashboard widgets within their role-specific dashboard. Essential role-specific metrics and required operational/security information remain available and cannot be removed; where a widget is hidden or moved, those essential metrics must remain accessible in an appropriate dashboard location. Only widgets approved for the user's role and permissions may be configured. Full unrestricted customization, including arbitrary widget creation or adding unauthorized data sources, is not an MVP requirement. Persist preferences per user and organization context, without changing underlying access permissions.
+
+
+### Confirmed decision — D47: Dashboard date-range defaults with user control
+
+Each dashboard uses a sensible default date range appropriate to its metrics and purpose. Users may change the date range using clear, consistent controls. Remember the selected range per user and active organization so preferences do not leak or carry incorrectly when switching organizations. Different dashboards may use different defaults where the data requires it; a single global date range is not imposed across all dashboards. Date-range selection changes the reporting view only and does not change access permissions or underlying records.
+
+
+### Confirmed decision — D48: Automatic and manual dashboard refresh
+
+While a dashboard is open, periodically refresh key metrics and provide a clear manual refresh action. Refreshes must preserve the user's current dashboard context, including selected date range, filters, widget arrangement and scroll position where practical; avoid disruptive full-page reloads. Show a discreet refreshing or last-updated indicator and communicate refresh failures without clearing usable data. Refresh intervals and metric eligibility should be designed to avoid unnecessary load. Full real-time streaming updates for every dashboard metric are not an MVP requirement. All refreshed data remains subject to the same authorization and tenant-isolation rules as initial loads.
+
+
+### Confirmed decision — D49: Progressive dashboard loading
+
+Render the dashboard shell and page structure immediately. Load essential role-specific metrics first, then load secondary widgets progressively and independently. Use skeleton placeholders that preserve layout and communicate loading state. A failure in one widget must not block or erase successfully loaded dashboard content; show a clear widget-level error and an appropriate retry action. Preserve dashboard context during loading and retries, and ensure placeholders/errors do not reveal data the user is not authorized to access.
+
+
+### Confirmed decision — D50: Contextual dashboard empty states
+
+When a dashboard widget has no data, show a contextual empty state that explains why and offers a relevant next action where appropriate (for example, add a property or invite a tenant). Display zero values only when they accurately represent the underlying data; do not use zeros to disguise missing, unavailable or not-yet-configured data. Keep empty states distinct from loading, error and permission-denied states, and never expose restricted information through explanatory text or suggested actions.
+
+
+### Confirmed decision — D51: Balanced responsive dashboard density
+
+Use comfortable spacing and readable cards as the default dashboard presentation. On large desktop screens, allow denser layouts where they improve operational efficiency without sacrificing hierarchy or readability. Adapt layout density automatically for tablet and mobile constraints. Preserve essential role-specific metrics, controls, accessibility and information hierarchy across breakpoints; responsive density must not hide required information.
+
+
+### Confirmed decision — D52: Role-based dashboard widget catalogue
+
+Provide a catalogue of optional dashboard widgets filtered by the user's active role, organization, property assignments and explicit permissions. Users may choose among the widgets available to them, in addition to the D46 reorder/show/hide behavior. Essential role-specific widgets remain mandatory. Widget availability and displayed data must be authorized server-side; customization is presentation-only and cannot grant access or expose data beyond the user's permissions.
+
+
+### Confirmed decision — D53: Automatically save dashboard preferences
+
+Automatically persist dashboard widget selection, visibility, ordering and date-range preferences when the user changes them. Restore preferences when the user returns, scoped independently to the user and organization. Switching organizations must load that organization's preferences and must not carry over another organization's layout or date range. Saving preferences changes presentation only and does not grant data access; validate widget availability and permissions whenever preferences are loaded or applied.
+
+
+### Confirmed decision — D54: Reset dashboard to role defaults
+
+Provide a user-initiated reset option that restores the dashboard's default widget set, ordering and date-range defaults for the active role and organization. Require explicit confirmation before applying the reset. The reset affects only the current user's dashboard preferences in the active organization; it does not change organization settings, permissions, underlying records or other users' dashboards. Revalidate role and permissions when applying defaults.
+
+
+### Confirmed decision — D55: Partial dashboard preference synchronization
+
+Synchronize optional widget selection across the user's devices for each organization. Keep widget ordering and dashboard date-range preferences local to each device; changes to those settings on one device must not overwrite another device's settings. Essential role-specific widgets remain mandatory and authorization is revalidated on every device. Reset behavior must respect this split: widget selection resets according to role defaults, while ordering and date-range defaults reset on the device where the reset is performed.
+
+
+### Confirmed decision — D56: No dashboard layout sharing in MVP
+
+Dashboard customizations remain personal to each user. MVP does not support sharing layouts with selected members or publishing organization-wide/role-wide layouts. This does not change role-based default dashboards or the per-user preference behavior defined in D46 and D53–D55. Organization-wide default layouts may be considered in a later phase.
+
+
+### Confirmed decision — D57: Independent dashboard widget refresh
+
+Each dashboard widget loads and refreshes independently. A slow, unavailable or failed widget must not block other widgets from rendering or refreshing. Preserve per-widget loading, error and retry states, and keep the dashboard shell and other successful widgets usable. Respect D48's automatic and manual refresh behavior while applying refresh status and retry independently per widget.
+
+
+### Confirmed decision — D58: Configurable dashboard refresh interval
+
+Use a sensible default automatic refresh interval of 60 seconds for dashboard widgets, with organization-level configuration and a manual refresh option. Apply the configured interval consistently to eligible widgets while preserving D57's independent widget refresh and failure handling. Avoid unnecessary polling when the dashboard is not actively visible; resume refresh safely when it becomes active. The interval is a dashboard data-refresh setting, not a guarantee of real-time data.
+
+
+### Confirmed decision — D59: Pause dashboard refresh while inactive
+
+- Pause automatic dashboard widget refresh when the browser tab or mobile app is in the background, or when the dashboard is not visible.
+- Resume automatic refresh when the dashboard becomes active/visible again, using the configured organization interval (D58).
+- Preserve the user's active organization, filters, date range, widget selection and layout when pausing and resuming.
+- Keep manual refresh available while the dashboard is active.
+- Resume safely with current authorization checks and independent per-widget refresh behavior (D57); do not display cached data the user is no longer authorized to access.
+- Do not perform unnecessary background polling while the dashboard is inactive.
+
+
+### Confirmed decision — D60: Per-widget dashboard data freshness
+
+- Show a discreet **Last updated** timestamp independently on each dashboard widget.
+- Display a subtle refreshing indicator while that widget is fetching updated data.
+- Update the timestamp only after a successful data refresh; a failed refresh must never make stale data appear current.
+- If refresh fails, retain the last successful update time and show the widget-level error/retry state defined in D57.
+- Keep freshness indicators visually quiet and accessible, without distracting from the widget's primary information.
+- Preserve D59 pause/resume behavior and D58's configured refresh interval; timestamps describe the last successful update, not a real-time guarantee.
+
+
+### Confirmed decision — D61: Dashboard metric drill-down
+
+Selecting a dashboard metric opens the relevant filtered detail view or report, with filters pre-applied to match the metric's scope, status and reporting period. The destination must retain the user's active organization and authorization boundaries. When the user returns, restore the dashboard context, including its selected date range, filters, widget layout and scroll position where practical. The detail view must clearly communicate the applied filters and allow authorized users to refine them; navigation and filters never grant additional data access.
+
+
+### Confirmed decision — D62: Global dashboard search
+
+Provide a single global search entry point from the dashboard for relevant records across the active organization, including properties, buildings/units, tenants, leases, maintenance requests and other supported operational records. Search results must be restricted server-side to records the signed-in user is authorized to access, respecting active organization, role, property assignments, tenant relationship and field-level permissions. Do not expose restricted records, sensitive fields, hidden counts or snippets through suggestions, result titles, filters, empty states or search metadata. Clearly identify result types and provide useful grouping/filtering where appropriate. Selecting a result opens its authorized detail view; search is a navigation aid and does not grant access.
+
+
+### Confirmed decision — D63: Lightweight contextual search filters
+
+Global search provides only concise, contextually relevant filters for the result types returned, such as record category, property, status or date range where applicable and authorized. Filters must remain simple and easy to clear; do not introduce an advanced filter builder or saved searches in MVP. Search query and filter selections are transient interaction state and are not persisted as search history or saved-search records. Keep storage limited to the existing dashboard preferences already approved in D53–D55; do not add a separate search-preferences store or database solely for this feature. All filters and results remain subject to D62 authorization rules.
+
+
+### Confirmed decision — D64: Compact dashboard notification panel
+
+Show a compact unread-notification panel near the dashboard profile area, with a clear link to the full notifications page. Do not add a dedicated notification dashboard widget or embed a full notification center in the dashboard. Reuse the existing notification records and notification-center experience; the dashboard panel is a lightweight summary/navigation entry point, not a second notification store. Keep the panel visually small, show only notification information the signed-in user is authorized to see, and avoid duplicating notification data or adding dashboard-specific persistence.
+
+
+### Confirmed decision — D65: Three-item unread notification preview
+
+The compact dashboard notification panel (D64) displays at most the latest three unread notifications and provides a “View all” link to the full notifications page. Do not automatically load older notifications or expand the dashboard panel into a full notification feed. Reuse the existing notification data and authorization rules; retrieve only the small preview needed for the panel and avoid duplicate storage or dashboard-specific notification persistence.
+
+
+### Confirmed decision — D66: Explicit notification read actions
+
+Opening the dashboard notification panel does not mark notifications as read. Clicking an individual notification marks only that notification as read, while a separate “Mark all as read” action lets the user intentionally mark all currently eligible unread notifications as read. Apply the same clear, explicit behavior in the full notifications page. Enforce user ownership/authorization server-side and update unread counts consistently; do not infer read status from panel visibility or preview loading.
+
+
+### Confirmed decision — D67: Chronological notification list
+
+Display notifications in a simple chronological list, newest first, with a clear unread indicator. Do not introduce category-based sections, date/category grouping or complex notification filters in MVP. Keep the same ordering and unread-state behavior in the compact dashboard preview and full notifications page; the dashboard preview remains limited to the latest three unread notifications under D65.
+
+
+### Confirmed decision — D68: 90-day notification retention
+
+Retain read and unread notification records for 90 days, then automatically delete expired notification records through routine cleanup. This policy applies only to notification records and does not change retention for leases, payment records, audit history or other business records, which follow their own applicable retention requirements. Do not duplicate notification content in dashboard-specific storage or preserve expired notifications solely for dashboard previews.
+
+
+### Confirmed decision — D69: Daily notification cleanup
+
+Run one lightweight scheduled cleanup job daily to delete notification records older than the 90-day retention period defined in D68. Do not wait for a user to open the notifications page to trigger cleanup, and do not add a separate notification archive. Keep the job bounded and idempotent so repeated runs are safe; cleanup affects notification records only and must not delete leases, payment records, audit history or other business records.
+
+
+### Deferred decision — D70: Notification cleanup failure handling (post-MVP)
+
+Defer the cleanup failure-handling policy until after MVP. Do not decide or implement automatic retries, failure alerts, administrator recovery controls or additional cleanup operations infrastructure as part of MVP. Revisit this decision during post-MVP operational readiness. This deferral does not change the confirmed D68 90-day notification retention policy or D69 daily cleanup requirement; the detailed failure/recovery behavior remains undecided.
+
+
+### Confirmed decision — D71: Simple user notification channel preferences
+
+Provide each user with simple independent enable/disable preferences for supported notification channels: in-app, email and push. Keep MVP controls at the channel level rather than introducing per-category preference matrices or advanced notification rules. Mandatory critical account-security and account-related messages cannot be disabled through ordinary channel preferences. Apply preferences to optional notifications consistently across supported clients and enforce them server-side when dispatching notifications. Preferences belong to the individual user; changing them must not alter another user's settings. Reuse the existing notification and delivery infrastructure without adding duplicate notification content stores or unnecessary preference data.
+
+
+### Confirmed decision — D72: Default notification channel preferences
+
+For new users, enable in-app and email notifications by default. Enable push notifications only after the user grants the relevant device/OS notification permission; do not treat account creation or a stored preference as a substitute for OS permission. Users can change their channel preferences at any time. Mandatory critical account-security and account-related messages remain enabled regardless of ordinary optional-notification preferences. Apply these defaults to new user preferences only; do not overwrite existing users' saved choices.
+
+
+### Confirmed decision — D73: Immediate effect of notification preference changes
+
+Apply a user's notification channel preference changes immediately to future notification delivery. Do not retroactively delete, rewrite, hide or otherwise modify notification records already created or delivered. Existing notification history remains governed by the established read/unread behavior and D68 retention policy. Mandatory critical account-security and account-related messages remain deliverable regardless of ordinary optional-notification preferences.
+
+
+### Confirmed decision — D74: Push notification revocation support process (MVP)
+
+Do not provide an in-app control or self-service workflow for revoking push notification preferences in MVP. A user who wants push notifications disabled through the application's support process must email the designated rental-app support address; the support contact address must be configured/published before launch. Support staff handle and record the request through the agreed support process. This product limitation does not override device/OS controls: users can independently revoke notification permission in Android or iOS settings, and the app must respect the resulting permission state and stop push delivery to that device. In-app and email preferences remain independent and unchanged by a push-specific request unless the user separately requests otherwise.
+
+
+### Confirmed decision — D76: User-level push notification preference (MVP)
+
+Manage the user's push-notification preference at user level rather than limiting push registration to one device. The preference applies across all devices belonging to that user: when enabled, deliver push notifications to the user's registered device tokens where each device's Android/iOS notification permission allows delivery; when disabled, stop optional push delivery across the user's devices. Maintain device-level push tokens internally because delivery providers issue tokens per device, but do not provide device-management screens or a one-device restriction in MVP. In-app and email preferences remain independent. Respect OS-level permission independently on every device.
+
+
+### Confirmed decision — D77: Automatic invalid push-token deactivation (MVP)
+
+When a push provider reports a device token as invalid, expired or permanently unregistered, automatically deactivate that token so future delivery attempts do not target it. Keep the user's user-level push preference unchanged. Continue push delivery to the user's other registered devices with valid tokens and granted OS notification permission. Token invalidation is handled internally; no device-management UI or user action is required. Transient provider failures must not be treated as permanent token invalidation.
+
+
+### Confirmed decision — D78: Push delivery when all device tokens are invalid (MVP)
+
+If all of a user's registered push-device tokens become invalid, expired or permanently unregistered, pause push delivery because there are no valid destinations. Keep the user's user-level push preference enabled and unchanged. Resume push delivery automatically when a valid device token is registered again and that device's OS notification permission allows delivery. In-app and email delivery continue independently throughout. Do not treat temporary provider/network failures as proof that all tokens are invalid.
+
+
+### Confirmed decision — D79: Temporary push delivery failure retries (MVP)
+
+For temporary push-provider or network failures, retry delivery a limited number of times using increasing delays (bounded backoff). Stop retrying when the configured retry limit is reached. Do not retry tokens that the provider has explicitly identified as invalid, expired or permanently unregistered; deactivate those tokens under D77. A temporary failure must not deactivate a token. Push delivery failures and retries must not block or delay in-app or email delivery, which continue independently according to their own preferences. Exact retry counts, delay values and provider-specific response mapping are implementation configuration details to be set during technical design; do not expose retry controls in the MVP UI.
+
+
+### Confirmed decision — D80: Push delivery retry exhaustion (MVP)
+
+When a push notification delivery attempt reaches the configured retry limit without success, mark that channel delivery attempt as failed and stop retrying it indefinitely. Retain the underlying notification in the user's in-app notification history according to the existing notification retention policy. Do not delete or suppress the in-app notification because push delivery failed. Email and in-app delivery remain independent and continue according to their own preferences and outcomes. Record the final push delivery outcome for operational diagnostics; do not expose retry or failure-management controls in the MVP UI.
+
+
+### Confirmed decision — D81: User visibility of push delivery failures (MVP)
+
+Do not expose push delivery failure details, retry status or technical diagnostics to users in the MVP. Push delivery failures remain internal operational information. Users continue to see their in-app notifications normally according to existing notification behavior and retention. A push failure must not hide, delete or alter the read state of the in-app notification. No push-failure warning, status indicator or user-facing troubleshooting control is required in MVP.
+
+
+### Confirmed decision — D82: Push notification delivery history (MVP)
+
+Do not create a separate user-facing push delivery history or push-channel status screen in the MVP. Users use the existing in-app notification history as their notification history. Retain push-channel delivery outcomes internally for operational diagnostics, without exposing provider responses, retry details or delivery logs to users. This does not change the existing notification retention policy or the independent behavior of in-app, email and push channels.
+
+
+### Confirmed decision — D83: Internal push delivery diagnostics retention (MVP)
+
+Retain internal push delivery diagnostic records for 30 days, then automatically delete expired records using scheduled cleanup. This retention is independent of the 90-day in-app notification retention policy; deleting diagnostics must not delete or alter notification records. Diagnostic records may contain only the minimum operational metadata needed to investigate delivery (for example, timestamps, outcome category and non-sensitive provider error classification). Do not store notification message content, sensitive notification payloads or unnecessary personal data in diagnostics. Do not expose diagnostic records to users or provide a diagnostics-retention control in the MVP UI.
+
+
+### Confirmed decision — D84: Push diagnostics cleanup schedule (MVP)
+
+Run internal push delivery diagnostics cleanup daily. Each run deletes only diagnostic records older than the 30-day retention period defined in D83. Cleanup must be bounded so each run processes a limited batch, and idempotent so reruns are safe. Keep this job independent from the existing 90-day in-app notification cleanup (D69–D70); it must not delete, modify or delay notification cleanup or notification records. No user-facing cleanup controls or archive are required in MVP.
+
+
+### Deferred decision — D85: Push diagnostics cleanup failure handling (post-MVP)
+
+Defer push diagnostics cleanup failure handling until after MVP. Retry strategies, failure alerts, administrator recovery and related operational procedures are not defined for MVP. The daily bounded, idempotent cleanup schedule and 30-day diagnostics retention in D83–D84 remain the intended MVP behavior; this deferral does not remove or change those requirements. Revisit the failure-handling design during post-MVP operational planning.
+
+
+### Confirmed decision — D86: Privacy-safe push notification content
+
+Push notifications use generic, privacy-safe content by default. Lock-screen previews and other OS-level notification surfaces must not disclose rent amounts, tenant or other personal details, property addresses, payment information, private messages or other sensitive information. Users must authenticate in the app before viewing protected details. Apply this consistently across supported Android and iOS clients and notification presentation surfaces; do not rely on users configuring device preview settings to protect sensitive content.
+
+
+### Confirmed decision — D87: Push notification tap behavior
+
+Tapping a push notification opens its intended destination only after the app has authenticated the user and verified current authorization to access that destination. If the session has expired, require sign-in first; after successful authentication, continue to the intended destination only if access is still permitted. Re-check authorization at navigation time and do not expose protected data in notification links, deep-link parameters or unauthenticated previews. If access is no longer permitted or the destination is unavailable, show a safe fallback rather than protected content.
+
+
+### Confirmed decision — D88: Safe fallback for inaccessible notification destinations
+
+If a notification destination is no longer accessible because the user's authorization has been revoked or the target record has been deleted or archived, show a generic safe message such as “This notification is no longer available.” Do not reveal protected record details or confirm whether a restricted record exists. Apply the same safe behavior after authentication and authorization checks on Android, iOS and web.
+
+
+### Confirmed decision — D89: Fallback navigation after notification destination failure
+
+When a notification destination is unavailable, provide a “Return to Notifications” action that navigates to the user's existing notification list. Preserve the notification's current read/unread state; an unsuccessful destination navigation must not automatically mark it as read. The action must respect normal authentication and authorization requirements.
+
+### Confirmed decision — D90: Notification list preserves read state
+
+Opening or returning to the full notifications list never automatically marks notifications as read. This applies when the user opens the list normally and when returning through the D89 fallback after an unavailable notification destination. Read state changes only through an explicit user action: successfully opening an individual notification or selecting “Mark all as read,” consistent with D66. Failed navigation and list viewing preserve the existing read/unread state. Enforce notification ownership and read-state updates server-side.

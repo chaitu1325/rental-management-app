@@ -243,7 +243,7 @@ A unit cannot be assigned a second overlapping active lease unless the new lease
 │ Email / mobile (masked if role requires)       │ Primary contact indicator                    │
 │ Emergency contact (restricted)                 │ Linked joint tenants                          │
 ├───────────────────────────────────────────────┴─────────────────────────────────────────────┤
-│ Recent rent and deposit summary (permission gated)                                           │
+│ Recent rent and deposit summary (D05: permission-gated amounts)                              │
 │ Lease / current balance / next due / deposit status                                           │
 ├─────────────────────────────────────────────────────────────────────────────────────────────┤
 │ Verification and documents (authorized roles only)                                           │
@@ -384,7 +384,7 @@ The lease detail page uses tabs, but the key status and next financial action re
 └─────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-For shared rent, the lease balance is the source of truth. Tenant payment attribution is shown separately from legal responsibility. For split rent, display each tenant's installment/responsibility with its own due, paid and outstanding values. Filters and exports respect the user's data permissions.
+For shared rent, the lease balance is the source of truth. Tenant payment attribution is shown separately from legal responsibility, and the payer's name is visible to all lease parties on shared transactions. Do not expose private payment references or unrelated personal details. For split rent, display each tenant's own installment/responsibility with its own due, paid and outstanding values, alongside aggregate lease-level total due, paid and outstanding; identify the payer only on the signed-in tenant's own visible transactions. Do not expose another tenant's individual allocation or payment transactions in the tenant portal. Management-side filters and exports continue to respect the user's data permissions.
 
 ### 7.2 Record payment — review-before-save
 
@@ -416,6 +416,7 @@ For shared rent, the lease balance is the source of truth. Tenant payment attrib
 - Partial payment updates the balance; it does not mark the rent installment Paid prematurely.
 - Corrections are traceable adjustments/reversals, not silent edits to historical transactions.
 - Deposit collection/refund/deduction is handled in the separate Deposit area.
+- Property Manager rent/deposit amounts are shown according to organization-configured financial visibility; full amounts require explicit sensitive-financial permission and assigned-property scope.
 
 ## 8. Tenant portal — responsive starting point
 
@@ -450,7 +451,7 @@ For shared rent, the lease balance is the source of truth. Tenant payment attrib
 └───────────────────────────────┘
 ```
 
-The tenant home shows only the signed-in tenant's authorized records. For a joint shared-rent lease, show the full lease-level total due, total paid and outstanding balance to every tenant party, clearly labelled as shared. The displayed balance is not an individual contribution. Do not expose another tenant's private contact, profile or verification data.
+The tenant home shows only the signed-in tenant's authorized records. The Maintenance card and Requests destination list only requests submitted by this tenant and updates explicitly marked tenant-visible (D14); internal notes, staff/vendor discussions, assignment details and costs are not shown. A joint tenant cannot browse another tenant's requests by default. For a joint shared-rent lease, show the full lease-level total due, total paid and outstanding balance to every tenant party, clearly labelled as shared; this is not an individual contribution. For a split-rent lease, show the signed-in tenant's own responsibility, payments and outstanding balance plus aggregate lease-level total due, paid and outstanding; show payer identity on the signed-in tenant's own transactions, but do not show other tenants' individual transactions or payment details. For shared-rent history, show the payer's name on each visible shared transaction while keeping private payment references hidden. Do not expose another tenant's private contact, profile or verification data.
 
 ### 8.2 Tenant lease view — mobile
 
@@ -474,12 +475,12 @@ The tenant home shows only the signed-in tenant's authorized records. For a join
 │ Shared payment history         │
 │ [View rent history]            │
 ├───────────────────────────────┤
-│ Documents shared with you      │
+│ Lease/draft · Your receipts/statements · Shared documents │
 │ Lease draft · Download         │
 └───────────────────────────────┘
 ```
 
-MVP displays a draft agreement/document for review and download as permitted. It does not provide digital approval/signing. The document list must make visibility explicit and must not show internal organization files.
+MVP displays the tenant's lease/draft, receipts and statements relevant to that tenant, and documents explicitly shared with all lease parties. Identity and verification documents uploaded by another tenant remain private to that tenant and authorized reviewers. Clearly label shared documents and do not expose internal organization files. Draft agreements may be reviewed/downloaded as permitted; digital approval/signing remains post-MVP.
 
 ## 9. Critical states and edge cases
 
@@ -529,9 +530,10 @@ Please review these items before high-fidelity screen designs are finalized:
 1. **Dashboard priorities:** Are the proposed metric cards and Needs attention queue the right first view for Owner/Admin?
 2. **Property hierarchy:** Is the property detail tab structure sufficient, or should Buildings & Units be the default landing tab?
 3. **Tenant invitations:** Should a tenant be invited from the Tenant directory, the Unit page, or both? The current design supports both entry points.
-4. **Joint tenancy (D01 confirmed):** Every tenant party to a shared-rent lease sees the full shared lease balance, clearly labelled as shared. The remaining payment-attribution question is tracked separately under D03.
-5. **Payment attribution:** Should the payer's name always be visible to all joint tenants, or restricted to authorized lease parties?
-6. **Lease wizard:** Is the five-step flow suitable, or should documents be optional and moved after draft creation?
+4. **Tenant document visibility (D04 confirmed):** Each tenant sees their lease/draft, relevant receipts/statements and documents explicitly shared with all lease parties; identity and verification documents remain private to the submitting tenant and authorized reviewers.
+5. **Joint tenancy (D01–D03 confirmed):** Shared-rent tenants see the full shared lease balance and payer names on shared transactions. Split-rent tenants see their own transactions with payer identity plus aggregate lease progress, not other tenants' individual transactions. Private payment references remain hidden.
+6. **Payment attribution (D03 confirmed):** Show payer names on shared-rent transactions visible to all lease parties; split-rent tenants see payer identity only on their own transactions.
+7. **Lease wizard:** Is the five-step flow suitable, or should documents be optional and moved after draft creation?
 7. **Branding:** Product logo, final palette and light/dark theme remain undecided; this wireframe intentionally uses neutral placeholders.
 8. **Mobile:** Confirm that Owner/Admin mobile should prioritize dashboard and quick operations, while complex bulk/import/report tasks remain web-first.
 
