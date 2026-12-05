@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D69 and D71–D76 confirmed; D70 deferred; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D69 and D71–D77 confirmed; D70 deferred; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -554,3 +554,8 @@ Do not provide an in-app control or self-service workflow for revoking push noti
 ### Confirmed decision — D76: User-level push notification preference (MVP)
 
 Manage the user's push-notification preference at user level rather than limiting push registration to one device. The preference applies across all devices belonging to that user: when enabled, deliver push notifications to the user's registered device tokens where each device's Android/iOS notification permission allows delivery; when disabled, stop optional push delivery across the user's devices. Maintain device-level push tokens internally because delivery providers issue tokens per device, but do not provide device-management screens or a one-device restriction in MVP. In-app and email preferences remain independent. Respect OS-level permission independently on every device.
+
+
+### Confirmed decision — D77: Automatic invalid push-token deactivation (MVP)
+
+When a push provider reports a device token as invalid, expired or permanently unregistered, automatically deactivate that token so future delivery attempts do not target it. Keep the user's user-level push preference unchanged. Continue push delivery to the user's other registered devices with valid tokens and granted OS notification permission. Token invalidation is handled internally; no device-management UI or user action is required. Transient provider failures must not be treated as permanent token invalidation.
