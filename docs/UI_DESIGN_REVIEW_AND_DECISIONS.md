@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D69 and D71–D81 confirmed; D70 deferred; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D69 and D71–D82 confirmed; D70 deferred; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -579,3 +579,8 @@ When a push notification delivery attempt reaches the configured retry limit wit
 ### Confirmed decision — D81: User visibility of push delivery failures (MVP)
 
 Do not expose push delivery failure details, retry status or technical diagnostics to users in the MVP. Push delivery failures remain internal operational information. Users continue to see their in-app notifications normally according to existing notification behavior and retention. A push failure must not hide, delete or alter the read state of the in-app notification. No push-failure warning, status indicator or user-facing troubleshooting control is required in MVP.
+
+
+### Confirmed decision — D82: Push notification delivery history (MVP)
+
+Do not create a separate user-facing push delivery history or push-channel status screen in the MVP. Users use the existing in-app notification history as their notification history. Retain push-channel delivery outcomes internally for operational diagnostics, without exposing provider responses, retry details or delivery logs to users. This does not change the existing notification retention policy or the independent behavior of in-app, email and push channels.
