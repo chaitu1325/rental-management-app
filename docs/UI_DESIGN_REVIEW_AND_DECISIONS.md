@@ -544,3 +544,8 @@ For new users, enable in-app and email notifications by default. Enable push not
 ### Confirmed decision — D73: Immediate effect of notification preference changes
 
 Apply a user's notification channel preference changes immediately to future notification delivery. Do not retroactively delete, rewrite, hide or otherwise modify notification records already created or delivered. Existing notification history remains governed by the established read/unread behavior and D68 retention policy. Mandatory critical account-security and account-related messages remain deliverable regardless of ordinary optional-notification preferences.
+
+
+### Confirmed decision — D74: Push notification revocation support process (MVP)
+
+Do not provide an in-app control or self-service workflow for revoking push notification preferences in MVP. A user who wants push notifications disabled through the application's support process must email the designated rental-app support address; the support contact address must be configured/published before launch. Support staff handle and record the request through the agreed support process. This product limitation does not override device/OS controls: users can independently revoke notification permission in Android or iOS settings, and the app must respect the resulting permission state and stop push delivery to that device. In-app and email preferences remain independent and unchanged by a push-specific request unless the user separately requests otherwise.
