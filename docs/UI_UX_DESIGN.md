@@ -612,3 +612,13 @@ Provide limited customization for approved dashboard widgets:
 - Avoid unnecessary polling while the dashboard is not actively visible; resume refresh safely when it becomes active.
 - Make clear that periodic refresh is not real-time streaming and that displayed data may be delayed between refreshes.
 - Preserve the user's active organization, filters, date range and layout during refresh.
+
+
+## Pause dashboard refresh while inactive (D59)
+
+- Pause automatic widget polling when the browser tab or mobile app is in the background, or when the dashboard is not visible.
+- Resume automatic refresh when the dashboard becomes active/visible again, respecting the configured organization interval from D58.
+- Preserve the user's active organization, filters, date range, widget selection and layout across pause/resume.
+- Keep manual refresh available while the dashboard is active.
+- On resume, refresh widgets independently under D57 and revalidate current organization, role, assignment and field-level permissions before returning data.
+- Do not rely on stale cached data after permissions change, and avoid unnecessary background network activity.
