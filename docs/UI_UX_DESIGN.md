@@ -653,3 +653,14 @@ Provide limited customization for approved dashboard widgets:
 - Selecting a result opens the corresponding authorized detail view; search is a navigation aid and never grants access.
 - Handle loading, no-results, partial/unavailable results and errors clearly without confusing them with permission-denied states.
 - Keep search behavior responsive across desktop, tablet and mobile, with accessible keyboard and screen-reader interaction.
+
+
+## Lightweight contextual search filters (D63)
+
+- Show a small set of filters relevant to the record types in the current global search results, such as record category, property, status or date range where applicable.
+- Display only filters the user is authorized to use; filter choices must not reveal restricted records, fields or counts.
+- Keep the interface simple: concise filter controls, clear selected-filter indicators and an easy clear/reset action.
+- Do not add an advanced filter builder, saved searches or search-history features to MVP.
+- Treat the search query and selected filters as transient interaction state. Do not persist search history or create saved-search records.
+- Reuse the existing dashboard preference approach from D53–D55 only where already applicable; do not add a separate search-preferences store or database solely for search.
+- Enforce D62's active-organization, role, assignment, tenant-relationship and field-level authorization on every filtered query and result.
