@@ -555,3 +555,14 @@ Provide limited customization for approved dashboard widgets:
 - Widget configuration changes presentation only and never grants data access.
 - Enforce authorization server-side for widget discovery, configuration, data requests, refreshes and exports. Do not rely on hiding a widget in the client to protect its data.
 - Keep saved widget selections scoped to the user and organization context.
+
+
+## Automatic dashboard preference saving (D53)
+
+- Automatically save changes to optional widget selection, visibility, ordering and dashboard date-range preferences.
+- Restore saved preferences when the user returns to the dashboard, without requiring a separate Save action.
+- Scope preferences to both the user and active organization; each organization has its own saved dashboard configuration for that user.
+- On organization switch, load the destination organization's preferences rather than carrying over the previous organization's layout or date range.
+- Handle save failures without silently discarding the user's current interaction; communicate the issue and retry safely where appropriate.
+- Revalidate widget availability and authorization when loading or applying preferences. A stale preference must not expose a widget or data the user is no longer permitted to access.
+- Preference persistence changes presentation only and never grants access to records or capabilities.
