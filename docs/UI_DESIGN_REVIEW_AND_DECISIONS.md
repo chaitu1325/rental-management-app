@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D59 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D60 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -469,3 +469,13 @@ Use a sensible default automatic refresh interval of 60 seconds for dashboard wi
 - Keep manual refresh available while the dashboard is active.
 - Resume safely with current authorization checks and independent per-widget refresh behavior (D57); do not display cached data the user is no longer authorized to access.
 - Do not perform unnecessary background polling while the dashboard is inactive.
+
+
+### Confirmed decision — D60: Per-widget dashboard data freshness
+
+- Show a discreet **Last updated** timestamp independently on each dashboard widget.
+- Display a subtle refreshing indicator while that widget is fetching updated data.
+- Update the timestamp only after a successful data refresh; a failed refresh must never make stale data appear current.
+- If refresh fails, retain the last successful update time and show the widget-level error/retry state defined in D57.
+- Keep freshness indicators visually quiet and accessible, without distracting from the widget's primary information.
+- Preserve D59 pause/resume behavior and D58's configured refresh interval; timestamps describe the last successful update, not a real-time guarantee.
