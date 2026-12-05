@@ -499,3 +499,8 @@ Global search provides only concise, contextually relevant filters for the resul
 ### Confirmed decision — D64: Compact dashboard notification panel
 
 Show a compact unread-notification panel near the dashboard profile area, with a clear link to the full notifications page. Do not add a dedicated notification dashboard widget or embed a full notification center in the dashboard. Reuse the existing notification records and notification-center experience; the dashboard panel is a lightweight summary/navigation entry point, not a second notification store. Keep the panel visually small, show only notification information the signed-in user is authorized to see, and avoid duplicating notification data or adding dashboard-specific persistence.
+
+
+### Confirmed decision — D65: Three-item unread notification preview
+
+The compact dashboard notification panel (D64) displays at most the latest three unread notifications and provides a “View all” link to the full notifications page. Do not automatically load older notifications or expand the dashboard panel into a full notification feed. Reuse the existing notification data and authorization rules; retrieve only the small preview needed for the panel and avoid duplicate storage or dashboard-specific notification persistence.
