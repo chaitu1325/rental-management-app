@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D51 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D52 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -424,3 +424,8 @@ When a dashboard widget has no data, show a contextual empty state that explains
 ### Confirmed decision — D51: Balanced responsive dashboard density
 
 Use comfortable spacing and readable cards as the default dashboard presentation. On large desktop screens, allow denser layouts where they improve operational efficiency without sacrificing hierarchy or readability. Adapt layout density automatically for tablet and mobile constraints. Preserve essential role-specific metrics, controls, accessibility and information hierarchy across breakpoints; responsive density must not hide required information.
+
+
+### Confirmed decision — D52: Role-based dashboard widget catalogue
+
+Provide a catalogue of optional dashboard widgets filtered by the user's active role, organization, property assignments and explicit permissions. Users may choose among the widgets available to them, in addition to the D46 reorder/show/hide behavior. Essential role-specific widgets remain mandatory. Widget availability and displayed data must be authorized server-side; customization is presentation-only and cannot grant access or expose data beyond the user's permissions.
