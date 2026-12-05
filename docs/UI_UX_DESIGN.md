@@ -878,3 +878,11 @@ Provide limited customization for approved dashboard widgets:
 - Notification payloads and deep links must not contain protected record details, sensitive values or credentials. Use only a safe routing reference and resolve protected data inside the authenticated app.
 - If authentication fails, access has been revoked, or the destination is unavailable, show a safe fallback and do not reveal whether restricted records or details exist.
 - Apply consistently to Android and iOS. Push delivery or tapping a notification must never bypass normal app authorization.
+
+
+## Safe fallback for inaccessible notification destinations (D88)
+
+- After a notification tap, if the target is unavailable, deleted, archived or no longer authorized for the signed-in user, show a generic message such as “This notification is no longer available.”
+- Do not disclose protected record details, sensitive values, or whether a restricted/deleted record exists.
+- Do not bypass authorization or offer a link that exposes the underlying record. Return the user to a safe, authorized screen.
+- Apply consistently across web, Android and iOS, including after a sign-in redirect from an expired session.
