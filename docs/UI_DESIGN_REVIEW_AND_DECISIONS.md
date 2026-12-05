@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D61 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D62 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -484,3 +484,8 @@ Use a sensible default automatic refresh interval of 60 seconds for dashboard wi
 ### Confirmed decision — D61: Dashboard metric drill-down
 
 Selecting a dashboard metric opens the relevant filtered detail view or report, with filters pre-applied to match the metric's scope, status and reporting period. The destination must retain the user's active organization and authorization boundaries. When the user returns, restore the dashboard context, including its selected date range, filters, widget layout and scroll position where practical. The detail view must clearly communicate the applied filters and allow authorized users to refine them; navigation and filters never grant additional data access.
+
+
+### Confirmed decision — D62: Global dashboard search
+
+Provide a single global search entry point from the dashboard for relevant records across the active organization, including properties, buildings/units, tenants, leases, maintenance requests and other supported operational records. Search results must be restricted server-side to records the signed-in user is authorized to access, respecting active organization, role, property assignments, tenant relationship and field-level permissions. Do not expose restricted records, sensitive fields, hidden counts or snippets through suggestions, result titles, filters, empty states or search metadata. Clearly identify result types and provide useful grouping/filtering where appropriate. Selecting a result opens its authorized detail view; search is a navigation aid and does not grant access.
