@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D60 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D61 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -479,3 +479,8 @@ Use a sensible default automatic refresh interval of 60 seconds for dashboard wi
 - If refresh fails, retain the last successful update time and show the widget-level error/retry state defined in D57.
 - Keep freshness indicators visually quiet and accessible, without distracting from the widget's primary information.
 - Preserve D59 pause/resume behavior and D58's configured refresh interval; timestamps describe the last successful update, not a real-time guarantee.
+
+
+### Confirmed decision — D61: Dashboard metric drill-down
+
+Selecting a dashboard metric opens the relevant filtered detail view or report, with filters pre-applied to match the metric's scope, status and reporting period. The destination must retain the user's active organization and authorization boundaries. When the user returns, restore the dashboard context, including its selected date range, filters, widget layout and scroll position where practical. The detail view must clearly communicate the applied filters and allow authorized users to refine them; navigation and filters never grant additional data access.
