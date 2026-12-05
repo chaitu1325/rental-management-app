@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D49 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D50 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -414,3 +414,8 @@ While a dashboard is open, periodically refresh key metrics and provide a clear 
 ### Confirmed decision — D49: Progressive dashboard loading
 
 Render the dashboard shell and page structure immediately. Load essential role-specific metrics first, then load secondary widgets progressively and independently. Use skeleton placeholders that preserve layout and communicate loading state. A failure in one widget must not block or erase successfully loaded dashboard content; show a clear widget-level error and an appropriate retry action. Preserve dashboard context during loading and retries, and ensure placeholders/errors do not reveal data the user is not authorized to access.
+
+
+### Confirmed decision — D50: Contextual dashboard empty states
+
+When a dashboard widget has no data, show a contextual empty state that explains why and offers a relevant next action where appropriate (for example, add a property or invite a tenant). Display zero values only when they accurately represent the underlying data; do not use zeros to disguise missing, unavailable or not-yet-configured data. Keep empty states distinct from loading, error and permission-denied states, and never expose restricted information through explanatory text or suggested actions.
