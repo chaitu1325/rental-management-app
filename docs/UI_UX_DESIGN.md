@@ -535,3 +535,12 @@ Provide limited customization for approved dashboard widgets:
 - Show zero values only when the underlying metric is genuinely zero for the selected scope and period; do not represent missing, unavailable or unconfigured data as zero.
 - Distinguish empty states from loading, widget errors, unavailable services and permission-denied states.
 - Suggested actions and explanatory text must respect role, organization, property assignment and explicit permissions; never reveal restricted records or counts.
+
+
+## Dashboard layout density (D51)
+
+- Use balanced spacing and readable cards as the default dashboard presentation.
+- On large desktop screens, use a denser arrangement where it improves scanning and operational efficiency without compromising readability, hierarchy or accessibility.
+- Adapt card sizing, columns, spacing and information presentation to tablet and mobile widths; do not force desktop density onto smaller screens.
+- Preserve essential role-specific metrics, required controls and clear status communication at every breakpoint.
+- Responsive density is a presentation behavior, not a permission or feature-availability change.
