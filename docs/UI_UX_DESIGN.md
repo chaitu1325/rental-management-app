@@ -685,3 +685,13 @@ Provide limited customization for approved dashboard widgets:
 - Retrieve only the small unread preview needed by the dashboard; reuse existing notification records and authorization rules.
 - Do not create duplicate notification data, a separate dashboard notification store, or dashboard-specific persistence.
 - Show a concise empty state when there are no unread notifications. Keep preview content privacy-aware and responsive.
+
+
+## Explicit notification read actions (D66)
+
+- Opening or viewing the compact dashboard notification panel does not change read/unread status.
+- Selecting an individual notification marks only that notification as read and then follows its normal destination/navigation behavior.
+- Provide a separate, clearly labeled “Mark all as read” action for users who intentionally want to clear their unread notifications.
+- Apply consistent explicit read behavior in the full notifications page; merely opening the page or loading a list must not mark items read.
+- Update unread counts and the compact dashboard preview after successful read actions. Handle failures without falsely presenting notifications as read.
+- Enforce notification ownership and authorization server-side; users may update only notifications they are permitted to access.
