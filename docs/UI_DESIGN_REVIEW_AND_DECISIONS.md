@@ -494,3 +494,8 @@ Provide a single global search entry point from the dashboard for relevant recor
 ### Confirmed decision — D63: Lightweight contextual search filters
 
 Global search provides only concise, contextually relevant filters for the result types returned, such as record category, property, status or date range where applicable and authorized. Filters must remain simple and easy to clear; do not introduce an advanced filter builder or saved searches in MVP. Search query and filter selections are transient interaction state and are not persisted as search history or saved-search records. Keep storage limited to the existing dashboard preferences already approved in D53–D55; do not add a separate search-preferences store or database solely for this feature. All filters and results remain subject to D62 authorization rules.
+
+
+### Confirmed decision — D64: Compact dashboard notification panel
+
+Show a compact unread-notification panel near the dashboard profile area, with a clear link to the full notifications page. Do not add a dedicated notification dashboard widget or embed a full notification center in the dashboard. Reuse the existing notification records and notification-center experience; the dashboard panel is a lightweight summary/navigation entry point, not a second notification store. Keep the panel visually small, show only notification information the signed-in user is authorized to see, and avoid duplicating notification data or adding dashboard-specific persistence.
