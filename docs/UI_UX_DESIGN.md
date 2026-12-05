@@ -642,3 +642,14 @@ Provide limited customization for approved dashboard widgets:
 - When users return to the dashboard, restore their prior dashboard context, including date range, filters and widget layout; preserve scroll position where practical.
 - A metric's click-through must explain the records behind that metric, not merely open an unrelated generic screen.
 - Navigation, drill-down filters and saved context are presentation conveniences and never grant access to restricted records or data.
+
+
+## Global dashboard search (D62)
+
+- Provide one discoverable global search field from the dashboard for supported records across the active organization, including properties, buildings/units, tenants, leases, maintenance requests and other relevant operational records.
+- Identify result types clearly and group or filter results where this improves scanning; keep suggestions and result previews concise.
+- Enforce authorization server-side for search queries, suggestions, result counts, snippets, filters and detail navigation. Respect active organization, role, property assignments, tenant relationship and field-level permissions.
+- Never reveal restricted record existence, sensitive fields, private contact details or hidden counts through autocomplete, result metadata, empty states or error messages.
+- Selecting a result opens the corresponding authorized detail view; search is a navigation aid and never grants access.
+- Handle loading, no-results, partial/unavailable results and errors clearly without confusing them with permission-denied states.
+- Keep search behavior responsive across desktop, tablet and mobile, with accessible keyboard and screen-reader interaction.
