@@ -539,3 +539,8 @@ Provide each user with simple independent enable/disable preferences for support
 ### Confirmed decision — D72: Default notification channel preferences
 
 For new users, enable in-app and email notifications by default. Enable push notifications only after the user grants the relevant device/OS notification permission; do not treat account creation or a stored preference as a substitute for OS permission. Users can change their channel preferences at any time. Mandatory critical account-security and account-related messages remain enabled regardless of ordinary optional-notification preferences. Apply these defaults to new user preferences only; do not overwrite existing users' saved choices.
+
+
+### Confirmed decision — D73: Immediate effect of notification preference changes
+
+Apply a user's notification channel preference changes immediately to future notification delivery. Do not retroactively delete, rewrite, hide or otherwise modify notification records already created or delivered. Existing notification history remains governed by the established read/unread behavior and D68 retention policy. Mandatory critical account-security and account-related messages remain deliverable regardless of ordinary optional-notification preferences.
