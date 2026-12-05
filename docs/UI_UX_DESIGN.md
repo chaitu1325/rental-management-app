@@ -675,3 +675,13 @@ Provide limited customization for approved dashboard widgets:
 - Do not add dashboard-specific persistence for notification content or panel state in MVP.
 - Enforce the existing user, organization and role permissions when retrieving and displaying notification summaries. Avoid exposing sensitive details in previews.
 - Keep the panel responsive and accessible, with a clear empty state when there are no unread notifications.
+
+
+## Three-item unread notification preview (D65)
+
+- In the compact dashboard notification panel defined by D64, show at most the latest three unread notifications.
+- Provide a clear “View all” link that navigates to the existing full notifications page.
+- Do not automatically load older notifications, paginate an extended feed inside the dashboard, or expand the panel into a full notification center.
+- Retrieve only the small unread preview needed by the dashboard; reuse existing notification records and authorization rules.
+- Do not create duplicate notification data, a separate dashboard notification store, or dashboard-specific persistence.
+- Show a concise empty state when there are no unread notifications. Keep preview content privacy-aware and responsive.
