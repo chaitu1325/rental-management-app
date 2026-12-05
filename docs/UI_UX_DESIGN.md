@@ -832,3 +832,12 @@ Provide limited customization for approved dashboard widgets:
 - Users continue to use the existing in-app notification history; do not duplicate notifications into a separate push-history store or view.
 - Retain push-channel delivery outcomes internally for operational diagnostics only. Do not expose provider responses, retry details or delivery logs to users.
 - This decision does not change the existing notification retention policy or the independent preference and delivery behavior of in-app, email and push channels.
+
+
+## Internal push delivery diagnostics retention (D83)
+
+- Retain internal push delivery diagnostic records for 30 days, then automatically delete expired records through scheduled cleanup.
+- Keep this retention separate from the 90-day in-app notification retention policy (D68–D70). Expiring diagnostics must not delete, modify or change the read/unread state of in-app notification records.
+- Store only minimum operational metadata needed for delivery troubleshooting, such as attempt timestamp, outcome category and non-sensitive provider error classification.
+- Do not store notification message content, sensitive notification payloads or unnecessary personal data in push diagnostics.
+- Keep diagnostics internal; do not expose delivery logs or diagnostic retention controls in the MVP user interface.
