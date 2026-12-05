@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D52 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D53 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -429,3 +429,8 @@ Use comfortable spacing and readable cards as the default dashboard presentation
 ### Confirmed decision — D52: Role-based dashboard widget catalogue
 
 Provide a catalogue of optional dashboard widgets filtered by the user's active role, organization, property assignments and explicit permissions. Users may choose among the widgets available to them, in addition to the D46 reorder/show/hide behavior. Essential role-specific widgets remain mandatory. Widget availability and displayed data must be authorized server-side; customization is presentation-only and cannot grant access or expose data beyond the user's permissions.
+
+
+### Confirmed decision — D53: Automatically save dashboard preferences
+
+Automatically persist dashboard widget selection, visibility, ordering and date-range preferences when the user changes them. Restore preferences when the user returns, scoped independently to the user and organization. Switching organizations must load that organization's preferences and must not carry over another organization's layout or date range. Saving preferences changes presentation only and does not grant data access; validate widget availability and permissions whenever preferences are loaded or applied.
