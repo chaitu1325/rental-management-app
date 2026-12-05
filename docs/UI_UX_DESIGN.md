@@ -868,3 +868,13 @@ Provide limited customization for approved dashboard widgets:
 - Apply the privacy rule consistently to notification title, body, preview, expanded notification, wearable/connected-device surfaces where supported, and any platform-generated preview.
 - Do not depend on the user changing OS lock-screen preview settings as the application's privacy control. Generic content is the MVP default.
 - Preserve useful notification context without exposing protected values; detailed information remains available only inside the authenticated, authorized app experience.
+
+
+## Push notification tap behavior (D87)
+
+- A push notification tap may route to its relevant in-app screen only after authentication and current authorization checks.
+- If the user's session has expired, require sign-in first. After successful authentication, continue to the intended destination only if the user is still authorized.
+- Re-check access when opening the destination; do not rely on permissions captured when the notification was created or sent.
+- Notification payloads and deep links must not contain protected record details, sensitive values or credentials. Use only a safe routing reference and resolve protected data inside the authenticated app.
+- If authentication fails, access has been revoked, or the destination is unavailable, show a safe fallback and do not reveal whether restricted records or details exist.
+- Apply consistently to Android and iOS. Push delivery or tapping a notification must never bypass normal app authorization.
