@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D68 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D69 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -519,3 +519,8 @@ Display notifications in a simple chronological list, newest first, with a clear
 ### Confirmed decision — D68: 90-day notification retention
 
 Retain read and unread notification records for 90 days, then automatically delete expired notification records through routine cleanup. This policy applies only to notification records and does not change retention for leases, payment records, audit history or other business records, which follow their own applicable retention requirements. Do not duplicate notification content in dashboard-specific storage or preserve expired notifications solely for dashboard previews.
+
+
+### Confirmed decision — D69: Daily notification cleanup
+
+Run one lightweight scheduled cleanup job daily to delete notification records older than the 90-day retention period defined in D68. Do not wait for a user to open the notifications page to trigger cleanup, and do not add a separate notification archive. Keep the job bounded and idempotent so repeated runs are safe; cleanup affects notification records only and must not delete leases, payment records, audit history or other business records.
