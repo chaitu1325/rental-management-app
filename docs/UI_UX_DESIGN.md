@@ -592,3 +592,13 @@ Provide limited customization for approved dashboard widgets:
 - Do not provide sharing of customized layouts with selected members or organization-wide/role-wide publishing of layouts in MVP.
 - Preserve role-based default dashboards and user-specific customization, including the synchronization boundaries defined in D55.
 - Organization-wide default layouts may be evaluated as a later-phase enhancement; they are not part of MVP scope.
+
+
+## Independent dashboard widget refresh (D57)
+
+- Load and refresh each dashboard widget independently.
+- A slow, unavailable or failed widget must not block the dashboard shell or other widgets from rendering, loading or refreshing.
+- Show loading, error and retry states at widget level; allow an affected widget to be retried without forcing unrelated widgets to reload.
+- Preserve D48's automatic refresh and manual refresh control, with refresh status managed independently for each widget.
+- Preserve the user's active organization, filters, date range and layout during refresh.
+- Apply current authorization checks to every widget data request and refresh; failures must not reveal cached data the user is no longer authorized to access.
