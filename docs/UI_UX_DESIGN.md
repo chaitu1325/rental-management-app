@@ -695,3 +695,12 @@ Provide limited customization for approved dashboard widgets:
 - Apply consistent explicit read behavior in the full notifications page; merely opening the page or loading a list must not mark items read.
 - Update unread counts and the compact dashboard preview after successful read actions. Handle failures without falsely presenting notifications as read.
 - Enforce notification ownership and authorization server-side; users may update only notifications they are permitted to access.
+
+
+## Chronological notification list (D67)
+
+- Display notifications in a simple chronological list, newest first.
+- Show a clear visual unread indicator without relying on color alone.
+- Use the same chronological ordering and read/unread semantics in the dashboard preview and full notifications page.
+- Keep the dashboard preview limited to the latest three unread notifications as specified in D65.
+- Do not add category-based sections, date/category grouping or complex notification filters in MVP.
