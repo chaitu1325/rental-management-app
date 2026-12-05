@@ -632,3 +632,13 @@ Provide limited customization for approved dashboard widgets:
 - Make the timestamp understandable in the user's locale and organization timezone, with an accessible full date/time where needed.
 - Keep the indicator visually quiet and avoid implying real-time streaming.
 - Respect the configured refresh interval (D58), inactive pause/resume behavior (D59), and independent widget refresh behavior (D57).
+
+
+## Dashboard metric drill-down (D61)
+
+- Make actionable dashboard metrics open the relevant authorized list or report with filters pre-applied to match the selected metric's scope, status and reporting period.
+- Clearly show the applied filters in the destination and allow users to refine them within their permissions.
+- Preserve the active organization and enforce role, assignment, tenant relationship and field-level authorization in the destination and every data request.
+- When users return to the dashboard, restore their prior dashboard context, including date range, filters and widget layout; preserve scroll position where practical.
+- A metric's click-through must explain the records behind that metric, not merely open an unrelated generic screen.
+- Navigation, drill-down filters and saved context are presentation conveniences and never grant access to restricted records or data.
