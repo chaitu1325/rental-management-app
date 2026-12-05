@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D55 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D56 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -444,3 +444,8 @@ Provide a user-initiated reset option that restores the dashboard's default widg
 ### Confirmed decision — D55: Partial dashboard preference synchronization
 
 Synchronize optional widget selection across the user's devices for each organization. Keep widget ordering and dashboard date-range preferences local to each device; changes to those settings on one device must not overwrite another device's settings. Essential role-specific widgets remain mandatory and authorization is revalidated on every device. Reset behavior must respect this split: widget selection resets according to role defaults, while ordering and date-range defaults reset on the device where the reset is performed.
+
+
+### Confirmed decision — D56: No dashboard layout sharing in MVP
+
+Dashboard customizations remain personal to each user. MVP does not support sharing layouts with selected members or publishing organization-wide/role-wide layouts. This does not change role-based default dashboards or the per-user preference behavior defined in D46 and D53–D55. Organization-wide default layouts may be considered in a later phase.
