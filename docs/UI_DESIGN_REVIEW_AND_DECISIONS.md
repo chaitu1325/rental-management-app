@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D62 confirmed; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D63 confirmed; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -489,3 +489,8 @@ Selecting a dashboard metric opens the relevant filtered detail view or report, 
 ### Confirmed decision — D62: Global dashboard search
 
 Provide a single global search entry point from the dashboard for relevant records across the active organization, including properties, buildings/units, tenants, leases, maintenance requests and other supported operational records. Search results must be restricted server-side to records the signed-in user is authorized to access, respecting active organization, role, property assignments, tenant relationship and field-level permissions. Do not expose restricted records, sensitive fields, hidden counts or snippets through suggestions, result titles, filters, empty states or search metadata. Clearly identify result types and provide useful grouping/filtering where appropriate. Selecting a result opens its authorized detail view; search is a navigation aid and does not grant access.
+
+
+### Confirmed decision — D63: Lightweight contextual search filters
+
+Global search provides only concise, contextually relevant filters for the result types returned, such as record category, property, status or date range where applicable and authorized. Filters must remain simple and easy to clear; do not introduce an advanced filter builder or saved searches in MVP. Search query and filter selections are transient interaction state and are not persisted as search history or saved-search records. Keep storage limited to the existing dashboard preferences already approved in D53–D55; do not add a separate search-preferences store or database solely for this feature. All filters and results remain subject to D62 authorization rules.
