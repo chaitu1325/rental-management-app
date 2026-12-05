@@ -713,3 +713,13 @@ Provide limited customization for approved dashboard widgets:
 - Apply this rule only to notification records. It does not shorten or replace retention requirements for leases, payment records, audit history or other business records.
 - Keep any legally or operationally required business/audit evidence in its appropriate record system and retention policy; do not use notification storage as the system of record for those records.
 - Avoid duplicate notification archives or dashboard-specific copies that would defeat the retention policy.
+
+
+## Daily notification cleanup (D69)
+
+- Run a lightweight scheduled cleanup job once per day to delete notification records whose creation time is more than 90 days old, applying D68 consistently to read and unread notifications.
+- Cleanup runs independently of user activity; opening the dashboard or notifications page must not be required to trigger deletion.
+- Make the cleanup operation bounded and idempotent so it can safely run again after interruption or retry.
+- Do not create a separate notification archive or retain expired notification copies for dashboard previews.
+- Restrict the cleanup scope to notification records only. Never apply this job to leases, payment records, audit history or other business records, which retain their own policies.
+- Keep this as a scheduled backend maintenance responsibility; no dashboard-specific storage or user-facing cleanup control is required in MVP.
