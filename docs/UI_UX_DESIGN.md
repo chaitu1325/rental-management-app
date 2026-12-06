@@ -943,3 +943,12 @@ Provide limited customization for approved dashboard widgets:
 - Category labels/icons remain visual identifiers only and must not change notification ordering.
 - Apply the same ordering consistently in the compact dashboard preview and full notifications page.
 - Preserve D91 server-side cursor pagination and append older records in stable newest-first order.
+
+
+## Notification category icons and labels (D96)
+
+- Give each of the five fixed D93 notification categories one consistent, simple icon.
+- Pair the icon with the readable category label wherever a category is shown; do not rely on color or icon alone to communicate meaning.
+- Keep the treatment subtle and visually consistent across web, Android and iOS.
+- Use the same category icon/label mapping in the compact dashboard preview and full notifications page.
+- Treat icons and labels as presentation metadata only. They do not affect authorization, notification ordering, read/unread behavior or channel preferences.
