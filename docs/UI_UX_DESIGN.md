@@ -962,3 +962,12 @@ Provide limited customization for approved dashboard widgets:
 - Maintain accessible contrast between category text/icons and their backgrounds in the light-theme MVP. Use restrained treatments such as a subtle tinted surface or accent rather than dominant/high-saturation blocks.
 - Do not use category colors to imply urgency, severity, priority or delivery status.
 - Treat color as presentation only; it does not change notification ordering, read/unread behavior, authorization or channel preferences.
+
+
+## Notification timestamp display (D98)
+
+- Show concise relative timestamps in notification lists, such as “5 minutes ago” or “Yesterday”, so users can scan recency quickly.
+- Make the exact date and time available when a user opens the notification or accesses its timestamp details; do not replace the underlying precise timestamp with relative text.
+- Localize relative wording and exact date/time formatting. Interpret and display notification times using the organization's timezone, consistently across web, Android and iOS.
+- Ensure timestamps remain understandable and accessible to assistive technologies; do not rely on abbreviated or visual-only timestamp text.
+- Keep the existing newest-first chronological ordering (D95) based on the underlying timestamp and stable pagination behavior (D91). Relative labels are display-only and do not alter ordering, read/unread state or retention.
