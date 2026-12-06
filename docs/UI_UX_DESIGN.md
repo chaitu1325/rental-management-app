@@ -1041,3 +1041,13 @@ Provide limited customization for approved dashboard widgets:
 - On Android and iOS, use platform-standard accessible controls and screen-reader labels/semantics. Ensure notification rows and actions have practical touch targets and do not require precise gestures.
 - Preserve the simple MVP interaction model; do not add a separate accessibility settings panel or extra notification controls.
 - Apply consistently to the dashboard preview and full notification list. Accessibility behavior must not change authorization, notification ordering, pagination or read-state rules.
+
+
+## Concise notification item content (D107)
+
+- Present the essential information in each notification item: a clear title, concise message preview, one primary category label/icon, a relative timestamp and a clear read/unread indicator.
+- Limit long message previews to a modest number of lines so one item cannot dominate the list. Preserve the full relevant notification information for the authorized destination/detail experience when opened.
+- Do not add secondary metadata, delivery diagnostics, extra tags or additional controls to notification rows in MVP.
+- Keep the layout readable and responsive across web, Android and iOS, including narrow screens and text scaling. Do not truncate the title so aggressively that notifications become indistinguishable.
+- Preserve D93–D98 category, ordering and timestamp rules, D104 simple tap interaction, D105 minimal actions and D106 accessibility requirements. Ensure assistive technology can access the meaningful notification text even when the visual preview is clamped.
+- Treat preview length and density as a post-MVP usability-review item; no user-configurable density setting is required in MVP.
