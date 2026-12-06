@@ -676,3 +676,7 @@ Show lightweight skeleton placeholders during the initial notification-list load
 ### Confirmed decision — D102: Mark-all-as-read result
 
 After the server successfully confirms “Mark all as read”, immediately update unread indicators and the dashboard unread count to reflect the confirmed read state. Keep all notifications visible in the full notification history; do not remove them, navigate away, or change the user's current list position. If the operation fails, preserve the existing read states and show an actionable error/retry state.
+
+### Confirmed decision — D103: Individual notification read confirmation
+
+When a user opens an individual notification, mark it as read only after its destination has been successfully authenticated, authorized and opened. If authentication is required, complete login and re-check authorization before opening the destination; only a successful authorized open changes the notification to read. If the destination is unavailable, access is denied, or navigation fails, preserve the notification's existing unread state.
