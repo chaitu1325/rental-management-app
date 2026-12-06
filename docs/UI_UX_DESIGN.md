@@ -903,3 +903,13 @@ Provide limited customization for approved dashboard widgets:
 - Failed destination navigation, an unavailable destination message, and merely viewing/returning to the list must never mark a notification read.
 - Update read state and unread counts only after the corresponding explicit action succeeds; handle failures without showing a false read state.
 - Enforce notification ownership and authorization server-side across web, Android and iOS.
+
+## Paginated full notifications history (D91)
+
+- On the full notifications page, load the 20 newest notification records initially.
+- Provide a clear “Load more” action to fetch the next page of older notifications only when requested; do not load the entire notification history up front.
+- Perform pagination server-side. Prefer a stable cursor using the notification creation timestamp and a unique tie-breaker, ordered newest first, to avoid duplicates or skipped records as new notifications arrive.
+- Keep the existing newest-first chronological order across pages. Append older results without replacing already loaded records; handle repeated requests safely and prevent duplicate items.
+- Loading the page, loading another page, or scrolling through notifications must not change read/unread state. Preserve state and follow D66 and D90: only successful explicit read actions change it.
+- Keep the dashboard preview separate and capped at the latest three unread notifications under D65; this pagination decision applies to the full notifications page, not the compact dashboard preview.
+- Respect the existing 90-day notification retention policy and enforce user/organization authorization on every page request. Do not expose restricted records or counts.
