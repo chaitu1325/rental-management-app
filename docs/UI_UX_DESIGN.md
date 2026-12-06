@@ -1024,3 +1024,11 @@ Provide limited customization for approved dashboard widgets:
 - Keep the notification item itself as the interaction for opening its relevant destination.
 - Reuse the existing authentication and authorization checks, safe unavailable-destination fallback and explicit read-state behavior defined in D66 and D87–D103; this decision does not weaken those protections.
 - Avoid additional notification controls or interaction complexity in MVP. Apply consistently across web, Android and iOS.
+
+
+## Minimal notification list actions (D105)
+
+- Keep notification-list actions limited to opening an individual notification, explicitly marking all notifications as read, and loading the next page of older notifications.
+- Do not add delete, archive, bulk selection or other notification-management controls in MVP.
+- Preserve existing read-state confirmation, authorization, newest-first ordering and pagination behavior. This is a deliberate MVP simplicity choice and may be revisited during post-MVP review based on user feedback.
+- Apply consistently across web, Android and iOS.
