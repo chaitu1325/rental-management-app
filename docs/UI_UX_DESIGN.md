@@ -1032,3 +1032,12 @@ Provide limited customization for approved dashboard widgets:
 - Do not add delete, archive, bulk selection or other notification-management controls in MVP.
 - Preserve existing read-state confirmation, authorization, newest-first ordering and pagination behavior. This is a deliberate MVP simplicity choice and may be revisited during post-MVP review based on user feedback.
 - Apply consistently across web, Android and iOS.
+
+
+## Accessible notification interactions (D106)
+
+- Make notification items and the existing actions (Mark all as read and Load more) usable with keyboard navigation on web, with a clearly visible focus indicator and logical focus order.
+- Provide meaningful accessible names/announcements for notification items, read/unread state, category labels and loading/error feedback. Do not rely on color or icons alone to communicate category or read state.
+- On Android and iOS, use platform-standard accessible controls and screen-reader labels/semantics. Ensure notification rows and actions have practical touch targets and do not require precise gestures.
+- Preserve the simple MVP interaction model; do not add a separate accessibility settings panel or extra notification controls.
+- Apply consistently to the dashboard preview and full notification list. Accessibility behavior must not change authorization, notification ordering, pagination or read-state rules.
