@@ -971,3 +971,14 @@ Provide limited customization for approved dashboard widgets:
 - Localize relative wording and exact date/time formatting. Interpret and display notification times using the organization's timezone, consistently across web, Android and iOS.
 - Ensure timestamps remain understandable and accessible to assistive technologies; do not rely on abbreviated or visual-only timestamp text.
 - Keep the existing newest-first chronological ordering (D95) based on the underlying timestamp and stable pagination behavior (D91). Relative labels are display-only and do not alter ordering, read/unread state or retention.
+
+
+## Relative notification timestamp refresh (D99)
+
+- While the dashboard notification preview or full notifications list is visible, refresh the displayed relative-time labels automatically using lightweight client-side recalculation.
+- Do not issue API requests, refetch notification records or persist data solely to refresh relative timestamp labels.
+- Use a bounded, low-frequency update interval; the exact interval may be selected during technical design. Avoid high-frequency timers and unnecessary background work.
+- Pause relative-label updates when the browser tab/mobile app is inactive or the relevant notification list is not visible. Resume updates when the app/tab and list become active/visible.
+- Recalculate labels from each notification's original precise timestamp. Preserve D98 localization and organization-timezone rules, and keep exact date/time available in notification details.
+- Timestamp refresh is presentation-only: it must not change notification records, read/unread state, notification order, cursor position, pagination results or retention.
+- Apply consistently across web, Android and iOS, while respecting each platform's lifecycle/visibility behavior.
