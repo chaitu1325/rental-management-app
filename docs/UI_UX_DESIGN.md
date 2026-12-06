@@ -1070,3 +1070,12 @@ Provide limited customization for approved dashboard widgets:
 - Keep the current scroll position and already loaded items stable during passive updates. Do not introduce duplicates or gaps.
 - Arrival of a new notification must not mark any notification as read or change existing read-state rules.
 - Apply consistently on web, Android and iOS. This does not require a separate notification store, search, or user setting.
+
+
+## Prevent duplicate notification actions (D110)
+
+- While an individual notification is being opened, ignore repeated taps/clicks for that same item so duplicate navigation and concurrent read-state requests are not triggered.
+- Show a brief, accessible in-progress state for the selected item. Restore interaction if navigation fails; preserve the existing read state unless the destination successfully opens and the server confirms the change.
+- Prevent repeated submissions of Mark all as read and Load more while the corresponding request is pending. Keep unrelated notification items usable where safe.
+- Update read indicators/counts or pagination only after successful server responses. On failure, preserve the prior state and provide the existing retry behavior.
+- Apply consistently on web, Android and iOS. Do not add new user-facing controls or alter the rules in D91 and D101–D103.
