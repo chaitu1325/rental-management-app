@@ -1109,3 +1109,18 @@ Provide limited customization for approved dashboard widgets:
 ## D116: Notification destination context after organization changes
 
 - If the user changes active organization while a notification destination is pending or before it opens, resolve the destination against the notification's organization context and re-check membership, role and record access at navigation time. If access is unavailable, use the safe D88 fallback. Never rely on a previously cached organization selection or stale authorization decision.
+
+
+## D117: Consistent tenant invitation entry points
+
+- Allow authorized organization users to start the same tenant-invitation workflow from either the Tenant directory or the relevant unit/lease context. Both entry points must use the same validation, invitation status, authorization, audit and notification behavior; the selected unit/lease context may prefill relevant fields but must not bypass required checks. Avoid duplicate invitation records when the same invite is already pending.
+
+
+## D118: Guided lease creation with draft-first flexibility
+
+- Use a five-step guided lease-creation flow covering property/unit and parties, lease terms/dates, rent and deposit allocation, review, and optional documents. Allow saving an incomplete draft and returning later; document upload/completion must not block an early draft save. Validate required fields before activation/finalization, clearly distinguish draft from active lease, and do not imply digital signing or approval is included in MVP.
+
+
+## D119: Mobile-first operational capture, web-first administration
+
+- Keep mobile focused on frequent daily operational work and field capture, including assigned tasks, maintenance updates, inspections, photos/documents and tenant-facing essentials. Keep bulk imports, dense reporting, complex configuration and administration web-first. Preserve the agreed core capabilities across platforms where needed; responsive layouts and role permissions remain consistent. This is a workflow-priority decision, not permission to remove required Android/iOS support.
