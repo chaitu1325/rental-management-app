@@ -684,3 +684,8 @@ When a user opens an individual notification, mark it as read only after its des
 ### Confirmed decision — D104: Keep notification actions simple for MVP
 
 Do not add separate action buttons to notification items. Keep each notification item itself as the way to open its relevant destination, using the existing authentication, authorization, unavailable-destination and read-state behavior. Avoid extra controls or interaction complexity in MVP.
+
+
+### Confirmed decision — D105: Minimal notification list actions
+
+Keep the MVP notification list limited to the essential actions: open a notification, mark all as read, and load more. Do not add delete, archive, bulk selection or other notification-management controls in MVP. Record this as a deliberate simplicity choice for post-MVP review.
