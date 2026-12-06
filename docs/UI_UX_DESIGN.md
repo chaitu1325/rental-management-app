@@ -920,3 +920,10 @@ Provide limited customization for approved dashboard widgets:
 - Users browse notifications in newest-first order and retrieve older records using the D91 server-side “Load more” pagination.
 - Do not add notification-specific search indexes, additional filters, search history or search-specific storage for MVP.
 - Keep the notifications experience simple and reuse existing notification records and pagination infrastructure. Reassess search only if demonstrated user needs justify it.
+
+## Fixed notification categories (D93)
+
+- Use a small predefined set of notification categories in MVP: Rent & Payments, Lease, Maintenance, Property & Operations, and Account & Security.
+- Show a subtle category label or icon on notification items. Keep the newest-first list and D91 pagination behavior unchanged.
+- Do not add category filters, category management or user-configurable categories in MVP.
+- Assign categories consistently when notifications are created. Categories are presentation metadata only; they do not grant access to records or alter user notification-channel preferences.
