@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D69 and D71–D84 and D86–D100 confirmed; D70 and D85 deferred; remaining product decisions await review  
+**Status:** D01–D69 and D71–D84 and D86–D116 confirmed; D70 and D85 deferred; remaining non-notification product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -714,3 +714,33 @@ While the notifications page is visible, lightweight background updates must not
 ### Confirmed decision — D110: Prevent duplicate notification actions
 
 While a notification item is being opened, prevent repeated taps/clicks from triggering duplicate navigation or concurrent read-state requests. Provide a brief, accessible in-progress state for the selected item and restore interaction if navigation fails. Apply the same protection to Mark all as read and Load more while each respective request is pending; do not block unrelated notification items unnecessarily. Only update read state or pagination after successful server responses, preserving D91, D101–D103. This is interaction-level protection and does not add user-facing controls or change notification behavior.
+
+
+### Confirmed decision — D111: Idempotent notification creation
+
+Generate at most one notification per intended recipient for the same underlying event and notification type. Use a stable event/idempotency key so retried jobs or repeated provider callbacks do not create duplicate in-app records or duplicate channel deliveries. Distinct meaningful state changes may create separate notifications. Preserve the existing per-channel delivery retry rules and notification retention.
+
+
+### Confirmed decision — D112: Organization context in multi-organization notifications
+
+When a notification relates to an organization, show a concise organization name/context in the item when needed to distinguish it, especially for users who belong to multiple organizations. Keep this secondary to the title and message, omit it when redundant, and never reveal an organization or record the user is not authorized to access. Selecting the notification must establish/resolve the correct organization context and revalidate authorization before opening the destination; do not silently switch into an inaccessible organization.
+
+
+### Confirmed decision — D113: Cross-device read-state consistency
+
+Treat notification read/unread state as user-account data, not device-local state. After a successful read action, synchronize the confirmed state to the user's other active sessions/devices on their next normal refresh or lightweight sync. Do not require real-time sockets or background polling solely for this purpose. If a device is offline, reconcile with the server on reconnect and do not overwrite a newer server-confirmed state with stale local state.
+
+
+### Confirmed decision — D114: Notification language selection
+
+Render notification titles, standard system wording, category labels and timestamps in the user's selected application language where a translation is available. Use the MVP-supported English/Telugu translations; fall back to English for untranslated system wording. User-authored message excerpts retain their original language. Language choice affects presentation only and does not change notification content permissions, delivery preferences or ordering.
+
+
+### Confirmed decision — D115: Recheck channel preferences at dispatch time
+
+For notifications queued for asynchronous delivery, evaluate the user's current channel preference and applicable push OS permission when the delivery attempt is dispatched, not only when the notification was first created. A preference disabled before dispatch suppresses that optional channel delivery; it does not delete the in-app notification or alter other channels. Mandatory account/security messages remain subject to the D71–D73 exception. Record the resulting channel outcome internally without exposing delivery diagnostics to users.
+
+
+### Confirmed decision — D116: Notification destination context after organization changes
+
+If the user changes active organization while a notification destination is pending or before it opens, resolve the destination against the notification's organization context and re-check membership, role and record access at navigation time. If access is unavailable, use the safe D88 fallback. Never rely on a previously cached organization selection or stale authorization decision.
