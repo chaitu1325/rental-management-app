@@ -1008,3 +1008,12 @@ Provide limited customization for approved dashboard widgets:
 - Keep every notification visible in the full notification history in its existing chronological position. Marking all as read must not remove records, navigate away, reset pagination, or unexpectedly change scroll position.
 - If the operation fails, retain the prior read/unread state, keep the list intact and provide a clear error/retry action. Do not optimistically present an unconfirmed success.
 - Apply consistently across web, Android and iOS. Preserve D66 explicit-action semantics, D90 read-state behavior, D91 pagination and server-side authorization.
+
+## Individual notification read confirmation (D103)
+
+- Opening a notification initiates the normal authentication and authorization checks for its destination. Mark that notification as read only after the destination is successfully authorized and opened.
+- If the session has expired, require login first, then re-check current access before navigating. Mark the notification read only after the authorized destination opens successfully.
+- If the destination is unavailable, access is denied, the record is no longer accessible, or navigation otherwise fails, preserve the notification's existing unread/read state. In particular, do not mark an unread notification as read merely because it was tapped.
+- Keep the existing safe fallback message and “Return to Notifications” action for inaccessible destinations (D88–D89). Returning to the list must not change read state.
+- Update unread indicators and counts only after the successful read-state change is confirmed by the server. Preserve D66 explicit actions, D90 list-opening behavior, D102 mark-all confirmation, D91 ordering/pagination and server-side authorization.
+- Apply consistently across web, Android and iOS.
