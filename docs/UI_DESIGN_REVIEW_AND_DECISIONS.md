@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D69 and D71–D84 and D86–D99 confirmed; D70 and D85 deferred; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D69 and D71–D84 and D86–D100 confirmed; D70 and D85 deferred; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -664,3 +664,7 @@ Show concise relative timestamps in notification lists (for example, “5 minute
 ### Confirmed decision — D99: Lightweight relative timestamp refresh
 
 While a notification list is visible, automatically refresh the displayed relative-time labels using lightweight client-side updates. Do not fetch notification records again or make API requests solely to update these labels. Pause the updates when the browser tab/mobile app is inactive or the notification list is not visible, and resume when it becomes active/visible. These display-only updates must not change notification data, read/unread state, chronological ordering or pagination. Preserve D98 locale formatting and the organization's timezone; retain the precise underlying timestamp for ordering and exact-date/time details.
+
+### Confirmed decision — D100: Notification empty states
+
+When the user has no notifications, show a clear, friendly empty state on the full notifications page (for example, “You're all caught up”) rather than a blank page. Do not insert sample notifications or add an unnecessary action. In the compact dashboard preview, remain unobtrusive when there are no unread notifications; do not show an empty notification list or placeholder items. Distinguish a genuinely empty result from loading, error and access-restricted states.
