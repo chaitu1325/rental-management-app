@@ -927,3 +927,10 @@ Provide limited customization for approved dashboard widgets:
 - Show a subtle category label or icon on notification items. Keep the newest-first list and D91 pagination behavior unchanged.
 - Do not add category filters, category management or user-configurable categories in MVP.
 - Assign categories consistently when notifications are created. Categories are presentation metadata only; they do not grant access to records or alter user notification-channel preferences.
+
+## One primary category per notification (D94)
+
+- Assign exactly one primary category to each notification, selected from the fixed D93 category set.
+- Display the same category label or icon consistently wherever that notification appears, including the compact dashboard preview and full notifications page.
+- Do not show multiple category tags or provide category-specific notification settings in MVP.
+- This presentation rule does not change notification ordering, pagination, read/unread behavior, channel preferences or access permissions.
