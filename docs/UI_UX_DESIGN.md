@@ -1160,3 +1160,13 @@ Provide limited customization for approved dashboard widgets:
 - Keep future steps visibly pending until prerequisites are met. Explain missing required information inline.
 - Step navigation and progress indicators are navigation aids only; they do not activate, publish, approve, or sign a lease. Lifecycle transitions remain explicit and authorized.
 - Preserve draft autosave and D121 validation/error-recovery behavior across web, Android, and iOS.
+
+
+## D124: Lease draft preview
+
+- Provide a read-only preview from the latest server-confirmed saved draft, using the same approved lease template and field formatting intended for the eventual document.
+- Clearly display a prominent `DRAFT — NOT ACTIVE` status on the preview and any downloaded draft copy; include the saved-version context and preview generation time.
+- If the user has edits still saving, indicate that the preview reflects the last saved version and offer the user to wait for saving before refreshing it.
+- Refresh the preview after saved draft changes; do not present stale preview content as current.
+- Previewing, printing, or downloading a draft does not activate, publish, approve, or sign a lease. Activation remains an explicit, separately authorized workflow.
+- Keep the preview usable on web and mobile, with long documents scrollable and readable.
