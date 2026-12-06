@@ -1150,3 +1150,13 @@ Provide limited customization for approved dashboard widgets:
 - Offer a clear choice to stay and retry saving, or leave knowing that only the last server-confirmed version will be available when the draft is reopened. Do not promise recovery of unsaved changes after leaving.
 - Avoid unnecessary prompts when all changes are confirmed saved. Do not block normal navigation once save completion is confirmed.
 - On mobile, use an accessible platform-appropriate confirmation that does not obscure the user's ability to return to the draft. This safeguard complements D120 autosave and D121 validation; it does not change lease lifecycle permissions.
+
+
+## D123: Lease wizard progress and step navigation
+
+- Display a clear five-step progress indicator for property/unit and parties, terms/dates, rent/deposit allocation, review, and optional documents.
+- Let users return to any previously completed step without losing saved draft data.
+- Unlock the next step when the current step's required fields pass validation; optional fields and optional document uploads must not block progress.
+- Keep future steps visibly pending until prerequisites are met. Explain missing required information inline.
+- Step navigation and progress indicators are navigation aids only; they do not activate, publish, approve, or sign a lease. Lifecycle transitions remain explicit and authorized.
+- Preserve draft autosave and D121 validation/error-recovery behavior across web, Android, and iOS.
