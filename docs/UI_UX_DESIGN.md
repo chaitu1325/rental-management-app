@@ -1060,3 +1060,13 @@ Provide limited customization for approved dashboard widgets:
 - Keep the treatment visually clear in the light-theme MVP and maintain readable contrast without competing with category labels or notification content.
 - Treat this as presentation only. It must not change read-state behavior, ordering, pagination, notification counts or authorization.
 - Revisit the visual treatment only if MVP usability feedback shows that users cannot reliably distinguish unread items.
+
+
+## Preserve notification list position during background updates (D109)
+
+- Do not automatically reorder, replace or prepend notification items while the user is actively reading or scrolling the full notifications list.
+- If new notifications arrive while the page is visible, indicate discreetly that newer items are available; load them when the user explicitly refreshes or re-enters the list.
+- On refresh/re-entry, return to the normal newest-first ordering and preserve the existing cursor-pagination safeguards from D91.
+- Keep the current scroll position and already loaded items stable during passive updates. Do not introduce duplicates or gaps.
+- Arrival of a new notification must not mark any notification as read or change existing read-state rules.
+- Apply consistently on web, Android and iOS. This does not require a separate notification store, search, or user setting.
