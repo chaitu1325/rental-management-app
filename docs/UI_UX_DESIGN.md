@@ -1017,3 +1017,10 @@ Provide limited customization for approved dashboard widgets:
 - Keep the existing safe fallback message and “Return to Notifications” action for inaccessible destinations (D88–D89). Returning to the list must not change read state.
 - Update unread indicators and counts only after the successful read-state change is confirmed by the server. Preserve D66 explicit actions, D90 list-opening behavior, D102 mark-all confirmation, D91 ordering/pagination and server-side authorization.
 - Apply consistently across web, Android and iOS.
+
+## Simple notification interactions (D104)
+
+- Do not add separate action buttons (such as “View details”) to notification items in MVP.
+- Keep the notification item itself as the interaction for opening its relevant destination.
+- Reuse the existing authentication and authorization checks, safe unavailable-destination fallback and explicit read-state behavior defined in D66 and D87–D103; this decision does not weaken those protections.
+- Avoid additional notification controls or interaction complexity in MVP. Apply consistently across web, Android and iOS.
