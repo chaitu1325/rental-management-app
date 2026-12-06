@@ -990,3 +990,13 @@ Provide limited customization for approved dashboard widgets:
 - Keep the compact dashboard notification preview unobtrusive when there are no unread notifications. Do not render placeholder notification rows or an expanded empty list; retain the existing compact notification entry point and “View all” navigation as appropriate to the established layout.
 - Distinguish a genuinely empty notification result from loading, network/server error and access-restricted states. Use the appropriate loading, error/retry or access behavior for those states rather than displaying the empty-state message.
 - Apply consistently across web, Android and iOS, while preserving D65's three-unread preview limit, D91 pagination, D66/D90 read-state rules and existing authorization/retention behavior.
+
+## Notification loading experience (D101)
+
+- During the initial load of the full notifications page, show lightweight skeleton placeholders that communicate the expected list structure without resembling real notification content or implying a notification count.
+- While a D91 “Load more” request is in progress, show a small loading indicator near the control. Keep previously loaded notifications visible and in place; do not replace the list with a page-level skeleton.
+- If the initial request fails, show a clear error state with a retry action rather than the D100 empty state.
+- If a “Load more” request fails, preserve all already loaded notifications, their chronological order and read/unread states, and offer a retry for the failed page request.
+- Do not fabricate notification rows/counts, mark notifications read, discard loaded items, or advance the pagination cursor on a failed request. Append older records only after a successful page response, preserving D91 stable cursor pagination and duplicate prevention.
+- Apply equivalent lightweight loading/error feedback on web, Android and iOS. Keep the compact dashboard preview consistent with its existing independent loading and three-unread limit; do not let its loading state alter the full notification history.
+- Distinguish loading, successful empty results (D100), errors and access-restricted states. Loading indicators are presentation only and must not change authorization or notification data.
