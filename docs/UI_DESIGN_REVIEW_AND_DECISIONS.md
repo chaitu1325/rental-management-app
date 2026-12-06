@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D69 and D71–D84 and D86–D98 confirmed; D70 and D85 deferred; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D69 and D71–D84 and D86–D99 confirmed; D70 and D85 deferred; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -659,3 +659,8 @@ Assign each fixed notification category a consistent, subtle semantic color trea
 ### Confirmed decision — D98: Relative notification timestamps with exact details
 
 Show concise relative timestamps in notification lists (for example, “5 minutes ago” or “Yesterday”) to support quick scanning. Make the exact date and time available when the user opens the notification or accesses its timestamp details. Format both relative and exact values using the user's locale and the organization's timezone. Keep timestamps informational; they do not affect notification ordering, read state or retention.
+
+
+### Confirmed decision — D99: Lightweight relative timestamp refresh
+
+While a notification list is visible, automatically refresh the displayed relative-time labels using lightweight client-side updates. Do not fetch notification records again or make API requests solely to update these labels. Pause the updates when the browser tab/mobile app is inactive or the notification list is not visible, and resume when it becomes active/visible. These display-only updates must not change notification data, read/unread state, chronological ordering or pagination. Preserve D98 locale formatting and the organization's timezone; retain the precise underlying timestamp for ordering and exact-date/time details.
