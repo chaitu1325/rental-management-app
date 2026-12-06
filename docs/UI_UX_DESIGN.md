@@ -952,3 +952,13 @@ Provide limited customization for approved dashboard widgets:
 - Keep the treatment subtle and visually consistent across web, Android and iOS.
 - Use the same category icon/label mapping in the compact dashboard preview and full notifications page.
 - Treat icons and labels as presentation metadata only. They do not affect authorization, notification ordering, read/unread behavior or channel preferences.
+
+
+## Notification category color treatment (D97)
+
+- Give each of the five fixed D93 notification categories a consistent, subtle semantic color treatment.
+- Apply the same category-to-color mapping across web, Android and iOS, including the compact dashboard preview and full notifications page.
+- Keep color secondary to the readable category label and the consistent icon required by D96; users must be able to identify the category without color.
+- Maintain accessible contrast between category text/icons and their backgrounds in the light-theme MVP. Use restrained treatments such as a subtle tinted surface or accent rather than dominant/high-saturation blocks.
+- Do not use category colors to imply urgency, severity, priority or delivery status.
+- Treat color as presentation only; it does not change notification ordering, read/unread behavior, authorization or channel preferences.
