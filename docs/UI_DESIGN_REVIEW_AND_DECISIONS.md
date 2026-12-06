@@ -774,3 +774,6 @@ Keep mobile focused on frequent daily operational work and field capture, includ
 
 
 - Record D124 as confirmed: provide a read-only lease preview generated from the latest server-saved draft. Clearly label it Draft / Not active, show the current saved version and generation time, and refresh it after edits. Previewing or downloading never activates, approves, or signs the lease.
+
+
+- Record D125 as confirmed: keep a clear lease-draft list with concise status, property/unit, primary tenant/party, last-updated time, and responsible creator/assignee where authorized. Default to recently updated first; provide simple status and property filters. Enforce organization and record permissions on both list and detail access.
