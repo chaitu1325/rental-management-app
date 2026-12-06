@@ -644,3 +644,8 @@ Every notification belongs to exactly one primary category from the fixed D93 ca
 ### Confirmed decision — D95: Notification order remains chronological
 
 Keep the notifications list in newest-first chronological order regardless of category. Do not group or sort notifications by category; category labels are visual identifiers only and do not affect ordering. Preserve the existing D91 cursor-pagination behavior and the same ordering in the dashboard preview and full notifications page.
+
+
+### Confirmed decision — D96: Consistent notification category icons and labels
+
+Use one consistent, simple icon for each of the five fixed notification categories. Pair each icon with its readable category label; never rely on color or icon alone to communicate category. Keep the icon/label treatment subtle and consistent across web, Android and iOS, including the dashboard preview and full notifications page. Category icons are presentation only and do not affect permissions, ordering, read state or channel preferences.
