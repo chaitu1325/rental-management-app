@@ -1000,3 +1000,11 @@ Provide limited customization for approved dashboard widgets:
 - Do not fabricate notification rows/counts, mark notifications read, discard loaded items, or advance the pagination cursor on a failed request. Append older records only after a successful page response, preserving D91 stable cursor pagination and duplicate prevention.
 - Apply equivalent lightweight loading/error feedback on web, Android and iOS. Keep the compact dashboard preview consistent with its existing independent loading and three-unread limit; do not let its loading state alter the full notification history.
 - Distinguish loading, successful empty results (D100), errors and access-restricted states. Loading indicators are presentation only and must not change authorization or notification data.
+
+## Mark all notifications as read (D102)
+
+- When the user explicitly selects “Mark all as read”, send the update to the server and apply the read-state changes only after the server confirms success.
+- After success, immediately update unread indicators in the full notifications list and the dashboard's unread count/preview so both reflect the confirmed state. Do not require a page reload or a separate refresh.
+- Keep every notification visible in the full notification history in its existing chronological position. Marking all as read must not remove records, navigate away, reset pagination, or unexpectedly change scroll position.
+- If the operation fails, retain the prior read/unread state, keep the list intact and provide a clear error/retry action. Do not optimistically present an unconfirmed success.
+- Apply consistently across web, Android and iOS. Preserve D66 explicit-action semantics, D90 read-state behavior, D91 pagination and server-side authorization.
