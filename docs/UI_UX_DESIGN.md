@@ -1124,3 +1124,12 @@ Provide limited customization for approved dashboard widgets:
 ## D119: Mobile-first operational capture, web-first administration
 
 - Keep mobile focused on frequent daily operational work and field capture, including assigned tasks, maintenance updates, inspections, photos/documents and tenant-facing essentials. Keep bulk imports, dense reporting, complex configuration and administration web-first. Preserve the agreed core capabilities across platforms where needed; responsive layouts and role permissions remain consistent. This is a workflow-priority decision, not permission to remove required Android/iOS support.
+
+
+## D120: Lease draft autosave and recovery
+
+- Automatically save valid lease-draft changes in the background after a short inactivity/debounce period and when leaving a step where practical. Show a discreet Saving, Saved or Unable to save status with the last successful save time where useful.
+- If saving fails, retain the user's current unsaved input for the active session, clearly indicate that it is not saved, and offer retry. Do not claim a draft is saved until the server confirms success.
+- Reopening a draft restores the last successfully saved version. Use safe retry/idempotency behavior so network retries do not create duplicate drafts or overwrite newer server-confirmed changes with stale data.
+- Autosave does not activate, publish, approve or sign a lease. Any transition out of Draft requires a separate explicit, authorized action and the required validation.
+- Apply consistent behavior on web, Android and iOS, with accessible save-status feedback. This is a draft-editing convenience and does not change lease approval/signing scope.
