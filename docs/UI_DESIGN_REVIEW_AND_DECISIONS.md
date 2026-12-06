@@ -689,3 +689,8 @@ Do not add separate action buttons to notification items. Keep each notification
 ### Confirmed decision — D105: Minimal notification list actions
 
 Keep the MVP notification list limited to the essential actions: open a notification, mark all as read, and load more. Do not add delete, archive, bulk selection or other notification-management controls in MVP. Record this as a deliberate simplicity choice for post-MVP review.
+
+
+### Confirmed decision — D106: Accessible notification interactions
+
+Notification lists and controls must support keyboard navigation and visible focus on web, screen readers and accessible labels on all platforms, and platform-standard touch interaction on mobile. Read/unread state and category meaning must not rely on color alone. Keep accessibility support within the existing MVP interface; do not add a separate accessibility settings panel.
