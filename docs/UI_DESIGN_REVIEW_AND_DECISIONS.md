@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D69 and D71–D84 and D86–D94 confirmed; D70 and D85 deferred; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D69 and D71–D84 and D86–D97 confirmed; D70 and D85 deferred; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -649,3 +649,8 @@ Keep the notifications list in newest-first chronological order regardless of ca
 ### Confirmed decision — D96: Consistent notification category icons and labels
 
 Use one consistent, simple icon for each of the five fixed notification categories. Pair each icon with its readable category label; never rely on color or icon alone to communicate category. Keep the icon/label treatment subtle and consistent across web, Android and iOS, including the dashboard preview and full notifications page. Category icons are presentation only and do not affect permissions, ordering, read state or channel preferences.
+
+
+### Confirmed decision — D97: Subtle notification category colors
+
+Assign each fixed notification category a consistent, subtle semantic color treatment across web, Android and iOS. Keep category color secondary to the readable label and the consistent icon established by D96, and maintain accessible text/background contrast in the light-theme MVP. Never rely on color alone to communicate a category or priority; the color is a visual aid, not a severity indicator, and does not affect notification ordering, read state, permissions or delivery preferences.
