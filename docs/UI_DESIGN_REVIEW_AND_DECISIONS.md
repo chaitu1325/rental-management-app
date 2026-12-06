@@ -765,3 +765,6 @@ Keep mobile focused on frequent daily operational work and field capture, includ
 
 
 - Record D121 as confirmed: validate lease fields at the relevant step and again before activation; show clear, field-level errors with plain-language guidance, preserve entered data, and allow users to move between steps to correct issues. Distinguish required from optional fields and never silently discard input. Server-side validation remains authoritative.
+
+
+- Record D122 as confirmed: warn users before leaving a lease draft with unsaved changes or navigating away during a failed/in-progress save. Offer to stay and retry or leave while clearly explaining that only the last server-confirmed version is recoverable. Never imply unsaved changes were saved.
