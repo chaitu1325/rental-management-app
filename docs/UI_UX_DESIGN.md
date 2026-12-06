@@ -934,3 +934,12 @@ Provide limited customization for approved dashboard widgets:
 - Display the same category label or icon consistently wherever that notification appears, including the compact dashboard preview and full notifications page.
 - Do not show multiple category tags or provide category-specific notification settings in MVP.
 - This presentation rule does not change notification ordering, pagination, read/unread behavior, channel preferences or access permissions.
+
+
+## Notification category does not affect ordering (D95)
+
+- Keep notifications in newest-first chronological order regardless of their primary category.
+- Do not group notifications into category sections or sort by category.
+- Category labels/icons remain visual identifiers only and must not change notification ordering.
+- Apply the same ordering consistently in the compact dashboard preview and full notifications page.
+- Preserve D91 server-side cursor pagination and append older records in stable newest-first order.
