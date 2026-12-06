@@ -639,3 +639,8 @@ Use a small, fixed set of notification categories in MVP: Rent & Payments, Lease
 ### Confirmed decision — D94: One primary category per notification
 
 Every notification belongs to exactly one primary category from the fixed D93 category set. Display that same category consistently in the compact dashboard notification preview and the full notifications page. Do not assign multiple category tags or introduce category-specific notification settings in MVP.
+
+
+### Confirmed decision — D95: Notification order remains chronological
+
+Keep the notifications list in newest-first chronological order regardless of category. Do not group or sort notifications by category; category labels are visual identifiers only and do not affect ordering. Preserve the existing D91 cursor-pagination behavior and the same ordering in the dashboard preview and full notifications page.
