@@ -759,3 +759,6 @@ Use a five-step guided lease-creation flow covering property/unit and parties, l
 ### Confirmed decision — D119: Mobile-first operational capture, web-first administration
 
 Keep mobile focused on frequent daily operational work and field capture, including assigned tasks, maintenance updates, inspections, photos/documents and tenant-facing essentials. Keep bulk imports, dense reporting, complex configuration and administration web-first. Preserve the agreed core capabilities across platforms where needed; responsive layouts and role permissions remain consistent. This is a workflow-priority decision, not permission to remove required Android/iOS support.
+
+
+- Record D120 as confirmed: lease drafts automatically save valid changes in the background, show a clear saved/saving/error state, and can be resumed by authorized users. Preserve the last successfully saved version if a save fails; retry safely without creating duplicate drafts. Autosave never activates, publishes, approves or signs a lease. Require an explicit authorized action for any transition out of Draft.
