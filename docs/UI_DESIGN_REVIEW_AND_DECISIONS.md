@@ -699,3 +699,8 @@ Notification lists and controls must support keyboard navigation and visible foc
 ### Confirmed decision — D107: Concise notification item content
 
 Each notification item presents only the essential scan-friendly information: a clear title, concise message preview, primary category, relative timestamp and an unmistakable read/unread indicator. Long previews are visually limited to avoid oversized rows; the complete relevant information is available after opening the item. Do not add secondary metadata or extra controls to the list. Revisit preview length and density after MVP usability feedback.
+
+
+### Confirmed decision — D108: Clear, restrained unread styling
+
+Distinguish unread notifications from read notifications using a consistent, restrained visual treatment across web, Android and iOS, such as a small unread marker and modest text emphasis. Do not rely on color alone, avoid loud/high-contrast cards, and expose the read/unread state accessibly. Keep the visual treatment presentation-only and consistent with explicit read-state rules. Revisit styling only if usability testing identifies confusion.
