@@ -982,3 +982,11 @@ Provide limited customization for approved dashboard widgets:
 - Recalculate labels from each notification's original precise timestamp. Preserve D98 localization and organization-timezone rules, and keep exact date/time available in notification details.
 - Timestamp refresh is presentation-only: it must not change notification records, read/unread state, notification order, cursor position, pagination results or retention.
 - Apply consistently across web, Android and iOS, while respecting each platform's lifecycle/visibility behavior.
+
+## Notification empty states (D100)
+
+- On the full notifications page, when the user has no notification records available within the applicable retention period, show a clear, friendly empty state such as “You're all caught up” instead of a blank page.
+- Do not create sample/demo notifications, fabricate counts, or add an unnecessary call-to-action when there is nothing the user needs to do.
+- Keep the compact dashboard notification preview unobtrusive when there are no unread notifications. Do not render placeholder notification rows or an expanded empty list; retain the existing compact notification entry point and “View all” navigation as appropriate to the established layout.
+- Distinguish a genuinely empty notification result from loading, network/server error and access-restricted states. Use the appropriate loading, error/retry or access behavior for those states rather than displaying the empty-state message.
+- Apply consistently across web, Android and iOS, while preserving D65's three-unread preview limit, D91 pagination, D66/D90 read-state rules and existing authorization/retention behavior.
