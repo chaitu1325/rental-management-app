@@ -1133,3 +1133,12 @@ Provide limited customization for approved dashboard widgets:
 - Reopening a draft restores the last successfully saved version. Use safe retry/idempotency behavior so network retries do not create duplicate drafts or overwrite newer server-confirmed changes with stale data.
 - Autosave does not activate, publish, approve or sign a lease. Any transition out of Draft requires a separate explicit, authorized action and the required validation.
 - Apply consistent behavior on web, Android and iOS, with accessible save-status feedback. This is a draft-editing convenience and does not change lease approval/signing scope.
+
+
+## D121: Clear lease validation and error recovery
+
+- Validate fields when the user completes a step and run a final server-side validation before any activation/finalization action.
+- Place actionable, plain-language errors next to the relevant fields and provide a concise step-level summary when multiple issues exist. Clearly distinguish required and optional fields.
+- Preserve entered values when validation fails; keep the user on the relevant step or provide a direct route back to it. Users may navigate between steps to correct information without losing draft data.
+- Do not silently discard input or treat client-side validation as authoritative. The server must enforce the same business rules and return safe, understandable errors.
+- Validation failure must not activate or otherwise change the lease's lifecycle state. This supports D118's draft-first flow and D120's autosave behavior.
