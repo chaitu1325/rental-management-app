@@ -672,3 +672,7 @@ When the user has no notifications, show a clear, friendly empty state on the fu
 ### Confirmed decision — D101: Notification loading and pagination feedback
 
 Show lightweight skeleton placeholders during the initial notification-list load. When loading another page, show a small progress indicator alongside/near the “Load more” action without replacing or hiding notifications already loaded. If an initial or subsequent load fails, show a clear retry option; for pagination failures, preserve the already loaded list and its order/read states. Loading indicators must not fabricate notification rows or counts, mark notifications read, or alter pagination state unless a page request succeeds.
+
+### Confirmed decision — D102: Mark-all-as-read result
+
+After the server successfully confirms “Mark all as read”, immediately update unread indicators and the dashboard unread count to reflect the confirmed read state. Keep all notifications visible in the full notification history; do not remove them, navigate away, or change the user's current list position. If the operation fails, preserve the existing read states and show an actionable error/retry state.
