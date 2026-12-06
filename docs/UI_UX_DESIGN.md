@@ -1051,3 +1051,12 @@ Provide limited customization for approved dashboard widgets:
 - Keep the layout readable and responsive across web, Android and iOS, including narrow screens and text scaling. Do not truncate the title so aggressively that notifications become indistinguishable.
 - Preserve D93–D98 category, ordering and timestamp rules, D104 simple tap interaction, D105 minimal actions and D106 accessibility requirements. Ensure assistive technology can access the meaningful notification text even when the visual preview is clamped.
 - Treat preview length and density as a post-MVP usability-review item; no user-configurable density setting is required in MVP.
+
+
+## Unread notification visual treatment (D108)
+
+- Distinguish unread items from read items with a consistent, restrained visual treatment across web, Android and iOS. A small unread marker plus modest text emphasis is sufficient; avoid large badges or visually dominant cards.
+- Do not communicate read/unread state through color alone. Provide an accessible text/semantic state for assistive technology, consistent with D106.
+- Keep the treatment visually clear in the light-theme MVP and maintain readable contrast without competing with category labels or notification content.
+- Treat this as presentation only. It must not change read-state behavior, ordering, pagination, notification counts or authorization.
+- Revisit the visual treatment only if MVP usability feedback shows that users cannot reliably distinguish unread items.
