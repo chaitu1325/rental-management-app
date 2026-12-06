@@ -680,3 +680,7 @@ After the server successfully confirms “Mark all as read”, immediately updat
 ### Confirmed decision — D103: Individual notification read confirmation
 
 When a user opens an individual notification, mark it as read only after its destination has been successfully authenticated, authorized and opened. If authentication is required, complete login and re-check authorization before opening the destination; only a successful authorized open changes the notification to read. If the destination is unavailable, access is denied, or navigation fails, preserve the notification's existing unread state.
+
+### Confirmed decision — D104: Keep notification actions simple for MVP
+
+Do not add separate action buttons to notification items. Keep each notification item itself as the way to open its relevant destination, using the existing authentication, authorization, unavailable-destination and read-state behavior. Avoid extra controls or interaction complexity in MVP.
