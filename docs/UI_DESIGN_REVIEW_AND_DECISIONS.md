@@ -694,3 +694,8 @@ Keep the MVP notification list limited to the essential actions: open a notifica
 ### Confirmed decision — D106: Accessible notification interactions
 
 Notification lists and controls must support keyboard navigation and visible focus on web, screen readers and accessible labels on all platforms, and platform-standard touch interaction on mobile. Read/unread state and category meaning must not rely on color alone. Keep accessibility support within the existing MVP interface; do not add a separate accessibility settings panel.
+
+
+### Confirmed decision — D107: Concise notification item content
+
+Each notification item presents only the essential scan-friendly information: a clear title, concise message preview, primary category, relative timestamp and an unmistakable read/unread indicator. Long previews are visually limited to avoid oversized rows; the complete relevant information is available after opening the item. Do not add secondary metadata or extra controls to the list. Revisit preview length and density after MVP usability feedback.
