@@ -709,3 +709,8 @@ Distinguish unread notifications from read notifications using a consistent, res
 ### Confirmed decision — D109: Preserve notification list position during background updates
 
 While the notifications page is visible, lightweight background updates must not unexpectedly move the user's current scroll position, replace the loaded list, or interrupt reading. Newly arrived notifications may be reflected through a discreet new-activity indicator or on the next explicit refresh/navigation; do not automatically prepend items into the actively read list. When the user refreshes or re-enters the page, show the current newest-first results. Preserve stable cursor pagination, avoid duplicates, and do not change read state merely because new notifications arrive. This is a presentation/interaction safeguard, not a new notification storage or delivery mechanism.
+
+
+### Confirmed decision — D110: Prevent duplicate notification actions
+
+While a notification item is being opened, prevent repeated taps/clicks from triggering duplicate navigation or concurrent read-state requests. Provide a brief, accessible in-progress state for the selected item and restore interaction if navigation fails. Apply the same protection to Mark all as read and Load more while each respective request is pending; do not block unrelated notification items unnecessarily. Only update read state or pagination after successful server responses, preserving D91, D101–D103. This is interaction-level protection and does not add user-facing controls or change notification behavior.
