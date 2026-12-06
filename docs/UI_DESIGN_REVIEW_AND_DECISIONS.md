@@ -704,3 +704,8 @@ Each notification item presents only the essential scan-friendly information: a 
 ### Confirmed decision — D108: Clear, restrained unread styling
 
 Distinguish unread notifications from read notifications using a consistent, restrained visual treatment across web, Android and iOS, such as a small unread marker and modest text emphasis. Do not rely on color alone, avoid loud/high-contrast cards, and expose the read/unread state accessibly. Keep the visual treatment presentation-only and consistent with explicit read-state rules. Revisit styling only if usability testing identifies confusion.
+
+
+### Confirmed decision — D109: Preserve notification list position during background updates
+
+While the notifications page is visible, lightweight background updates must not unexpectedly move the user's current scroll position, replace the loaded list, or interrupt reading. Newly arrived notifications may be reflected through a discreet new-activity indicator or on the next explicit refresh/navigation; do not automatically prepend items into the actively read list. When the user refreshes or re-enters the page, show the current newest-first results. Preserve stable cursor pagination, avoid duplicates, and do not change read state merely because new notifications arrive. This is a presentation/interaction safeguard, not a new notification storage or delivery mechanism.
