@@ -1142,3 +1142,11 @@ Provide limited customization for approved dashboard widgets:
 - Preserve entered values when validation fails; keep the user on the relevant step or provide a direct route back to it. Users may navigate between steps to correct information without losing draft data.
 - Do not silently discard input or treat client-side validation as authoritative. The server must enforce the same business rules and return safe, understandable errors.
 - Validation failure must not activate or otherwise change the lease's lifecycle state. This supports D118's draft-first flow and D120's autosave behavior.
+
+
+## D122: Unsaved lease draft navigation warning
+
+- If a lease draft has changes that are not yet confirmed saved, warn before the user navigates away, closes the page or exits the editing flow where the platform permits detection.
+- Offer a clear choice to stay and retry saving, or leave knowing that only the last server-confirmed version will be available when the draft is reopened. Do not promise recovery of unsaved changes after leaving.
+- Avoid unnecessary prompts when all changes are confirmed saved. Do not block normal navigation once save completion is confirmed.
+- On mobile, use an accessible platform-appropriate confirmation that does not obscure the user's ability to return to the draft. This safeguard complements D120 autosave and D121 validation; it does not change lease lifecycle permissions.
