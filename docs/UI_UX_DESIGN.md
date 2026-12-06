@@ -913,3 +913,10 @@ Provide limited customization for approved dashboard widgets:
 - Loading the page, loading another page, or scrolling through notifications must not change read/unread state. Preserve state and follow D66 and D90: only successful explicit read actions change it.
 - Keep the dashboard preview separate and capped at the latest three unread notifications under D65; this pagination decision applies to the full notifications page, not the compact dashboard preview.
 - Respect the existing 90-day notification retention policy and enforce user/organization authorization on every page request. Do not expose restricted records or counts.
+
+## Notification search deferred (D92)
+
+- Do not provide search within the notifications page in MVP.
+- Users browse notifications in newest-first order and retrieve older records using the D91 server-side “Load more” pagination.
+- Do not add notification-specific search indexes, additional filters, search history or search-specific storage for MVP.
+- Keep the notifications experience simple and reuse existing notification records and pagination infrastructure. Reassess search only if demonstrated user needs justify it.
