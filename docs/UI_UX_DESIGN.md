@@ -1170,3 +1170,13 @@ Provide limited customization for approved dashboard widgets:
 - Refresh the preview after saved draft changes; do not present stale preview content as current.
 - Previewing, printing, or downloading a draft does not activate, publish, approve, or sign a lease. Activation remains an explicit, separately authorized workflow.
 - Keep the preview usable on web and mobile, with long documents scrollable and readable.
+
+
+## D125: Lease draft list and discovery
+
+- Provide an organization-scoped lease workspace that distinguishes drafts from active leases and any other lifecycle states already supported by the product.
+- Each row/card shows only useful summary fields: property/unit, primary tenant or party, current status, last updated time, and creator/assignee where the viewer is authorized to see it.
+- Sort by most recently updated by default. Offer lightweight filters for status and property; avoid advanced saved filters or complex table configuration in MVP.
+- Empty, loading, and error states should guide the user to create a draft, adjust filters, or retry.
+- Apply organization membership, role, assignment, and record-level permissions consistently to list results, counts, filters, and detail navigation. Never expose inaccessible records through metadata or search/filter options.
+- Keep the layout responsive: compact list/table on web and readable cards or rows on mobile.
