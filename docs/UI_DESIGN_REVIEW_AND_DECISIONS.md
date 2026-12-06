@@ -668,3 +668,7 @@ While a notification list is visible, automatically refresh the displayed relati
 ### Confirmed decision — D100: Notification empty states
 
 When the user has no notifications, show a clear, friendly empty state on the full notifications page (for example, “You're all caught up”) rather than a blank page. Do not insert sample notifications or add an unnecessary action. In the compact dashboard preview, remain unobtrusive when there are no unread notifications; do not show an empty notification list or placeholder items. Distinguish a genuinely empty result from loading, error and access-restricted states.
+
+### Confirmed decision — D101: Notification loading and pagination feedback
+
+Show lightweight skeleton placeholders during the initial notification-list load. When loading another page, show a small progress indicator alongside/near the “Load more” action without replacing or hiding notifications already loaded. If an initial or subsequent load fails, show a clear retry option; for pagination failures, preserve the already loaded list and its order/read states. Loading indicators must not fabricate notification rows or counts, mark notifications read, or alter pagination state unless a page request succeeds.
