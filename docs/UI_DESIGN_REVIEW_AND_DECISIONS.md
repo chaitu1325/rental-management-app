@@ -768,3 +768,6 @@ Keep mobile focused on frequent daily operational work and field capture, includ
 
 
 - Record D122 as confirmed: warn users before leaving a lease draft with unsaved changes or navigating away during a failed/in-progress save. Offer to stay and retry or leave while clearly explaining that only the last server-confirmed version is recoverable. Never imply unsaved changes were saved.
+
+
+- Record D123 as confirmed: show clear progress across the five lease-creation steps. Users may revisit completed steps; later steps unlock in sequence once the preceding step's required fields are valid. Optional documents may be skipped. Moving between steps never activates or approves a lease.
