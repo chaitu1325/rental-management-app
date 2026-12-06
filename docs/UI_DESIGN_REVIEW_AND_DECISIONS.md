@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** D01–D69 and D71–D84 and D86–D116 confirmed; D70 and D85 deferred; remaining non-notification product decisions await review  
+**Status:** D01–D69 and D71–D84 and D86–D119 confirmed; D70 and D85 deferred; remaining non-notification product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -744,3 +744,18 @@ For notifications queued for asynchronous delivery, evaluate the user's current 
 ### Confirmed decision — D116: Notification destination context after organization changes
 
 If the user changes active organization while a notification destination is pending or before it opens, resolve the destination against the notification's organization context and re-check membership, role and record access at navigation time. If access is unavailable, use the safe D88 fallback. Never rely on a previously cached organization selection or stale authorization decision.
+
+
+### Confirmed decision — D117: Consistent tenant invitation entry points
+
+Allow authorized organization users to start the same tenant-invitation workflow from either the Tenant directory or the relevant unit/lease context. Both entry points must use the same validation, invitation status, authorization, audit and notification behavior; the selected unit/lease context may prefill relevant fields but must not bypass required checks. Avoid duplicate invitation records when the same invite is already pending.
+
+
+### Confirmed decision — D118: Guided lease creation with draft-first flexibility
+
+Use a five-step guided lease-creation flow covering property/unit and parties, lease terms/dates, rent and deposit allocation, review, and optional documents. Allow saving an incomplete draft and returning later; document upload/completion must not block an early draft save. Validate required fields before activation/finalization, clearly distinguish draft from active lease, and do not imply digital signing or approval is included in MVP.
+
+
+### Confirmed decision — D119: Mobile-first operational capture, web-first administration
+
+Keep mobile focused on frequent daily operational work and field capture, including assigned tasks, maintenance updates, inspections, photos/documents and tenant-facing essentials. Keep bulk imports, dense reporting, complex configuration and administration web-first. Preserve the agreed core capabilities across platforms where needed; responsive layouts and role permissions remain consistent. This is a workflow-priority decision, not permission to remove required Android/iOS support.
