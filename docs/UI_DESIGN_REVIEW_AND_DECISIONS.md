@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D69 and D71–D84 and D86–D90 confirmed; D70 and D85 deferred; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D69 and D71–D84 and D86–D91 confirmed; D70 and D85 deferred; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -623,3 +623,7 @@ When a notification destination is unavailable, provide a “Return to Notificat
 ### Confirmed decision — D90: Notification list preserves read state
 
 Opening or returning to the full notifications list never automatically marks notifications as read. This applies when the user opens the list normally and when returning through the D89 fallback after an unavailable notification destination. Read state changes only through an explicit user action: successfully opening an individual notification or selecting “Mark all as read,” consistent with D66. Failed navigation and list viewing preserve the existing read/unread state. Enforce notification ownership and read-state updates server-side.
+
+### Confirmed decision — D91: Paginated notification history
+
+The full notifications page loads the 20 newest notification records initially and provides a “Load more” action to retrieve older records on demand. Use server-side cursor-based pagination with a stable newest-first order (creation time descending with a unique tie-breaker) so loading more does not require downloading the entire history and minimizes duplicates or gaps as new notifications arrive. Preserve each notification's existing read/unread state across page loads and pagination; loading or scrolling older records never marks them read. Keep the dashboard preview separate and limited to the latest three unread notifications under D65; D91 pagination applies to the full notifications page. Respect the existing 90-day retention policy and server-side user/organization authorization.
