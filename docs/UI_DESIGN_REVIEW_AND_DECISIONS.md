@@ -762,3 +762,6 @@ Keep mobile focused on frequent daily operational work and field capture, includ
 
 
 - Record D120 as confirmed: lease drafts automatically save valid changes in the background, show a clear saved/saving/error state, and can be resumed by authorized users. Preserve the last successfully saved version if a save fails; retry safely without creating duplicate drafts. Autosave never activates, publishes, approves or signs a lease. Require an explicit authorized action for any transition out of Draft.
+
+
+- Record D121 as confirmed: validate lease fields at the relevant step and again before activation; show clear, field-level errors with plain-language guidance, preserve entered data, and allow users to move between steps to correct issues. Distinguish required from optional fields and never silently discard input. Server-side validation remains authoritative.
