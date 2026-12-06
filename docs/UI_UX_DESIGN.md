@@ -1079,3 +1079,33 @@ Provide limited customization for approved dashboard widgets:
 - Prevent repeated submissions of Mark all as read and Load more while the corresponding request is pending. Keep unrelated notification items usable where safe.
 - Update read indicators/counts or pagination only after successful server responses. On failure, preserve the prior state and provide the existing retry behavior.
 - Apply consistently on web, Android and iOS. Do not add new user-facing controls or alter the rules in D91 and D101–D103.
+
+
+## D111: Idempotent notification creation
+
+- Generate at most one notification per intended recipient for the same underlying event and notification type. Use a stable event/idempotency key so retried jobs or repeated provider callbacks do not create duplicate in-app records or duplicate channel deliveries. Distinct meaningful state changes may create separate notifications. Preserve the existing per-channel delivery retry rules and notification retention.
+
+
+## D112: Organization context in multi-organization notifications
+
+- When a notification relates to an organization, show a concise organization name/context in the item when needed to distinguish it, especially for users who belong to multiple organizations. Keep this secondary to the title and message, omit it when redundant, and never reveal an organization or record the user is not authorized to access. Selecting the notification must establish/resolve the correct organization context and revalidate authorization before opening the destination; do not silently switch into an inaccessible organization.
+
+
+## D113: Cross-device read-state consistency
+
+- Treat notification read/unread state as user-account data, not device-local state. After a successful read action, synchronize the confirmed state to the user's other active sessions/devices on their next normal refresh or lightweight sync. Do not require real-time sockets or background polling solely for this purpose. If a device is offline, reconcile with the server on reconnect and do not overwrite a newer server-confirmed state with stale local state.
+
+
+## D114: Notification language selection
+
+- Render notification titles, standard system wording, category labels and timestamps in the user's selected application language where a translation is available. Use the MVP-supported English/Telugu translations; fall back to English for untranslated system wording. User-authored message excerpts retain their original language. Language choice affects presentation only and does not change notification content permissions, delivery preferences or ordering.
+
+
+## D115: Recheck channel preferences at dispatch time
+
+- For notifications queued for asynchronous delivery, evaluate the user's current channel preference and applicable push OS permission when the delivery attempt is dispatched, not only when the notification was first created. A preference disabled before dispatch suppresses that optional channel delivery; it does not delete the in-app notification or alter other channels. Mandatory account/security messages remain subject to the D71–D73 exception. Record the resulting channel outcome internally without exposing delivery diagnostics to users.
+
+
+## D116: Notification destination context after organization changes
+
+- If the user changes active organization while a notification destination is pending or before it opens, resolve the destination against the notification's organization context and re-check membership, role and record access at navigation time. If access is unavailable, use the safe D88 fallback. Never rely on a previously cached organization selection or stale authorization decision.
