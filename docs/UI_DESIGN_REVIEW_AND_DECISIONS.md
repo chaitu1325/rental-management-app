@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Consolidated review draft — D01–D69 and D71–D84 and D86–D93 confirmed; D70 and D85 deferred; remaining product decisions await review  
+**Status:** Consolidated review draft — D01–D69 and D71–D84 and D86–D94 confirmed; D70 and D85 deferred; remaining product decisions await review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -635,3 +635,7 @@ Notification search is excluded from MVP. Users browse the full notifications hi
 ### Confirmed decision — D93: Fixed notification categories
 
 Use a small, fixed set of notification categories in MVP: Rent & Payments, Lease, Maintenance, Property & Operations, and Account & Security. Show a subtle category label or icon on notification items to help users recognize the notification type. Do not provide category filters, category management or user-configurable categories in MVP. Keep category assignment consistent across notification creation and presentation; category labels do not change access permissions or channel preferences.
+
+### Confirmed decision — D94: One primary category per notification
+
+Every notification belongs to exactly one primary category from the fixed D93 category set. Display that same category consistently in the compact dashboard notification preview and the full notifications page. Do not assign multiple category tags or introduce category-specific notification settings in MVP.
