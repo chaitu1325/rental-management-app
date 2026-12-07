@@ -262,3 +262,12 @@ This document is planning documentation only. It does not create application cod
 - Late-fee rules can be configured only by authorized Owner/Admin roles or explicitly delegated roles. Fee waivers/corrections require the relevant financial permission and configured approval.
 - Deposit contribution corrections and non-proportional refund/deduction allocations require explicit financial permission, reason/evidence and applicable approval. Tenant users see only their permitted deposit contribution/statement details under the established joint-lease privacy rules.
 - Client-side visibility is not authority: enforce all calculations, allocations, approvals and corrections server-side.
+
+
+## Manual payment capture permissions — confirmed defaults (D143–D157)
+
+- Payment recording is a distinct financial permission; property assignment or general task access alone does not grant it.
+- Only Owner/Admin and explicitly delegated finance-capable users may record received payments, subject to organization policy and assigned-property scope. Staff remain denied by default.
+- Payment history, receipt download, allocation status and payer/reference fields are independently permission-checked. Tenant access follows D01–D04 and does not expose other split-rent tenants' individual rows or private references.
+- Payment correction, reversal, refund, chargeback, cheque-clearance and reconciliation privileges are not granted by payment-recording permission; their authority and approval workflow remain pending product-owner decisions.
+- Enforce organization scope, amount/field visibility and actor audit server-side for web, mobile, exports and APIs.
