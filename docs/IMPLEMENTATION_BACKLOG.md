@@ -912,3 +912,18 @@ Resolve each question during detailed design for the associated epic; do not blo
 - Fulfill by deleting/anonymizing eligible data subject to legal and operational retention requirements; record retained categories and reasons.
 - Preserve original decision, appeal decision, resulting approval and fulfillment outcomes as linked, append-only history with actors and timestamps.
 - Update the verified visitor status page and notify through enabled existing channels.
+
+
+### Lease lifecycle and financial safety addendum (D130–D137)
+
+Apply these acceptance criteria across E06–E09:
+- Legal tenants, guarantors and occupants are distinct lease-party types. Only legal tenants receive tenant-portal access by default; primary-contact designation does not expand permissions.
+- Reject overlapping exclusive occupancy arrangements using a transactionally safe server-side check. Joint tenants share one lease record.
+- Renewal/extension and material amendments create a new effective-dated version; prior terms and generated documents remain accessible read-only to authorized users.
+- Generated draft documents retain the exact template version and populated-data snapshot. Template edits affect future drafts; explicit regeneration preserves previous generated versions.
+- Move-in/out checklists use standard steps with organization-configurable required/optional status. Track individual tenant steps independently where applicable; checklist completion does not itself change lease lifecycle status.
+- Rent schedule changes are versioned and prospective by default for not-yet-generated dues. Existing dues/payment allocations require an explicit authorized correction with reason and configured approval.
+- Rent due generation is idempotent per lease/schedule/period, timezone-aware, bounded and safely retryable; no duplicate dues on retry/concurrent execution and no automatic charging.
+- Lease expiry reminders are informational; they never renew or terminate a lease automatically.
+
+**Blocked product decisions:** do not implement final lease date inclusivity/proration, custom interval and rent-increase calculations, split-rent rounding/reallocation/overpayment, late-fee calculation/enforcement, or joint deposit responsibility/refund allocation until the product owner confirms the rules. Keep these explicit in technical design and acceptance tests rather than assuming defaults.
