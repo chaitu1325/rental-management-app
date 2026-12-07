@@ -1190,3 +1190,13 @@ Provide limited customization for approved dashboard widgets:
 - On confirmation, perform the discard through an authorized server operation and record an audit event with actor, organization, lease/draft reference, and timestamp. Do not expose private draft contents in the audit display.
 - Do not automatically discard old drafts or provide bulk discard in MVP. Retention/legal hold rules for drafts can be reviewed before production policy is finalized.
 - After success, remove the draft from the active draft workspace and show a clear confirmation; on failure, preserve the draft and explain how to retry.
+
+
+## D127: Separate active-lease lifecycle actions
+
+- Never reuse `Discard draft` for an active lease. Draft discard, active-lease termination/cancellation, and archival are distinct actions with distinct permissions and confirmation language.
+- For an active lease, provide a separate authorized end/termination workflow. Require an effective date and a reason, show a concise impact summary (including that future rent scheduling/lease status will be affected), and require explicit confirmation before submission.
+- Preserve the lease record, prior versions, rent schedules, payment records, maintenance references, and audit history. Ending a lease must not physically delete or rewrite historical financial records.
+- Apply configured organization approval requirements where relevant; do not invent a universal approval threshold. Record actor, organization, action, reason, effective date, timestamp, and resulting status in the audit trail.
+- If the operation fails, keep the current lease state unchanged and explain the failure. Show the resulting status only after server confirmation.
+- Detailed legal notice, deposit settlement, and jurisdiction-specific termination rules remain subject to separate product/legal decisions; this workflow is not a substitute for them.
