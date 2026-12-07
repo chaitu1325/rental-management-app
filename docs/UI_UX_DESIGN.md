@@ -1321,3 +1321,12 @@ These defaults require jurisdiction-specific legal review before production and 
 - Preserve form data on validation/network errors and require an explicit save confirmation.
 
 **Blocked pending product-owner approval:** partial-payment allocation order and scope; allocation across rent/fees/deposits; cheque clearance; overpayment/advance credits; correction/reversal/refund/chargeback policy and authority; external reconciliation scope. Do not implement assumptions for these items.
+
+
+### Rent collection UX and statement defaults (D158–D172)
+- Show a clear allocation preview before committing a payment: FIFO order, rent dues covered, remaining amount and any unapplied credit. The user must confirm the allocation; the server validates scope and order.
+- Payment and rent due details show separate statuses for receipt, allocation, cheque clearance and reconciliation; do not collapse these into a misleading single “paid” label.
+- Balance cards distinguish total due, allocated/paid, unapplied credit, outstanding and overdue. Show pending cheque clearance separately.
+- Provide read-only statements with period selector, opening/closing balance and linked transaction details. PDF is available to permitted tenants and organization users; CSV is organization-user-only with export permission.
+- Use accessible status labels and clear explanations for Pending Clearance, Unapplied Credit, Reversed, Refunded and Under Review. A dispute flag never implies that a balance is waived.
+- Preserve filters and statement period when navigating between a balance summary and its transactions; never expose restricted split-rent transaction rows in aggregated views.
