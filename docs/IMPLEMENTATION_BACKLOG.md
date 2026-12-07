@@ -926,4 +926,15 @@ Apply these acceptance criteria across E06–E09:
 - Rent due generation is idempotent per lease/schedule/period, timezone-aware, bounded and safely retryable; no duplicate dues on retry/concurrent execution and no automatic charging.
 - Lease expiry reminders are informational; they never renew or terminate a lease automatically.
 
-**Blocked product decisions:** do not implement final lease date inclusivity/proration, custom interval and rent-increase calculations, split-rent rounding/reallocation/overpayment, late-fee calculation/enforcement, or joint deposit responsibility/refund allocation until the product owner confirms the rules. Keep these explicit in technical design and acceptance tests rather than assuming defaults.
+
+
+
+### Lease calculation acceptance criteria (D138–D142)
+- Lease start/end dates are inclusive calendar dates in organization timezone. Partial-period rent uses billing-period calendar-day proration and rounds once to supported currency minor unit; UI previews inputs and result.
+- Custom schedules require a positive interval/unit, first due date and explicit period boundaries. Rent increases are explicit, authorized, effective-dated versions and affect future ungenerated dues only.
+- Split-rent allocations use largest-remainder minor-unit rounding; party allocations sum exactly to the lease due. Unapplied credits remain at lease scope for shared rent or party scope for split rent; no automatic refunds or cross-party transfers.
+- Late fees are optional/off by default; fixed amount or percentage of overdue rent, once per due after grace period, no compounding/daily accrual. Record separately and support audited corrections/waivers.
+- Deposit contributions are tracked per party when known. Refund/deduction allocation is proportional to recorded contributions by default; explicit alternative allocations require actor, reason, reconciliation and applicable approval.
+- Tests cover leap years, month lengths, inclusive end dates, partial periods, currency rounding/remainder distribution, schedule version boundaries, duplicate generation, overpayment credits and deposit allocation reconciliation.
+
+These acceptance rules remain subject to applicable law and agreement review before production; do not add automatic indexation or inferred equal deposit shares.
