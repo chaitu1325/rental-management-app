@@ -954,3 +954,24 @@ These acceptance rules remain subject to applicable law and agreement review bef
 - Preserve form data on validation/network errors and require an explicit save confirmation.
 
 **Blocked pending product-owner approval:** partial-payment allocation order and scope; allocation across rent/fees/deposits; cheque clearance; overpayment/advance credits; correction/reversal/refund/chargeback policy and authority; external reconciliation scope. Do not implement assumptions for these items.
+
+
+### Rent allocation, settlement and reconciliation — approved decisions (D158–D163)
+- Allocate partial payments FIFO to oldest rent dues within the same responsibility scope; do not automatically allocate rent receipts to fees/deposits.
+- Allow one payment to cover multiple rent dues only within the same lease/tenant responsibility scope; keep rent, fees and deposits as separate allocation categories.
+- Retain overpayments as unapplied same-scope credits; future application is explicit and authorized. No automatic cross-tenant transfer/refund.
+- Cheques are Pending Clearance until authorized clearance; bounced/rejected cheques reverse allocation and reopen outstanding balances with history preserved.
+- Never edit/delete committed payments. Use linked audited corrections/reversals; refunds are separate linked outgoing transactions; chargebacks/rejections reverse allocations. Apply organization approval rules.
+- MVP reconciliation is manual status/reference/notes only; bank integration, statement import and auto-matching are excluded.
+
+### Outstanding balances and statements — confirmed defaults (D164–D172)
+- Show due, paid/allocated, unapplied credit and outstanding separately; do not net unapplied credits into headline outstanding.
+- Derive due status server-side (Upcoming, Due, Partially Paid, Paid, Overdue, authorized On Hold) from dates and valid financial events.
+- Calculate outstanding using rent dues less valid cleared/received allocations and explicitly applied credits, plus separately itemized applicable late fees. Pending cheques do not count as paid; reversals reopen balances.
+- Provide read-only period statements with opening/closing balances, rent dues, allocations, credits, adjustments and reversals. Include transaction/record dates, reference/receipt number and method subject to viewer permissions.
+- PDF download/print for authorized users/tenants; CSV only for authorized organization users. Statement generation does not create ledger entries/invoices.
+- Dashboard distinguishes collected/allocated, outstanding, overdue, unapplied credits and pending cheque clearance.
+- Dispute flags alone do not change financial amounts/status. Balance summaries must be reproducible from append-only source events.
+- Test FIFO across multiple periods, partial settlement, same-scope constraints, pending/cleared/bounced cheques, reversals/refunds/chargebacks, credits, statement opening/closing reconciliation, timezone boundaries and split-rent data isolation.
+
+**Blocked for owner approval:** opening balance/import history; write-off/waiver authority; formal tenant dispute process; scheduled statement issuance; and period locking/backdated entries.
