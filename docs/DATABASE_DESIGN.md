@@ -438,3 +438,16 @@ The following remain product-owner decisions before physical schema/API implemen
 - DepositPartyAllocation records known contributions. Refund/deduction allocation defaults to proportional recorded contributions; where contribution evidence is absent or an agreed alternative is used, store explicit per-party allocation and reason. Reconcile allocations to transaction total and preserve append-only evidence.
 
 These are product defaults for logical design. Legal/contract constraints must be validated before production. Do not implement automatic indexation, cross-tenant credit transfers or inferred equal deposit shares.
+
+
+## Manual rent payment records — confirmed defaults (D143–D157)
+
+- Model a manual Payment record as an observed receipt, separate from RentDue and from its allocations. No gateway, automatic debit, bank-feed or provider integration in MVP.
+- Store exact positive monetary amounts and currency precision; retain received date, creation timestamp, actor, organization, method and optional external reference separately. Never store payment-card or banking authentication secrets.
+- Support descriptive methods Cash, UPI, Bank Transfer, Cheque, Card and Other; method selection does not assert settlement/clearance.
+- Allocate receipt numbers uniquely within the organization at commit time. Numbers are never reused; gaps are permitted. Payment receipt documents are generated from the saved record and are not tax invoices or independent settlement evidence.
+- Preserve original payment/receipt history. Corrections and reversals must be linked, append-only financial events with actor, reason, timestamp and applicable approval; no ordinary in-place edits/deletes.
+- Keep allocation state explicit (fully allocated, partially allocated, unallocated). Unallocated money remains queryable and visible to authorized users; do not infer allocation rules or auto-apply funds before the outstanding major policy decisions are approved.
+- Add duplicate-review signals and idempotency keys. Heuristic similarity must not automatically merge or reject legitimate transactions.
+- Enforce D01–D04 tenant visibility at field and transaction level, including shared versus split-rent receipt rows and private references. Payment list queries are organization-scoped, permission-checked and paginated.
+- Payment-to-due allocation, cheque clearance, credit application, refund/reversal semantics and external reconciliation are deliberately not finalized by these defaults; obtain product-owner approval before schema/API implementation.
