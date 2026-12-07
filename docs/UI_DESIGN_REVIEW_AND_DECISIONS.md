@@ -777,3 +777,6 @@ Keep mobile focused on frequent daily operational work and field capture, includ
 
 
 - Record D125 as confirmed: keep a clear lease-draft list with concise status, property/unit, primary tenant/party, last-updated time, and responsible creator/assignee where authorized. Default to recently updated first; provide simple status and property filters. Enforce organization and record permissions on both list and detail access.
+
+
+- Record D126 as confirmed: provide a clear, explicit action to discard a lease draft, separate from archive/delete of an active lease. Confirm before discarding, identify that the draft and its draft-only data will be removed, and require the user to have authorized draft-management permission. No automatic deletion or bulk discard in MVP; retain audit evidence of the discard action.
