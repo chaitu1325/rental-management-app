@@ -560,4 +560,13 @@ Only after product-owner approval of these wireframes should high-fidelity visua
 - Move-in/out checklists distinguish individual tenant steps from shared unit steps and show required/optional status, owner and progress.
 - Rent schedule editor previews future affected periods. Existing generated dues are not silently rewritten; corrections use a separate authorized workflow with reason/approval.
 - Rent due generation and lease expiry reminders are background operations with visible safe status where useful; reminders never imply automatic renewal or payment collection.
-- Do not display or calculate final date proration, split-rent rounding/reallocation, late fees or joint deposit allocation until the relevant product-owner rules are confirmed.
+
+
+
+## Lease calculation and settlement UI addendum (D138–D142)
+
+- Lease date fields identify inclusive start/end dates and organization timezone. Partial-period rent preview explains billing-period days, occupied days, daily rate and rounded total.
+- Custom rent schedule editor requires interval/unit, first due date and period boundaries. Rent-increase flow shows prior/new amount, effective date, reason and affected future dues before confirmation.
+- Split-rent preview displays each party's responsibility and aggregate total; rounding remainder is visibly reconciled. Overpayment credits are labelled as lease-level (shared) or party-level (split), never silently transferred.
+- Late-fee setup is opt-in and clearly displays fixed/percentage basis, grace period and one-time application; show fees separately from rent and provide authorized waiver/correction history.
+- Deposit ledger records contribution by tenant where known. Settlement preview shows proportional allocation based on recorded contributions; any alternative requires explicit per-party amounts and reason, with reconciliation before saving.
