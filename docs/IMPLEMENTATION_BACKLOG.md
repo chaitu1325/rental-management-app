@@ -938,3 +938,19 @@ Apply these acceptance criteria across E06–E09:
 - Tests cover leap years, month lengths, inclusive end dates, partial periods, currency rounding/remainder distribution, schedule version boundaries, duplicate generation, overpayment credits and deposit allocation reconciliation.
 
 These acceptance rules remain subject to applicable law and agreement review before production; do not add automatic indexation or inferred equal deposit shares.
+
+
+### Manual rent payment capture and receipt — confirmed defaults (D143–D157)
+- Record only payments an authorized user confirms were actually received; do not build gateway checkout, auto-debit or bank-feed integrations in MVP.
+- Capture positive amount, currency, actual received date, method (Cash/UPI/Bank Transfer/Cheque/Card/Other), optional reference and note. Never collect card/bank authentication secrets.
+- Store received date separately from record-created timestamp; use organization timezone for date interpretation.
+- Generate a unique organization-scoped receipt number after successful save; never reuse numbers after reversal and allow gaps.
+- Generate a downloadable/shareable receipt from the committed record. Label it as a payment receipt, not a tax invoice or proof of bank settlement.
+- Preserve original receipt and payment history; any correction/reversal is a linked audited event, never a silent overwrite or deletion.
+- Show fully allocated, partially allocated and unallocated states distinctly. Keep unallocated funds visible to authorized users; do not auto-allocate before allocation policy approval.
+- Warn about likely duplicate records but do not auto-merge/reject based on similarity; use idempotency for retries.
+- Provide a paginated, permission-filtered payment list with newest received first and basic property/lease/tenant/date/method/allocation filters.
+- Enforce D01–D04 shared/split-rent tenant visibility for payment rows, payer identity, receipts and private references.
+- Preserve form data on validation/network errors and require an explicit save confirmation.
+
+**Blocked pending product-owner approval:** partial-payment allocation order and scope; allocation across rent/fees/deposits; cheque clearance; overpayment/advance credits; correction/reversal/refund/chargeback policy and authority; external reconciliation scope. Do not implement assumptions for these items.
