@@ -377,7 +377,7 @@ No Prisma schema or migration is included in this planning document.
 
 ## 16. Open decisions before physical schema is finalized
 
-These decisions should be resolved with the relevant product workflow before implementation; the logical model deliberately avoids inventing answers.
+These decisions should be resolved with the relevant product workflow before implementation; confirmed lease calculation defaults are documented in D138–D142 below.
 
 1. **Identity uniqueness:** Can one email/mobile be shared by family members, and can a user change a verified primary identifier while preserving login history?
 2. **Organization lifecycle:** What verification fields/documents are required for Individual Landlord versus Property Management Company registration?
@@ -427,3 +427,14 @@ This is database planning documentation only. It does not create or change appli
 - Lease expiry reminders are informational only; they never create a renewal or change lifecycle status automatically.
 
 The following remain product-owner decisions before physical schema/API implementation: inclusive/exclusive end-date semantics; proration and custom interval calculations; rent increase timing/calculation; split-rent rounding, reassignment, overpayment and unallocated-credit treatment; late-fee calculation and enforcement; and joint-tenant deposit responsibility/refund allocation. Do not encode guessed defaults for these rules in migrations or financial calculations.
+
+
+## Confirmed lease calculation rules (D138–D142)
+
+- Lease start/end dates are inclusive calendar dates interpreted in the organization's timezone. Partial-period proration uses scheduled period amount / calendar days in the billing period × chargeable occupied days, rounded once to the currency's supported minor unit. Persist sufficient inputs or calculation snapshots to explain the resulting due.
+- Custom RentSchedule intervals require a positive interval value/unit, first due date and explicit period boundaries. Rent increases are explicit, effective-dated schedule versions; do not automatically index or modify already-generated RentDue rows.
+- Split-rent party allocations use largest-remainder rounding at the currency minor-unit precision so the sum equals the lease-level due. Preserve responsibility-level unapplied credits: lease-level for shared rent and party-level for split rent. No implicit cross-party transfer or automatic refund.
+- Late fees are optional, disabled by default, and support a fixed amount or percentage of overdue rent, once per RentDue after grace period. No compounding or daily accrual. Keep fee transactions distinct from rent principal and preserve correction/waiver history.
+- DepositPartyAllocation records known contributions. Refund/deduction allocation defaults to proportional recorded contributions; where contribution evidence is absent or an agreed alternative is used, store explicit per-party allocation and reason. Reconcile allocations to transaction total and preserve append-only evidence.
+
+These are product defaults for logical design. Legal/contract constraints must be validated before production. Do not implement automatic indexation, cross-tenant credit transfers or inferred equal deposit shares.
