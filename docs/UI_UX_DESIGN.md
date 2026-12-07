@@ -1180,3 +1180,13 @@ Provide limited customization for approved dashboard widgets:
 - Empty, loading, and error states should guide the user to create a draft, adjust filters, or retry.
 - Apply organization membership, role, assignment, and record-level permissions consistently to list results, counts, filters, and detail navigation. Never expose inaccessible records through metadata or search/filter options.
 - Keep the layout responsive: compact list/table on web and readable cards or rows on mobile.
+
+
+## D126: Discarding a lease draft
+
+- Provide a clearly named `Discard draft` action only where the user has permission to manage that draft. Keep it visually and behaviorally separate from active-lease archive or termination actions.
+- Require a confirmation that explains the draft will be removed and cannot be treated as an active lease. Do not discard on a single accidental tap.
+- If edits are still saving, resolve or warn about the pending save before discard; do not silently lose a server-confirmed newer version.
+- On confirmation, perform the discard through an authorized server operation and record an audit event with actor, organization, lease/draft reference, and timestamp. Do not expose private draft contents in the audit display.
+- Do not automatically discard old drafts or provide bulk discard in MVP. Retention/legal hold rules for drafts can be reviewed before production policy is finalized.
+- After success, remove the draft from the active draft workspace and show a clear confirmation; on failure, preserve the draft and explain how to retry.
