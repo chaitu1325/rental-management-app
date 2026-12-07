@@ -786,3 +786,6 @@ Keep mobile focused on frequent daily operational work and field capture, includ
 
 
 - Record D128 as confirmed: ended leases remain available in a distinct Past/Ended view, are read-only for routine use, and retain links to related financial and operational history. Do not automatically delete or archive them after a fixed period; any correction or reopening requires a separately authorized, audited workflow.
+
+
+- Record D129 as confirmed: provide a concise, read-only lease activity timeline showing key lifecycle events (draft created/updated, preview generated, activated, amended, ended, discarded where applicable) with actor and timestamp. Respect organization timezone and record-level access; do not expose private field contents or duplicate the full audit log.
