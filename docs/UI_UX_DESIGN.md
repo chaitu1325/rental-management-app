@@ -1210,3 +1210,12 @@ Provide limited customization for approved dashboard widgets:
 - Do not automatically delete or archive ended leases after an arbitrary fixed period in MVP. Retention and legal-hold policy will be decided before production.
 - Any correction or reopening of an ended lease must use a separately authorized, explicit, audited workflow; ordinary editing must not silently reactivate or alter historical records.
 - Apply current organization membership and record-level authorization whenever past lease data is opened or exported.
+
+
+## D129: Lease activity timeline
+
+- Provide a lightweight, read-only activity timeline for key lease lifecycle events: draft created/updated, preview generated, activated, amended, ended/terminated, and discarded where applicable.
+- Each visible event shows a concise action label, actor (when authorized and available), and timestamp displayed in the organization's timezone. Preserve the underlying event timestamp consistently for audit purposes.
+- Do not expose private document contents, sensitive field values, or details the viewer is not authorized to access. The timeline is a summary, not a replacement for the security/audit log.
+- Show events in chronological order with the newest event easiest to find; use pagination or bounded loading for long histories rather than loading an unlimited timeline.
+- Timeline access follows the same organization, role, and lease-record permissions as the lease itself. Failed operations that did not change lease state should not appear as successful lifecycle events.
