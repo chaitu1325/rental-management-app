@@ -451,3 +451,24 @@ These are product defaults for logical design. Legal/contract constraints must b
 - Add duplicate-review signals and idempotency keys. Heuristic similarity must not automatically merge or reject legitimate transactions.
 - Enforce D01–D04 tenant visibility at field and transaction level, including shared versus split-rent receipt rows and private references. Payment list queries are organization-scoped, permission-checked and paginated.
 - Payment-to-due allocation, cheque clearance, credit application, refund/reversal semantics and external reconciliation are deliberately not finalized by these defaults; obtain product-owner approval before schema/API implementation.
+
+
+## Confirmed rent allocation and settlement rules (D158–D163)
+- Partial payments allocate FIFO to the oldest outstanding rent due within the same responsibility scope. Shared rent remains lease-scoped; split rent remains tenant-responsibility-scoped. Rent payments do not automatically settle late fees/deposits.
+- A single payment can be split across multiple rent dues only within its responsibility scope. Rent, late fees and deposits remain separate allocation categories.
+- Overpayments remain unapplied credits at shared-lease or split-tenant scope. Future application requires an explicit authorized allocation; no automatic cross-tenant transfer/refund.
+- Cheques remain Pending Clearance and do not reduce outstanding until marked Cleared by an authorized user. Bounce/rejection reverses allocation and restores outstanding; retain evidence and actor/time.
+- Corrections/reversals are linked append-only events; refunds are separate outgoing transactions linked to original payments; chargebacks/rejections reverse affected allocations. Apply D10–D11 approval policies.
+- Reconciliation is manual status/reference/notes only in MVP; no bank integration, statement import or automatic matching.
+
+## Confirmed outstanding balance and statement defaults (D164–D172)
+- Persist rent dues separately from payment receipts, allocations, credits and adjustments. Calculate outstanding from valid received/cleared allocations and explicitly applied credits; pending cheques do not count as paid. Late fees remain separately identifiable.
+- Show due, paid/allocated, unapplied credit and outstanding as distinct values. Do not silently net unused credit into the headline outstanding figure.
+- Derive due status server-side from due date and financial events (Upcoming, Due, Partially Paid, Paid, Overdue, or authorized On Hold). Clients cannot set statuses.
+- Statements are read-only views over the event history with opening/closing balance, dues, allocations, credits, adjustments and reversals. Include period, currency, timezone and generation time.
+- PDF statement download/print is available to authorized viewers; CSV is organization-user-only and permission-checked. Statement generation never posts ledger entries.
+- Dashboard metrics separate collected/allocated, outstanding, overdue, unapplied credits and pending cheques; aggregation respects split-rent privacy.
+- Dispute flags are workflow metadata only; they do not themselves alter balances. Any financial effect requires a separately authorized transaction/event.
+- Reproducible balances are derived from persisted source events; caches are rebuildable. Statements show transaction and posting dates where they differ and link reversals to originals.
+
+**Still awaiting product-owner approval:** opening balance/history import; write-offs/waivers; formal tenant dispute workflow; scheduled versus on-demand statement issuance; and financial-period locking/backdating controls.
