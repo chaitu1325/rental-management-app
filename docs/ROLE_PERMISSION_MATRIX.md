@@ -253,3 +253,12 @@ This document is planning documentation only. It does not create application cod
 - Rent schedule changes and corrections to generated dues require explicit financial permissions, reasons and applicable configured approvals. Schedule editing does not grant payment-record correction/refund rights.
 - Lease overlap checks and rent due generation are backend integrity controls, not client permissions; all clients must receive consistent safe conflict/error results.
 - Expiry reminders do not grant authority to renew, extend, terminate or close a lease.
+
+
+## Lease financial decision permissions (D138–D142)
+
+- Only users with lease-term/schedule permissions may create custom schedules or rent-increase versions; require effective date, reason and applicable organization approval. Existing generated dues cannot be silently rewritten.
+- Split-rent responsibility changes, credit adjustments and transfers require explicit financial permission, reason and audit history. No cross-tenant credit transfer is automatic.
+- Late-fee rules can be configured only by authorized Owner/Admin roles or explicitly delegated roles. Fee waivers/corrections require the relevant financial permission and configured approval.
+- Deposit contribution corrections and non-proportional refund/deduction allocations require explicit financial permission, reason/evidence and applicable approval. Tenant users see only their permitted deposit contribution/statement details under the established joint-lease privacy rules.
+- Client-side visibility is not authority: enforce all calculations, allocations, approvals and corrections server-side.
