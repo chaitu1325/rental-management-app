@@ -243,3 +243,13 @@ Until these decisions are confirmed, treat the proposed defaults as conservative
 ## 15. Scope boundary
 
 This document is planning documentation only. It does not create application code, database migrations, API endpoints or UI screens. Implementation requires detailed design review and explicit project-owner approval.
+
+## Lease lifecycle permission clarifications (D130–D137)
+
+- Lease-party access is based on an explicit relationship. Legal tenants receive their own lease-party portal scope; guarantors and occupants do not receive tenant portal access by default. Primary-contact designation does not grant broader data or financial permissions.
+- Creating, activating, renewing, materially amending, terminating, reopening or discarding a lease are distinct actions. Enforce each action server-side and apply organization-configured approvals where applicable.
+- Only authorized users may view or regenerate draft agreements and template versions. Regeneration is an explicit action and must preserve prior generated versions.
+- Move-in/out checklist completion permissions are scoped to the assigned step and relevant individual/unit record; completing a checklist does not grant lease lifecycle authority.
+- Rent schedule changes and corrections to generated dues require explicit financial permissions, reasons and applicable configured approvals. Schedule editing does not grant payment-record correction/refund rights.
+- Lease overlap checks and rent due generation are backend integrity controls, not client permissions; all clients must receive consistent safe conflict/error results.
+- Expiry reminders do not grant authority to renew, extend, terminate or close a lease.
