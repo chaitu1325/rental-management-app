@@ -780,3 +780,6 @@ Keep mobile focused on frequent daily operational work and field capture, includ
 
 
 - Record D126 as confirmed: provide a clear, explicit action to discard a lease draft, separate from archive/delete of an active lease. Confirm before discarding, identify that the draft and its draft-only data will be removed, and require the user to have authorized draft-management permission. No automatic deletion or bulk discard in MVP; retain audit evidence of the discard action.
+
+
+- Record D127 as confirmed: distinguish draft discard from active-lease termination/cancellation and any archive operation. Active leases must use a separate authorized workflow with a reason, effective date, impact summary, and confirmation; retain the lease and its financial/audit history. Do not physically delete active leases.
