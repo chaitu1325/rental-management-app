@@ -413,3 +413,17 @@ These decisions should be resolved with the relevant product workflow before imp
 ## 18. Scope boundary
 
 This is database planning documentation only. It does not create or change application code, Prisma models, SQL, migrations, APIs, UI screens, production infrastructure or provider configuration. Implementation requires a separate explicit approval.
+
+
+## Lease decisions confirmed for logical design (D130–D137)
+
+- LeaseParty distinguishes legal tenants, guarantors and occupants. Portal access is an explicit relationship; legal tenants receive lease-party access by default, while guarantors/occupants do not. Primary-contact status is separate from permissions.
+- A unit has at most one exclusive active occupancy arrangement. Joint tenants are LeaseParty rows on one Lease. Enforce overlap checks transactionally with appropriate locking/serialization; do not rely only on a preflight query.
+- Renewal/extension and material amendments create versioned history with effective dates. Preserve prior terms, generated documents, rent schedule history and audit evidence.
+- LeaseDocument generation records the exact template identifier/version and populated data snapshot. Template edits affect future drafts only; explicit regeneration preserves prior generated versions.
+- Move-in/move-out checklist configuration is separate from lease lifecycle status. Track individual joint-tenant steps where applicable and shared unit-level steps separately.
+- RentSchedule changes are versioned and effective-dated. By default, changes affect only not-yet-generated RentDue rows. Existing dues and allocations require an explicit authorized correction, reason and applicable approval.
+- RentDue generation uses organization timezone and stable lease/schedule/period identity. Enforce idempotency at the persistence/service boundary so retries and concurrent workers cannot create duplicate dues.
+- Lease expiry reminders are informational only; they never create a renewal or change lifecycle status automatically.
+
+The following remain product-owner decisions before physical schema/API implementation: inclusive/exclusive end-date semantics; proration and custom interval calculations; rent increase timing/calculation; split-rent rounding, reassignment, overpayment and unallocated-credit treatment; late-fee calculation and enforcement; and joint-tenant deposit responsibility/refund allocation. Do not encode guessed defaults for these rules in migrations or financial calculations.
