@@ -1200,3 +1200,13 @@ Provide limited customization for approved dashboard widgets:
 - Apply configured organization approval requirements where relevant; do not invent a universal approval threshold. Record actor, organization, action, reason, effective date, timestamp, and resulting status in the audit trail.
 - If the operation fails, keep the current lease state unchanged and explain the failure. Show the resulting status only after server confirmation.
 - Detailed legal notice, deposit settlement, and jurisdiction-specific termination rules remain subject to separate product/legal decisions; this workflow is not a substitute for them.
+
+
+## D128: Ended lease history
+
+- Keep ended/terminated leases discoverable in a distinct `Past` or `Ended` view, separate from current active leases and drafts.
+- Default ended lease details to read-only for routine users. Preserve access to the agreement, prior versions, rent schedule, payment records, deposit records where available, and related maintenance/inspection history according to existing permissions.
+- Provide simple status/property/date filters consistent with the lease workspace; do not mix ended leases into active-lease counts or upcoming operational reminders.
+- Do not automatically delete or archive ended leases after an arbitrary fixed period in MVP. Retention and legal-hold policy will be decided before production.
+- Any correction or reopening of an ended lease must use a separately authorized, explicit, audited workflow; ordinary editing must not silently reactivate or alter historical records.
+- Apply current organization membership and record-level authorization whenever past lease data is opened or exported.
