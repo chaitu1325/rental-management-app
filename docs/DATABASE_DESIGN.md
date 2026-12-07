@@ -193,7 +193,7 @@ Overpayments, unallocated credits, refunds, payment reversals, allocation orderi
 | DepositPartyAllocation | Optional tenant-level responsibility/refund allocation | deposit_transaction_id, lease_party_id, amount |
 | DepositEvidence | Supporting inspection/document references | deposit_transaction_id, document_id, notes |
 
-Deposits are separate from rent. Partial collections and multiple refunds/deductions are transactions. Preserve reason, evidence, actor and approval. Do not silently delete or rewrite deposit transactions. Tenant-level allocation is optional where a joint lease needs responsibility tracking; exact rules require product confirmation.
+Deposits are separate from rent. Partial collections and multiple refunds/deductions are transactions. Preserve reason, evidence, actor and approval. Do not silently delete or rewrite deposit transactions. Under D142, track known tenant contributions and default to proportional allocation; explicit alternatives require per-party amounts and a reason.
 
 ## 7. Documents and private file metadata
 
@@ -383,11 +383,11 @@ These decisions should be resolved with the relevant product workflow before imp
 2. **Organization lifecycle:** What verification fields/documents are required for Individual Landlord versus Property Management Company registration?
 3. **Ownership parties:** Are property owners always represented as global Users, or can they be external contacts without login accounts? This proposal allows external owner records.
 4. **Management agreement scope:** Which service codes and authority levels are mandatory, and can one agreement cover multiple properties?
-5. **Lease dates:** Are end dates inclusive, and what exact rules define month-to-month/open-ended leases and renewal continuity?
-6. **Rent frequency:** How are custom intervals, short/long first periods, proration and rent increases calculated?
-7. **Joint rent:** Exact split calculation/rounding, reassignment of a tenant share, overpayments, unallocated credits and refunds.
+5. **Lease dates:** D138 confirms inclusive calendar dates and calendar-day proration for partial periods. Month-to-month/open-ended renewal continuity still requires separate lifecycle specification where applicable.
+6. **Rent frequency:** D138–D139 confirm partial-period proration, explicit custom interval/unit and prospective versioned rent increases; remaining edge cases must follow these rules.
+7. **Joint rent:** D140 confirms largest-remainder rounding, responsibility-scoped credits and prospective share changes; explicit corrections retain approval/audit history.
 8. **Payment corrections:** Who can void/correct a manual receipt, what reason/evidence is required and when second approval is mandatory?
-9. **Deposit responsibility:** Is deposit responsibility tracked per tenant in all joint leases or only when explicitly configured? How are deductions/refunds allocated?
+9. **Deposit responsibility:** D142 confirms tracking known tenant contributions and proportional default settlement; explicit alternatives require documented per-party allocation.
 10. **Currency:** Which currency minor-unit/decimal scales are supported, and should one organization be allowed to record transactions in a currency different from its default?
 11. **Documents:** Final document categories, tenant-visible defaults, versioning rules and retention by category.
 12. **Tenant access:** For split-rent joint leases, which payment rows and statements can each tenant see?
