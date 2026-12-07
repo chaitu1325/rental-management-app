@@ -271,3 +271,12 @@ This document is planning documentation only. It does not create application cod
 - Payment history, receipt download, allocation status and payer/reference fields are independently permission-checked. Tenant access follows D01–D04 and does not expose other split-rent tenants' individual rows or private references.
 - Payment correction, reversal, refund, chargeback, cheque-clearance and reconciliation privileges are not granted by payment-recording permission; their authority and approval workflow remain pending product-owner decisions.
 - Enforce organization scope, amount/field visibility and actor audit server-side for web, mobile, exports and APIs.
+
+
+## Rent allocation and statement permissions (D158–D172)
+- Payment recording does not itself grant authority to allocate, apply credits, clear cheques, reverse, refund, charge back or reconcile; each action requires its own explicit financial capability and organization/property scope.
+- FIFO allocation is a server-side financial rule, not a client-selected override. Any exception/correction requires separately authorized workflow and audit.
+- Only authorized finance users may apply unapplied credits, clear cheques, post correction/reversal/refund/chargeback events or mark reconciliation status, subject to D10–D11 approval rules.
+- Organization users may view/export statements only within their financial visibility and assigned-property scope. CSV exports are restricted to authorized organization users and audited.
+- Tenants may view/download only their permitted lease/party statements. Shared-rent visibility follows D01–D03; split-rent statements exclude other tenants' individual transactions and private references while retaining allowed aggregate lease progress.
+- A dispute flag does not grant permission to alter balances or waive obligations. Enforce all financial actions and field-level visibility server-side across clients and exports.
