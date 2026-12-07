@@ -549,3 +549,15 @@ Please review these items before high-fidelity screen designs are finalized:
 - Open decisions either resolved or carried forward explicitly.
 
 Only after product-owner approval of these wireframes should high-fidelity visual mockups be treated as approved. Application code remains out of scope until separately authorized.
+
+
+## Lease workflow consistency addendum (D130–D137)
+
+- Lease party selector distinguishes Legal Tenant, Guarantor and Occupant; primary contact is a separate designation. Explain that guarantors/occupants do not receive tenant portal access by default.
+- Lease creation/activation displays a clear unit occupancy conflict if an overlapping exclusive lease exists. Joint tenants are added to the same lease. The server remains authoritative for concurrent conflicts.
+- Lease detail shows the current effective terms version and a read-only prior-version history. Renewal and material amendment are explicit actions with effective dates and approval state where configured.
+- Draft document preview identifies the exact template version and saved lease data version. Regeneration is explicit and does not erase prior generated copies.
+- Move-in/out checklists distinguish individual tenant steps from shared unit steps and show required/optional status, owner and progress.
+- Rent schedule editor previews future affected periods. Existing generated dues are not silently rewritten; corrections use a separate authorized workflow with reason/approval.
+- Rent due generation and lease expiry reminders are background operations with visible safe status where useful; reminders never imply automatic renewal or payment collection.
+- Do not display or calculate final date proration, split-rent rounding/reallocation, late fees or joint deposit allocation until the relevant product-owner rules are confirmed.
