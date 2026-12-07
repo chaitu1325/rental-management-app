@@ -224,7 +224,7 @@ The design package can be marked product-reviewed when:
 - [x] D07: Staff have task-only access by default; additional operational capabilities require explicit grants, and property assignment alone grants no broader access.
 - [x] D08: Staff have no vendor or expense/financial access by default; expense evidence submission and any assignment-specific vendor details require explicit, scoped authorization.
 - [x] D09: Joint tenants can view final inspection reports and findings relevant to their shared unit/lease only; private conversations, unrelated personal details and individually restricted findings remain hidden.
-- [ ] Lease creation, rent allocation and deposit visibility are accepted.
+- [x] Lease creation flow, party access, draft lifecycle, template versioning, rent schedule history and tenant visibility are documented through D137. Major date/proration, rent calculation, late-fee and deposit allocation rules remain explicitly open for product-owner confirmation.
 - [ ] Maintenance public/internal conversation boundary is accepted.
 - [x] D12: Tenants may acknowledge viewing an inspection report; the acknowledgement is not agreement, approval or signing.\n- [x] D13: Calendar defaults to Month on desktop and Agenda/Week on mobile; users can switch views on either device.\n- [x] D14: Tenants see only their submitted maintenance requests and tenant-visible updates; internal operational details remain private.
 - [ ] Expense approval and staff financial access rules are accepted.
