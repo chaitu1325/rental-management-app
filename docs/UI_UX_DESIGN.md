@@ -1270,3 +1270,38 @@ Provide limited customization for approved dashboard widgets:
 - Reminders are informational and do not renew, extend, terminate or close a lease automatically.
 - Expiry and renewal actions remain explicit, authorized and audited. Do not infer consent or create a new term because a reminder was delivered or ignored.
 - Preserve the original term and history when a lease reaches its end date; final date semantics and any jurisdiction-specific consequences require separate product/legal confirmation.
+
+
+## D138–D142: Lease dates, rent calculations and deposits
+
+### D138 — Inclusive dates and partial-period proration
+- Treat lease start and end dates as inclusive calendar dates in the organization's timezone. A lease ending on a date remains valid for that calendar date.
+- For a partial first or final billing period, calculate daily rent as scheduled period rent divided by the number of calendar days in that billing period, multiplied by chargeable occupied days within the inclusive lease dates.
+- Round the resulting charge once to the currency's supported minor unit. Show the billing period, total days, chargeable days, daily rate and rounded amount before confirmation.
+- Do not use device timezone or elapsed 24-hour durations to determine calendar-day occupancy. Legal/contract terms that require a different treatment must be explicitly represented and reviewed before production.
+
+### D139 — Custom intervals and rent increases
+- A custom schedule requires a positive interval length, explicit unit, first due date and clearly defined period boundaries; reject zero/negative or ambiguous schedules.
+- Rent increases are explicit, authorized, versioned changes with a fixed amount or percentage, effective date and reason. Preview affected future dues before confirmation.
+- Apply increases prospectively to not-yet-generated dues. Never silently alter generated dues, payment allocations or prior schedule versions.
+- Do not automatically apply market, inflation or index-linked increases in MVP. Any such clause must be manually reviewed and entered as an explicit schedule change.
+
+### D140 — Split-rent rounding and overpayment credits
+- Calculate each tenant's configured share for a rent due and allocate rounding remainders using the largest-remainder method so individual allocations always sum exactly to the lease-level due.
+- Round to the supported currency minor unit; show each party's responsibility and the aggregate due clearly.
+- Keep unapplied overpayments as credits at the same responsibility scope: lease-level for shared rent, individual responsibility for split rent. Do not automatically refund, transfer credit between tenants or offset an unrelated tenant's obligation.
+- Changes to split shares apply to future dues by default. Existing due allocations or credits can change only through an explicit authorized correction with reason, applicable approval and audit history.
+
+### D141 — Simple, non-compounding late fees
+- Late fees are optional and disabled unless an organization explicitly configures them.
+- MVP supports either a fixed amount or a percentage of the overdue rent amount, applied once per rent due after its configured grace period. Do not compound fees or accrue them daily/repeatedly.
+- Display the grace-period end, fee basis, rate/amount and resulting fee before the rule is enabled; identify fees separately from rent principal.
+- A fee correction/waiver requires an authorized action, reason and audit history. Organizations must configure only terms permitted by applicable law and their agreement; legal requirements take precedence.
+
+### D142 — Joint-tenant deposit contribution and settlement
+- Record deposit contributions against the contributing lease party when known; show the contribution ledger separately from rent.
+- Default refund and deduction allocation is proportional to recorded contributions. Do not assume equal shares when contribution evidence is missing.
+- If contribution data is unavailable or an agreed allocation differs, an authorized user must enter explicit per-party amounts and a reason. Validate that allocations reconcile to the total transaction.
+- Preserve supporting evidence, actor, timestamp and approval where configured. Refunds/deductions are append-only transactions; never silently rewrite contribution history or redistribute a party's amount.
+
+These defaults require jurisdiction-specific legal review before production and must not override mandatory law or the signed contract.
