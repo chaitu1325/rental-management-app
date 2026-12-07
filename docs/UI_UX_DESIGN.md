@@ -1219,3 +1219,54 @@ Provide limited customization for approved dashboard widgets:
 - Do not expose private document contents, sensitive field values, or details the viewer is not authorized to access. The timeline is a summary, not a replacement for the security/audit log.
 - Show events in chronological order with the newest event easiest to find; use pagination or bounded loading for long histories rather than loading an unlimited timeline.
 - Timeline access follows the same organization, role, and lease-record permissions as the lease itself. Failed operations that did not change lease state should not appear as successful lifecycle events.
+
+
+## D130–D137: Lease lifecycle and operational consistency
+
+### D130 — Lease party types and portal access
+- Identify legal tenants, guarantors and occupants as distinct party relationships in lease creation, details and tenant records.
+- Only legal tenant parties are leaseholders and receive the lease-party tenant portal experience by default. Guarantors and occupants do not receive portal access unless a separate explicit access relationship is authorized.
+- Identify the primary contact separately; primary-contact status does not grant additional financial or document permissions.
+- Apply the same relationship and access rules to web, Android, iOS, notifications, exports and offline data.
+
+### D131 — Unit occupancy conflict protection
+- Permit only one exclusive active occupancy arrangement for a unit at a time. Multiple legal tenants sharing the unit must be parties to the same lease, not competing active leases.
+- Check proposed lease dates and current occupancy on the server within a transaction with appropriate locking/serialization. Concurrent create/activate requests must not bypass the overlap rule.
+- Show a clear conflict and the conflicting lease's safe summary to authorized users; do not disclose another organization's or unauthorized tenant's details.
+- Preserve historical leases; do not treat a past or non-overlapping lease as a conflict.
+
+### D132 — Renewal and amendment history
+- Treat renewal/extension and material changes to active lease terms as explicit, authorized lifecycle operations, not ordinary edits to historical terms.
+- Create a new version with effective dates and preserve prior terms, generated agreement document/version, rent schedule history and audit events.
+- Show the current effective version prominently and make prior versions available read-only to authorized users.
+- Apply the organization's configured approval policy where relevant. A renewal or amendment must not be treated as digitally signed/approved in MVP.
+
+### D133 — Lease template version snapshots
+- Each generated draft records the exact template identifier/version and the lease data snapshot used to generate it.
+- Changes to a system or organization template affect future drafts only; they do not silently alter existing drafts or generated documents.
+- An authorized user may explicitly regenerate a draft from a newer template/version. Show that this replaces the current draft document version while preserving prior generated versions and activity history.
+- Keep generated drafts clearly marked Draft / Not active; template editing does not activate, approve or sign a lease.
+
+### D134 — Move-in and move-out checklists
+- Provide a guided standard checklist for move-in and move-out, covering the applicable tenant onboarding, verification, inspection, inventory, utility and financial reconciliation steps already in scope.
+- Organizations may mark supported steps required or optional; do not allow a checklist setting to bypass legal, security or record-authorization requirements.
+- Track joint tenants' individual onboarding/completion steps independently where the step concerns an individual, while keeping unit-level inspection/inventory steps shared where appropriate.
+- Show incomplete steps and responsible role clearly. Checklist completion is operational tracking and does not itself approve/sign an agreement or silently activate/terminate a lease.
+
+### D135 — Rent schedule changes
+- Version rent schedules and record their effective dates and authorized actor.
+- By default, a schedule change applies prospectively to rent dues that have not yet been generated. Existing generated dues, payments and allocations remain unchanged.
+- Correcting an already-generated due requires a separate authorized correction with reason, approval where configured and an audit trail; never silently rewrite financial history.
+- Clearly preview the affected future periods before confirming a schedule change. Detailed proration, rent-increase calculation and allocation math remain pending product-owner decisions.
+
+### D136 — Safe rent due generation
+- Generate rent dues from the effective schedule using the organization's timezone and a stable schedule/period identity.
+- Generation must be idempotent and safe to retry; repeated jobs, concurrent workers or manual retries must not create duplicate dues for the same lease/schedule/period.
+- Use bounded background processing and preserve a traceable generation outcome. A failed generation must be safely retryable without duplicating successful periods.
+- Due generation creates accounting records only; it never charges a tenant or initiates a payment.
+
+### D137 — Lease expiry and renewal reminders
+- Use configurable advance reminders for upcoming lease expiry/renewal, routed to authorized organization users and relevant tenant parties according to notification permissions.
+- Reminders are informational and do not renew, extend, terminate or close a lease automatically.
+- Expiry and renewal actions remain explicit, authorized and audited. Do not infer consent or create a new term because a reminder was delivered or ignored.
+- Preserve the original term and history when a lease reaches its end date; final date semantics and any jurisdiction-specific consequences require separate product/legal confirmation.
