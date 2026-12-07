@@ -783,3 +783,6 @@ Keep mobile focused on frequent daily operational work and field capture, includ
 
 
 - Record D127 as confirmed: distinguish draft discard from active-lease termination/cancellation and any archive operation. Active leases must use a separate authorized workflow with a reason, effective date, impact summary, and confirmation; retain the lease and its financial/audit history. Do not physically delete active leases.
+
+
+- Record D128 as confirmed: ended leases remain available in a distinct Past/Ended view, are read-only for routine use, and retain links to related financial and operational history. Do not automatically delete or archive them after a fixed period; any correction or reopening requires a separately authorized, audited workflow.
