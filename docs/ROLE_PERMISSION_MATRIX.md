@@ -386,3 +386,11 @@ No permission is implied by property assignment alone. Enforce all controls serv
 - Import history and row-level errors are visible only to the initiating user and authorized organization administrators/import managers; error reports must not reveal restricted fields or records.
 - Platform support personnel do not receive routine access to organization import contents; any exceptional support access must be explicitly authorized and audited.
 - Tenant users and public visitors cannot initiate or inspect organization imports.
+
+
+## Bulk operations and export authorization — D250–D264
+- Bulk capability is operation-specific and separate from ordinary single-record permissions. Owner/Admin may administer bulk operations within their organization; other roles require explicit scoped grants for the relevant operation and property/record scope.
+- Authorization is rechecked for every target at execution time. If one target is inaccessible, skip it with a safe reason; never widen scope or expose restricted record details in previews, progress or error reports.
+- Invitation, rent-schedule generation, notification dispatch and document-upload permissions remain distinct. Existing approval policies, tenant responsibility visibility, notification preferences and document privacy apply unchanged.
+- Export permission is separate from view permission. Recheck row/field permissions and selected scope at generation and retrieval; tenant users cannot initiate organization-wide exports.
+- Only authorized users may inspect job details, item-level outcomes, audit metadata or retrieve generated files. Platform support has no routine access to organization bulk-job contents; exceptional access requires explicit authorization and audit.
