@@ -695,3 +695,15 @@ Only after product-owner approval of these wireframes should high-fidelity visua
 - Empty/data states: distinct Loading, No Activity, Data Incomplete, Data Unavailable and Error/Retry.
 - CSV generation safely encodes spreadsheet-formula-like text. Report tables and charts include keyboard/screen-reader support and accessible chart summaries.
 - Report fields remain minimal and permission-scoped; do not display unnecessary personal/contact/document data.
+
+
+## Data Import screens — D236–D249
+
+1. **Import type screen:** supported entities, required permissions, template download, supported CSV/XLSX formats and file/row limits.
+2. **Upload and mapping screen:** selected file summary, detected headers, source-to-field mapping, required-field indicators, template version and validation of mapping.
+3. **Validation/preview screen:** summary counts for create, explicitly selected update, skip/duplicate and error; row table with source row number, normalized values, match reason and before/after changes for updates. No commit until explicit confirmation.
+4. **Commit confirmation:** organization and entity scope, selected updates, expected counts and clear warning that committed imports are not batch-rollbackable.
+5. **Import progress/history:** batch reference, initiated by, date/time, status, progress/counts and restricted error-report download. Completed rows remain visible in history.
+6. **Correction/retry:** show failed rows and actionable errors; user uploads corrected rows or corrected file, and idempotency prevents already committed rows from being duplicated.
+
+Do not display sensitive values in list previews or error files unless the current user has the relevant field permission. Never expose another organization's import history or uploaded source.
