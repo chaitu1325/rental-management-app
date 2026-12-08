@@ -208,3 +208,7 @@ Collection reporting uses actual received/cleared dates rather than data-entry d
 ## Financial reporting safeguards — MVP scope (D206–D209)
 
 Reports use the organization's configured currency and never combine unlike currencies into one total (D206). Monetary calculations follow the ledger's fixed-point precision and consistent rounding boundaries (D207). Reports distinguish verified zero activity from missing, incomplete or unavailable data (D208). Sensitive financial report and snapshot access is audited separately from exports, with access restricted by role and scope (D209). No automatic foreign-exchange conversion is included in MVP.
+
+## Saved reports and secure report reuse — MVP scope (D210–D213)
+
+MVP includes personal saved report views that retain filter/date/display configuration and rerun using current data and permissions (D210), plus reusable organization report templates managed by authorized Owners/Admins (D211). Reports and snapshots remain authenticated and subject to current access checks; public or unauthenticated sharing is excluded (D212). Scheduled report generation and automated email delivery are deferred post-MVP; on-demand reports and permitted manual exports remain in scope (D213).
