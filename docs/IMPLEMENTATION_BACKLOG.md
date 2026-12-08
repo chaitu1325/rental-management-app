@@ -975,3 +975,27 @@ These acceptance rules remain subject to applicable law and agreement review bef
 - Test FIFO across multiple periods, partial settlement, same-scope constraints, pending/cleared/bounced cheques, reversals/refunds/chargebacks, credits, statement opening/closing reconciliation, timezone boundaries and split-rent data isolation.
 
 **Blocked for owner approval:** opening balance/import history; write-off/waiver authority; formal tenant dispute process; scheduled statement issuance; and period locking/backdated entries.
+## Rent collection backlog addendum — D173–D177
+
+Add the following MVP backlog capabilities and acceptance criteria:
+
+1. **Opening balance entry and historical import (D173)**
+   - Authorized Owner/Admin can record an opening rent balance for an existing tenancy with as-of date, reason, source/evidence and shared-lease or split-tenant responsibility allocation.
+   - Provide a separate historical transaction import with file validation, preview, row-level errors, duplicate warnings, explicit commit and auditable batch provenance.
+   - Imported records are labelled as historical imports; never fabricate receipts or claim independent bank verification.
+2. **Waiver/write-off adjustments (D174)**
+   - Authorized users can request full/partial waiver or write-off against a specific due/fee, with mandatory reason and amount.
+   - Apply D10–D11 organization approval rules; persist an append-only adjustment event and visible history. No automatic write-off.
+3. **Tenant disputes (D175)**
+   - Tenant can flag a specific due/payment, enter a reason and optionally attach evidence.
+   - Notify authorized finance users and expose tenant-safe status/outcome.
+   - Dispute does not itself pause due dates/fees, change balance, reverse payment or waive charges.
+4. **On-demand statements (D176)**
+   - Tenant and authorized organization users can generate/download statements on demand.
+   - No scheduled monthly statement jobs or automatic statement emails in MVP.
+5. **Backdating controls and statement history (D177)**
+   - Authorized finance users can backdate within configurable bounded window; exceptional older dates require Owner/Admin authorization, reason and approval/audit.
+   - Preserve issued-statement generation history; subsequent statements reflect linked corrections without silently rewriting prior issuance records.
+   - No full accounting period close/lock in MVP.
+
+Historical import remains distinct from bank reconciliation (D163). All features must preserve D01–D04 visibility, D158–D172 allocation/balance rules and append-only financial history.
