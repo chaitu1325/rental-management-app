@@ -1463,3 +1463,14 @@ Use clear actionable validation messages, preserve mapping and source context af
 - Attachment controls show accepted formats, 10 MB/file and five files/comment defaults, upload/scan status and retry errors. Downloads require sign-in and current ticket authorization.
 - Notifications are sent only for customer-visible events, with safe previews and no internal-note or sensitive attachment content. Display ticket acknowledgement even if email delivery fails.
 - Distinguish empty, loading, permission-denied, unavailable, validation and network-error states. Preserve draft text and safe attachments on recoverable failures; do not report a ticket/comment as submitted until persisted.
+
+
+## Help Centre experience — D282–D297
+- Provide a Help Centre landing page with role/topic categories, search, featured getting-started guides and a clear Contact Support entry point.
+- Default article language to the selected app language. If unavailable, clearly label the available language and offer a language switch; never imply an unreviewed translation exists.
+- Search results show title, concise summary, topic and language. Search published content only; support curated cross-language terms and synonyms without promising AI semantic translation.
+- Article pages use accessible headings, lists, numbered steps, descriptive links, meaningful image alt text and mobile-responsive reading width. Instructional images have equivalent text.
+- Contextual help appears near relevant workflows and empty/error states; it opens the relevant article without bypassing normal authentication or permissions.
+- Include optional Yes/No helpfulness feedback. Contact Support opens a ticket draft and may include article/page context only after the user confirms; never submit automatically.
+- Platform content administration supports language-specific draft, preview, review, publish, unpublish and archive states with version history and reviewer/publisher attribution. Organization users do not manage global content.
+- Show loading, no results, search unavailable, article retired/not found and permission-required states clearly. Keep drafts/archived articles out of ordinary navigation/search.
