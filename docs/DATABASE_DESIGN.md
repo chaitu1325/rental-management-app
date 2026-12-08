@@ -606,3 +606,13 @@ Add logical data-model requirements (not a finalized physical schema):
 - Enforce job and item idempotency transactionally with the underlying domain operation. Recheck current authorization and business constraints at execution time; do not rely on permissions captured at preview time.
 - Use private provider-independent object storage for source/output files, authenticated retrieval and short-lived access (24-hour default export expiry). Cleanup follows configured operational/legal retention and is auditable.
 - Audit bulk job creation, confirmation, execution, cancellation-before-start, per-item outcomes and export generation/retrieval separately from business-record audit events. Audit records are append-only for ordinary roles.
+
+
+## Support ticket data model — D265–D281
+- **SupportTicket:** ID, requester user ID, scope type (personal or organization), optional organization/property/related-record references, category, subject, description, priority, status, assignee/support-queue reference, created/updated/resolved/closed timestamps and retention metadata. Organization linkage must be explicit; never infer it from requester membership.
+- **SupportTicketComment:** ticket ID, author, body, visibility (customer-visible or support-internal), created timestamp and immutable event identity. Enforce visibility in every query/API path.
+- **SupportTicketAttachment:** ticket/comment ID, private object reference, original filename, validated media type/size, scan state, uploader, created timestamp and retention state. No public URLs; authorize each read/download.
+- **SupportTicketEvent:** ticket ID, event type, actor, timestamp and safe before/after metadata for status, priority, assignment and resolution/closure. Keep append-only for ordinary roles.
+- **SupportTicketParticipant** (optional explicit participation): ticket ID, user ID, permitted role/scope and added-by metadata. Use only where an authorized support workflow explicitly adds a participant; never grant access based on organization membership alone.
+- Keep notifications idempotent and separate from ticket/comment persistence. Ticket/comment commit succeeds independently of email/push delivery; dispatch retries must not duplicate comments or customer-visible notifications.
+- Retention applies to ticket records, comments, attachments and audit events according to configured policy/legal holds. Attachment cleanup must not break required ticket/audit history; record authorized deletion/anonymization events.
