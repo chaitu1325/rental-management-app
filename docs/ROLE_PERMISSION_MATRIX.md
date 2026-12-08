@@ -376,3 +376,13 @@ No permission is implied by property assignment alone. Enforce all controls serv
 - D233: CSV safe encoding is applied consistently for every authorized exporter.
 - D234: Accessibility features are available without changing access rights; keyboard or assistive-technology use does not bypass authorization.
 - D235: Expose only fields required for the report and permitted by the user's role, assignment and D01–D04 visibility.
+
+
+## Data import authorization — D237 and D246–D247
+
+- Import capability is separate from ordinary create/edit permissions. Organization Owner/Admin may import by default; other roles require an explicit organization-scoped import grant for the relevant entity types and property scope.
+- Import authorization is checked when uploading, previewing, committing, checking status and downloading error reports. Recheck current membership, role, property assignment and field-level permissions at commit time.
+- A user may update a matched record only if they also have permission to edit that entity and the selected fields. Sensitive lease, financial, identity and verification fields require their normal specialized permissions and approval rules.
+- Import history and row-level errors are visible only to the initiating user and authorized organization administrators/import managers; error reports must not reveal restricted fields or records.
+- Platform support personnel do not receive routine access to organization import contents; any exceptional support access must be explicitly authorized and audited.
+- Tenant users and public visitors cannot initiate or inspect organization imports.
