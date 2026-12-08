@@ -668,3 +668,10 @@ Only after product-owner approval of these wireframes should high-fidelity visua
 - Organization Templates: Owners/Admins can create, edit and publish reusable report configurations. Members can select templates only for reports and data they are independently authorized to access.
 - Sharing/access: report and snapshot destinations require sign-in and current authorization. No public-link or unauthenticated access state.
 - MVP report controls contain on-demand generation and authorized manual export only; omit recurring schedules and automated email delivery.
+
+## Saved-view governance and snapshot retention — D214–D217
+
+- Saved Views section: display “N of 20” personal views. At the limit, require explicit deletion or replacement before another view is saved.
+- Organization Templates: show Edit, Unpublish and Retire actions only to authorized Owners/Admins. Confirm that historical generated snapshots remain unchanged.
+- Invalid saved view: show unavailable filter names and a clear “Edit filters” path; keep the saved view, disable Run until corrected and never run a broadened query.
+- Report History/Snapshot details: show retention context where appropriate. Retention changes and snapshot deletion are restricted and audited; honor applicable legal holds and obligations.
