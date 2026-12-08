@@ -216,3 +216,7 @@ MVP includes personal saved report views that retain filter/date/display configu
 ## Saved report governance and retention — MVP scope (D214–D217)
 
 Personal saved report views are limited to 20 per user per organization, with explicit delete/replace behavior (D214). Organization Owners/Admins may edit, unpublish or retire templates without changing previously generated snapshots (D215). Saved views with filters no longer permitted must be corrected before execution; the system must not silently broaden results (D216). Generated snapshots follow organization-configured retention and applicable legal requirements, with authorized/audited deletion and no arbitrary short fixed default (D217).
+
+## Report privacy and governance — MVP scope (D218–D221)
+
+Reports enforce field-level and row-level access, including protections against sensitive information being inferred from aggregates or drill-downs (D218). Personal saved views are private to their creator, while organization templates are shared within the organization without granting data permissions (D219). Referenced organization templates are retired rather than hard-deleted, preserving historical context (D220). Report-access and export audit records are append-only and protected from ordinary user modification or deletion (D221).
