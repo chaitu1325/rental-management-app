@@ -183,3 +183,7 @@ MVP does not include scheduled monthly statement emails/jobs, accounting-style p
 ## Rent reminders and collection communication — MVP scope (D178–D181)
 
 MVP includes an organization-configurable backdating window defaulting to 30 calendar days, with exceptional older dates requiring Owner/Admin authorization and audit (D178). It includes tenant rent reminders at 7 days before due, due date, 3 days overdue and 7 days overdue by default, configurable/disableable by the organization (D179). Shared-rent reminders are sent to all lease parties; split-rent reminders are tenant-specific, and aggregate alerts are finance-restricted (D180). Authorized finance users receive overdue notifications and an internal follow-up task is created after 3 days overdue (D181). Automated legal notices, threats, enforcement and legal action are excluded.
+
+## Payment confirmations and overdue follow-up — MVP scope (D182–D185)
+
+MVP includes payment-commit notifications with receipt access under shared/split tenant visibility rules, with pending cheques clearly distinguished from cleared payments (D182). Partial-payment reminders show only the remaining outstanding amount and stop on full settlement (D183). Overdue follow-up tasks route to the designated authorized property finance/manager user or organization finance queue, with audited reassignment (D184). Outstanding reminders continue during a dispute with neutral Under Review wording and no automatic financial effect (D185).
