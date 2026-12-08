@@ -718,3 +718,14 @@ Do not display sensitive values in list previews or error files unless the curre
 6. **Bulk document mapping:** Show each selected file, explicitly chosen target record and document category, validation status and duplicate/version warning. Require confirmation before linking files.
 7. **Export request/history:** Show CSV format, selected columns/filters/scope, queued/processing/ready/failed/expired status, row count and expiry. Download is available only after fresh authentication/authorization; no public links.
 8. **Empty/error states:** Distinguish no selected records, no eligible targets, all skipped, partial completion, failure and expired output. Preserve filters and selection context where safe when retrying.
+
+
+## Support Ticket Management screens — D265–D281
+1. **New ticket:** Category, subject, description, optional explicit organization/property link and attachments. Explain ticket visibility before submit; personal/account tickets are requester-private plus authorized platform support.
+2. **Requester ticket list:** Only the signed-in requester's tickets, with category, status, last update and pagination. No tickets from other organization members.
+3. **Ticket conversation:** Customer-visible replies, status timeline, attachments and resolution summary. Internal notes and support-only metadata are never present in the customer response payload.
+4. **Organization ticket view:** Only explicitly linked organization/property tickets, for permitted Owner/Admin or designated roles. Personal tickets are excluded even when requester belongs to the organization.
+5. **Support queue:** Authorized support staff see assigned tickets or their authorized queues; support leads/Super Admin can assign/reassign and manage priority/status. Internal notes have a distinct, explicit support-only composer.
+6. **Attachment handling:** Show private upload/scan/download status and clear size/type errors; require current ticket permission for every download.
+7. **Resolution/reopen:** Support resolution summary and timestamp; requester may reopen within seven calendar days. Afterward, create a new ticket with an optional link to the closed ticket.
+8. **Error/empty states:** Distinguish no tickets, no authorized organization tickets, loading, failed submission, failed attachment, unavailable and permission denied. Preserve drafts on recoverable errors.
