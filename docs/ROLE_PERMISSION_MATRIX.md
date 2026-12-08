@@ -411,3 +411,13 @@ No permission is implied by property assignment alone. Enforce all controls serv
 - Separate article authoring from publication authority; publishing requires an authorized reviewer/publisher. Maintain actor, language version, version history and publication audit.
 - Analytics and search diagnostics are restricted to authorized platform administrators and aggregated/minimized; never expose one organization's usage or searches to another organization.
 - Contact Support opens the existing ticket flow and inherits all ticket visibility, attachment and participant permissions. Article context is included only after user confirmation; it does not grant ticket access.
+
+
+## Privacy and data protection permissions — D298–D316
+- Default to no access. Enforce organization, property, record, field and tenant-responsibility scope server-side on all views, search, notifications, exports, attachments, offline payloads and administrative actions.
+- Users may access/correct permitted profile information and submit privacy requests about their own data. Identity verification is required before disclosure or fulfillment; a user cannot request access to another tenant's or organization's confidential data.
+- Organization Owners/Admins may review organization-controlled data requests only within their legal/operational authority and organization scope. They cannot access personal account tickets, other organizations' data or platform-only security records by virtue of role.
+- Designated platform privacy/support administrators manage platform-level requests and cross-system fulfillment with least privilege. Sensitive access, exports, retention changes, deletion/anonymization and legal-hold overrides require explicit capability, reason and audit.
+- Financial, lease, tenancy, audit, dispute and legally required records cannot be deleted by ordinary users or through generic account deletion. Preserve required records and anonymize eligible personal identifiers only through authorized workflows.
+- Export permission is separate from read permission. Reauthorize at generation and retrieval; exclude third-party, internal-only and security-sensitive fields.
+- Restrict processor administration, logs, backups and incident evidence to designated operational/security roles. Audit privileged access; never expose credentials, tokens, OTPs or private note content.
