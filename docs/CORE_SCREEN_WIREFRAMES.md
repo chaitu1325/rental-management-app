@@ -595,3 +595,12 @@ Only after product-owner approval of these wireframes should high-fidelity visua
 - Provide read-only statements with period selector, opening/closing balance and linked transaction details. PDF is available to permitted tenants and organization users; CSV is organization-user-only with export permission.
 - Use accessible status labels and clear explanations for Pending Clearance, Unapplied Credit, Reversed, Refunded and Under Review. A dispute flag never implies that a balance is waived.
 - Preserve filters and statement period when navigating between a balance summary and its transactions; never expose restricted split-rent transaction rows in aggregated views.
+## Rent ledger and statement wireframe addendum — D173–D177
+
+- Add a separate **Opening balance** action for authorized users. Capture as-of date, shared-lease or split-tenant responsibility, amount, reason and source/evidence; preview the impact before commit.
+- Add a separate **Import historical transactions** workflow with upload, validation summary, row-level preview, duplicate/error review and explicit commit. Identify imported records as historical; do not generate fabricated payment receipts.
+- Add **Waive / write off** as a distinct adjustment action on a due/fee. Show amount, reason, approval path and resulting balance; never represent it as a payment or refund.
+- Tenant rent details include **Report a payment/rent issue** for a specific due/payment, reason and optional evidence. Show Under Review and organization response while clarifying that a dispute does not itself pause charges or alter balances.
+- Statement screen provides period selection and **Generate statement** on demand. No automatic monthly statement email/scheduled delivery in MVP.
+- Payment capture displays the permitted backdating window. Exceptional older dates require Owner/Admin authorization and reason. Show received date and posting date separately when different.
+- Preserve issued-statement generation history; subsequent statements include linked corrections without silently overwriting prior issuance records.
