@@ -707,3 +707,14 @@ Only after product-owner approval of these wireframes should high-fidelity visua
 6. **Correction/retry:** show failed rows and actionable errors; user uploads corrected rows or corrected file, and idempotency prevents already committed rows from being duplicated.
 
 Do not display sensitive values in list previews or error files unless the current user has the relevant field permission. Never expose another organization's import history or uploaded source.
+
+
+## Bulk operations and export screens — D250–D264
+1. **Bulk action selection:** Show permitted actions for the current list, selected count and eligible count. Hide unavailable actions without implying access to restricted records.
+2. **Configuration and preview:** Show organization/property scope, exact target records or safe identifiers, action settings, duplicate/ineligible counts and expected outcomes. Require explicit confirmation; no writes occur during preview.
+3. **Job progress:** Show job reference, queued/processing state, progress counts and start time. Allow cancellation only before processing begins. Leaving the page does not cancel the job.
+4. **Results:** Show completed/skipped/failed counts and per-item safe reason codes. Provide retry for failed eligible items only; successful items remain protected by idempotency.
+5. **Bulk notification preview:** Show recipient scope/count, channel, language, template and rendered message. Clearly state preference and deduplication rules; do not expose recipients to one another.
+6. **Bulk document mapping:** Show each selected file, explicitly chosen target record and document category, validation status and duplicate/version warning. Require confirmation before linking files.
+7. **Export request/history:** Show CSV format, selected columns/filters/scope, queued/processing/ready/failed/expired status, row count and expiry. Download is available only after fresh authentication/authorization; no public links.
+8. **Empty/error states:** Distinguish no selected records, no eligible targets, all skipped, partial completion, failure and expired output. Preserve filters and selection context where safe when retrying.
