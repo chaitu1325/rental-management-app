@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** D01–D69 and D71–D84 and D86–D119 confirmed; D70 and D85 deferred; remaining non-notification product decisions await review  
+**Status:** Confirmed decisions through D177, with D70 and D85 deferred; later batches remain under product-owner review  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -856,3 +856,14 @@ These decisions were explicitly approved by the product owner as one batch. They
 - **D172 — Statement consistency:** statements show transaction date, posting/record date where different, reference/receipt number, method and allocation details only where the viewer is authorized. Sort chronologically with deterministic tie-breaking and show reversals/adjustments as separate linked entries.
 
 **Major product-owner approvals still required before implementation:** whether organizations may enter opening balances/import historical rent/payment records; whether overdue balances or fees can be written off/waived and who approves; whether a tenant can formally dispute a rent/payment entry and what response/deadline workflow applies; whether statements are issued automatically on a schedule or only generated on demand; and whether a financial period can be locked against routine backdated entries. These are presented in the next approval batch in PR #10.
+## Rent collection decisions — Batch 3 approved (D173–D177)
+
+The product owner approved all five recommended decisions:
+
+- **D173 — Opening balances and historical imports:** MVP supports controlled opening rent balances for existing tenancies and a separate historical transaction import workflow. Opening balances require an as-of date, reason, source/evidence and responsibility-scope allocation. Historical imports require authorized access, file validation, preview, duplicate/error reporting and an auditable commit. Imported historical entries are clearly identified as imported records; the system must not fabricate original receipts or imply independently verified receipt/settlement.
+- **D174 — Waivers and write-offs:** Support explicit full/partial waivers and write-offs as distinct financial adjustments, never as payments or refunds. Record amount, affected due/fee, reason, actor, timestamp and approval outcome. Apply organization approval policy D10–D11; no automatic age- or inactivity-based write-offs.
+- **D175 — Tenant payment/rent disputes:** A tenant may flag a specific rent due or payment with a reason and optional evidence. Create an Under Review case and notify authorized finance users. A dispute alone does not pause due dates, late fees or collection status, waive an amount, or reverse a payment. Authorized organization users record the response/outcome; tenants see status and only permitted explanations.
+- **D176 — Statement issuance:** Statements are generated on demand in MVP for tenants and authorized organization users. No scheduled monthly statement generation or automatic statement email delivery in MVP.
+- **D177 — Financial periods and backdating:** No accounting-style period close/lock in MVP. Authorized finance users may enter backdated received dates within an organization-configurable bounded window. Dates outside that window require Owner/Admin authorization, reason and applicable approval/audit. Previously issued statements are never silently overwritten; later statements reflect linked corrections and statement-generation history is retained.
+
+These decisions supplement D143–D172. Historical imports do not change the manual-only reconciliation decision D163. Documentation only; no application code, schema, migration or API implementation is authorized.
