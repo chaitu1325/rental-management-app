@@ -303,3 +303,9 @@ No permission is implied by property assignment alone. Enforce all controls serv
 - Only authorized finance users may view aggregate payment/overdue information. Pending cheque state must be preserved in all tenant-facing views and messages.
 - Overdue tasks are assigned only to an authorized designated property finance/manager user or the authorized organization finance queue. Only users with the appropriate scoped task/finance permission may view or reassign; all changes are audited.
 - Dispute status and response details follow tenant visibility rules; internal notes and restricted evidence remain staff-only. Server-side authorization applies to notifications, tasks, receipts, exports and APIs.
+
+### Rent collection permissions (D186–D189)
+- D186: Owner/Admin receive the 7-day-overdue escalation; finance users retain existing operational notifications. Apply organization membership and notification authorization checks.
+- D187: tenants may upload optional payment evidence only for their own permitted due/payment claim; authorized finance reviewers may inspect it. Upload does not confer payment-recording authority.
+- D188: payment confirmation, cheque clearance, credit application, refunds and reversals require explicit scoped finance capability. Tenant roles cannot create or mutate payment, allocation, credit, refund or cheque-clearance ledger records.
+- D189: tenants may access/download receipts only within their D01–D04 visibility scope, after authentication and current authorization checks. No public receipt access.
