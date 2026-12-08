@@ -920,3 +920,10 @@ These decisions supplement D143–D172. Historical imports do not change the man
 - **D207:** Use the same fixed-point monetary representation and currency precision as the financial ledger. Apply rounding only at the defined display or aggregation boundary; do not introduce floating-point drift or inconsistent per-row rounding.
 - **D208:** Distinguish a valid period with zero activity from missing, incomplete, delayed or unavailable source data. Show zero only when the report can establish that the relevant data is complete; label unavailable/incomplete results clearly and do not silently substitute zero.
 - **D209:** Record access to sensitive financial reports and generated report snapshots, including actor, organization, report/snapshot identifier, access time, action and relevant scope. Keep access auditing separate from export auditing and restrict audit-log access to authorized roles.
+
+## Saved report views, organization templates, secure sharing and scheduling scope — D210–D213
+
+- **D210:** Users may save personal report views containing selected filters, date settings and display preferences. A saved view is a reusable query configuration, not a frozen data result; opening it runs the report against current authorized data and current permissions.
+- **D211:** Organization Owners/Admins may create and publish reusable report templates for members who already have the relevant report permissions. Templates configure report type, permitted filters and presentation only; they do not grant access or broaden data scope.
+- **D212:** Reports and snapshots remain available only inside authenticated app experiences. A recipient must authenticate and pass current organization, role, property and D01–D04 visibility checks. No public or unauthenticated report links.
+- **D213:** Automated/scheduled report generation and email delivery are deferred post-MVP. MVP supports on-demand reports, saved views, templates and explicitly authorized exports.
