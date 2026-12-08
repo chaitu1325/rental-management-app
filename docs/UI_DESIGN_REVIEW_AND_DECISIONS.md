@@ -893,3 +893,9 @@ These decisions supplement D143–D172. Historical imports do not change the man
 - **D191 — Review outcomes:** authorized finance reviewers may mark submitted evidence Accepted, Rejected or More Information Required, with a mandatory reason. Evidence review is not payment confirmation and never creates, clears, reverses or allocates a financial transaction by itself.
 - **D192 — Multiple submissions:** tenants may submit multiple evidence files against one due/payment claim. Preserve each submission, timestamp, submitter and its independent review history; do not overwrite prior evidence.
 - **D193 — Review notifications:** notify the submitting tenant when evidence review status changes, using privacy-safe wording. Show the detailed outcome/reason only after authentication and current authorization in the app.
+
+### Financial audit and export safeguards confirmed (D194–D197)
+- **D194 — Financial audit history:** maintain a durable, append-only audit trail for payment, allocation, credit, refund, waiver and write-off changes. Ordinary users cannot edit/delete audit events; access is limited to authorized roles. Retention must satisfy applicable legal requirements.
+- **D195 — Financial exports:** authorized finance users may export filtered payment and allocation records as CSV, with the same organization, responsibility-scope and role permissions as on-screen data.
+- **D196 — Export audit:** record the actor, timestamp, export type and applied filters/date range for financial exports. Exclude passwords, authentication secrets and unnecessary personal documents.
+- **D197 — Failed operations:** record failed/rejected financial operations for troubleshooting and security auditing, clearly distinguishing attempted/failed actions from committed transactions. Failures must not create successful ledger entries or alter balances.
