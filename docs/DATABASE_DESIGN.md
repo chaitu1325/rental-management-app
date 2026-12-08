@@ -581,3 +581,18 @@ Continue to derive balances from append-only dues, allocations, credits and adju
 - D233: Sanitize/escape CSV cell values that could be interpreted as spreadsheet formulas. Do not alter stored source values; apply safe export encoding at serialization.
 - D234: Provide semantic table data and chart summary/accessible data representation; accessibility is primarily a UI requirement, with APIs supplying labels and stable values.
 - D235: Report projections should select only necessary fields. Avoid copying unnecessary personal data/documents into report snapshots or exports; retain authorization and privacy boundaries.
+
+
+## Data import batch model and integrity — D238–D249
+
+Add logical data-model requirements (not a finalized physical schema):
+
+- **ImportBatch:** organization ID, initiated-by user ID, entity/import type, original filename, file format, template/schema version, stable batch key, status, started/finished timestamps, total/created/updated/skipped/failed counts and processing metadata.
+- **ImportRowResult:** batch ID, stable row key/fingerprint, source row number, outcome, matched target reference where authorized, validation/error codes, and committed target reference. Avoid copying unnecessary personal or document data into diagnostic fields.
+- **ImportMappingProfile (optional):** user/organization-scoped mapping preferences with template/schema version. Treat as untrusted configuration and revalidate before use; never store arbitrary executable expressions.
+- Enforce organization-scoped foreign keys and uniqueness; all matching queries include organization scope. A stable batch/row idempotency key prevents duplicate writes on retries.
+- Preview/validation results are separate from committed business records. Commit only after explicit confirmation and revalidate permissions, matches and business constraints in the transaction/worker.
+- Use per-row outcomes and bounded transactions so valid rows can commit while invalid rows are reported. Preserve referential order and prevent dependent rows from committing when required parents fail.
+- Updates use an allowlist of fields and explicit before/after change records; do not allow imports to delete records or bypass normal domain services, approvals or append-only financial events.
+- Keep batch metadata and audit history durable. Store source files/error artifacts in provider-independent private object storage with expiring access; apply configured retention and cleanup. Never rely on ephemeral application disk for durable files.
+- Background workers must be retry-safe, bounded and idempotent. A failed worker retry resumes/recognizes committed rows rather than duplicating them. Batch status and row outcomes must remain reconcilable.
