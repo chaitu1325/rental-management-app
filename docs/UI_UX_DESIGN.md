@@ -1393,3 +1393,11 @@ These defaults require jurisdiction-specific legal review before production and 
 - Provide distinct states for “No activity” (complete data, zero results), “Data incomplete/pending” and “Data unavailable.” Do not render missing values as zero or imply a complete report when source data failed to load (D208).
 - Sensitive report and snapshot views should create an access-audit event. Keep this distinct from export history; show report access history only to authorized audit/administrative roles (D209).
 - Explain multi-currency and data-completeness limitations in the report context without exposing inaccessible source records.
+
+## Saved report views and organization templates — D210–D213
+
+- Provide a simple “Save view” action for personal report configurations. Clearly distinguish saved filters/settings from generated report snapshots; opening a saved view refreshes data and rechecks current access (D210).
+- Provide an organization template area for authorized Owners/Admins to create, edit and publish reusable report configurations. Mark organization templates distinctly from personal saved views (D211).
+- Applying a template or saved view must not bypass filters, current role permissions, property assignment or shared/split tenant visibility. If access has changed, show only currently permitted data and explain unavailable filters where appropriate.
+- Report and snapshot links require sign-in and current authorization. Do not offer public-link or “anyone with link” sharing (D212).
+- Do not show scheduling or automatic email-delivery controls in MVP. Reports are generated on demand; permitted users may manually export them (D213).
