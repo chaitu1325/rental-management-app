@@ -1363,3 +1363,9 @@ These defaults require jurisdiction-specific legal review before production and 
 - Finance review actions are Accepted, Rejected and More Information Required; require a reason and clearly state that this review does not record or confirm payment.
 - Support additional evidence submissions without replacing earlier files. Display each submission's timestamp and review history.
 - Notify the submitting tenant when status changes. Keep push/email previews generic; show outcome and reason only in the authenticated app after access checks.
+
+### Financial audit and export UX (D194–D197)
+- Financial history and audit details are read-only, chronological and permission-scoped; distinguish committed financial events from attempted/failed operations.
+- Authorized finance users can export the currently filtered payment/allocation results to CSV. Clearly show the applied date range and filters before export.
+- Confirm export completion/failure without exposing file contents or sensitive data in notifications. Downloads use authenticated/private access.
+- Failed actions show a safe, actionable error and preserve entered form data where appropriate. Never show a success receipt, paid state or updated balance for an unsuccessful operation.
