@@ -550,3 +550,11 @@ Continue to derive balances from append-only dues, allocations, credits and adju
 - Report view/template references must be organization-scoped and validated server-side. Do not trust client-supplied organization IDs, filters or saved configuration to establish access.
 - D212: Do not create public/anonymous report or snapshot tokens. Authenticated report and snapshot retrieval must recheck current membership, role, property assignment and D01–D04 visibility.
 - D213: No MVP scheduling tables, recurring report jobs or automated email delivery are required. Keep any future scheduling implementation behind a later approved scope decision.
+
+## Saved-view limits, template lifecycle and snapshot retention — D214–D217
+
+- Enforce a maximum of 20 personal saved report views per user per organization (D214). Validate the limit transactionally on create/duplicate to avoid concurrent requests exceeding it. Users may explicitly delete or replace a view; never silently overwrite.
+- Organization templates require lifecycle metadata and audit history for edits, publication, unpublication and retirement (D215). Retain template versions/references needed to explain prior generated snapshots; template changes must not mutate existing snapshots.
+- Saved-view execution must validate each stored filter against current user permissions, report capabilities and property/organization scope (D216). If any filter is unavailable, return a structured validation result identifying the filter for user correction; do not execute a broader query by dropping it automatically.
+- Snapshot retention must use organization-configured policy subject to applicable legal/contractual retention requirements (D217). Store retention-policy context and snapshot metadata; deletion/expiry must be controlled, auditable and protected against accidental bulk deletion. Do not hard-code an arbitrary short retention period.
+- Preserve legal holds or other applicable retention overrides where required; do not purge records while a valid hold or mandatory retention obligation applies.
