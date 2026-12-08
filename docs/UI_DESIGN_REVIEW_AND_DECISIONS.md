@@ -927,3 +927,10 @@ These decisions supplement D143–D172. Historical imports do not change the man
 - **D211:** Organization Owners/Admins may create and publish reusable report templates for members who already have the relevant report permissions. Templates configure report type, permitted filters and presentation only; they do not grant access or broaden data scope.
 - **D212:** Reports and snapshots remain available only inside authenticated app experiences. A recipient must authenticate and pass current organization, role, property and D01–D04 visibility checks. No public or unauthenticated report links.
 - **D213:** Automated/scheduled report generation and email delivery are deferred post-MVP. MVP supports on-demand reports, saved views, templates and explicitly authorized exports.
+
+## Saved-view limits, template governance, invalid filters and snapshot retention — D214–D217
+
+- **D214:** Limit each user to 20 personal saved report views per organization. Users may delete or replace an existing view to make room; do not silently overwrite a saved view.
+- **D215:** Organization Owners/Admins may edit, unpublish or retire organization templates. Template changes affect future use only; previously generated reports and immutable snapshots remain unchanged.
+- **D216:** If a saved view contains filters that are no longer available because permissions, assignments or report capabilities changed, preserve the saved configuration but block execution until the user removes or adjusts the unavailable filters. Never bypass authorization or silently broaden the query.
+- **D217:** Retain generated report snapshots according to the organization's configured retention policy and applicable legal requirements. Do not impose an arbitrary short fixed default or silently delete snapshots; retention/deletion actions must be authorized and auditable.
