@@ -1441,3 +1441,14 @@ The preview must distinguish new records, explicitly selected updates, duplicate
 After commit, show queued/processing/completed/partially completed/failed status and progress where available. Explain that valid rows may be imported while invalid rows are skipped. Allow corrected failed rows to be retried without repeating successful rows. Do not offer destructive batch rollback; link users to the normal correction workflow.
 
 Use clear actionable validation messages, preserve mapping and source context after recoverable failures, and support keyboard/screen-reader operation and responsive layouts. All controls and results remain permission-scoped. Use organization timezone and currency labels in previews; reject ambiguous date formats rather than guessing.
+
+
+## Bulk operations and export experience — D250–D264
+- Keep bulk workflows web-first. Entry points appear only when the user has the corresponding operation-specific permission and the selected list contains eligible records.
+- Use a consistent flow: select eligible records → configure action → review exact target count/scope/settings → confirm → monitor job → inspect per-item results. Preview clearly separates eligible, excluded, duplicate, inaccessible and invalid items without exposing restricted data.
+- Show a clear warning that execution is not an atomic rollback. Permit cancellation only while queued and before processing starts; after start, show progress and final per-item outcomes.
+- Bulk notification preview includes recipient count/list where authorized, channel, language, template and rendered content. Never reveal recipient addresses to other recipients.
+- Bulk document upload requires users to map each file to a record and category explicitly. Show validation failures and preserve successful independent uploads; no filename-based guessing or silent replacement.
+- Export confirmation summarizes format, selected columns, filters, date range and scope. Show queued/processing/ready/failed/expired states, row count and expiry; retrieval requires sign-in and current authorization.
+- Distinguish no eligible records, all skipped, partial completion, complete success and failure. Provide safe retry only for failed items using idempotency protection; do not repeat successful items.
+- Provide accessible keyboard selection, clear selection counts, responsive progress/results tables and non-color-only status indicators. Do not make mobile a prerequisite for complex bulk administration.
