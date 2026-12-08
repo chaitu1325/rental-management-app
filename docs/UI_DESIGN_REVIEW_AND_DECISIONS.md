@@ -934,3 +934,10 @@ These decisions supplement D143–D172. Historical imports do not change the man
 - **D215:** Organization Owners/Admins may edit, unpublish or retire organization templates. Template changes affect future use only; previously generated reports and immutable snapshots remain unchanged.
 - **D216:** If a saved view contains filters that are no longer available because permissions, assignments or report capabilities changed, preserve the saved configuration but block execution until the user removes or adjusts the unavailable filters. Never bypass authorization or silently broaden the query.
 - **D217:** Retain generated report snapshots according to the organization's configured retention policy and applicable legal requirements. Do not impose an arbitrary short fixed default or silently delete snapshots; retention/deletion actions must be authorized and auditable.
+
+## Report field security, saved-view privacy, template retirement and audit integrity — D218–D221
+
+- **D218:** Apply field-level and row-level authorization to reports. Hide restricted fields and ensure aggregates, totals, filters, drill-downs and exports cannot reveal restricted tenant-level or property-level information through inference or differencing.
+- **D219:** Personal saved report views are private to their creator. Organization report templates are shared with authorized members of that organization, but using a template never grants access to its underlying data.
+- **D220:** Retire organization templates rather than permanently deleting them when historical reports or snapshots reference them. Retired templates are unavailable for new use but remain identifiable for historical context.
+- **D221:** Report-access and export audit records are append-only. Ordinary organization users cannot edit or delete them; corrections require a separate authorized, traceable administrative process that preserves the original event.
