@@ -196,3 +196,7 @@ MVP retains payment proof with the related financial record under applicable ret
 
 ### Financial audit and exports — MVP scope (D194–D197)
 MVP includes a durable append-only audit trail for financial changes (D194), permission-scoped CSV exports of payment/allocation records (D195), auditable export activity with sensitive-data exclusions (D196), and restricted records of failed/rejected financial operations that never create ledger entries or alter balances (D197).
+
+## Financial reporting and rent performance — MVP scope (D198–D201)
+
+MVP includes monthly and custom-period rent collection summaries for due, collected/allocated, outstanding, overdue and unapplied credits (D198); permission-scoped rent performance by property, building and unit (D199); an outstanding-balance aging report using 1–30, 31–60, 61–90 and over-90-day buckets (D200); and authorized PDF/CSV report exports with the existing export audit and access protections (D201). All reporting is derived from persisted financial source events and applies organization, property, role and shared/split tenant visibility rules. Unapplied credits remain separately reported and are not netted against outstanding balances.
