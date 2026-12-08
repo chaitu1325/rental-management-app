@@ -1330,3 +1330,10 @@ These defaults require jurisdiction-specific legal review before production and 
 - Provide read-only statements with period selector, opening/closing balance and linked transaction details. PDF is available to permitted tenants and organization users; CSV is organization-user-only with export permission.
 - Use accessible status labels and clear explanations for Pending Clearance, Unapplied Credit, Reversed, Refunded and Under Review. A dispute flag never implies that a balance is waived.
 - Preserve filters and statement period when navigating between a balance summary and its transactions; never expose restricted split-rent transaction rows in aggregated views.
+## Rent collection UX addendum — D173–D177
+
+- **Opening balance and import:** provide a distinct opening-balance workflow with as-of date, responsibility scope, amount, reason and evidence/source. Historical transaction import is a separate staged workflow: upload, validate, preview row-level outcomes/duplicates, then explicitly commit. Clearly label imported history and never present it as a newly issued receipt.
+- **Waiver/write-off:** use a dedicated adjustment flow, separate from Record Payment and Refund. Show affected due/fee, full/partial amount, reason, approval requirement and resulting balance before confirmation.
+- **Tenant dispute:** allow tenants to flag a visible due/payment with a reason and optional evidence. Show Under Review and the recorded response/outcome; explain that submission does not automatically pause due dates, fees or payment obligations. Keep internal notes private.
+- **Statements:** offer on-demand statement generation/download only. Do not add scheduled statement delivery or monthly email controls in MVP.
+- **Backdating:** show the permitted date window and clearly explain when Owner/Admin authorization is required. Display received date separately from record/posting date. Previously issued statement records remain identifiable; later statements include linked corrections rather than silently replacing prior issuance history.
