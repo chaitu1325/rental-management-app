@@ -596,3 +596,13 @@ Add logical data-model requirements (not a finalized physical schema):
 - Updates use an allowlist of fields and explicit before/after change records; do not allow imports to delete records or bypass normal domain services, approvals or append-only financial events.
 - Keep batch metadata and audit history durable. Store source files/error artifacts in provider-independent private object storage with expiring access; apply configured retention and cleanup. Never rely on ephemeral application disk for durable files.
 - Background workers must be retry-safe, bounded and idempotent. A failed worker retry resumes/recognizes committed rows rather than duplicating them. Batch status and row outcomes must remain reconcilable.
+
+
+## Bulk operation and export job model — D250–D264
+- **BulkOperationJob:** organization ID, initiator, operation type, stable job/idempotency key, selected scope/filters/settings, confirmation timestamp, status, progress counters, lifecycle timestamps and outcome summary.
+- **BulkOperationItem:** job ID, stable item key, target type/reference, outcome state, safe error code/message and resulting record reference where permitted. Enforce uniqueness for job + item key to prevent duplicate effects on retry. Avoid copying unnecessary personal/document contents into job diagnostics.
+- **ExportJob:** retain requester, organization, export type, selected columns/filters/scope, authorization context/version where useful, status, row count, private output-object reference, creation/completion timestamps and expiry. Never store public file URLs.
+- **BulkDocumentItem:** associate each uploaded object with an explicitly selected target record and document category; validate target authorization and file safety before committing the association. Preserve existing document version/history; no silent overwrite.
+- Enforce job and item idempotency transactionally with the underlying domain operation. Recheck current authorization and business constraints at execution time; do not rely on permissions captured at preview time.
+- Use private provider-independent object storage for source/output files, authenticated retrieval and short-lived access (24-hour default export expiry). Cleanup follows configured operational/legal retention and is auditable.
+- Audit bulk job creation, confirmation, execution, cancellation-before-start, per-item outcomes and export generation/retrieval separately from business-record audit events. Audit records are append-only for ordinary roles.
