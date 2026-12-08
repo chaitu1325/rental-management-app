@@ -1385,3 +1385,11 @@ These defaults require jurisdiction-specific legal review before production and 
 - Generated report history shows generation time, selected period, filters and as-of context. New reports reflect eligible later-recorded corrections; prior snapshots remain available and visibly unchanged.
 - Make summary metrics clickable only where the user has permission. Drill-down lists the contributing dues, payments, allocations, credits and adjustments, with totals that reconcile to the selected metric.
 - If some source records are inaccessible, do not leak their existence or values; show only permitted aggregate/detail consistent with the user's scope.
+
+## Financial report currency, precision, completeness and access history — D206–D209
+
+- Show the organization's configured currency clearly on report totals, rows, filters where relevant and saved snapshots. For multi-currency data, show separate labeled currency totals; never display a misleading combined total (D206).
+- Format amounts using the same currency precision as the ledger. Use consistent rounding so displayed summaries reconcile with their details (D207).
+- Provide distinct states for “No activity” (complete data, zero results), “Data incomplete/pending” and “Data unavailable.” Do not render missing values as zero or imply a complete report when source data failed to load (D208).
+- Sensitive report and snapshot views should create an access-audit event. Keep this distinct from export history; show report access history only to authorized audit/administrative roles (D209).
+- Explain multi-currency and data-completeness limitations in the report context without exposing inaccessible source records.
