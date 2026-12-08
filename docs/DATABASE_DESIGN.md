@@ -542,3 +542,11 @@ Continue to derive balances from append-only dues, allocations, credits and adju
 - Represent report data availability/completeness independently from numeric values (D208), such as complete, incomplete/pending or unavailable, with source/as-of context where applicable. A complete period with no matching activity may return zero; missing or unavailable source data must not be represented as zero.
 - Persist a restricted report-access audit event for sensitive report and snapshot views/download retrieval (D209), separate from export audit events. Capture actor/user, organization, report type and snapshot ID where applicable, timestamp, action, requested scope/filters and outcome. Avoid storing report contents or unnecessary personal/financial payloads in the audit event.
 - Enforce authorization before returning report data or snapshots; record successful access and relevant denied/failed access outcomes without leaking sensitive report contents. Apply the established audit retention and access controls.
+
+## Saved report views and organization templates — D210–D213
+
+- Model personal saved report views separately from report result snapshots (D210). Store owner user ID, organization context, report type, validated filter/date configuration, display preferences and created/updated timestamps. Enforce owner-only access by default; do not persist sensitive result rows in the view definition.
+- Model organization report templates (D211) with organization ID, creator, name, report type, validated filter/presentation configuration, publication status and version/audit metadata. Only authorized Owners/Admins may create or publish them. A template is configuration, not a permission grant; enforce the consuming user's current access at query time.
+- Report view/template references must be organization-scoped and validated server-side. Do not trust client-supplied organization IDs, filters or saved configuration to establish access.
+- D212: Do not create public/anonymous report or snapshot tokens. Authenticated report and snapshot retrieval must recheck current membership, role, property assignment and D01–D04 visibility.
+- D213: No MVP scheduling tables, recurring report jobs or automated email delivery are required. Keep any future scheduling implementation behind a later approved scope decision.
