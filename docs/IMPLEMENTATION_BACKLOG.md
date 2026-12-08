@@ -1039,3 +1039,11 @@ Historical import remains distinct from bank reconciliation (D163). All features
 - **D200 — Aging report:** Calculate current outstanding balances into 1–30, 31–60, 61–90 and over-90-day buckets using due dates; partial payments reduce the bucket amount and settled dues are excluded.
 - **D201 — Report export:** Add permission-controlled PDF/CSV exports using the exact report filters and authorization rules. Audit export requester, time, type, date range, filters and outcome; protect downloaded files.
 - Add tests for date boundaries, timezone handling, partial allocations, unapplied credits, reversals/waivers, property assignment restrictions, shared/split tenant visibility, export authorization and reproducibility after corrections.
+
+## Reporting date semantics and drill-down backlog — D202–D205
+
+- **D202:** Use actual received/cleared date for collection metrics, never data-entry date. Exclude pending cheques until cleared. Preserve received, cleared and recorded timestamps independently.
+- **D203:** Add report-as-of calculations for outstanding and aging using events effective on/before the selected end date and organization-timezone boundaries.
+- **D204:** Preserve immutable generated-report metadata/snapshots. Later corrections affect newly generated reports according to effective dates, not prior snapshots.
+- **D205:** Add drill-down from each summary metric to its contributing authorized source records; ensure detail totals reconcile exactly to the displayed metric.
+- Test late-entered/backdated payments, cheque clearance/bounce, reversals, effective-dated corrections, report snapshot immutability, date/timezone boundaries, aggregation reconciliation and authorization at every drill-down.
