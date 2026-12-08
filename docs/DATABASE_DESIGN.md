@@ -498,3 +498,9 @@ Continue to derive balances from append-only dues, allocations, credits and adju
 - Reminder amount/content is derived from the current server-side outstanding balance for that due at dispatch time, after valid allocations/credits/reversals. Preserve idempotent event keys and recheck current status to avoid stale amounts.
 - Overdue follow-up tasks store the due reference, assigned user or finance queue, assignment/reassignment actor and timestamps, status and audit history. Only eligible, authorized property finance/manager assignees may receive assignment.
 - Dispute state is informational context for reminder wording. It does not mutate due amount, status, due date, late fee calculation or allocation. Preserve the dispute relationship and status snapshot used for the notification.
+
+### Rent collection data and authorization addendum (D186–D189)
+- D186: model the 7-day-overdue Owner/Admin alert as a deduplicated notification event linked to the overdue due; do not create an unbounded escalation chain.
+- D187: tenant-submitted payment evidence is a separate, auditable evidence record linked to the relevant due/payment claim, with uploader, timestamp, file metadata/storage reference and review status. It must not create a payment, allocation, clearance or balance mutation.
+- D188: enforce finance capabilities server-side for payment confirmation, cheque clearance, credit application, refund and reversal operations. Tenant evidence/dispute permissions are separate and cannot write to the financial ledger.
+- D189: receipt PDF access requires authenticated authorization against the receipt's current tenant/lease responsibility scope. Do not issue public bearer URLs; use controlled private file delivery and auditable access where appropriate.
