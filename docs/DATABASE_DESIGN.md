@@ -484,3 +484,10 @@ The logical model must support the following without mutating committed financia
 - **Backdating (D177):** retain actual received date separately from posting/recorded timestamp. Record the policy window applied and any exceptional Owner/Admin authorization, reason and approval. No formal period-close lock is required for MVP.
 
 Continue to derive balances from append-only dues, allocations, credits and adjustment events (D170). Enforce responsibility scope and tenant visibility from D01–D04. These are logical design requirements only; schema implementation remains separately gated.
+
+## Rent reminder and backdating data addendum — D178–D181
+
+- Store organization backdating policy, defaulting to 30 calendar days, with effective configuration history and actor/time audit. Each backdated transaction retains received date, posting timestamp, applied policy/window and any exceptional authorization.
+- Represent rent reminder schedules as organization-configurable policy settings, with default offsets of -7 days, due date, +3 days and +7 days. Persist notification event/deduplication identity so retries or repeated scheduler runs cannot send duplicate reminders.
+- Resolve reminder recipients from lease responsibility type: all lease parties for shared rent; only the responsible tenant for split rent. Aggregate alerts require explicit finance authorization. Never copy restricted transaction detail into notification payloads.
+- Create internal overdue follow-up tasks at the +3-day threshold for authorized finance users, idempotently linked to the relevant due/overdue event. These tasks do not mutate balances or lease status.
