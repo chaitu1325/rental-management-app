@@ -504,3 +504,10 @@ Continue to derive balances from append-only dues, allocations, credits and adju
 - D187: tenant-submitted payment evidence is a separate, auditable evidence record linked to the relevant due/payment claim, with uploader, timestamp, file metadata/storage reference and review status. It must not create a payment, allocation, clearance or balance mutation.
 - D188: enforce finance capabilities server-side for payment confirmation, cheque clearance, credit application, refund and reversal operations. Tenant evidence/dispute permissions are separate and cannot write to the financial ledger.
 - D189: receipt PDF access requires authenticated authorization against the receipt's current tenant/lease responsibility scope. Do not issue public bearer URLs; use controlled private file delivery and auditable access where appropriate.
+
+### Payment evidence lifecycle and retention addendum (D190–D193)
+- Evidence records are separate from payments and allocations. Store claim/due reference, uploader, organization/tenant scope, submitted timestamp, private storage key, original filename metadata, validated media type/size, checksum where practical, review status and audit metadata.
+- Retention follows the linked financial record's applicable retention schedule and legal holds. Evidence cleanup must be controlled, auditable and must not orphan a required financial record; avoid public storage or public URLs.
+- Model review events append-only: reviewer, outcome (Accepted/Rejected/More Information Required), mandatory reason and timestamp. Keep previous outcomes/history; an evidence status never mutates payment, due, allocation, credit or cheque-clearance records.
+- Support one-to-many evidence submissions per due/payment claim, each with its own lifecycle and review events. Do not replace earlier uploads.
+- Create deduplicated status-change notification events for the submitting tenant. Notification payloads contain no sensitive file content; opening the detail rechecks authentication, organization context and authorization.
