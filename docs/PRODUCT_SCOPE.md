@@ -247,3 +247,10 @@ Committed imports are not destructively rolled back as a batch; corrections use 
 - Personal/account tickets are private to the requester and authorized platform support. Organization Owners/Admins can see only tickets explicitly linked to their organization/property; membership alone does not grant ticket visibility.
 - Support staff use authorized queues/assignments; preserve conversation, attachment, status and assignment history. Support customer reopening within 7 days after resolution.
 - Provide privacy-safe in-app/email notifications, authorized search/filter/pagination, private attachment delivery, audit, abuse controls and configurable/legal retention. No guaranteed SLA, emergency response or automatic short-term deletion in MVP.
+
+
+## Basic bilingual Help Centre scope — D282–D297
+- Provide English/Telugu landlord and property-manager getting-started guides, tenant portal guides, step-by-step MVP workflow articles and FAQs.
+- Use reviewed language versions, selected-app-language defaults with clearly labeled fallback, topic/role navigation and published-content search including curated cross-language discovery.
+- Provide contextual help and user-confirmed Contact Support links integrated with the privacy rules for support tickets. Include optional helpfulness feedback and privacy-minimized aggregate analytics.
+- Platform Help Centre administrators/support leads manage versioned draft/review/publish/archive workflows. Organization admins cannot publish global content. Public articles contain no private customer data. Accessible text-first content is MVP; video tutorials, forums and AI assistant are deferred.
