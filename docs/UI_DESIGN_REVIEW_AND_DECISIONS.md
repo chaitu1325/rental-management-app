@@ -887,3 +887,9 @@ These decisions supplement D143–D172. Historical imports do not change the man
 - **D187:** Tenants may optionally submit UPI/bank transfer proof against a due/payment claim. Evidence submission is not payment confirmation, ledger entry or settlement; an authorized finance user must verify and record the payment.
 - **D188:** Only explicitly authorized finance users may confirm received payments, clear cheques, apply credits and record refunds/reversals. Tenants may submit evidence/disputes but cannot alter financial records.
 - **D189:** Tenants may download permitted receipts as PDFs and share the downloaded file externally. No public or unauthenticated receipt links; access is authenticated and reauthorized.
+
+### Payment evidence decisions confirmed (D190–D193)
+- **D190 — Evidence retention:** retain uploaded payment proof with its related financial record for the applicable organization retention period and legal requirements. Deletion/cleanup must not break required financial history or audit evidence.
+- **D191 — Review outcomes:** authorized finance reviewers may mark submitted evidence Accepted, Rejected or More Information Required, with a mandatory reason. Evidence review is not payment confirmation and never creates, clears, reverses or allocates a financial transaction by itself.
+- **D192 — Multiple submissions:** tenants may submit multiple evidence files against one due/payment claim. Preserve each submission, timestamp, submitter and its independent review history; do not overwrite prior evidence.
+- **D193 — Review notifications:** notify the submitting tenant when evidence review status changes, using privacy-safe wording. Show the detailed outcome/reason only after authentication and current authorization in the app.
