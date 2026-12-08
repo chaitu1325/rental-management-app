@@ -1055,3 +1055,11 @@ Historical import remains distinct from bank reconciliation (D163). All features
 - **D208:** Add explicit report/source-data completeness states. Show zero activity only for a successfully evaluated complete period; display clear incomplete/unavailable states for missing, delayed or failed data.
 - **D209:** Add restricted audit events for sensitive report and report-snapshot access, separate from export audit records. Capture actor, organization, report/snapshot, time, action, scope and outcome; avoid recording report contents.
 - Test multi-currency separation, currency precision, rounding boundaries, reconciliation, zero-activity periods, missing/incomplete source data, snapshot currency metadata, report access audit events and authorization enforcement.
+
+## Saved report views, organization templates and secure report access — D210–D213
+
+- **D210:** Implement personal saved report configurations (report type, filters, date range and display settings). Opening a saved view reruns the report with current data and authorization; it must not restore stale permissions or expose a frozen result.
+- **D211:** Add Owner/Admin management of reusable organization report templates. Support create, edit, publish/unpublish and version/audit history as appropriate; templates configure presentation/query defaults but never grant report or property access.
+- **D212:** Keep report and snapshot access authenticated and permission-checked on every request. Do not issue public report links or unauthenticated bearer URLs.
+- **D213:** Exclude scheduled generation, recurring report jobs and automated report emails from MVP; retain on-demand generation and permitted manual exports.
+- Test saved-view ownership and organization isolation, template publishing permissions, stale/invalid filter validation, changed user permissions after saving, cross-property and split-tenant access, authenticated snapshot retrieval and absence of public links/scheduled delivery.
