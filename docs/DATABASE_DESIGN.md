@@ -491,3 +491,10 @@ Continue to derive balances from append-only dues, allocations, credits and adju
 - Represent rent reminder schedules as organization-configurable policy settings, with default offsets of -7 days, due date, +3 days and +7 days. Persist notification event/deduplication identity so retries or repeated scheduler runs cannot send duplicate reminders.
 - Resolve reminder recipients from lease responsibility type: all lease parties for shared rent; only the responsible tenant for split rent. Aggregate alerts require explicit finance authorization. Never copy restricted transaction detail into notification payloads.
 - Create internal overdue follow-up tasks at the +3-day threshold for authorized finance users, idempotently linked to the relevant due/overdue event. These tasks do not mutate balances or lease status.
+
+## Payment notification and follow-up data addendum — D182–D185
+
+- Payment-committed notification events reference the committed payment/receipt and resolve recipients according to shared/split responsibility scope. Cheque events must distinguish Pending Clearance from Cleared; do not emit a paid/cleared notification for a pending cheque.
+- Reminder amount/content is derived from the current server-side outstanding balance for that due at dispatch time, after valid allocations/credits/reversals. Preserve idempotent event keys and recheck current status to avoid stale amounts.
+- Overdue follow-up tasks store the due reference, assigned user or finance queue, assignment/reassignment actor and timestamps, status and audit history. Only eligible, authorized property finance/manager assignees may receive assignment.
+- Dispute state is informational context for reminder wording. It does not mutate due amount, status, due date, late fee calculation or allocation. Preserve the dispute relationship and status snapshot used for the notification.
