@@ -1377,3 +1377,11 @@ These defaults require jurisdiction-specific legal review before production and 
 - Aging report presents 1–30, 31–60, 61–90 and over-90-day buckets with outstanding amounts, counts and clear as-of context. Partially paid dues show only their remaining balance; fully settled dues are excluded.
 - PDF/CSV export is available only to authorized users. Before generation, summarize report type, date range, filters and included scope; show success/failure safely and require authenticated access to retrieve the file.
 - Keep currency, organization timezone, report generation/as-of timestamp and applied filters visible. Distinguish unavailable data, zero values, loading and errors.
+
+## Financial report accuracy and drill-down UX — D202–D205
+
+- Clearly label the collection date basis as received/cleared date; show pending cheques separately and exclude them from collected totals until cleared. Where useful, show recorded date separately from received/cleared date.
+- Outstanding and aging reports display an explicit “As of” date and organization timezone. Explain that balances reflect events effective on or before that date.
+- Generated report history shows generation time, selected period, filters and as-of context. New reports reflect eligible later-recorded corrections; prior snapshots remain available and visibly unchanged.
+- Make summary metrics clickable only where the user has permission. Drill-down lists the contributing dues, payments, allocations, credits and adjustments, with totals that reconcile to the selected metric.
+- If some source records are inaccessible, do not leak their existence or values; show only permitted aggregate/detail consistent with the user's scope.
