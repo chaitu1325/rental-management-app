@@ -1192,3 +1192,23 @@ Dependencies: E01, E02, E04, E05, E07, E11, E13, E14.
 - Model backup/restore jobs, artifact metadata, verification, retention and recovery audit records in the logical design; no implementation is authorized here.
 
 **Deferred / production-readiness gates:** Select provider and verify PITR/versioning/immutability capabilities; approve actual retention and legal holds; complete cost review; assign operational owners; measure and approve production RPO/RTO; document incident communications and key-recovery procedures.
+
+
+### E15-S03 — Offline Mobile Support (MVP planning)
+**Status: Complete — decisions D334–D350 approved.**
+
+**Scope and acceptance criteria**
+- Provide a limited offline mode for previously synchronized, authorized operational data on Expo Android/iOS.
+- Cache only assigned property/unit basics, relevant maintenance/task summaries and inspection/checklist content. Exclude financial details, identity documents, private documents and unrelated organization records by default.
+- Support local drafts/queued updates only for low-risk maintenance, inspection and operational task workflows. Clearly label local-only work; server confirmation is required before it is treated as committed.
+- Keep authentication/MFA, org/role administration, leases, rent schedules, all financial mutations/approvals, privacy requests and sensitive exports online-only.
+- Require prior online sign-in and initial authorized sync; protect cached data with encrypted app-private storage and OS-backed key protection. Exclude local cache from device backups where supported.
+- Enforce a 7-day maximum offline cache freshness window; preserve encrypted pending user work when the read cache expires and never silently discard it.
+- Partition cache/queue by user and organization; sync revalidates authorization and business rules on the server.
+- Use stable idempotency identifiers, dependency-aware retries, safe conflict detection and explicit user review for conflicts; never overwrite newer server state silently.
+- Support bounded photo/file attachments only for approved maintenance/inspection workflows; no offline video/bulk media.
+- Show offline/stale state, last sync, pending count, per-item sync state and clear retry/conflict feedback.
+- Warn before logout/account removal when unsynced work exists; isolate accounts and clear sensitive cache/keys on confirmed logout.
+- Test intermittent connectivity, app restarts, expired sessions/cache, revoked access, duplicate retries, concurrent edits and failed uploads.
+
+**Deferred:** Full offline app, financial/lease changes, unrestricted local tenant/document access, offline administration, offline video/bulk uploads and advanced multi-device conflict-free editing.
