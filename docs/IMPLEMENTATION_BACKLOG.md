@@ -1130,3 +1130,6 @@ Complete E14-S01 with the following MVP requirements:
 - **D249:** Use stable batch and row idempotency identifiers so job retries and corrected-row retries do not duplicate committed records. New intentional imports receive new batch IDs and repeat duplicate checks.
 
 **Verification:** Test CSV/XLSX parsing, malformed/oversized/encrypted/macro files, formula payloads, mapping/schema changes, duplicate and ambiguous matching, explicit updates, dependency order, partial failures, corrected-row retry, idempotent background retries, org isolation, permission changes, timezone/date ambiguity, decimal precision, lease overlap and financial-history protections.
+
+
+Bulk Operations and Export decisions D250–D264 are recorded in `UI_DESIGN_REVIEW_AND_DECISIONS.md` and applied to this E14-S02 acceptance scope. This module is documentation-complete; no implementation is authorized by these planning decisions.
