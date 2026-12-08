@@ -653,3 +653,10 @@ Only after product-owner approval of these wireframes should high-fidelity visua
 - Report History: list report type, generation timestamp, period, filters and as-of date. Provide access to prior immutable snapshots; later corrections appear only in newly generated/current reports as appropriate.
 - Metric drill-down: selecting Due, Collected, Outstanding, Overdue or Unapplied Credits opens the permission-filtered contributing records. Display a reconciled subtotal and preserve report filters/date context.
 - Drill-down and snapshot downloads require authentication and current authorization; do not expose restricted split-tenant or unassigned-property records.
+
+## Financial report safeguards and access history — D206–D209
+
+- Report header: display organization currency and report period/as-of context. If multiple currencies are present, render separate totals by currency and no combined grand total.
+- Amount cells and summaries: use ledger-consistent currency precision and rounding; summary totals must reconcile with detail rows.
+- Empty/error states: distinguish “No activity” for a complete period from “Data incomplete” or “Data unavailable.” Never use zero as a placeholder for missing data.
+- Report/snapshot access: viewing a sensitive report or saved snapshot is audited separately from exporting it. Audit history is visible only to authorized roles; report access never bypasses current permission checks.
