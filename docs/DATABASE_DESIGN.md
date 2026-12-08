@@ -472,3 +472,15 @@ These are product defaults for logical design. Legal/contract constraints must b
 - Reproducible balances are derived from persisted source events; caches are rebuildable. Statements show transaction and posting dates where they differ and link reversals to originals.
 
 **Still awaiting product-owner approval:** opening balance/history import; write-offs/waivers; formal tenant dispute workflow; scheduled versus on-demand statement issuance; and financial-period locking/backdating controls.
+## Rent ledger data-model addendum — D173–D177
+
+The logical model must support the following without mutating committed financial history:
+
+- **Opening balances (D173):** represent an opening balance as a separately identified ledger adjustment with as-of date, responsibility scope (shared lease or individual split-rent tenant), amount/currency, reason, source/evidence reference, creator and approval/audit metadata. Do not model it as a fabricated payment or receipt.
+- **Historical imports (D173):** track each import batch, source file/reference, initiating user, validation/preview results, row-level outcomes, duplicate detection and commit status. Imported historical transactions must be distinguishable from live receipts and must not imply bank verification. Preserve import provenance and idempotency.
+- **Waivers/write-offs (D174):** store full/partial waivers and write-offs as append-only adjustment events linked to the affected due or fee, with amount, reason, actor/time and approval reference. They are not payment, refund or receipt records.
+- **Disputes (D175):** store a dispute case linked to the specific due/payment, tenant requester, reason, optional evidence, status, authorized response/outcome and timestamps. A dispute record alone has no balance, due-date or fee-calculation side effect.
+- **Statement history (D176–D177):** retain statement generation metadata (scope, period, generated-at, generated-by, timezone, version/snapshot reference). Later corrections produce a new statement view/version; do not overwrite the historical issuance record.
+- **Backdating (D177):** retain actual received date separately from posting/recorded timestamp. Record the policy window applied and any exceptional Owner/Admin authorization, reason and approval. No formal period-close lock is required for MVP.
+
+Continue to derive balances from append-only dues, allocations, credits and adjustment events (D170). Enforce responsibility scope and tenant visibility from D01–D04. These are logical design requirements only; schema implementation remains separately gated.
