@@ -701,14 +701,19 @@ Acceptance criteria:
 - No guaranteed SLA in MVP; urgent priority is triage, not emergency response.
 
 **E14-S04 — Basic bilingual Help Centre**
-As a user, I want searchable help articles.
+As a user, I want accessible, searchable and trustworthy help articles in my app language.
 
 Acceptance criteria:
-- Getting-started guides for landlords/property managers and tenant portal guides are available.
-- Common workflows have step-by-step guides.
-- FAQs and help articles are searchable in English and Telugu.
-- Contextual help links and create-support-ticket links are provided.
-- Video tutorials and AI support assistant remain deferred.
+- Provide landlord/property manager getting-started guides, tenant portal guides, common MVP workflow instructions and FAQs across account, lease, rent, maintenance and organization topics.
+- Publish separately reviewed English and Telugu versions; default to app language and clearly label any available fallback language. Never present unreviewed machine translation as approved.
+- Organize articles by role/topic; role labels do not grant feature access. Search published titles, summaries, body and curated tags; support useful cross-language discovery with clear result language labels.
+- Add contextual article links to relevant workflows, empty/error states and a user-confirmed Contact Support path that follows ticket privacy rules.
+- Add optional Yes/No helpfulness feedback with basic duplicate/abuse controls and privacy-minimized aggregate analytics.
+- Platform Help Centre admins/support leads manage draft, preview, review, publish, unpublish and archive. Organization admins cannot publish global articles. Version language content independently and retain publication/audit history.
+- Published articles use stable IDs/slugs; drafts and archived content are not visible to ordinary users. Search index updates are retry-safe.
+- Use responsive accessible layouts, semantic headings/lists, descriptive links and alt text; instructional images have equivalent text.
+- Distinguish loading, no results, unavailable search and retired article states. Preserve content versions and audit under configured/legal retention.
+- Video tutorials, community forums and AI support assistant are deferred from MVP.
 
 Dependencies: E02, E05, E11.
 
@@ -1141,3 +1146,6 @@ Bulk Operations and Export decisions D250–D264 are recorded in `UI_DESIGN_REVI
 
 
 Support Ticket Management decisions D265–D281 are recorded in `UI_DESIGN_REVIEW_AND_DECISIONS.md` and applied to this E14-S03 acceptance scope. This module is documentation-complete; implementation is not authorized by these planning decisions.
+
+
+Help Centre decisions D282–D297 are recorded in `UI_DESIGN_REVIEW_AND_DECISIONS.md` and applied to this E14-S04 acceptance scope. E14 is complete for MVP planning; implementation is not authorized by these planning decisions.
