@@ -358,3 +358,10 @@ No permission is implied by property assignment alone. Enforce all controls serv
 - D215: Only authorized Owners/Admins may edit, unpublish or retire organization templates. Record actor/time and preserve version history; template administration does not grant report-data access.
 - D216: All saved-view filters are revalidated against current permissions. Users must correct unavailable filters before running the view; no role may use a saved configuration to access data outside its current scope.
 - D217: Only explicitly authorized Owners/Admins or designated records/audit administrators may configure retention or approve snapshot deletion, subject to legal obligations and holds. Retention changes and deletions must be audited; ordinary report viewers cannot erase snapshots.
+
+## Report field permissions, saved-view ownership and audit protection — D218–D221
+
+- D218: Report visibility is subject to field-level and row-level permissions in addition to organization/property/report access. Aggregates and drill-downs must not disclose restricted tenant details indirectly. UI hiding alone is insufficient; API, export and snapshot paths enforce the same rules.
+- D219: Only the creator can view or manage a personal saved report view. Published organization templates are available to authorized organization members, but template access does not grant access to report data.
+- D220: Only authorized Owners/Admins may retire organization templates. Preserve referenced template identities and history; retirement prevents future use but does not erase prior reports/snapshots.
+- D221: Ordinary organization users cannot edit or delete report-access or export audit events. Audit administrators may inspect them under explicit permission; exceptional corrections are separately authorized and append-only.
