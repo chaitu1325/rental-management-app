@@ -684,16 +684,21 @@ Acceptance criteria:
 - Audit actor, organization, action, scope, settings, timestamps, outcomes and failures; retain metadata/files according to configured operational/legal policy.
 
 **E14-S03 — Support ticket management**
-As a user, I want to raise and track a support request.
+As a user, I want to raise and track a private, auditable support request.
 
 Acceptance criteria:
-- Categories: Account, Technical, Property Management, Billing and Other.
-- Ticket supports priority, status and screenshot/document attachments.
-- Platform Super Admin/support staff can assign tickets.
-- Internal notes are hidden from customers.
-- Ticket comments and response history are retained.
-- Email/in-app notifications are sent.
-- Users see own tickets; organization admins see relevant org tickets; support staff see assigned/authorized tickets.
+- Categories: Account, Technical, Property Management, Billing and Other; subject and description required.
+- Personal/account tickets are visible only to requester and authorized platform support. Organization Owners/Admins see only tickets explicitly linked to their organization/property, never all tickets raised by members.
+- Requesters see their own tickets and customer-visible replies/status only. Support staff access assigned tickets or authorized queues; Super Admin/support leads administer assignment.
+- Support staff control operational priority (Low/Normal/High/Urgent) and status (Open, In Progress, Waiting for User, Waiting for Support/Third Party, Resolved, Closed); changes are audited.
+- Separate customer-visible replies from support-only internal notes at the authorization/data layer; internal notes never appear in customer views, notifications or exports.
+- Support authorized private attachments with file validation, private storage and per-download authorization; initial limit 5 files/comment and 10 MB/file.
+- Preserve append-only comments, status/assignment history and attachment references. No silent edit/delete of submitted messages.
+- Support resolution summary and requester reopening within 7 calendar days; after that, create a related new ticket.
+- Send privacy-safe in-app/email notifications for customer-visible events; deduplicate and recheck preferences/authorization at dispatch.
+- Provide authorized filters/search, server-side pagination, clear error/retry states, rate limiting and audit of sensitive ticket access/actions.
+- Retain records according to configured platform/organization policy and legal requirements; no arbitrary short default auto-deletion.
+- No guaranteed SLA in MVP; urgent priority is triage, not emergency response.
 
 **E14-S04 — Basic bilingual Help Centre**
 As a user, I want searchable help articles.
@@ -1133,3 +1138,6 @@ Complete E14-S01 with the following MVP requirements:
 
 
 Bulk Operations and Export decisions D250–D264 are recorded in `UI_DESIGN_REVIEW_AND_DECISIONS.md` and applied to this E14-S02 acceptance scope. This module is documentation-complete; no implementation is authorized by these planning decisions.
+
+
+Support Ticket Management decisions D265–D281 are recorded in `UI_DESIGN_REVIEW_AND_DECISIONS.md` and applied to this E14-S03 acceptance scope. This module is documentation-complete; implementation is not authorized by these planning decisions.
