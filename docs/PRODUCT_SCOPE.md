@@ -193,3 +193,6 @@ MVP includes a single Owner/Admin escalation at 7 days overdue (D186); optional 
 
 ### Payment evidence lifecycle — MVP scope (D190–D193)
 MVP retains payment proof with the related financial record under applicable retention/legal requirements (D190); supports finance review outcomes Accepted, Rejected and More Information Required with reasons but no automatic ledger effect (D191); allows multiple preserved evidence submissions per due/payment claim (D192); and sends privacy-safe status notifications to the submitting tenant with authenticated detail access (D193).
+
+### Financial audit and exports — MVP scope (D194–D197)
+MVP includes a durable append-only audit trail for financial changes (D194), permission-scoped CSV exports of payment/allocation records (D195), auditable export activity with sensitive-data exclusions (D196), and restricted records of failed/rejected financial operations that never create ledger entries or alter balances (D197).
