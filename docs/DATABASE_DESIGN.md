@@ -616,3 +616,13 @@ Add logical data-model requirements (not a finalized physical schema):
 - **SupportTicketParticipant** (optional explicit participation): ticket ID, user ID, permitted role/scope and added-by metadata. Use only where an authorized support workflow explicitly adds a participant; never grant access based on organization membership alone.
 - Keep notifications idempotent and separate from ticket/comment persistence. Ticket/comment commit succeeds independently of email/push delivery; dispatch retries must not duplicate comments or customer-visible notifications.
 - Retention applies to ticket records, comments, attachments and audit events according to configured policy/legal holds. Attachment cleanup must not break required ticket/audit history; record authorized deletion/anonymization events.
+
+
+## Help Centre content data model — D282–D297
+- **HelpArticle:** stable article ID, category/topic, role tags, stable slug, publication/archive state, created/updated metadata and current-version references.
+- **HelpArticleVersion:** article ID, language (English/Telugu), version number, title, summary, body/content blocks, curated tags/synonyms, author, reviewer/publisher, change summary, lifecycle state and timestamps. Enforce unique article + language + version; publishing one language version does not imply another is published.
+- **HelpArticleFeedback:** article/version, language, optional authenticated user reference or privacy-safe anonymous token, Yes/No response and timestamp. Apply uniqueness/rate controls to reduce duplicate or abusive submissions; no mandatory free-text comment.
+- **HelpArticleEvent:** append-only administrative events for draft, edit, review, publish, unpublish and archive, including actor, language/version and timestamp.
+- **HelpSearchEvent (privacy-minimized):** normalized query, selected language, result count, optional category/context and timestamp. Avoid storing unnecessary personal identifiers or sensitive free-text. Restrict access to platform administrators and aggregate reporting.
+- Search indexes contain only published versions available to the relevant audience. Publication lifecycle changes must update indexes idempotently; drafts and archived versions are excluded from ordinary search.
+- Contact Support may pass an article ID/version and user-confirmed page context into a ticket draft. Persist only when the user submits the ticket; enforce existing ticket scope/visibility.
