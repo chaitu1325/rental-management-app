@@ -1047,3 +1047,11 @@ Historical import remains distinct from bank reconciliation (D163). All features
 - **D204:** Preserve immutable generated-report metadata/snapshots. Later corrections affect newly generated reports according to effective dates, not prior snapshots.
 - **D205:** Add drill-down from each summary metric to its contributing authorized source records; ensure detail totals reconcile exactly to the displayed metric.
 - Test late-entered/backdated payments, cheque clearance/bounce, reversals, effective-dated corrections, report snapshot immutability, date/timezone boundaries, aggregation reconciliation and authorization at every drill-down.
+
+## Financial report currency, precision, completeness and access auditing — D206–D209
+
+- **D206:** Make organization currency explicit in report queries, results, UI and immutable snapshots. Group totals by currency; prevent mixed-currency grand totals and do not add automatic currency conversion.
+- **D207:** Reuse ledger decimal/fixed-point calculations and configured minor-unit precision. Centralize report formatting/rounding and test that displayed aggregates reconcile with ledger totals.
+- **D208:** Add explicit report/source-data completeness states. Show zero activity only for a successfully evaluated complete period; display clear incomplete/unavailable states for missing, delayed or failed data.
+- **D209:** Add restricted audit events for sensitive report and report-snapshot access, separate from export audit records. Capture actor, organization, report/snapshot, time, action, scope and outcome; avoid recording report contents.
+- Test multi-currency separation, currency precision, rounding boundaries, reconciliation, zero-activity periods, missing/incomplete source data, snapshot currency metadata, report access audit events and authorization enforcement.
