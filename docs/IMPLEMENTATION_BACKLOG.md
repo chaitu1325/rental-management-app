@@ -999,3 +999,10 @@ Add the following MVP backlog capabilities and acceptance criteria:
    - No full accounting period close/lock in MVP.
 
 Historical import remains distinct from bank reconciliation (D163). All features must preserve D01–D04 visibility, D158–D172 allocation/balance rules and append-only financial history.
+
+## Rent reminder and collection backlog — D178–D181
+
+1. **Backdating policy (D178):** configure a 30-calendar-day default per organization; Owner/Admin may change it. Validate backdated dates server-side and require exceptional authorization, reason and applicable approval/audit outside the configured window.
+2. **Tenant reminders (D179):** schedule default notifications 7 days before, on due date, 3 days overdue and 7 days overdue. Allow organization configuration/disablement of optional reminders. Deduplicate by due, reminder stage and recipient; stop future routine reminders after full settlement. Recheck preferences and authorization at dispatch.
+3. **Recipient privacy (D180):** shared-rent reminders go to all lease parties and refer only to the shared lease balance. Split-rent reminders go only to the responsible tenant and their own amount/status. Aggregate organization alerts require finance permission. Test all channels against D01–D04.
+4. **Internal follow-up (D181):** notify authorized finance users at overdue transition and create one internal follow-up task after 3 days overdue. No automated legal notices, threats, enforcement or legal action.
