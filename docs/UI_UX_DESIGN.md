@@ -1408,3 +1408,10 @@ These defaults require jurisdiction-specific legal review before production and 
 - Organization template management provides clear edit, unpublish and retire actions for authorized Owners/Admins. Explain that changes affect future use and do not alter previously generated snapshots (D215).
 - When a saved view contains a filter the user can no longer access, show which filter needs adjustment and keep the saved view intact. Disable report execution until the user corrects it; do not silently drop the filter or broaden results (D216).
 - Report history should communicate the applicable retention policy where useful. Any authorized deletion/expiry must be auditable and must respect legal holds/retention obligations; do not imply snapshots disappear under an arbitrary short default (D217).
+
+## Report privacy, saved-view ownership and template retirement — D218–D221
+
+- Render only fields and records the current user is authorized to see. Do not expose restricted values through totals, charts, grouping, filter options, drill-down counts, exports or snapshot downloads. Where a requested aggregate could disclose sensitive small-group details, suppress or safely generalize it (D218).
+- Personal saved views appear only to their creator. Clearly distinguish them from shared organization templates (D219).
+- Retired templates are labeled as retired in historical report context and are not offered for new report runs. Preserve historical report/snapshot display without implying the retired template is currently available (D220).
+- Audit history is read-only to ordinary users. Authorized audit roles may inspect events; no edit/delete controls are presented for audit records (D221).
