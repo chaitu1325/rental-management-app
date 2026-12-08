@@ -1430,3 +1430,14 @@ These defaults require jurisdiction-specific legal review before production and 
 - CSV output is safely encoded against spreadsheet formula execution (D233).
 - Ensure keyboard operation, screen-reader labels, adequate contrast, responsive tables and accessible chart summaries (D234).
 - Keep report columns purposeful and never expose unnecessary contact details, documents or restricted tenant information (D235).
+
+
+## Data Import experience — D236–D249
+
+Use a guided import workflow: choose entity/type → download or select template → upload CSV/XLSX → map columns → validate → preview → confirm → monitor results. Clearly state supported formats and 10 MB/10,000-row initial limits before upload.
+
+The preview must distinguish new records, explicitly selected updates, duplicate/ambiguous matches, skipped rows and validation errors. Show normalized values and before/after changes for updates; no data is written until the user confirms. Provide row-level downloadable error details with sensitive fields masked according to permissions.
+
+After commit, show queued/processing/completed/partially completed/failed status and progress where available. Explain that valid rows may be imported while invalid rows are skipped. Allow corrected failed rows to be retried without repeating successful rows. Do not offer destructive batch rollback; link users to the normal correction workflow.
+
+Use clear actionable validation messages, preserve mapping and source context after recoverable failures, and support keyboard/screen-reader operation and responsive layouts. All controls and results remain permission-scoped. Use organization timezone and currency labels in previews; reject ambiguous date formats rather than guessing.
