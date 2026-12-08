@@ -566,3 +566,18 @@ Continue to derive balances from append-only dues, allocations, credits and adju
 - Organization templates use lifecycle state such as active/unpublished/retired rather than hard deletion when referenced by reports or snapshots (D220). Preserve template identity/version metadata for historical interpretation; retired templates cannot be selected for new report runs.
 - Report-access and export audit events use append-only storage semantics (D221). Ordinary update/delete APIs and database permissions must not allow normal organization roles to mutate or erase events. Any exceptional correction is a new linked event with actor, timestamp, reason and authorization, preserving the original event.
 - Restrict audit storage and retrieval, protect against tampering, and ensure report/export audit events do not contain unnecessary sensitive report payloads.
+
+## Report usability, delivery and operational safeguards — D222–D235
+
+- Store per-user, per-organization, per-report last-used filter/date preferences separately from saved views (D223). Treat them as untrusted convenience settings; validate on load and reauthorize every query.
+- D222/D229: Resolve date presets and date-only boundaries using the organization's configured timezone. Persist report timezone and explicit start/end boundaries in generated snapshot metadata.
+- D224: Implement server-side aggregate queries and bounded cursor/offset pagination for detail lists. Enforce maximum page sizes, stable sort keys and indexes appropriate to report filters; do not return unbounded histories.
+- D225: Report reads/retries are idempotent and do not mutate ledger or operational records. Preserve query parameters client-side and use request correlation for diagnostics.
+- D226: MVP standard report types are rent collection, outstanding/aging, payment/allocation history, tenant/lease statements, occupancy/vacancy, lease expiry, maintenance status and property/unit operational summaries. No arbitrary query-builder schema is required.
+- D227: Define stable, deterministic sort keys with a unique tie-breaker so records do not duplicate or disappear between pages. Sorting changes presentation only, never aggregate values or authorization.
+- D228/D230: PDF and CSV generation must use the same validated report query, filters, date boundaries, currency and authorization as the on-screen result. Recheck permission at export time; record export audit metadata. No XLSX/custom-layout export requirement in MVP.
+- D231: Keep live query results and immutable snapshots distinct. Snapshot metadata includes report type, generation time, filters, timezone, currency, scope and source/as-of context; refreshing creates a new snapshot and does not update an old one.
+- D232: Represent no-results, incomplete, unavailable, loading and error states distinctly in API responses; never collapse missing source data into an empty/zero result.
+- D233: Sanitize/escape CSV cell values that could be interpreted as spreadsheet formulas. Do not alter stored source values; apply safe export encoding at serialization.
+- D234: Provide semantic table data and chart summary/accessible data representation; accessibility is primarily a UI requirement, with APIs supplying labels and stable values.
+- D235: Report projections should select only necessary fields. Avoid copying unnecessary personal data/documents into report snapshots or exports; retain authorization and privacy boundaries.
