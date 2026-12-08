@@ -1486,3 +1486,11 @@ Use clear actionable validation messages, preserve mapping and source context af
 - Use generic notification previews, masked sensitive fields and deliberate reveal for sensitive information. Do not place secrets or unnecessary personal data in logs, analytics, URLs or support-ticket context.
 - Make privacy controls and notices accessible on web and mobile, keyboard/screen-reader friendly, and available in supported languages. Provide distinct pending, clarification, approved, partially fulfilled, rejected, completed and failed states.
 - Do not imply that deletion is immediate across immutable backups; communicate that backup copies expire under the documented backup lifecycle and applicable requirements.
+
+
+## Backup and Recovery UX / operational states
+- Backup and restore controls are platform-operations-only, not part of landlord, manager or tenant navigation.
+- Authorized operators need clear states for queued, running, completed-and-verified, failed, partial/unverified, expired and restore-validation-required. A queued or merely completed job must not be described as verified recoverable.
+- Restore workflow must show source recovery point, target environment, impact/maintenance warning, required approval, validation checklist and explicit cutover confirmation.
+- Show recovery objectives as provisional operational targets, not guaranteed service levels. Keep incident details and backup metadata hidden from ordinary organization users.
+- User-facing service notices should be privacy-safe and should not expose infrastructure secrets or sensitive backup details.
