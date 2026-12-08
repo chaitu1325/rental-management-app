@@ -1415,3 +1415,18 @@ These defaults require jurisdiction-specific legal review before production and 
 - Personal saved views appear only to their creator. Clearly distinguish them from shared organization templates (D219).
 - Retired templates are labeled as retired in historical report context and are not offered for new report runs. Preserve historical report/snapshot display without implying the retired template is currently available (D220).
 - Audit history is read-only to ordinary users. Authorized audit roles may inspect events; no edit/delete controls are presented for audit records (D221).
+
+## Report usability and delivery — D222–D235
+
+- Date controls offer This Month, Last Month, This Quarter, This Year and Custom Range. Explain that dates follow the organization's timezone (D222/D229).
+- Remember last-used filters for each report and organization for convenience. Keep this separate from personal saved views; allow users to change filters and always revalidate permissions (D223).
+- Summary cards/charts load independently from paginated detail tables. Use server-side totals and stable sorting; do not attempt to render entire histories at once (D224/D227).
+- Temporary failures show a concise error and Retry action. Preserve selected dates, filters, sort and page context where safe; retrying is read-only (D225).
+- Provide the standard report catalogue listed in D226; do not expose custom report-builder controls in MVP.
+- Offer PDF and CSV only where the user has the corresponding export permission. Explain PDF for readable statements/summaries and CSV for tabular analysis (D228).
+- Export must use the same visible filters, dates, currency and permissions as the current report. Recheck access before creating the file (D230).
+- Label live/on-demand results and generated snapshots distinctly; show generation/as-of context and preserve earlier snapshots after refresh (D231).
+- Distinguish loading, “No activity,” incomplete data, unavailable data and retryable errors (D232).
+- CSV output is safely encoded against spreadsheet formula execution (D233).
+- Ensure keyboard operation, screen-reader labels, adequate contrast, responsive tables and accessible chart summaries (D234).
+- Keep report columns purposeful and never expose unnecessary contact details, documents or restricted tenant information (D235).
