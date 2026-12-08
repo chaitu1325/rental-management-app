@@ -1452,3 +1452,14 @@ Use clear actionable validation messages, preserve mapping and source context af
 - Export confirmation summarizes format, selected columns, filters, date range and scope. Show queued/processing/ready/failed/expired states, row count and expiry; retrieval requires sign-in and current authorization.
 - Distinguish no eligible records, all skipped, partial completion, complete success and failure. Provide safe retry only for failed items using idempotency protection; do not repeat successful items.
 - Provide accessible keyboard selection, clear selection counts, responsive progress/results tables and non-color-only status indicators. Do not make mobile a prerequisite for complex bulk administration.
+
+
+## Support ticket experience — D265–D281
+- Provide a simple authenticated ticket form with category, subject, description, optional explicit organization/property context and optional attachments. Explain which support team can see the ticket before submission.
+- Ticket detail separates customer-visible conversation from support-only internal notes. Customer views never render internal notes, internal attachments, support queue details or private reviewer metadata. Support UI labels internal notes prominently before submit.
+- Requester list shows only the requester's tickets. Organization ticket views show only explicitly linked organization/property tickets and only to authorized members. Personal/account tickets are excluded from organization queues.
+- Support workspace provides authorized queue, assignee, category, priority and status filters; server-side pagination and search. Support-only controls are not shown to customers and remain server-authorized.
+- Show clear status timeline, last update, customer-visible resolution summary and a Reopen action for seven calendar days after resolution. After the window, offer a new related ticket rather than modifying a closed conversation.
+- Attachment controls show accepted formats, 10 MB/file and five files/comment defaults, upload/scan status and retry errors. Downloads require sign-in and current ticket authorization.
+- Notifications are sent only for customer-visible events, with safe previews and no internal-note or sensitive attachment content. Display ticket acknowledgement even if email delivery fails.
+- Distinguish empty, loading, permission-denied, unavailable, validation and network-error states. Preserve draft text and safe attachments on recoverable failures; do not report a ticket/comment as submitted until persisted.
