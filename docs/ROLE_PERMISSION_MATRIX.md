@@ -343,3 +343,11 @@ No permission is implied by property assignment alone. Enforce all controls serv
 - D209: Record sensitive report/snapshot access for accountability. Only designated Owner/Admin or explicitly authorized audit/finance roles may inspect access-audit history; ordinary report viewers cannot alter or erase it.
 - Export permissions and export audit requirements remain separate. Viewing a report does not grant export rights, and export rights do not bypass current report/snapshot authorization.
 - D206–D208: Users see only currency-specific totals and the data-completeness state permitted by their scope; unavailable source data must not be shown as zero.
+
+## Saved report views, templates and secure sharing — D210–D213
+
+- D210: A user may create, update and delete their own personal saved report views. Other users cannot view or manage those personal configurations unless a later explicit sharing capability is approved.
+- D211: Only authorized organization Owners/Admins may create, edit and publish organization report templates. Members may use published templates only when they independently have permission to access the report and all underlying data.
+- Saved views and templates never grant access to a report, financial record, property or tenant. Recheck organization membership, report capability, property assignment and D01–D04 visibility whenever a report is run.
+- D212: No public or unauthenticated report/snapshot sharing. Authenticated recipients must pass current access checks; possession of a URL or identifier is insufficient.
+- D213: Scheduled reports and automated email delivery are outside MVP. Manual exports remain governed by existing export permissions and audit requirements.
