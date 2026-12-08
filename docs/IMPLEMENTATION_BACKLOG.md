@@ -1097,3 +1097,25 @@ Historical import remains distinct from bank reconciliation (D163). All features
 - **D234:** Complete keyboard/screen-reader/contrast/responsive support for report controls and tables; provide accessible chart summaries.
 - **D235:** Minimize report fields and apply field/row-level authorization across result, snapshot, PDF and CSV output.
 - Test date boundaries and DST/timezone cases, saved filter preferences, pagination consistency, transient retries, all report catalogue permissions, sort stability, export parity, snapshot immutability, CSV formula payloads, accessibility and data minimization.
+
+
+## Data import controls and acceptance criteria — D236–D249
+
+Complete E14-S01 with the following MVP requirements:
+
+- **D236:** Accept UTF-8 CSV and modern XLSX only for supported entities; provide versioned templates. Reject macro-enabled/unsupported formats and never execute formulas/macros.
+- **D237:** Implement controlled matching. Create new records; match only reliable identifiers within the same organization. Flag ambiguous matches. Require explicit per-record update selection and before/after preview; never delete through import.
+- **D238:** Validate all rows before commit. Import valid rows after explicit confirmation and skip invalid/ambiguous rows with row-level errors. Support corrected-row retry without reimporting successful rows.
+- **D239:** Enforce parent/dependency ordering: properties/buildings/units before tenants/vendors/leases, then rent schedules/deposits/historical transactions. Block dependent rows if references are missing or invalid.
+- **D240:** Deliver versioned templates, required/optional field guidance, mapping, normalization preview and schema-version revalidation. Mapping preferences are convenience only and cannot add custom fields.
+- **D241:** Validate file extension, MIME/content signature and parser output. Reject corrupt, encrypted, password-protected, macro-enabled and unsupported files. Use safe temporary storage, access controls and cleanup; add malware scanning where available.
+- **D242:** Enforce configurable limits; initial defaults are 10 MB and 10,000 data rows. Show limits before upload and actionable errors. Larger migrations require a separately authorized operational process.
+- **D243:** Process small batches synchronously and larger batches through background jobs. Show queued/processing/completed/partial/failed status and progress; support safe retries and page navigation without cancelling committed work.
+- **D244:** Do not provide destructive whole-batch rollback after commit. Use normal authorized correction workflows and preserve financial/audit history. Allow cancellation before commit.
+- **D245:** Require unambiguous date formats and apply organization timezone; parse money with exact decimal precision and configured currency. Reject ambiguous dates/unsupported precision; do not silently convert currencies or fabricate receipts/settlement.
+- **D246:** Validate organization scope, unique identifiers, relationships, statuses, permissions and all existing business rules on the server. Import cannot bypass lease-overlap, approval, privacy or append-only financial controls.
+- **D247:** Persist import batch metadata, actor/org, file name, type, template version, timestamps, counts and outcome. Provide restricted row-level error reports; retain uploaded source only as long as operational/legal requirements need.
+- **D248:** Preview create/update/skip/error counts, duplicate candidates, dependencies, normalized values and changed fields. Require explicit commit confirmation; preview must not mutate business data.
+- **D249:** Use stable batch and row idempotency identifiers so job retries and corrected-row retries do not duplicate committed records. New intentional imports receive new batch IDs and repeat duplicate checks.
+
+**Verification:** Test CSV/XLSX parsing, malformed/oversized/encrypted/macro files, formula payloads, mapping/schema changes, duplicate and ambiguous matching, explicit updates, dependency order, partial failures, corrected-row retry, idempotent background retries, org isolation, permission changes, timezone/date ambiguity, decimal precision, lease overlap and financial-history protections.
