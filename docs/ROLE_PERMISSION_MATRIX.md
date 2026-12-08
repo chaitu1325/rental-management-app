@@ -296,3 +296,10 @@ No permission is implied by property assignment alone. Enforce all controls serv
 - Tenant reminder recipient resolution follows D01–D04: shared-rent notices are visible to all lease parties; split-rent notices expose only each recipient's own responsibility. No tenant receives another split-rent tenant's details.
 - Aggregate overdue notifications and internal follow-up tasks are visible only to finance-authorized organization members within their property/lease scope. Staff receive no financial access merely because a task is assigned.
 - Enforce recipient resolution and destination authorization server-side across in-app, email, push, task lists and exports. Internal task notes/details are never tenant-visible.
+
+## Payment notifications and follow-up permissions — D182–D185
+
+- Payment receipt notifications follow D01–D04: shared-rent parties receive shared-lease payment information; split-rent tenants receive only their own payment/receipt information. Receipt access is reauthorized when opened.
+- Only authorized finance users may view aggregate payment/overdue information. Pending cheque state must be preserved in all tenant-facing views and messages.
+- Overdue tasks are assigned only to an authorized designated property finance/manager user or the authorized organization finance queue. Only users with the appropriate scoped task/finance permission may view or reassign; all changes are audited.
+- Dispute status and response details follow tenant visibility rules; internal notes and restricted evidence remain staff-only. Server-side authorization applies to notifications, tasks, receipts, exports and APIs.
