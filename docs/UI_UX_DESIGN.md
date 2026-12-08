@@ -1474,3 +1474,15 @@ Use clear actionable validation messages, preserve mapping and source context af
 - Include optional Yes/No helpfulness feedback. Contact Support opens a ticket draft and may include article/page context only after the user confirms; never submit automatically.
 - Platform content administration supports language-specific draft, preview, review, publish, unpublish and archive states with version history and reviewer/publisher attribution. Organization users do not manage global content.
 - Show loading, no results, search unavailable, article retired/not found and permission-required states clearly. Keep drafts/archived articles out of ordinary navigation/search.
+
+
+## Privacy and data protection experience — D298–D316
+- Provide a concise Privacy Notice during account creation and an always-available link in account settings. Show language, version/effective date and clear explanations of purposes, sharing, retention and privacy-request channels.
+- Keep optional analytics/marketing preferences separate from essential account, security and tenancy notifications. Clearly explain that required service messages cannot be disabled through optional preference controls.
+- Provide a Privacy & Data page showing available profile corrections, privacy-request creation/status and links to applicable policies. Require identity verification before delivering personal-data copies or completing sensitive requests.
+- Privacy-request flow: choose request type → identify relevant account/data scope → explain request → verify identity → submit → track status and reviewer clarification/decision. Do not promise automatic deletion or instant completion.
+- When requests are partially fulfilled or rejected, show a clear explanation of retained categories and reasons where safe and appropriate. Keep internal reviewer/security notes private.
+- Data exports are generated privately and delivered through authenticated, expiring access. Preview the included scope and explain exclusions of third-party, internal-only and legally restricted data.
+- Use generic notification previews, masked sensitive fields and deliberate reveal for sensitive information. Do not place secrets or unnecessary personal data in logs, analytics, URLs or support-ticket context.
+- Make privacy controls and notices accessible on web and mobile, keyboard/screen-reader friendly, and available in supported languages. Provide distinct pending, clarification, approved, partially fulfilled, rejected, completed and failed states.
+- Do not imply that deletion is immediate across immutable backups; communicate that backup copies expire under the documented backup lifecycle and applicable requirements.
