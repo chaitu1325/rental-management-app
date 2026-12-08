@@ -212,3 +212,7 @@ Reports use the organization's configured currency and never combine unlike curr
 ## Saved reports and secure report reuse — MVP scope (D210–D213)
 
 MVP includes personal saved report views that retain filter/date/display configuration and rerun using current data and permissions (D210), plus reusable organization report templates managed by authorized Owners/Admins (D211). Reports and snapshots remain authenticated and subject to current access checks; public or unauthenticated sharing is excluded (D212). Scheduled report generation and automated email delivery are deferred post-MVP; on-demand reports and permitted manual exports remain in scope (D213).
+
+## Saved report governance and retention — MVP scope (D214–D217)
+
+Personal saved report views are limited to 20 per user per organization, with explicit delete/replace behavior (D214). Organization Owners/Admins may edit, unpublish or retire templates without changing previously generated snapshots (D215). Saved views with filters no longer permitted must be corrected before execution; the system must not silently broaden results (D216). Generated snapshots follow organization-configured retention and applicable legal requirements, with authorized/audited deletion and no arbitrary short fixed default (D217).
