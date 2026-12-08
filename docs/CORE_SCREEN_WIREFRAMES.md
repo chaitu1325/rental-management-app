@@ -752,3 +752,10 @@ Do not display sensitive values in list previews or error files unless the curre
 7. **Data export delivery:** Show included scope, exclusions, generation status and expiry. Download requires fresh authentication/current authorization; no public links.
 8. **Platform privacy administration:** Restricted data-category/retention register, processor/data-flow register, legal holds, fulfillment events and privacy audit. Access limited to designated platform privacy/operations roles.
 9. **Error and safety states:** Explain identity mismatch, inaccessible scope, legal retention exception, pending review, export expiry and partial fulfillment without revealing third-party data or security details.
+
+
+## Backup and Recovery — operational wireframe requirements
+- No backup-management screens for landlords, property managers, staff or tenants in MVP.
+- Platform operations view (restricted): latest verified recovery point, database/file backup freshness, verification result, retention expiry, failures requiring action and restore-test history.
+- Restore flow (restricted): choose recovery point; confirm isolated target; run database/file/tenant-isolation/financial-integrity checks; apply privacy deletion replay; capture approval; explicitly authorize production cutover.
+- Clearly distinguish verified backup, failed/partial backup and restore test not yet performed. Do not imply that a backup guarantees successful recovery.
