@@ -1401,3 +1401,10 @@ These defaults require jurisdiction-specific legal review before production and 
 - Applying a template or saved view must not bypass filters, current role permissions, property assignment or shared/split tenant visibility. If access has changed, show only currently permitted data and explain unavailable filters where appropriate.
 - Report and snapshot links require sign-in and current authorization. Do not offer public-link or “anyone with link” sharing (D212).
 - Do not show scheduling or automatic email-delivery controls in MVP. Reports are generated on demand; permitted users may manually export them (D213).
+
+## Saved-view limits, template lifecycle and retention — D214–D217
+
+- Show the personal saved-view count and 20-view limit. When the limit is reached, offer explicit deletion or replacement; never silently overwrite (D214).
+- Organization template management provides clear edit, unpublish and retire actions for authorized Owners/Admins. Explain that changes affect future use and do not alter previously generated snapshots (D215).
+- When a saved view contains a filter the user can no longer access, show which filter needs adjustment and keep the saved view intact. Disable report execution until the user corrects it; do not silently drop the filter or broaden results (D216).
+- Report history should communicate the applicable retention policy where useful. Any authorized deletion/expiry must be auditable and must respect legal holds/retention obligations; do not imply snapshots disappear under an arbitrary short default (D217).
