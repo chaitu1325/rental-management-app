@@ -1357,3 +1357,9 @@ These defaults require jurisdiction-specific legal review before production and 
 - Tenant payment-proof upload is clearly labelled “Evidence submitted — payment not confirmed.” Show review status and avoid changing paid/outstanding indicators until finance records a verified payment.
 - Finance-only ledger actions are hidden/disabled for unauthorized roles and always rechecked server-side. Tenant screens provide evidence/dispute submission, not payment confirmation or ledger editing.
 - Receipt download requires sign-in and current access. Users may share the downloaded PDF using their device/browser share options; never display a public share link.
+
+### Payment evidence review UX (D190–D193)
+- Evidence is private and shown in the due/payment claim's evidence history; communicate that retention follows applicable financial-record/legal requirements.
+- Finance review actions are Accepted, Rejected and More Information Required; require a reason and clearly state that this review does not record or confirm payment.
+- Support additional evidence submissions without replacing earlier files. Display each submission's timestamp and review history.
+- Notify the submitting tenant when status changes. Keep push/email previews generic; show outcome and reason only in the authenticated app after access checks.
