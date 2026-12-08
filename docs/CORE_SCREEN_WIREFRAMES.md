@@ -759,3 +759,11 @@ Do not display sensitive values in list previews or error files unless the curre
 - Platform operations view (restricted): latest verified recovery point, database/file backup freshness, verification result, retention expiry, failures requiring action and restore-test history.
 - Restore flow (restricted): choose recovery point; confirm isolated target; run database/file/tenant-isolation/financial-integrity checks; apply privacy deletion replay; capture approval; explicitly authorize production cutover.
 - Clearly distinguish verified backup, failed/partial backup and restore test not yet performed. Do not imply that a backup guarantees successful recovery.
+
+
+## Offline Mobile — operational wireframe requirements
+- Offline dashboard/work area: connection state, last sync time, pending work count and links to supported cached tasks/maintenance/inspection screens only.
+- Cached record detail: stale-data timestamp and explicit offline/read-only or draft capability labels.
+- Offline draft form: local-save confirmation, attachment staging state and “not yet synced” warning.
+- Sync queue: per-item progress, synced/needs-attention/failed states, retry and conflict review; do not show a success state before server acknowledgement.
+- Logout/account switch confirmation: identify pending work count and require sync or explicit discard; keep each account/org cache isolated.
