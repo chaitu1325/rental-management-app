@@ -187,3 +187,6 @@ MVP includes an organization-configurable backdating window defaulting to 30 cal
 ## Payment confirmations and overdue follow-up — MVP scope (D182–D185)
 
 MVP includes payment-commit notifications with receipt access under shared/split tenant visibility rules, with pending cheques clearly distinguished from cleared payments (D182). Partial-payment reminders show only the remaining outstanding amount and stop on full settlement (D183). Overdue follow-up tasks route to the designated authorized property finance/manager user or organization finance queue, with audited reassignment (D184). Outstanding reminders continue during a dispute with neutral Under Review wording and no automatic financial effect (D185).
+
+### Rent collection controls — MVP scope (D186–D189)
+MVP includes a single Owner/Admin escalation at 7 days overdue (D186); optional tenant-submitted payment evidence that remains unconfirmed until finance review (D187); explicit finance-only authority for financial ledger operations (D188); and authenticated, permission-scoped receipt PDF downloads with external sharing of the downloaded file, but no public receipt links (D189).
