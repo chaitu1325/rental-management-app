@@ -1494,3 +1494,12 @@ Use clear actionable validation messages, preserve mapping and source context af
 - Restore workflow must show source recovery point, target environment, impact/maintenance warning, required approval, validation checklist and explicit cutover confirmation.
 - Show recovery objectives as provisional operational targets, not guaranteed service levels. Keep incident details and backup metadata hidden from ordinary organization users.
 - User-facing service notices should be privacy-safe and should not expose infrastructure secrets or sensitive backup details.
+
+
+## Offline Mobile UX requirements
+- Show a persistent unobtrusive Offline indicator, last successful sync time and pending-work count.
+- Label locally saved drafts “Saved on this device — not yet synced”; never display queued work as confirmed or completed until server acknowledgement.
+- Provide per-item Pending, Syncing, Synced, Needs attention and Failed states, with manual retry and concise conflict explanations.
+- Preserve drafts after temporary failures and cache expiry; warn before logout/account removal if pending work remains. Require explicit discard when the user chooses not to sync.
+- Explain when a screen/action requires connectivity. Do not offer disabled financial, lease, account/security or permission-changing actions as offline-capable.
+- If access is revoked while the device is offline, block the affected records/actions when the server can next be reached and clear unauthorized cache; do not imply remote revocation can instantly erase an offline device.
