@@ -204,3 +204,7 @@ MVP includes monthly and custom-period rent collection summaries for due, collec
 ## Financial reporting definitions and drill-down — MVP scope (D202–D205)
 
 Collection reporting uses actual received/cleared dates rather than data-entry dates, and pending cheques count only after clearance (D202). Outstanding and aging reports are calculated as of the selected report end date using events effective on or before that date (D203). Newly generated reports incorporate later-recorded corrections by effective date, while previously generated report snapshots and their original parameters/timestamps remain preserved (D204). Summary metrics provide permission-scoped drill-down to their underlying financial records for verification and reconciliation (D205). All behavior respects organization timezone, financial event history and D01–D04 visibility.
+
+## Financial reporting safeguards — MVP scope (D206–D209)
+
+Reports use the organization's configured currency and never combine unlike currencies into one total (D206). Monetary calculations follow the ledger's fixed-point precision and consistent rounding boundaries (D207). Reports distinguish verified zero activity from missing, incomplete or unavailable data (D208). Sensitive financial report and snapshot access is audited separately from exports, with access restricted by role and scope (D209). No automatic foreign-exchange conversion is included in MVP.
