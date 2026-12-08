@@ -1351,3 +1351,9 @@ These defaults require jurisdiction-specific legal review before production and 
 - Reminder messages for partially paid dues display the current remaining balance, not the original amount. Suppress further routine reminders once fully settled.
 - Internal overdue tasks show the designated assignee or finance queue; reassignment controls are available only to authorized users and show a clear audit/activity record.
 - If a due/payment is Under Review, use neutral reminder wording such as “This balance is under review”; do not suggest the dispute has been decided or that charges have been paused.
+
+### Rent collection controls UX (D186–D189)
+- At 7 days overdue, show a concise Owner/Admin alert alongside the existing finance workflow; avoid repeated escalation noise.
+- Tenant payment-proof upload is clearly labelled “Evidence submitted — payment not confirmed.” Show review status and avoid changing paid/outstanding indicators until finance records a verified payment.
+- Finance-only ledger actions are hidden/disabled for unauthorized roles and always rechecked server-side. Tenant screens provide evidence/dispute submission, not payment confirmation or ledger editing.
+- Receipt download requires sign-in and current access. Users may share the downloaded PDF using their device/browser share options; never display a public share link.
