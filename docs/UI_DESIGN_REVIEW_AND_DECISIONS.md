@@ -899,3 +899,10 @@ These decisions supplement D143–D172. Historical imports do not change the man
 - **D195 — Financial exports:** authorized finance users may export filtered payment and allocation records as CSV, with the same organization, responsibility-scope and role permissions as on-screen data.
 - **D196 — Export audit:** record the actor, timestamp, export type and applied filters/date range for financial exports. Exclude passwords, authentication secrets and unnecessary personal documents.
 - **D197 — Failed operations:** record failed/rejected financial operations for troubleshooting and security auditing, clearly distinguishing attempted/failed actions from committed transactions. Failures must not create successful ledger entries or alter balances.
+
+## Financial reporting and rent performance — D198–D201
+
+- **D198:** Provide monthly and custom-period rent collection summaries for rent due, collected/allocated, outstanding, overdue and unapplied credits. Enforce shared/split tenant visibility and finance permissions; do not net unapplied credits into outstanding.
+- **D199:** Provide property, building and unit rent-performance breakdowns, limited to the user's authorized organization and assigned-property scope.
+- **D200:** Provide an outstanding-balance aging report with 1–30, 31–60, 61–90 and over-90-calendar-day buckets, based on due dates and current outstanding amounts. Avoid double counting partially settled dues.
+- **D201:** Authorized users may export permitted reports to PDF or CSV. Apply the same filters, field-level permissions and export audit controls as D195–D196.
