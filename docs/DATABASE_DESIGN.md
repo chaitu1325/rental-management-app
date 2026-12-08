@@ -526,3 +526,11 @@ Continue to derive balances from append-only dues, allocations, credits and adju
 - Calculate aging buckets from each due's due date and current outstanding balance: 1–30, 31–60, 61–90 and over 90 days (D200). Exclude fully settled dues; count each remaining due once in exactly one bucket, with partial allocations reflected in its remaining balance.
 - PDF/CSV report generation uses the same permission-filtered query and field rules as the interactive report (D201). Record requester, timestamp, report type, date range, filters and outcome using D196 export audit controls. Generated files require authenticated, authorized retrieval.
 - Report summaries/caches are reproducible from source events and must be invalidatable/recomputed after linked corrections; never make a report export mutate financial records.
+
+## Financial reporting date semantics and traceability — D202–D205
+
+- Store and distinguish actual received date, cheque clearance date, transaction recorded/posted timestamp and effective date for corrections. Collection metrics use actual received/cleared date (D202); pending cheques are not counted as collected until cleared.
+- For report-as-of calculations (D203), select only financial events effective on or before the report end date, using organization timezone for calendar boundaries. Keep event creation/recording timestamps separately so late-entered transactions can be identified without shifting their effective date.
+- Preserve generated report snapshot metadata: report type, requester, generated timestamp, selected start/end dates, timezone/currency, filters, scope and source/as-of cutoff (D204). A later correction affects newly generated/current reports according to its effective date but does not mutate an already generated snapshot.
+- Drill-down queries (D205) must resolve metric totals to their contributing source records/events, use the same aggregation rules and return a reconciliable detail set. Enforce authorization on every query and file/API path; do not expose hidden split-rent parties or unauthorized properties.
+- Snapshot retention follows applicable report/audit retention policy; no report generation or drill-down operation mutates the financial ledger.
