@@ -1337,3 +1337,10 @@ These defaults require jurisdiction-specific legal review before production and 
 - **Tenant dispute:** allow tenants to flag a visible due/payment with a reason and optional evidence. Show Under Review and the recorded response/outcome; explain that submission does not automatically pause due dates, fees or payment obligations. Keep internal notes private.
 - **Statements:** offer on-demand statement generation/download only. Do not add scheduled statement delivery or monthly email controls in MVP.
 - **Backdating:** show the permitted date window and clearly explain when Owner/Admin authorization is required. Display received date separately from record/posting date. Previously issued statement records remain identifiable; later statements include linked corrections rather than silently replacing prior issuance history.
+
+## Rent reminder and backdating UX — D178–D181
+
+- Organization settings show the 30-calendar-day backdating default and allow Owner/Admin configuration. Explain the exceptional authorization/reason flow for older dates.
+- Show the tenant reminder schedule (7 days before, due date, 3 and 7 days overdue) in a simple organization settings section; allow authorized Owner/Admin to adjust or disable optional reminders.
+- Reminder wording and previews must respect shared/split responsibility visibility. Shared lease notices clearly say “Shared lease”; split notices show only the signed-in tenant's responsibility.
+- Internal overdue alerts and follow-up tasks appear only in authorized finance workspaces. Clearly label them as internal operational follow-up, not legal notices or enforcement.
