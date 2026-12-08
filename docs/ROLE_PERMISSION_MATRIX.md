@@ -329,3 +329,10 @@ No permission is implied by property assignment alone. Enforce all controls serv
 - D200: Aging details and amounts are finance-restricted and scoped to authorized properties/leases. Tenant-facing views may show only the tenant's own permitted outstanding dues and must not reveal other split-rent tenants.
 - D201: PDF/CSV export requires explicit report-export permission in addition to access to the underlying report. Exports must preserve row-, field-, organization-, property- and responsibility-level restrictions and be logged under D196.
 - Enforce every rule server-side for dashboards, report APIs, background generation, cached results and file downloads. Export permission must never grant access to otherwise restricted source records.
+
+## Financial report date semantics and drill-down permissions — D202–D205
+
+- D202–D204: Report access does not grant ledger mutation rights. Only authorized finance roles may see collection dates, outstanding/aging details, correction history or report snapshots within their organization/property scope.
+- D205: Drill-down access must be at least as restrictive as the originating metric. Recheck organization membership, property assignment, finance/report capability, field permissions and D01–D04 shared/split tenant visibility for every underlying record.
+- Tenants may drill down only into their own permitted dues/payments/allocations and shared-lease information allowed by D01–D04; never expose other split-rent tenants' individual data.
+- Report snapshot and export retrieval requires authenticated access and the same scope checks; cached aggregates must not bypass current authorization.
