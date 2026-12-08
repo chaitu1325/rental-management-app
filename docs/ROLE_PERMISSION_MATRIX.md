@@ -315,3 +315,9 @@ No permission is implied by property assignment alone. Enforce all controls serv
 - Authorized scoped finance reviewers may inspect evidence and set Accepted, Rejected or More Information Required with a reason. Acceptance is not authority to create a payment unless the user separately has the D188 payment-recording capability.
 - Only explicitly authorized roles may access, export or delete retained evidence; apply organization/tenant scope, legal retention and audit requirements.
 - Evidence status notifications go only to the submitting tenant, and detailed status/reason/file access requires authenticated, current authorization.
+
+### Financial audit and export permissions (D194–D197)
+- D194: only explicitly authorized roles may view financial audit history; ordinary users cannot modify/delete audit events. Access itself should be restricted and auditable.
+- D195: CSV payment/allocation exports are finance-capability restricted and must enforce organization, property/assignment, shared/split responsibility and field-level access rules.
+- D196: export audit records are available only to authorized audit/administrative roles; exported files are private and do not bypass tenant visibility restrictions.
+- D197: failed-operation diagnostics are restricted to authorized operational/security reviewers. They must not expose credentials, secrets, unrelated tenant data or create ledger authority.
