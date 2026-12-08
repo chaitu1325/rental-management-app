@@ -626,3 +626,16 @@ Add logical data-model requirements (not a finalized physical schema):
 - **HelpSearchEvent (privacy-minimized):** normalized query, selected language, result count, optional category/context and timestamp. Avoid storing unnecessary personal identifiers or sensitive free-text. Restrict access to platform administrators and aggregate reporting.
 - Search indexes contain only published versions available to the relevant audience. Publication lifecycle changes must update indexes idempotently; drafts and archived versions are excluded from ordinary search.
 - Contact Support may pass an article ID/version and user-confirmed page context into a ticket draft. Persist only when the user submits the ticket; enforce existing ticket scope/visibility.
+
+
+## Privacy and data protection data model — D298–D316
+- **PrivacyNoticeVersion:** notice ID, language, version, content reference/hash, publication/effective timestamps and status. Keep acknowledgement records linked to user, notice version, timestamp and context where appropriate; do not treat acknowledgement as blanket consent.
+- **ConsentRecord (purpose-specific, only where applicable):** user, purpose, notice/consent text version, affirmative action, timestamp, source and withdrawal timestamp. Do not use one global consent flag for unrelated purposes; preserve evidence of prior consent state as required.
+- **PrivacyRequest:** requester, verified identity status, request type (access/correction/deletion/concern), data subject/scope, status, assigned reviewer, clarification, decision, reasons, timestamps, fulfillment actions, retained categories/reasons and audit reference. Do not store unnecessary copies of identity documents.
+- **DataCategoryRetentionPolicy:** category, purpose, retention basis, configured duration/event trigger, legal-hold behavior, owner, version/effective dates and review metadata. Policies are configurable; no universal hard-coded period.
+- **LegalHold:** scope, authority/reason, start/end/release actor and timestamps. Prevent eligible cleanup while active; audit creation/release.
+- **DeletionFulfillmentEvent:** request, system/store/index/export/backup scope, action (delete/anonymize/retain), result, timestamp and reason. Preserve a minimal audit trail without retaining the deleted content itself.
+- **Processor/DataFlowRegister:** processor/service, data categories, purpose, region/location, transfer/access model, contract/security review, retention/return/deletion terms and review dates. Keep secrets/credentials outside this register.
+- **SecurityAuditEvent:** privileged access, export, retention-policy change, legal-hold action and privacy fulfillment metadata. Store safe identifiers and redacted before/after metadata; append-only for ordinary roles.
+- Deletion workflows must coordinate relational data, private object storage, search indexes, caches and derived/exported datasets. Backups follow a defined expiry cycle; restored backups must replay applicable deletion/anonymization records before normal access.
+- Encrypt production data at rest where supported and in transit; store secrets in managed secret configuration. Never persist plaintext passwords, OTPs, access/refresh tokens, payment PINs or card security codes.
