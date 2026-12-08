@@ -1369,3 +1369,11 @@ These defaults require jurisdiction-specific legal review before production and 
 - Authorized finance users can export the currently filtered payment/allocation results to CSV. Clearly show the applied date range and filters before export.
 - Confirm export completion/failure without exposing file contents or sensitive data in notifications. Downloads use authenticated/private access.
 - Failed actions show a safe, actionable error and preserve entered form data where appropriate. Never show a success receipt, paid state or updated balance for an unsuccessful operation.
+
+## Financial reporting and rent performance UX — D198–D201
+
+- Provide a compact Rent Collection Summary with monthly/custom date range controls and clearly separated Due, Collected/Allocated, Outstanding, Overdue and Unapplied Credits metrics. Never visually net unapplied credits into outstanding.
+- Provide property performance drill-down from property to optional building and unit, showing only data the signed-in user is authorized to access. Preserve report date range and filters when navigating back.
+- Aging report presents 1–30, 31–60, 61–90 and over-90-day buckets with outstanding amounts, counts and clear as-of context. Partially paid dues show only their remaining balance; fully settled dues are excluded.
+- PDF/CSV export is available only to authorized users. Before generation, summarize report type, date range, filters and included scope; show success/failure safely and require authenticated access to retrieve the file.
+- Keep currency, organization timezone, report generation/as-of timestamp and applied filters visible. Distinguish unavailable data, zero values, loading and errors.
