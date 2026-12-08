@@ -1071,3 +1071,11 @@ Historical import remains distinct from bank reconciliation (D163). All features
 - **D216:** Validate saved-view filters at execution time against current permissions and available fields. If invalid/unavailable, preserve the view and prompt the user to adjust it before execution; never silently remove filters or broaden results.
 - **D217:** Apply organization-configured snapshot retention subject to legal requirements/holds. Provide authorized, auditable retention and deletion operations; do not silently delete snapshots or use an arbitrary short fixed default.
 - Test per-user/org limits under concurrency, replacement behavior, template version history, immutable historical snapshots, revoked permissions, unavailable filters, legal holds, retention expiry and auditable deletion.
+
+## Report privacy, template lifecycle and audit integrity — D218–D221
+
+- **D218:** Implement server-enforced field/row authorization across report generation, aggregation, filtering, sorting, drill-down, snapshots and exports. Add safeguards against aggregate inference and differencing that could reveal restricted tenant/property data.
+- **D219:** Restrict personal saved-view read/update/delete to its creator. Share organization templates only within the organization; revalidate all data permissions when a template is used.
+- **D220:** Add template retirement lifecycle. Prevent hard deletion where historical report/snapshot references exist; retain stable template/version metadata and block retired templates from new report runs.
+- **D221:** Make report-access and export audit events append-only for ordinary roles. Protect write paths/storage permissions; exceptional corrections must create linked, authorized, reasoned events without changing the original record.
+- Test direct API access, field-level restrictions, small-group aggregate inference, exports/snapshots, cross-user saved-view access, cross-org template access, retired-template references and attempted audit tampering.
