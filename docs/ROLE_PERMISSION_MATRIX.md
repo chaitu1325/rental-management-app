@@ -321,3 +321,11 @@ No permission is implied by property assignment alone. Enforce all controls serv
 - D195: CSV payment/allocation exports are finance-capability restricted and must enforce organization, property/assignment, shared/split responsibility and field-level access rules.
 - D196: export audit records are available only to authorized audit/administrative roles; exported files are private and do not bypass tenant visibility restrictions.
 - D197: failed-operation diagnostics are restricted to authorized operational/security reviewers. They must not expose credentials, secrets, unrelated tenant data or create ledger authority.
+
+## Financial reporting permissions — D198–D201
+
+- D198: Rent collection summaries are available only to roles with the relevant scoped finance/report permission. Tenant views, if provided, are restricted to their D01–D04 permitted lease/responsibility data; no organization-wide aggregate exposure to tenants.
+- D199: Property/building/unit reports require access to the relevant property and report capability. Assignment alone does not grant financial access; both property scope and finance/report capability are required.
+- D200: Aging details and amounts are finance-restricted and scoped to authorized properties/leases. Tenant-facing views may show only the tenant's own permitted outstanding dues and must not reveal other split-rent tenants.
+- D201: PDF/CSV export requires explicit report-export permission in addition to access to the underlying report. Exports must preserve row-, field-, organization-, property- and responsibility-level restrictions and be logged under D196.
+- Enforce every rule server-side for dashboards, report APIs, background generation, cached results and file downloads. Export permission must never grant access to otherwise restricted source records.
