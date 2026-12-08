@@ -365,3 +365,14 @@ No permission is implied by property assignment alone. Enforce all controls serv
 - D219: Only the creator can view or manage a personal saved report view. Published organization templates are available to authorized organization members, but template access does not grant access to report data.
 - D220: Only authorized Owners/Admins may retire organization templates. Preserve referenced template identities and history; retirement prevents future use but does not erase prior reports/snapshots.
 - D221: Ordinary organization users cannot edit or delete report-access or export audit events. Audit administrators may inspect them under explicit permission; exceptional corrections are separately authorized and append-only.
+
+## Report filters, exports, accessibility and data minimization — D222–D235
+
+- D222/D223: Date presets and remembered filters are user preferences only. They grant no additional access and are scoped to the user's organization/report.
+- D224/D227: Pagination and sorting return only records the user is currently authorized to view; changing page or sort cannot bypass scope checks.
+- D226: Each standard report is available only to roles with the relevant report capability and underlying property/financial/operational access. No custom report builder permission is included in MVP.
+- D228/D230: PDF/CSV exports require explicit export permission and repeat current field/row-level authorization at generation time. Export content cannot exceed the user's permitted on-screen scope.
+- D231: Snapshot retrieval requires current authorization even if the snapshot was generated earlier by a different user.
+- D233: CSV safe encoding is applied consistently for every authorized exporter.
+- D234: Accessibility features are available without changing access rights; keyboard or assistive-technology use does not bypass authorization.
+- D235: Expose only fields required for the report and permitted by the user's role, assignment and D01–D04 visibility.
