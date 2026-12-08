@@ -403,3 +403,11 @@ No permission is implied by property assignment alone. Enforce all controls serv
 - Requesters may create tickets, view their own tickets, reply and attach files. Organization admins may add customer-visible replies to tickets they are authorized to view. Only support staff control operational priority, assignment and status.
 - Internal notes and their attachments are support-only; never expose through customer APIs, notifications, search, exports or organization views. Enforce separation server-side, not only in UI.
 - Recheck authorization for ticket list/detail, comments, attachments, notifications and downloads. Audit access to sensitive/private tickets and all privileged changes.
+
+
+## Help Centre permissions — D282–D297
+- Published public Help Centre articles are readable without granting access to any application feature or private organization data. Authenticated/role-specific instructions may require sign-in; all destination features enforce their normal permissions independently.
+- Only authorized platform Help Centre administrators/support leads may create, edit, review, publish, unpublish or archive global articles. Organization Owners/Admins cannot publish or modify global Help Centre content in MVP.
+- Separate article authoring from publication authority; publishing requires an authorized reviewer/publisher. Maintain actor, language version, version history and publication audit.
+- Analytics and search diagnostics are restricted to authorized platform administrators and aggregated/minimized; never expose one organization's usage or searches to another organization.
+- Contact Support opens the existing ticket flow and inherits all ticket visibility, attachment and participant permissions. Article context is included only after user confirmation; it does not grant ticket access.
