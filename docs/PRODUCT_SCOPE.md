@@ -190,3 +190,6 @@ MVP includes payment-commit notifications with receipt access under shared/split
 
 ### Rent collection controls — MVP scope (D186–D189)
 MVP includes a single Owner/Admin escalation at 7 days overdue (D186); optional tenant-submitted payment evidence that remains unconfirmed until finance review (D187); explicit finance-only authority for financial ledger operations (D188); and authenticated, permission-scoped receipt PDF downloads with external sharing of the downloaded file, but no public receipt links (D189).
+
+### Payment evidence lifecycle — MVP scope (D190–D193)
+MVP retains payment proof with the related financial record under applicable retention/legal requirements (D190); supports finance review outcomes Accepted, Rejected and More Information Required with reasons but no automatic ledger effect (D191); allows multiple preserved evidence submissions per due/payment claim (D192); and sends privacy-safe status notifications to the submitting tenant with authenticated detail access (D193).
