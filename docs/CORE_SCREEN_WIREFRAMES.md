@@ -619,3 +619,9 @@ Only after product-owner approval of these wireframes should high-fidelity visua
 - Tenant rent due card and reminder preview show remaining outstanding amount after partial allocation; fully settled dues no longer show routine reminder stages.
 - Finance overdue queue shows property, due reference, outstanding amount, age and designated assignee/queue. Authorized users can reassign, with actor/time history.
 - Disputed due/payment detail shows Under Review. Reminder preview uses neutral language while continuing to show the outstanding amount; no controls imply an automatic pause or resolution.
+
+### Rent collection controls wireframe addendum (D186–D189)
+- Owner/Admin dashboard/notification area: one alert when a due reaches 7 days overdue, with a link to the authorized overdue detail.
+- Tenant due/payment detail: optional “Submit payment proof” action, evidence upload and Pending Review state; explicit note that submission does not confirm payment.
+- Finance payment detail: authorized users see confirm/clear/apply-credit/refund/reversal actions according to scoped permissions; tenant view excludes ledger mutation controls.
+- Receipt detail: authenticated “Download PDF” action for permitted receipts; no public link or unauthenticated preview.
