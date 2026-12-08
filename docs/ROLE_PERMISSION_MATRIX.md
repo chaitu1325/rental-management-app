@@ -421,3 +421,9 @@ No permission is implied by property assignment alone. Enforce all controls serv
 - Financial, lease, tenancy, audit, dispute and legally required records cannot be deleted by ordinary users or through generic account deletion. Preserve required records and anonymize eligible personal identifiers only through authorized workflows.
 - Export permission is separate from read permission. Reauthorize at generation and retrieval; exclude third-party, internal-only and security-sensitive fields.
 - Restrict processor administration, logs, backups and incident evidence to designated operational/security roles. Audit privileged access; never expose credentials, tokens, OTPs or private note content.
+
+
+## Backup and Recovery permissions
+- Only designated platform operations/security personnel and narrowly scoped service identities may create, inspect, download, expire/delete or restore backup artifacts; ordinary organization roles and tenants have no direct backup access.
+- Require least privilege, separate backup credentials/accounts/projects where supported, audited privileged actions and explicit authorization for production restore/cutover.
+- Restore validation must re-enforce organization/tenant isolation and D309 privacy deletion/anonymization before user access resumes.
