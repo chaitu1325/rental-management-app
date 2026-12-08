@@ -675,3 +675,10 @@ Only after product-owner approval of these wireframes should high-fidelity visua
 - Organization Templates: show Edit, Unpublish and Retire actions only to authorized Owners/Admins. Confirm that historical generated snapshots remain unchanged.
 - Invalid saved view: show unavailable filter names and a clear “Edit filters” path; keep the saved view, disable Run until corrected and never run a broadened query.
 - Report History/Snapshot details: show retention context where appropriate. Retention changes and snapshot deletion are restricted and audited; honor applicable legal holds and obligations.
+
+## Report privacy, template lifecycle and audit protection — D218–D221
+
+- Report results and drill-downs: show only currently authorized fields and records. Suppress unsafe small-group aggregates or counts that could expose restricted tenant information; apply identical rules to charts, exports and snapshots.
+- Saved Views: personal views are visible only to their creator. Organization Templates are visibly marked as shared organization configurations and do not bypass data permissions.
+- Template history: display retired status for historical references; do not offer retired templates in the new-report template picker.
+- Audit History: provide read-only event details to authorized roles. Do not show ordinary edit/delete actions; any exceptional correction is recorded as a separate linked event.
