@@ -1173,3 +1173,22 @@ Acceptance criteria:
 Dependencies: E01, E02, E04, E05, E07, E11, E13, E14.
 
 **Verification:** Test cross-org and field-level access denial, tenant split/shared privacy, request identity verification, partial/retained-record fulfillment, legal holds, export scoping/expiry, log redaction, deletion propagation, backup restore reapplication, processor inventory and notification privacy. D298–D316 are the governing decisions in the decision register.
+
+
+### E15-S02 — Backup and Recovery (MVP planning)
+**Status: Complete — decisions D317–D333 approved.**
+
+**Scope and acceptance criteria**
+- Define provider-independent recovery coverage for MySQL data, required metadata and private uploaded objects; preserve database/file consistency using recovery-point manifests or equivalent provider snapshots.
+- Require a validated daily full database recovery point; use incremental/log-based PITR only when the selected production provider supports and the team tests it. Development/free tiers are not assumed to provide PITR.
+- Keep uploaded files in durable private object storage; use versioning/recoverable object history where supported. Render ephemeral disk is never the only copy.
+- Apply provisional retention of daily 7 days, weekly 4 weeks and monthly 6 months, pending legal/provider/cost review and explicit production approval.
+- Encrypt backups at rest and in transit; separate key recovery from artifacts; restrict and audit backup/restore privileges.
+- Catalogue backup artifacts and verify checksums/readability; monitor freshness, failures, capacity and expiry cleanup.
+- Use provisional MVP planning targets of RPO 24 hours and RTO 8 hours; validate actual achievable objectives before production and do not market them as an SLA.
+- Restore into isolation first; validate schema, tenant isolation, financial integrity and associated files; reapply D309 deletion/anonymization events before production access; require explicit cutover approval.
+- Test representative restores monthly and broader recovery exercises quarterly; record achieved recovery times, gaps and remediation.
+- Keep recovery operator-led in MVP; no automatic cross-region failover. Protect secrets and use synthetic/anonymized development data.
+- Model backup/restore jobs, artifact metadata, verification, retention and recovery audit records in the logical design; no implementation is authorized here.
+
+**Deferred / production-readiness gates:** Select provider and verify PITR/versioning/immutability capabilities; approve actual retention and legal holds; complete cost review; assign operational owners; measure and approve production RPO/RTO; document incident communications and key-recovery procedures.
