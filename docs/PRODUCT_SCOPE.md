@@ -264,3 +264,10 @@ Committed imports are not destructively rolled back as a batch; corrections use 
 - Provide scoped, verified, time-limited data copies where required/approved; exclude third-party data, internal notes and secrets. Use private storage and current authorization.
 - Require production security safeguards, redacted logs, processor/data-flow governance and incident response readiness. Do not sell personal data or repurpose rental data for unrelated advertising.
 - Jurisdiction-specific legal obligations, retention periods and controller/processor allocation require qualified review before production; these product decisions are not a legal compliance certification.
+
+
+## Backup and Recovery — MVP scope
+- Include provider-independent backup/recovery requirements for production database records and private uploaded files, with integrity verification, restricted access, encryption, controlled restore and privacy-deletion replay.
+- Treat daily 7-day, weekly 4-week and monthly 6-month backup retention, 24-hour RPO and 8-hour RTO as provisional planning defaults only; finalize against selected provider, legal requirements, measured restore tests and cost before production.
+- Recovery is operator-led in MVP. Automated failover, active-active/multi-region recovery and provider-specific implementation are not MVP commitments.
+- Development environments must not rely on ephemeral local storage as the only copy and should use synthetic/anonymized data rather than production personal data.
