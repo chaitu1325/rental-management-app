@@ -427,3 +427,10 @@ No permission is implied by property assignment alone. Enforce all controls serv
 - Only designated platform operations/security personnel and narrowly scoped service identities may create, inspect, download, expire/delete or restore backup artifacts; ordinary organization roles and tenants have no direct backup access.
 - Require least privilege, separate backup credentials/accounts/projects where supported, audited privileged actions and explicit authorization for production restore/cutover.
 - Restore validation must re-enforce organization/tenant isolation and D309 privacy deletion/anonymization before user access resumes.
+
+
+## Offline Mobile permissions
+- Offline cache contains only fields and records the server authorized for the signed-in user and assigned scope at the last successful sync; local cache is not an independent grant of access.
+- Offline write queue is limited to approved maintenance, inspection and operational task actions. The server rechecks current user, organization, assignment, record access and business rules at sync time.
+- Financial mutations, lease lifecycle changes, user/role administration, privacy actions and sensitive exports require online authorization and are never queued.
+- If permission is revoked, block sync and clear affected cached records when connectivity returns; preserve a safe blocked-draft status without exposing revoked data.
