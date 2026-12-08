@@ -913,3 +913,10 @@ These decisions supplement D143–D172. Historical imports do not change the man
 - **D203:** Outstanding and aging reports are calculated as of the selected report end date using financial events effective on or before that date. Apply due-date and organization-timezone rules consistently.
 - **D204:** Current regenerated reports incorporate later-recorded corrections according to their effective dates. Previously generated report snapshots remain preserved with their original generation timestamp, parameters and source/as-of context; never silently overwrite an issued snapshot.
 - **D205:** Summary metrics provide drill-down to the underlying authorized dues, payments, allocations, credits and adjustments, with clear reconciliation from detail to total. Reapply all role, property, organization and shared/split visibility rules at every drill-down.
+
+## Financial report currency, precision, data completeness and access audit — D206–D209
+
+- **D206:** Display report amounts in the organization's configured currency. Never add or present amounts in different currencies as one combined total. If a report scope contains multiple currencies, show separate currency totals and identify each currency clearly.
+- **D207:** Use the same fixed-point monetary representation and currency precision as the financial ledger. Apply rounding only at the defined display or aggregation boundary; do not introduce floating-point drift or inconsistent per-row rounding.
+- **D208:** Distinguish a valid period with zero activity from missing, incomplete, delayed or unavailable source data. Show zero only when the report can establish that the relevant data is complete; label unavailable/incomplete results clearly and do not silently substitute zero.
+- **D209:** Record access to sensitive financial reports and generated report snapshots, including actor, organization, report/snapshot identifier, access time, action and relevant scope. Keep access auditing separate from export auditing and restrict audit-log access to authorized roles.
