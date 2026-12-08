@@ -604,3 +604,11 @@ Only after product-owner approval of these wireframes should high-fidelity visua
 - Statement screen provides period selection and **Generate statement** on demand. No automatic monthly statement email/scheduled delivery in MVP.
 - Payment capture displays the permitted backdating window. Exceptional older dates require Owner/Admin authorization and reason. Show received date and posting date separately when different.
 - Preserve issued-statement generation history; subsequent statements include linked corrections without silently overwriting prior issuance records.
+
+## Rent reminders and overdue follow-up wireframe addendum — D178–D181
+
+- Add an organization **Rent reminder policy** settings panel with default stages: 7 days before due, due date, 3 days overdue and 7 days overdue. Provide simple interval editing and optional-stage disablement for Owner/Admin.
+- Payment/rent details display the next applicable reminder stage only where useful; a fully settled due has no further routine reminders.
+- Tenant notification examples use “Shared lease” context for shared rent and the tenant's own due/responsibility for split rent. Never show other split-rent parties' amounts or transactions.
+- Finance workspace includes an overdue alert and one internal follow-up task after 3 days overdue. Do not add automated legal notice or enforcement actions.
+- Backdated payment capture shows the configured 30-day default window and routes older dates through the exceptional Owner/Admin authorization and reason flow.
