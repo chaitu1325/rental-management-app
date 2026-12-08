@@ -1013,3 +1013,9 @@ Historical import remains distinct from bank reconciliation (D163). All features
 2. **Partial payment reminders (D183):** compute reminder amount from the latest outstanding due balance at dispatch. Show remaining balance only; stop reminders on full settlement. Recheck status and deduplicate scheduled events.
 3. **Follow-up assignment (D184):** assign overdue follow-up to configured authorized property finance/manager user; otherwise authorized organization finance queue. Support audited reassignment and prevent unauthorized users from receiving or viewing the task.
 4. **Dispute-aware wording (D185):** continue ordinary reminders for outstanding amounts while Under Review, with neutral status wording. Do not imply dispute outcome or change balance, due date, fees or collection state.
+
+### Rent collection controls backlog (D186–D189)
+1. **D186 — overdue escalation:** send one deduplicated Owner/Admin alert when a due reaches 7 days overdue, in addition to existing finance notifications. No additional automatic escalation stages.
+2. **D187 — tenant payment evidence:** allow optional proof upload against a due/payment claim; validate file type/size and securely store it. Keep it Pending Review until an authorized finance user reviews it. Uploading proof never records/settles payment.
+3. **D188 — finance permissions:** gate payment confirmation, cheque clearance, credit application, refunds and reversals behind explicit finance permissions and server-side checks. Tenants can submit evidence/disputes only; no ledger mutation.
+4. **D189 — receipt PDF:** permit authenticated tenants to download only receipts visible under D01–D04 and share the downloaded file outside the app. Do not expose public/unauthenticated receipt URLs.
