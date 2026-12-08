@@ -1063,3 +1063,11 @@ Historical import remains distinct from bank reconciliation (D163). All features
 - **D212:** Keep report and snapshot access authenticated and permission-checked on every request. Do not issue public report links or unauthenticated bearer URLs.
 - **D213:** Exclude scheduled generation, recurring report jobs and automated report emails from MVP; retain on-demand generation and permitted manual exports.
 - Test saved-view ownership and organization isolation, template publishing permissions, stale/invalid filter validation, changed user permissions after saving, cross-property and split-tenant access, authenticated snapshot retrieval and absence of public links/scheduled delivery.
+
+## Saved-view limits, template governance and report retention — D214–D217
+
+- **D214:** Enforce a limit of 20 personal saved report views per user per organization. Provide explicit delete/replace flows and clear limit messaging; protect against concurrent over-limit creation.
+- **D215:** Add Owner/Admin template edit, unpublish and retire actions with audit/version history. Changes affect future template use only; preserve prior report snapshots.
+- **D216:** Validate saved-view filters at execution time against current permissions and available fields. If invalid/unavailable, preserve the view and prompt the user to adjust it before execution; never silently remove filters or broaden results.
+- **D217:** Apply organization-configured snapshot retention subject to legal requirements/holds. Provide authorized, auditable retention and deletion operations; do not silently delete snapshots or use an arbitrary short fixed default.
+- Test per-user/org limits under concurrency, replacement behavior, template version history, immutable historical snapshots, revoked permissions, unavailable filters, legal holds, retention expiry and auditable deletion.
