@@ -639,3 +639,14 @@ Add logical data-model requirements (not a finalized physical schema):
 - **SecurityAuditEvent:** privileged access, export, retention-policy change, legal-hold action and privacy fulfillment metadata. Store safe identifiers and redacted before/after metadata; append-only for ordinary roles.
 - Deletion workflows must coordinate relational data, private object storage, search indexes, caches and derived/exported datasets. Backups follow a defined expiry cycle; restored backups must replay applicable deletion/anonymization records before normal access.
 - Encrypt production data at rest where supported and in transit; store secrets in managed secret configuration. Never persist plaintext passwords, OTPs, access/refresh tokens, payment PINs or card security codes.
+
+
+## Backup and Recovery — logical data design
+The logical model should represent, without committing to a provider-specific implementation:
+- **BackupJob / BackupArtifact:** source scope, recovery-point timestamp, artifact/version reference, status, size, checksum, encryption/key reference, retention expiry and completion evidence.
+- **BackupVerification:** artifact reference, verification method/time, checksum/readability result and diagnostic status.
+- **BackupRetentionPolicy:** recovery-point class, retention duration, legal-hold state, approval and effective version; separate from business-record retention policies.
+- **RestoreJob / RestoreCheckpoint:** source artifact/recovery point, isolated target, status, validation checkpoints, measured duration, approvals and cutover outcome.
+- **RecoveryAuditEvent:** append-only actor/service, action, scope, timestamp, outcome and incident/reference metadata.
+
+Do not store backup secrets or key material in these records. Keep artifacts private and encrypted; protect append-only financial/audit data; coordinate database and object versions; replay D309 deletion/anonymization after restore before access. The model is conceptual until implementation is separately approved.
