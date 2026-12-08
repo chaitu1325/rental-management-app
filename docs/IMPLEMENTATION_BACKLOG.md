@@ -1006,3 +1006,10 @@ Historical import remains distinct from bank reconciliation (D163). All features
 2. **Tenant reminders (D179):** schedule default notifications 7 days before, on due date, 3 days overdue and 7 days overdue. Allow organization configuration/disablement of optional reminders. Deduplicate by due, reminder stage and recipient; stop future routine reminders after full settlement. Recheck preferences and authorization at dispatch.
 3. **Recipient privacy (D180):** shared-rent reminders go to all lease parties and refer only to the shared lease balance. Split-rent reminders go only to the responsible tenant and their own amount/status. Aggregate organization alerts require finance permission. Test all channels against D01–D04.
 4. **Internal follow-up (D181):** notify authorized finance users at overdue transition and create one internal follow-up task after 3 days overdue. No automated legal notices, threats, enforcement or legal action.
+
+## Payment confirmations and overdue follow-up backlog — D182–D185
+
+1. **Payment confirmation (D182):** after successful payment commit, notify relevant tenant recipients and expose the receipt. Shared-rent recipients are all lease parties; split-rent recipient is only the responsible tenant. Pending cheque notifications must say Pending Clearance and must not imply payment has cleared.
+2. **Partial payment reminders (D183):** compute reminder amount from the latest outstanding due balance at dispatch. Show remaining balance only; stop reminders on full settlement. Recheck status and deduplicate scheduled events.
+3. **Follow-up assignment (D184):** assign overdue follow-up to configured authorized property finance/manager user; otherwise authorized organization finance queue. Support audited reassignment and prevent unauthorized users from receiving or viewing the task.
+4. **Dispute-aware wording (D185):** continue ordinary reminders for outstanding amounts while Under Review, with neutral status wording. Do not imply dispute outcome or change balance, due date, fees or collection state.
