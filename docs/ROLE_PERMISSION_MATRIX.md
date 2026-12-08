@@ -280,3 +280,12 @@ This document is planning documentation only. It does not create application cod
 - Organization users may view/export statements only within their financial visibility and assigned-property scope. CSV exports are restricted to authorized organization users and audited.
 - Tenants may view/download only their permitted lease/party statements. Shared-rent visibility follows D01–D03; split-rent statements exclude other tenants' individual transactions and private references while retaining allowed aggregate lease progress.
 - A dispute flag does not grant permission to alter balances or waive obligations. Enforce all financial actions and field-level visibility server-side across clients and exports.
+## Rent collection permission addendum — D173–D177
+
+- **Opening balances and imports (D173):** restrict opening-balance entry and historical financial imports to explicitly authorized finance roles. Owner/Admin retain oversight; imported batches require preview and explicit commit. Access to imported rows and evidence follows the same organization/property/lease scope as live financial records.
+- **Waivers/write-offs (D174):** require a specific financial-adjustment capability. Approval is governed by D10–D11; requester/approver separation applies whenever the configured policy requires it. Every decision and override is audited.
+- **Tenant disputes (D175):** tenants may create and view disputes only for their own visible due/payment records, subject to D01–D04. Only authorized finance users may view/respond to internal case details and record outcomes. Internal notes/evidence restricted to staff must not be exposed to tenants.
+- **Statements (D176):** tenants may generate/download only their permitted statements; organization users require the relevant financial-read/export permissions and property/lease scope. CSV/export restrictions from D168 remain.
+- **Backdating (D177):** only authorized finance users may use the configured backdating window. Exceptional dates outside the window require Owner/Admin authorization, reason and applicable approval; audit actor, policy and timestamps.
+
+No permission is implied by property assignment alone. Enforce all controls server-side and consistently across UI, APIs, search, notifications and exports.
