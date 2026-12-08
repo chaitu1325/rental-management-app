@@ -1079,3 +1079,21 @@ Historical import remains distinct from bank reconciliation (D163). All features
 - **D220:** Add template retirement lifecycle. Prevent hard deletion where historical report/snapshot references exist; retain stable template/version metadata and block retired templates from new report runs.
 - **D221:** Make report-access and export audit events append-only for ordinary roles. Protect write paths/storage permissions; exceptional corrections must create linked, authorized, reasoned events without changing the original record.
 - Test direct API access, field-level restrictions, small-group aggregate inference, exports/snapshots, cross-user saved-view access, cross-org template access, retired-template references and attempted audit tampering.
+
+## Report usability and delivery completion — D222–D235
+
+- **D222:** Add This Month, Last Month, This Quarter, This Year and Custom Range presets, using organization timezone boundaries.
+- **D223:** Persist last-used filters/date range per user, organization and report; keep this separate from shared templates and saved views, and revalidate on every run.
+- **D224:** Use server-side summary aggregation and bounded pagination for details; add stable sort keys and appropriate indexes; avoid unbounded client loads.
+- **D225:** Add recoverable report error states and retry while preserving filters/date context. Confirm retries are read-only/idempotent.
+- **D226:** Deliver the standard MVP report catalogue: rent collection, outstanding/aging, payment/allocation history, tenant/lease statements, occupancy/vacancy, lease expiry, maintenance status and property/unit operational summaries. Defer custom report builder.
+- **D227:** Add deterministic default sorting and supported column sorting with stable pagination tie-breakers.
+- **D228:** Support PDF for readable statements/summaries and CSV for authorized tabular exports; defer XLSX and custom layouts.
+- **D229:** Apply organization timezone to all report date boundaries and show timezone/generated/as-of context where relevant.
+- **D230:** Ensure PDF/CSV exports exactly match selected filters and current authorization; recheck access and audit every export.
+- **D231:** Keep live results and immutable snapshots distinct; refresh creates a new result/snapshot and preserves prior snapshots.
+- **D232:** Implement distinct loading, no-activity, incomplete, unavailable and retryable error states.
+- **D233:** Protect CSV exports against spreadsheet formula injection without changing stored source data.
+- **D234:** Complete keyboard/screen-reader/contrast/responsive support for report controls and tables; provide accessible chart summaries.
+- **D235:** Minimize report fields and apply field/row-level authorization across result, snapshot, PDF and CSV output.
+- Test date boundaries and DST/timezone cases, saved filter preferences, pagination consistency, transient retries, all report catalogue permissions, sort stability, export parity, snapshot immutability, CSV formula payloads, accessibility and data minimization.
