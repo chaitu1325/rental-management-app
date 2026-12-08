@@ -941,3 +941,20 @@ These decisions supplement D143–D172. Historical imports do not change the man
 - **D219:** Personal saved report views are private to their creator. Organization report templates are shared with authorized members of that organization, but using a template never grants access to its underlying data.
 - **D220:** Retire organization templates rather than permanently deleting them when historical reports or snapshots reference them. Retired templates are unavailable for new use but remain identifiable for historical context.
 - **D221:** Report-access and export audit records are append-only. Ordinary organization users cannot edit or delete them; corrections require a separate authorized, traceable administrative process that preserves the original event.
+
+## Report usability and delivery completion — D222–D235
+
+- **D222:** Provide standard date presets: This Month, Last Month, This Quarter, This Year and Custom Range. Resolve calendar boundaries in the organization's timezone; users can adjust the dates.
+- **D223:** Remember each user's last-used filters and date range separately for each report and organization. This convenience preference is not a shared saved view and never overrides current authorization or the explicit saved-view configuration.
+- **D224:** Use server-side aggregation for summaries and cursor/page-based retrieval for detailed records. Do not load entire financial or operational histories into the browser.
+- **D225:** On temporary report failures, show a clear retry action and preserve the selected filters, date range and report context. A retry must not duplicate or mutate financial records.
+- **D226:** MVP report catalogue is limited to supported, permission-scoped standard reports: rent collection; outstanding and aging; payment/allocation history; tenant/lease statements; occupancy/vacancy; lease expiry; maintenance status; and property/unit operational summaries. Do not include a general-purpose custom report builder in MVP.
+- **D227:** Use report-appropriate deterministic default sorting and allow users to sort supported columns. Sorting must be stable across pagination and must not alter totals or data scope.
+- **D228:** MVP report downloads use PDF for readable statements/summaries and CSV for authorized tabular data. Spreadsheet workbooks and custom report layouts are deferred; export permissions and audit requirements continue to apply.
+- **D229:** Report periods, date presets and date-only filters use organization timezone boundaries. Display the timezone and the report's generated/as-of timestamp where relevant; never use the viewer's device timezone to change report meaning.
+- **D230:** Exports must match the report's selected filters, date range, currency and currently authorized data scope. Recheck authorization at export time; never export a broader dataset than the user can view.
+- **D231:** Clearly distinguish a live/on-demand report result from an immutable generated snapshot. Show when it was generated and its parameters; refreshing creates a new result/snapshot rather than silently rewriting an existing snapshot.
+- **D232:** Provide consistent report loading, empty, incomplete, unavailable and error states. A complete zero-result period is “No activity”; missing or failed source data is not zero.
+- **D233:** CSV exports must safely encode untrusted text values to prevent spreadsheet formula injection while preserving the underlying source data.
+- **D234:** Report tables, charts, filters, pagination and export actions must support keyboard navigation, screen readers, adequate contrast and responsive layouts. Charts must have an equivalent accessible tabular or textual summary.
+- **D235:** Include only fields necessary for the report's stated purpose. Apply existing privacy, field-level and row-level permissions consistently; avoid exposing unnecessary personal/contact/document data in report output.
