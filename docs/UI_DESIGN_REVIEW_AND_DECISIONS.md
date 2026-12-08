@@ -881,3 +881,9 @@ These decisions supplement D143–D172. Historical imports do not change the man
 - **D183 — Partial-payment reminders:** once a due is partially paid, subsequent reminders refer only to the remaining outstanding amount, not the original full due. Stop routine reminders when the due is fully settled.
 - **D184 — Overdue follow-up ownership:** assign the internal follow-up task to the property's designated finance/manager user when configured and authorized; otherwise place it in the authorized organization finance queue. Reassignment is allowed and audited.
 - **D185 — Disputed balance reminders:** ordinary reminders continue for an outstanding amount while a due/payment is Under Review. Use neutral wording and show the Under Review status without implying the dispute is rejected/resolved or changing the balance/fee rules.
+
+### Rent collection decisions confirmed (D186–D189)
+- **D186:** At 7 days overdue, notify the Organization Owner/Admin in addition to authorized finance users. No further automatic escalation ladder in MVP.
+- **D187:** Tenants may optionally submit UPI/bank transfer proof against a due/payment claim. Evidence submission is not payment confirmation, ledger entry or settlement; an authorized finance user must verify and record the payment.
+- **D188:** Only explicitly authorized finance users may confirm received payments, clear cheques, apply credits and record refunds/reversals. Tenants may submit evidence/disputes but cannot alter financial records.
+- **D189:** Tenants may download permitted receipts as PDFs and share the downloaded file externally. No public or unauthenticated receipt links; access is authenticated and reauthorized.
