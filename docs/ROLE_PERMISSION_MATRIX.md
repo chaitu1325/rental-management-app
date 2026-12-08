@@ -351,3 +351,10 @@ No permission is implied by property assignment alone. Enforce all controls serv
 - Saved views and templates never grant access to a report, financial record, property or tenant. Recheck organization membership, report capability, property assignment and D01–D04 visibility whenever a report is run.
 - D212: No public or unauthenticated report/snapshot sharing. Authenticated recipients must pass current access checks; possession of a URL or identifier is insufficient.
 - D213: Scheduled reports and automated email delivery are outside MVP. Manual exports remain governed by existing export permissions and audit requirements.
+
+## Saved-view limits, template governance and snapshot retention — D214–D217
+
+- D214: The 20-view limit applies per user per organization. Users may manage only their own personal views; organization administrators cannot use the limit to inspect private saved-view contents unless separately authorized by an explicit support/audit policy.
+- D215: Only authorized Owners/Admins may edit, unpublish or retire organization templates. Record actor/time and preserve version history; template administration does not grant report-data access.
+- D216: All saved-view filters are revalidated against current permissions. Users must correct unavailable filters before running the view; no role may use a saved configuration to access data outside its current scope.
+- D217: Only explicitly authorized Owners/Admins or designated records/audit administrators may configure retention or approve snapshot deletion, subject to legal obligations and holds. Retention changes and deletions must be audited; ordinary report viewers cannot erase snapshots.
