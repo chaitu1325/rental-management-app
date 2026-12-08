@@ -867,3 +867,10 @@ The product owner approved all five recommended decisions:
 - **D177 — Financial periods and backdating:** No accounting-style period close/lock in MVP. Authorized finance users may enter backdated received dates within an organization-configurable bounded window. Dates outside that window require Owner/Admin authorization, reason and applicable approval/audit. Previously issued statements are never silently overwritten; later statements reflect linked corrections and statement-generation history is retained.
 
 These decisions supplement D143–D172. Historical imports do not change the manual-only reconciliation decision D163. Documentation only; no application code, schema, migration or API implementation is authorized.
+
+## Rent reminders and collection communication — approved (D178–D181)
+
+- **D178 — Backdating window:** default allowed backdating window is 30 calendar days, configurable by Organization Owner/Admin. Dates older than the configured window require exceptional Owner/Admin authorization, reason and applicable approval/audit under D177.
+- **D179 — Tenant rent reminders:** default schedule is 7 days before due, on due date, 3 days overdue and 7 days overdue. Organizations may configure intervals and disable optional reminders. Stop routine reminders once the relevant due is fully settled; preserve existing notification preferences, deduplication and dispatch-time permission checks.
+- **D180 — Reminder visibility:** for shared rent, notify all lease parties about the shared lease balance. For split rent, notify each tenant only about their own responsibility. Organization-level aggregate alerts are limited to authorized finance users. Enforce D01–D04 in notification previews and destinations.
+- **D181 — Internal overdue follow-up:** notify authorized finance users when a due becomes overdue and create an internal follow-up task after 3 days overdue. This is an operational reminder only; no automated legal notice, threat, collection enforcement or legal action.
