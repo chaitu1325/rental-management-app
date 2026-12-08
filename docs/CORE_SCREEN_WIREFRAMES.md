@@ -740,3 +740,15 @@ Do not display sensitive values in list previews or error files unless the curre
 6. **Article editor/preview:** Language-specific title, summary, body, tags, role/topic labels and preview; show Draft/Needs Translation/Ready/Published state and reviewer/publisher actions.
 7. **Version and publication history:** Show author, reviewer/publisher, version, change summary and timestamps; unpublish/archive preserves history and removes content from ordinary search/navigation.
 8. **Analytics overview:** Authorized platform admins see aggregate views, searches, zero-result queries, language distribution and feedback; no cross-organization user-level activity disclosure.
+
+
+## Privacy and Data Protection screens — D298–D316
+1. **Privacy Notice:** Accessible, localized notice with version/effective date, data categories, purposes, sharing, retention and request channels; acknowledgement recorded where appropriate.
+2. **Privacy preferences:** Separate optional analytics/marketing controls from essential service/security communications; show purpose-specific explanation and current choice.
+3. **Privacy & Data settings:** Profile correction links, privacy request entry, request history/status and policy links. Do not expose administrator-only retention or processor controls to ordinary users.
+4. **Privacy request form:** Request type, subject/scope, explanation, identity verification and confirmation. Distinguish account data from organization/tenancy data and visitor enquiry deletion workflow.
+5. **Request status/detail:** Submitted, identity verification, under review, pending clarification, approved, partially fulfilled, rejected, completed or failed; show safe explanations and timestamps without internal notes.
+6. **Authorized review workspace:** Designated reviewer sees verified scope, request details, clarification, decision and fulfillment checklist. Actions require reason and are audited; retained legal/financial categories are explicitly recorded.
+7. **Data export delivery:** Show included scope, exclusions, generation status and expiry. Download requires fresh authentication/current authorization; no public links.
+8. **Platform privacy administration:** Restricted data-category/retention register, processor/data-flow register, legal holds, fulfillment events and privacy audit. Access limited to designated platform privacy/operations roles.
+9. **Error and safety states:** Explain identity mismatch, inaccessible scope, legal retention exception, pending review, export expiry and partial fulfillment without revealing third-party data or security details.
