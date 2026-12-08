@@ -240,3 +240,10 @@ Committed imports are not destructively rolled back as a batch; corrections use 
 - All bulk actions require target preview and explicit confirmation, per-record authorization, bounded jobs (default 500 targets), idempotent retries, item-level results and audited execution. Large jobs run in the background; cancellation is only available before execution starts.
 - Bulk notification recipients/content are previewed and respect preferences, mandatory notifications, deduplication and privacy. Duplicate/pending invitations are not silently resent.
 - Structured exports are CSV; human-readable reports/statements follow approved PDF/CSV rules. XLSX workbooks, custom layouts and unrestricted database dumps are deferred. Exports use current filters/permissions, private authenticated delivery and expiring downloads.
+
+
+## Support Ticket Management scope — D265–D281
+- Provide authenticated support tickets with categories Account, Technical, Property Management, Billing and Other; subject/description, priority/status, attachments, assignment, customer-visible replies and private support notes.
+- Personal/account tickets are private to the requester and authorized platform support. Organization Owners/Admins can see only tickets explicitly linked to their organization/property; membership alone does not grant ticket visibility.
+- Support staff use authorized queues/assignments; preserve conversation, attachment, status and assignment history. Support customer reopening within 7 days after resolution.
+- Provide privacy-safe in-app/email notifications, authorized search/filter/pagination, private attachment delivery, audit, abuse controls and configurable/legal retention. No guaranteed SLA, emergency response or automatic short-term deletion in MVP.
