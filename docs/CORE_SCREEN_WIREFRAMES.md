@@ -645,3 +645,11 @@ Only after product-owner approval of these wireframes should high-fidelity visua
 - **Rent Aging:** four buckets (1–30, 31–60, 61–90, over 90 days), each showing outstanding amount and due count; selecting a bucket opens the authorized filtered dues list. Show an as-of timestamp.
 - **Report Export:** Export PDF / Export CSV controls for permitted users; confirmation preview summarizes date range, filters and scope. Show export status/history to authorized roles and require authenticated file retrieval.
 - Empty/loading/error states must be distinct; report navigation should preserve selected date range and filters. Exports do not change source financial records.
+
+## Financial report date semantics and drill-down wireframe addendum — D202–D205
+
+- Collection Summary: label collection basis as received/cleared date; separate Pending Clearance cheques from collected totals. Show recorded date in transaction details where different.
+- Outstanding/Aging Report: display an “As of [date]” label and organization timezone; calculate only from events effective on/before that date.
+- Report History: list report type, generation timestamp, period, filters and as-of date. Provide access to prior immutable snapshots; later corrections appear only in newly generated/current reports as appropriate.
+- Metric drill-down: selecting Due, Collected, Outstanding, Overdue or Unapplied Credits opens the permission-filtered contributing records. Display a reconciled subtotal and preserve report filters/date context.
+- Drill-down and snapshot downloads require authentication and current authorization; do not expose restricted split-tenant or unassigned-property records.
