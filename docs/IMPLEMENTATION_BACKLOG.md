@@ -664,13 +664,24 @@ Acceptance criteria:
 - Imports run safely for large files and obey tenant isolation.
 
 **E14-S02 — Bulk operations and export**
-As an authorized user, I want efficient bulk operations.
+As an authorized user, I want efficient, safe bulk operations and controlled exports.
 
 Acceptance criteria:
-- Bulk tenant invitations, rent schedule generation, notifications and document uploads are supported where applicable.
-- Bulk actions show validation/errors and completion status.
-- Exports are permission-aware and audited.
-- Large operations use background jobs.
+- Support bulk tenant invitations, rent-schedule generation, approved notification dispatch, document uploads linked to explicitly selected records and authorized CSV data exports. No generic bulk editor or bulk deletion in MVP.
+- Preview organization/property scope, exact targets, settings and expected outcomes; require explicit confirmation.
+- Recheck operation and per-record permissions at execution time; apply existing approval, notification preference, deduplication, financial and privacy rules.
+- Process safe items independently; report completed, skipped and failed items with actionable per-item reasons. Do not silently omit inaccessible records.
+- Default maximum 500 targets/recipients per job, subject to platform-configured limits and server-side rate/payload controls.
+- Use asynchronous jobs above a small synchronous threshold, with progress, stable job references and clear lifecycle states.
+- Use job/item idempotency keys; retries must not duplicate invitations, dues, notifications, uploads or exports.
+- Cancellation is available only before processing starts; no destructive rollback after execution begins.
+- Bulk notifications show recipients, channel, template/language and content before dispatch; no unrestricted mass messaging or recipient disclosure.
+- Pending/active invitations are detected and excluded; resend requires explicit authorized retry.
+- Every uploaded document is explicitly mapped to a permitted record/category; validate file safety and never overwrite or publish silently.
+- Structured exports are CSV; readable reports/statements follow approved PDF/CSV rules. XLSX workbooks and unrestricted database dumps are deferred.
+- Exports match selected filters/columns and current authorization, use bounded server-side generation, and reject oversized requests rather than silently truncate.
+- Generated files use private storage, authenticated retrieval, fresh authorization and 24-hour default expiry.
+- Audit actor, organization, action, scope, settings, timestamps, outcomes and failures; retain metadata/files according to configured operational/legal policy.
 
 **E14-S03 — Support ticket management**
 As a user, I want to raise and track a support request.
