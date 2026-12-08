@@ -637,3 +637,11 @@ Only after product-owner approval of these wireframes should high-fidelity visua
 - Payment/allocation list: authorized finance users see an Export CSV action with current filters/date range summarized before generation.
 - Export history/detail: show requester, timestamp, export scope and status to authorized roles; file retrieval requires authenticated permission.
 - Financial action error state: show failure/rejection clearly, retain safe retry context and do not display a successful receipt, allocation or balance change.
+
+## Financial reporting and rent performance wireframe addendum — D198–D201
+
+- **Rent Collection Summary:** month/custom-period selector; separate cards or rows for Due, Collected/Allocated, Outstanding, Overdue and Unapplied Credits; optional trend/period comparison only where data is available.
+- **Property Performance:** authorized property list with drill-down to building and unit; show relevant due/collected/outstanding/overdue figures without exposing restricted split-tenant detail.
+- **Rent Aging:** four buckets (1–30, 31–60, 61–90, over 90 days), each showing outstanding amount and due count; selecting a bucket opens the authorized filtered dues list. Show an as-of timestamp.
+- **Report Export:** Export PDF / Export CSV controls for permitted users; confirmation preview summarizes date range, filters and scope. Show export status/history to authorized roles and require authenticated file retrieval.
+- Empty/loading/error states must be distinct; report navigation should preserve selected date range and filters. Exports do not change source financial records.
