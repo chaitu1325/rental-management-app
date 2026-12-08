@@ -254,3 +254,13 @@ Committed imports are not destructively rolled back as a batch; corrections use 
 - Use reviewed language versions, selected-app-language defaults with clearly labeled fallback, topic/role navigation and published-content search including curated cross-language discovery.
 - Provide contextual help and user-confirmed Contact Support links integrated with the privacy rules for support tickets. Include optional helpfulness feedback and privacy-minimized aggregate analytics.
 - Platform Help Centre administrators/support leads manage versioned draft/review/publish/archive workflows. Organization admins cannot publish global content. Public articles contain no private customer data. Accessible text-first content is MVP; video tutorials, forums and AI assistant are deferred.
+
+
+## Privacy and data protection — MVP scope (D298–D316)
+- Apply privacy by design, data minimization, purpose limitation, least privilege and transparent privacy information across account, organization, tenant, financial, document, support, reporting and analytics data.
+- Provide privacy notice/version acknowledgement and optional preference controls; obtain specific affirmative consent only where it is the applicable lawful basis. Mandatory service/security communications remain governed by existing rules.
+- Provide authenticated access/correction/deletion request intake, identity verification, authorized review, partial fulfillment and audit. Separate account deactivation from erasure; preserve legally/contractually required financial, tenancy, security and audit records.
+- Use category-specific retention schedules/legal holds; account for primary data, files, indexes, caches, exports, analytics and backup restoration. Do not silently delete or claim immediate erasure from backups.
+- Provide scoped, verified, time-limited data copies where required/approved; exclude third-party data, internal notes and secrets. Use private storage and current authorization.
+- Require production security safeguards, redacted logs, processor/data-flow governance and incident response readiness. Do not sell personal data or repurpose rental data for unrelated advertising.
+- Jurisdiction-specific legal obligations, retention periods and controller/processor allocation require qualified review before production; these product decisions are not a legal compliance certification.
