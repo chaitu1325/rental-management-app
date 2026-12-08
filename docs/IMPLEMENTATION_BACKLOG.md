@@ -1149,3 +1149,27 @@ Support Ticket Management decisions D265–D281 are recorded in `UI_DESIGN_REVIE
 
 
 Help Centre decisions D282–D297 are recorded in `UI_DESIGN_REVIEW_AND_DECISIONS.md` and applied to this E14-S04 acceptance scope. E14 is complete for MVP planning; implementation is not authorized by these planning decisions.
+
+
+### E15-S01 — Privacy and data protection
+As a user, I want my personal and rental information handled transparently and securely, so that I can understand and exercise appropriate privacy choices.
+
+Acceptance criteria:
+- Maintain a data inventory/classification with purpose, minimum necessary fields, authorized roles and retention basis for personal, tenancy, financial, document, support, authentication and analytics data.
+- Provide a supported-language Privacy Notice at registration and account settings; version and record acknowledgement where appropriate. Explain purpose, sharing, retention and request channels.
+- Document lawful basis per processing purpose before production. Obtain specific affirmative consent only where consent is the applicable basis; keep optional marketing/non-essential analytics separate from essential service terms.
+- Provide optional privacy/communication controls without disabling mandatory account, security, tenancy or legally required notices.
+- Enforce least privilege and organization/property/record/field/tenant-responsibility authorization across APIs, search, notifications, exports, attachments, reports and offline responses. Deny by default and recheck on access.
+- Provide authenticated privacy-request intake for access/correction/deletion/concerns. Verify identity, route to authorized reviewer, support clarification/partial fulfillment/rejection with reasons and audit; no automatic deletion.
+- Separate account deactivation from erasure. Fulfill approved requests by deleting/anonymizing eligible data while preserving legal, contractual, financial, security, dispute and audit records; record retained categories/reasons.
+- Support category-specific configurable retention and legal holds; do not invent universal periods or silently delete records. Preserve existing explicit retention decisions.
+- Include primary storage, object storage, indexes, caches, exports, derived data and backup restore/re-expiry in approved deletion workflows.
+- Provide scoped, verified, time-limited data access/portability exports where required/approved; exclude third-party data, internal notes and security secrets.
+- Document processors/data flows and minimum necessary sharing; no sale of personal data or unrelated advertising use.
+- Require production TLS, encryption at rest where supported, secure secrets, modern password hashing and no plaintext credentials/OTP/tokens/payment secrets.
+- Redact logs; restrict/audit privileged access; define incident/breach response before production.
+- Maintain privacy accountability, data/processor/retention registers and impact review for new sensitive processing. Obtain jurisdiction-specific legal review before launch.
+
+Dependencies: E01, E02, E04, E05, E07, E11, E13, E14.
+
+**Verification:** Test cross-org and field-level access denial, tenant split/shared privacy, request identity verification, partial/retained-record fulfillment, legal holds, export scoping/expiry, log redaction, deletion propagation, backup restore reapplication, processor inventory and notification privacy. D298–D316 are the governing decisions in the decision register.
