@@ -1019,3 +1019,9 @@ Historical import remains distinct from bank reconciliation (D163). All features
 2. **D187 — tenant payment evidence:** allow optional proof upload against a due/payment claim; validate file type/size and securely store it. Keep it Pending Review until an authorized finance user reviews it. Uploading proof never records/settles payment.
 3. **D188 — finance permissions:** gate payment confirmation, cheque clearance, credit application, refunds and reversals behind explicit finance permissions and server-side checks. Tenants can submit evidence/disputes only; no ledger mutation.
 4. **D189 — receipt PDF:** permit authenticated tenants to download only receipts visible under D01–D04 and share the downloaded file outside the app. Do not expose public/unauthenticated receipt URLs.
+
+### Payment evidence lifecycle backlog (D190–D193)
+1. **D190 — retention:** retain private payment evidence alongside the applicable financial record under the organization's retention/legal policy. Ensure cleanup respects legal holds and financial-history requirements; audit authorized deletion.
+2. **D191 — review workflow:** allow authorized finance reviewers to set Accepted, Rejected or More Information Required with a required reason. Clearly separate evidence review from recording/confirming payment; review outcome must not change ledger state.
+3. **D192 — multiple files/submissions:** allow repeat submissions against the same due/payment claim. Preserve each upload and review history; validate file type/size, securely store files and prevent overwrite.
+4. **D193 — notifications:** send a deduplicated, privacy-safe notification to the submitting tenant on review status change. Require sign-in to see full outcome/reason and reauthorize access to evidence.
