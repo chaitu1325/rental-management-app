@@ -1031,3 +1031,11 @@ Historical import remains distinct from bank reconciliation (D163). All features
 2. **D195 — CSV export:** provide filtered payment/allocation CSV exports to authorized finance users only. Reapply organization, role, tenant-responsibility and field-level authorization on the server.
 3. **D196 — export logging:** log who exported, when, export type and filters/date range. Use private controlled file delivery and exclude credentials, authentication secrets and unnecessary personal documents.
 4. **D197 — failed-operation audit:** log rejected/failed financial actions with safe diagnostic context and correlation IDs. Keep attempts separate from committed ledger events; no balance or transaction mutation on failure.
+
+## Financial reporting and rent performance backlog — D198–D201
+
+- **D198 — Rent collection summary:** Implement monthly/custom-period totals for rent due, collected/allocated, outstanding, overdue and unapplied credits. Keep credits separate from outstanding and enforce shared/split visibility.
+- **D199 — Property performance:** Add property/building/unit breakdowns with assignment and organization scoping; do not expose unauthorized property or tenant-level detail.
+- **D200 — Aging report:** Calculate current outstanding balances into 1–30, 31–60, 61–90 and over-90-day buckets using due dates; partial payments reduce the bucket amount and settled dues are excluded.
+- **D201 — Report export:** Add permission-controlled PDF/CSV exports using the exact report filters and authorization rules. Audit export requester, time, type, date range, filters and outcome; protect downloaded files.
+- Add tests for date boundaries, timezone handling, partial allocations, unapplied credits, reversals/waivers, property assignment restrictions, shared/split tenant visibility, export authorization and reproducibility after corrections.
