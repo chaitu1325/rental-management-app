@@ -682,3 +682,16 @@ Only after product-owner approval of these wireframes should high-fidelity visua
 - Saved Views: personal views are visible only to their creator. Organization Templates are visibly marked as shared organization configurations and do not bypass data permissions.
 - Template history: display retired status for historical references; do not offer retired templates in the new-report template picker.
 - Audit History: provide read-only event details to authorized roles. Do not show ordinary edit/delete actions; any exceptional correction is recorded as a separate linked event.
+
+## Report usability and delivery — D222–D235
+
+- Report date picker: presets This Month, Last Month, This Quarter, This Year and Custom Range; show organization timezone.
+- Report filter state: restore last-used filters per user/report/organization, separate from saved views; allow clear/reset and validate permissions before running.
+- Report layout: summary metrics/charts above paginated detail table; server-calculated totals; stable sort controls and clear page navigation.
+- Error state: show Retry while retaining report, filters and date range; no duplicate or mutating action.
+- Report catalogue: Rent Collection, Outstanding & Aging, Payment/Allocation History, Tenant/Lease Statements, Occupancy/Vacancy, Lease Expiry, Maintenance Status and Property/Unit Operations. Do not show a custom report builder.
+- Export menu: PDF and CSV only, subject to export permission. Exported data matches active filters and authorization.
+- Report freshness: label on-demand/live results and immutable snapshots with generated/as-of time; refresh creates a new result/snapshot.
+- Empty/data states: distinct Loading, No Activity, Data Incomplete, Data Unavailable and Error/Retry.
+- CSV generation safely encodes spreadsheet-formula-like text. Report tables and charts include keyboard/screen-reader support and accessible chart summaries.
+- Report fields remain minimal and permission-scoped; do not display unnecessary personal/contact/document data.
