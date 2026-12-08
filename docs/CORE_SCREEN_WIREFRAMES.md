@@ -729,3 +729,14 @@ Do not display sensitive values in list previews or error files unless the curre
 6. **Attachment handling:** Show private upload/scan/download status and clear size/type errors; require current ticket permission for every download.
 7. **Resolution/reopen:** Support resolution summary and timestamp; requester may reopen within seven calendar days. Afterward, create a new ticket with an optional link to the closed ticket.
 8. **Error/empty states:** Distinguish no tickets, no authorized organization tickets, loading, failed submission, failed attachment, unavailable and permission denied. Preserve drafts on recoverable errors.
+
+
+## Basic bilingual Help Centre screens — D282–D297
+1. **Help Centre landing:** Search input, role/topic categories, getting-started guides, featured FAQs and Contact Support entry point.
+2. **Search results:** Published article title, summary, category and explicit language label; distinguish no results from search unavailable. Cross-language matches are clearly labeled.
+3. **Article detail:** Language selector/fallback notice, accessible headings and step-by-step content, descriptive links, instructional images with alt text/equivalent text, optional Yes/No helpfulness feedback and Contact Support.
+4. **Contact Support handoff:** Show the referenced article and optional current-page context in a ticket draft; user reviews and confirms before submission. Existing ticket permissions apply.
+5. **Content administration list:** Authorized platform administrators/support leads see article, topic, language-version status, publication state and last update; organization admins do not see global publishing controls.
+6. **Article editor/preview:** Language-specific title, summary, body, tags, role/topic labels and preview; show Draft/Needs Translation/Ready/Published state and reviewer/publisher actions.
+7. **Version and publication history:** Show author, reviewer/publisher, version, change summary and timestamps; unpublish/archive preserves history and removes content from ordinary search/navigation.
+8. **Analytics overview:** Authorized platform admins see aggregate views, searches, zero-result queries, language distribution and feedback; no cross-organization user-level activity disclosure.
