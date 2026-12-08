@@ -625,3 +625,9 @@ Only after product-owner approval of these wireframes should high-fidelity visua
 - Tenant due/payment detail: optional “Submit payment proof” action, evidence upload and Pending Review state; explicit note that submission does not confirm payment.
 - Finance payment detail: authorized users see confirm/clear/apply-credit/refund/reversal actions according to scoped permissions; tenant view excludes ledger mutation controls.
 - Receipt detail: authenticated “Download PDF” action for permitted receipts; no public link or unauthenticated preview.
+
+### Payment evidence lifecycle wireframe addendum (D190–D193)
+- Tenant due/payment claim: “Add payment proof” remains available for additional submissions; show a chronological list of the tenant's own submissions and statuses.
+- Finance evidence review: show each file/submission with uploader/time and review history; actions Accepted, Rejected and More Information Required require a reason. Include a clear note: “Evidence review does not confirm payment.”
+- Tenant notification/deep link: generic status-change notification opens the authenticated evidence detail, where the outcome/reason is displayed after authorization.
+- Retention/deletion controls are restricted to authorized administrative workflows and preserve required financial/audit history.
