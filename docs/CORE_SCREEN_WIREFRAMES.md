@@ -660,3 +660,11 @@ Only after product-owner approval of these wireframes should high-fidelity visua
 - Amount cells and summaries: use ledger-consistent currency precision and rounding; summary totals must reconcile with detail rows.
 - Empty/error states: distinguish “No activity” for a complete period from “Data incomplete” or “Data unavailable.” Never use zero as a placeholder for missing data.
 - Report/snapshot access: viewing a sensitive report or saved snapshot is audited separately from exporting it. Audit history is visible only to authorized roles; report access never bypasses current permission checks.
+
+## Saved report views and templates — D210–D213
+
+- Report toolbar: provide “Save view” for personal filters, date range and display settings; make clear that reopening reruns the report rather than restoring old data.
+- Saved Views screen/section: list the current user's saved configurations with rename, update and delete actions; do not expose another user's personal views.
+- Organization Templates: Owners/Admins can create, edit and publish reusable report configurations. Members can select templates only for reports and data they are independently authorized to access.
+- Sharing/access: report and snapshot destinations require sign-in and current authorization. No public-link or unauthenticated access state.
+- MVP report controls contain on-demand generation and authorized manual export only; omit recurring schedules and automated email delivery.
