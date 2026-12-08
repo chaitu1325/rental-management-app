@@ -511,3 +511,9 @@ Continue to derive balances from append-only dues, allocations, credits and adju
 - Model review events append-only: reviewer, outcome (Accepted/Rejected/More Information Required), mandatory reason and timestamp. Keep previous outcomes/history; an evidence status never mutates payment, due, allocation, credit or cheque-clearance records.
 - Support one-to-many evidence submissions per due/payment claim, each with its own lifecycle and review events. Do not replace earlier uploads.
 - Create deduplicated status-change notification events for the submitting tenant. Notification payloads contain no sensitive file content; opening the detail rechecks authentication, organization context and authorization.
+
+### Financial audit and export data addendum (D194–D197)
+- Maintain append-only financial audit events linked to the relevant organization and business records. Capture actor, action, target, timestamp, outcome, reason and safe before/after change metadata where appropriate. Prevent ordinary update/delete; protect audit access and apply legally required retention/holds.
+- CSV export requests/events record requesting actor, organization, export type, filters/date range, requested/generated timestamps and outcome. Generated files use private controlled storage/delivery and expire according to a bounded policy; do not create public links.
+- Export audit metadata must not include passwords, tokens, payment authentication secrets or unnecessary identity documents. Apply the same tenant responsibility and field-level visibility rules to export queries as to UI/API reads.
+- Record failed/rejected financial operation attempts as security/operational events with actor/context, operation type, timestamp, safe error classification and correlation/idempotency key where available. Never represent failed attempts as committed payment/allocation/refund events; do not store credentials or sensitive payloads in logs.
