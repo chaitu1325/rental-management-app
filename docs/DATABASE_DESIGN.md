@@ -517,3 +517,12 @@ Continue to derive balances from append-only dues, allocations, credits and adju
 - CSV export requests/events record requesting actor, organization, export type, filters/date range, requested/generated timestamps and outcome. Generated files use private controlled storage/delivery and expire according to a bounded policy; do not create public links.
 - Export audit metadata must not include passwords, tokens, payment authentication secrets or unnecessary identity documents. Apply the same tenant responsibility and field-level visibility rules to export queries as to UI/API reads.
 - Record failed/rejected financial operation attempts as security/operational events with actor/context, operation type, timestamp, safe error classification and correlation/idempotency key where available. Never represent failed attempts as committed payment/allocation/refund events; do not store credentials or sensitive payloads in logs.
+
+## Financial reporting data and exports — D198–D201
+
+- Build report totals from persisted rent dues and append-only payment, allocation, credit, adjustment and reversal events (D170); unapplied credits remain a separate measure and are not subtracted from outstanding.
+- Support monthly and custom date-range aggregation for due, collected/allocated, outstanding, overdue and unapplied-credit measures (D198), with organization currency/timezone and authorization scope applied server-side.
+- Property/building/unit report dimensions must resolve through organization-scoped relationships and authorized property assignments (D199); do not duplicate or denormalize tenant-private split-rent details into broadly accessible aggregates.
+- Calculate aging buckets from each due's due date and current outstanding balance: 1–30, 31–60, 61–90 and over 90 days (D200). Exclude fully settled dues; count each remaining due once in exactly one bucket, with partial allocations reflected in its remaining balance.
+- PDF/CSV report generation uses the same permission-filtered query and field rules as the interactive report (D201). Record requester, timestamp, report type, date range, filters and outcome using D196 export audit controls. Generated files require authenticated, authorized retrieval.
+- Report summaries/caches are reproducible from source events and must be invalidatable/recomputed after linked corrections; never make a report export mutate financial records.
