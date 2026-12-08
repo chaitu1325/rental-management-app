@@ -612,3 +612,10 @@ Only after product-owner approval of these wireframes should high-fidelity visua
 - Tenant notification examples use “Shared lease” context for shared rent and the tenant's own due/responsibility for split rent. Never show other split-rent parties' amounts or transactions.
 - Finance workspace includes an overdue alert and one internal follow-up task after 3 days overdue. Do not add automated legal notice or enforcement actions.
 - Backdated payment capture shows the configured 30-day default window and routes older dates through the exceptional Owner/Admin authorization and reason flow.
+
+## Payment confirmations and overdue follow-up wireframe addendum — D182–D185
+
+- Payment success screen shows receipt details and a notification/receipt confirmation. Cheque Pending Clearance screen/status remains visually distinct from Cleared.
+- Tenant rent due card and reminder preview show remaining outstanding amount after partial allocation; fully settled dues no longer show routine reminder stages.
+- Finance overdue queue shows property, due reference, outstanding amount, age and designated assignee/queue. Authorized users can reassign, with actor/time history.
+- Disputed due/payment detail shows Under Review. Reminder preview uses neutral language while continuing to show the outstanding amount; no controls imply an automatic pause or resolution.
