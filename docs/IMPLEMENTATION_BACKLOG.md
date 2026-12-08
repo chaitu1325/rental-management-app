@@ -1025,3 +1025,9 @@ Historical import remains distinct from bank reconciliation (D163). All features
 2. **D191 — review workflow:** allow authorized finance reviewers to set Accepted, Rejected or More Information Required with a required reason. Clearly separate evidence review from recording/confirming payment; review outcome must not change ledger state.
 3. **D192 — multiple files/submissions:** allow repeat submissions against the same due/payment claim. Preserve each upload and review history; validate file type/size, securely store files and prevent overwrite.
 4. **D193 — notifications:** send a deduplicated, privacy-safe notification to the submitting tenant on review status change. Require sign-in to see full outcome/reason and reauthorize access to evidence.
+
+### Financial audit and export safeguards backlog (D194–D197)
+1. **D194 — append-only financial audit:** capture actor/time/reason and linked target for payment, allocation, credit, refund, waiver and write-off changes. Restrict audit access; prevent ordinary edits/deletes and honor legal retention requirements.
+2. **D195 — CSV export:** provide filtered payment/allocation CSV exports to authorized finance users only. Reapply organization, role, tenant-responsibility and field-level authorization on the server.
+3. **D196 — export logging:** log who exported, when, export type and filters/date range. Use private controlled file delivery and exclude credentials, authentication secrets and unnecessary personal documents.
+4. **D197 — failed-operation audit:** log rejected/failed financial actions with safe diagnostic context and correlation IDs. Keep attempts separate from committed ledger events; no balance or transaction mutation on failure.
