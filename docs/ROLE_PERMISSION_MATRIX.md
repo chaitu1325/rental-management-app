@@ -336,3 +336,10 @@ No permission is implied by property assignment alone. Enforce all controls serv
 - D205: Drill-down access must be at least as restrictive as the originating metric. Recheck organization membership, property assignment, finance/report capability, field permissions and D01–D04 shared/split tenant visibility for every underlying record.
 - Tenants may drill down only into their own permitted dues/payments/allocations and shared-lease information allowed by D01–D04; never expose other split-rent tenants' individual data.
 - Report snapshot and export retrieval requires authenticated access and the same scope checks; cached aggregates must not bypass current authorization.
+
+## Financial report and snapshot access auditing — D206–D209
+
+- Report and snapshot viewing remains subject to the user's current organization, property assignment, finance/report capability and D01–D04 data visibility. Possession of a report link or snapshot identifier grants no access.
+- D209: Record sensitive report/snapshot access for accountability. Only designated Owner/Admin or explicitly authorized audit/finance roles may inspect access-audit history; ordinary report viewers cannot alter or erase it.
+- Export permissions and export audit requirements remain separate. Viewing a report does not grant export rights, and export rights do not bypass current report/snapshot authorization.
+- D206–D208: Users see only currency-specific totals and the data-completeness state permitted by their scope; unavailable source data must not be shown as zero.
