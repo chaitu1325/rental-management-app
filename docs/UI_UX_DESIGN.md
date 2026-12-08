@@ -1344,3 +1344,10 @@ These defaults require jurisdiction-specific legal review before production and 
 - Show the tenant reminder schedule (7 days before, due date, 3 and 7 days overdue) in a simple organization settings section; allow authorized Owner/Admin to adjust or disable optional reminders.
 - Reminder wording and previews must respect shared/split responsibility visibility. Shared lease notices clearly say “Shared lease”; split notices show only the signed-in tenant's responsibility.
 - Internal overdue alerts and follow-up tasks appear only in authorized finance workspaces. Clearly label them as internal operational follow-up, not legal notices or enforcement.
+
+## Payment confirmation and overdue follow-up UX — D182–D185
+
+- After a payment is successfully saved, show its receipt and send a privacy-scoped confirmation. A pending cheque uses clear Pending Clearance wording and must not appear as cleared/paid.
+- Reminder messages for partially paid dues display the current remaining balance, not the original amount. Suppress further routine reminders once fully settled.
+- Internal overdue tasks show the designated assignee or finance queue; reassignment controls are available only to authorized users and show a clear audit/activity record.
+- If a due/payment is Under Review, use neutral reminder wording such as “This balance is under review”; do not suggest the dispute has been decided or that charges have been paused.
