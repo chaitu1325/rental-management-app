@@ -906,3 +906,10 @@ These decisions supplement D143–D172. Historical imports do not change the man
 - **D199:** Provide property, building and unit rent-performance breakdowns, limited to the user's authorized organization and assigned-property scope.
 - **D200:** Provide an outstanding-balance aging report with 1–30, 31–60, 61–90 and over-90-calendar-day buckets, based on due dates and current outstanding amounts. Avoid double counting partially settled dues.
 - **D201:** Authorized users may export permitted reports to PDF or CSV. Apply the same filters, field-level permissions and export audit controls as D195–D196.
+
+## Financial reporting definitions and traceability — D202–D205
+
+- **D202:** Collection reports recognize rent as collected on the actual received/cleared date, not the date it was entered. Pending cheques are excluded until cleared; retain the distinct received, cleared and recorded timestamps.
+- **D203:** Outstanding and aging reports are calculated as of the selected report end date using financial events effective on or before that date. Apply due-date and organization-timezone rules consistently.
+- **D204:** Current regenerated reports incorporate later-recorded corrections according to their effective dates. Previously generated report snapshots remain preserved with their original generation timestamp, parameters and source/as-of context; never silently overwrite an issued snapshot.
+- **D205:** Summary metrics provide drill-down to the underlying authorized dues, payments, allocations, credits and adjustments, with clear reconciliation from detail to total. Reapply all role, property, organization and shared/split visibility rules at every drill-down.
