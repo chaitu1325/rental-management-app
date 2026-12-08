@@ -650,3 +650,13 @@ The logical model should represent, without committing to a provider-specific im
 - **RecoveryAuditEvent:** append-only actor/service, action, scope, timestamp, outcome and incident/reference metadata.
 
 Do not store backup secrets or key material in these records. Keep artifacts private and encrypted; protect append-only financial/audit data; coordinate database and object versions; replay D309 deletion/anonymization after restore before access. The model is conceptual until implementation is separately approved.
+
+
+## Offline Mobile — logical data design
+- **Client encrypted cache:** local-only, user- and organization-partitioned copies of the minimal authorized operational records; include source record version and last successful sync timestamp. Exclude cache contents from device backup where supported.
+- **Client pending operation queue:** local encrypted records with stable idempotency ID, user/org context, action/target, base record version, client action time, dependency/order, attachment references and local state.
+- **Server sync receipt/idempotency record:** record accepted/rejected operation ID, authenticated actor/org, server receipt/commit time, outcome and linked authoritative record/audit event to make retries safe.
+- **Conflict/rejection record:** retain safe references to the conflicting record/version and reason/status for user review without copying unauthorized record contents into error logs.
+- **Attachment upload state:** private staged-file reference, validation result, checksum, upload progress and final server object reference; local staging is removed after confirmed upload or explicit discard.
+
+Local cache/queue implementation remains client-side and encrypted; the server is authoritative. Client timestamps are untrusted, and server timestamps govern audit/business effects. Conceptual model only; no schema or API implementation is authorized.
