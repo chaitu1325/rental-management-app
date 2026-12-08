@@ -271,3 +271,12 @@ Committed imports are not destructively rolled back as a batch; corrections use 
 - Treat daily 7-day, weekly 4-week and monthly 6-month backup retention, 24-hour RPO and 8-hour RTO as provisional planning defaults only; finalize against selected provider, legal requirements, measured restore tests and cost before production.
 - Recovery is operator-led in MVP. Automated failover, active-active/multi-region recovery and provider-specific implementation are not MVP commitments.
 - Development environments must not rely on ephemeral local storage as the only copy and should use synthetic/anonymized data rather than production personal data.
+
+
+## Offline Mobile Support — MVP scope
+- Include a limited offline mode in Expo Android/iOS for previously synchronized, authorized operational work: assigned property/unit basics, relevant tasks/maintenance and inspection/checklist content.
+- Permit local drafts/queued submissions only for selected low-risk maintenance, inspection and operational task workflows. Clearly label unsynced work and require server acknowledgement before treating it as committed.
+- Authentication/MFA, organization and permission administration, lease lifecycle, rent schedules, all financial operations/approvals, privacy requests and sensitive exports remain online-only.
+- Protect minimal local data using encrypted app-private storage, OS-backed key protection, user/organization partitioning and a 7-day maximum cache freshness window. Preserve pending unsynced work rather than silently discarding it.
+- Server remains authoritative: revalidate permissions, record versions and business rules on every sync; surface conflicts for review rather than silently overwriting changes.
+- Full offline functionality and advanced multi-device conflict-free synchronization are deferred.
