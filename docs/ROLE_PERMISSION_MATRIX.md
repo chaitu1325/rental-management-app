@@ -394,3 +394,12 @@ No permission is implied by property assignment alone. Enforce all controls serv
 - Invitation, rent-schedule generation, notification dispatch and document-upload permissions remain distinct. Existing approval policies, tenant responsibility visibility, notification preferences and document privacy apply unchanged.
 - Export permission is separate from view permission. Recheck row/field permissions and selected scope at generation and retrieval; tenant users cannot initiate organization-wide exports.
 - Only authorized users may inspect job details, item-level outcomes, audit metadata or retrieve generated files. Platform support has no routine access to organization bulk-job contents; exceptional access requires explicit authorization and audit.
+
+
+## Support ticket permissions — D265–D281
+- Ticket visibility is determined by explicit ticket scope, not merely by requester membership. Personal/account tickets: requester and authorized platform support only. Organization-linked tickets: requester, authorized platform support, and permitted members of the explicitly linked organization/property.
+- Organization Owner/Admin access is limited to tickets explicitly linked to their organization/property. It does not include personal tickets raised by organization members or tickets linked to another organization.
+- Support staff access tickets assigned to them or in queues for which they have explicit support authorization. Platform Super Admin/support leads may manage queues and assignments. Support access does not grant general access to private tenant/property records.
+- Requesters may create tickets, view their own tickets, reply and attach files. Organization admins may add customer-visible replies to tickets they are authorized to view. Only support staff control operational priority, assignment and status.
+- Internal notes and their attachments are support-only; never expose through customer APIs, notifications, search, exports or organization views. Enforce separation server-side, not only in UI.
+- Recheck authorization for ticket list/detail, comments, attachments, notifications and downloads. Audit access to sensitive/private tickets and all privileged changes.
