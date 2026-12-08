@@ -631,3 +631,9 @@ Only after product-owner approval of these wireframes should high-fidelity visua
 - Finance evidence review: show each file/submission with uploader/time and review history; actions Accepted, Rejected and More Information Required require a reason. Include a clear note: “Evidence review does not confirm payment.”
 - Tenant notification/deep link: generic status-change notification opens the authenticated evidence detail, where the outcome/reason is displayed after authorization.
 - Retention/deletion controls are restricted to authorized administrative workflows and preserve required financial/audit history.
+
+### Financial audit and export wireframe addendum (D194–D197)
+- Financial record detail: read-only linked audit timeline for authorized roles, including actor, timestamp, action, reason and outcome; failed attempts are visually distinct from committed events.
+- Payment/allocation list: authorized finance users see an Export CSV action with current filters/date range summarized before generation.
+- Export history/detail: show requester, timestamp, export scope and status to authorized roles; file retrieval requires authenticated permission.
+- Financial action error state: show failure/rejection clearly, retain safe retry context and do not display a successful receipt, allocation or balance change.
