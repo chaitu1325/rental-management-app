@@ -309,3 +309,9 @@ No permission is implied by property assignment alone. Enforce all controls serv
 - D187: tenants may upload optional payment evidence only for their own permitted due/payment claim; authorized finance reviewers may inspect it. Upload does not confer payment-recording authority.
 - D188: payment confirmation, cheque clearance, credit application, refunds and reversals require explicit scoped finance capability. Tenant roles cannot create or mutate payment, allocation, credit, refund or cheque-clearance ledger records.
 - D189: tenants may access/download receipts only within their D01–D04 visibility scope, after authentication and current authorization checks. No public receipt access.
+
+### Payment evidence permissions (D190–D193)
+- Tenants may upload evidence only against their own permitted due/payment claim and view their own submission/review history.
+- Authorized scoped finance reviewers may inspect evidence and set Accepted, Rejected or More Information Required with a reason. Acceptance is not authority to create a payment unless the user separately has the D188 payment-recording capability.
+- Only explicitly authorized roles may access, export or delete retained evidence; apply organization/tenant scope, legal retention and audit requirements.
+- Evidence status notifications go only to the submitting tenant, and detailed status/reason/file access requires authenticated, current authorization.
