@@ -1286,3 +1286,35 @@ Dependencies: E01, E02, E04, E05, E07, E11, E13, E14.
 **Open before production:** hosting and CI/deployment provider, infrastructure-as-code tool, deployment topology, signing-key custody, approval roster, migration windows and on-call ownership.
 
 **Out of scope:** selecting production cloud/provider or budget, unattended production promotion, mandatory EAS, active-active/multi-region and guaranteed zero-downtime SLA.
+
+## E15-S07 — Production Readiness and Launch Governance
+
+**MVP outcome:** A controlled, evidence-based production go/no-go process with accountable owners, tested recovery, verified security/privacy, accepted critical workflows and a monitored initial rollout.
+
+**Acceptance criteria / launch gates**
+- Maintain a versioned readiness register with Not Started/In Progress/Blocked/Verified/Accepted Exception states. Verification records evidence, verifier, date, release and environment. Exceptions require approver, rationale, mitigation, expiry and follow-up; critical security/data/recovery gates cannot be waived routinely.
+- Assign accountable owners and backups for product/business, operations, security/privacy, database/backup recovery, support, incident coordination and mobile releases; document escalation and actual coverage.
+- Inventory production services, stores, queues, domains/certificates, messaging providers, app stores and processors with owners, criticality, access and recovery dependencies.
+- Verify DNS/TLS, secure redirects, CORS, email authentication/delivery, SMS and push credentials using controlled test accounts.
+- Review production configuration, secret injection/rotation, least privilege, MFA, repository/environment protection and removal of test/default credentials/debug endpoints.
+- Complete security risk review and checks; resolve critical/high findings or document time-bounded approved exceptions. Verify tenant isolation/IDOR, auth/session/MFA, file access, secrets/log redaction and dependencies. Scans are not certification.
+- Review privacy notice/terms, applicable consent, data inventory, purposes/retention, processors, privacy request/deletion handling and jurisdiction-specific legal obligations.
+- Rehearse representative sanitized-data migrations; verify schema, reconciliation, isolation, constraints and recovery approach. Stop on unexplained discrepancy; require approved recovery point/operator.
+- Verify encrypted backup freshness/integrity/access/retention and successful restore/deletion-replay evidence under D327/D328.
+- Run representative load/concurrency/soak tests for critical flows/jobs; document capacity, limits, thresholds and headroom.
+- Execute role-based end-to-end acceptance across authentication, org isolation, property/unit, invitations, leases, rent/payment records, maintenance, notifications, reports/import/export, privacy and support, including financial reconciliation and shared/split visibility.
+- Validate accessibility, responsive behavior, English/Telugu localization and fallback on supported web/mobile devices.
+- Publish Help Centre/support path, train handlers, establish ticket routing/escalation and approve customer outage/maintenance communications. Do not promise unstaffed SLAs.
+- Exercise incident/security response roles and runbooks with a tabletop; verify containment, evidence, communications and recovery process.
+- Verify production monitoring, alert delivery/routing, dashboard access, runbooks and ownership for critical signals.
+- Freeze exact release/artifact, mobile builds, migrations, flags and notes; final staging regression/smoke tests; named authority records Go/No-Go. Material changes require renewed review.
+- Run a limited invited pilot/cohort with documented scope, duration, success criteria, stop conditions and owner before broader rollout.
+- Predefine stop/rollback triggers for data exposure, isolation failure, ledger corruption, auth compromise, sustained critical outage, migration discrepancy or failed recovery. Preserve valid writes and evidence.
+- Record cross-functional launch sign-off, residual risks/exceptions, evidence, release identity, environment, approvers and timestamp.
+- Operate a heightened stabilization period; review incidents, errors, queues, backups and customer impact daily; assign findings and complete a retrospective.
+
+**Dependencies:** E15-S01 privacy, E15-S02 backup/recovery, E15-S04 security, E15-S05 observability, E15-S06 deployment/release, E14 support/help centre, approved MVP workflows and actual provider setup.
+
+**Not satisfied by documentation alone:** named owners, provider configuration, legal review, successful tests, measured capacity, restore evidence, app-store approvals, support staffing and production Go decision must be completed and evidenced before launch.
+
+**Out of scope:** claiming production readiness now, an uptime/support SLA, unrestricted public launch before pilot review, or selecting provider/budget as part of this module.
