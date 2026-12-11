@@ -478,3 +478,11 @@ No permission is implied by property assignment alone. Enforce all controls serv
 - Pilot cohort enrollment and rollout expansion are controlled by authorized product/release owners; public access or self-registration remains governed by existing product scope and is not implicitly enabled by launch approval.
 - Residual-risk exceptions require a named authorized approver, documented rationale, mitigation, expiry and follow-up; critical data isolation, financial integrity, security compromise or recovery blockers cannot be accepted as routine exceptions.
 - Launch sign-off, evidence access, exception changes, rollout expansion, stop/rollback decisions and retrospective actions are recorded and auditable.
+
+
+## MVP Final Review and Traceability
+
+- Apply the approved decision register as the source for product behavior; this matrix remains authoritative for role, organization, property, record and field access constraints.
+- A backlog story cannot weaken a permission rule by omission. Any conflict is blocked until reconciled with the approved decision and the more restrictive privacy/authorization boundary.
+- Review access implications for every scope change, including list/search, reports, exports, notifications, attachments, offline cache/sync, support and operational evidence.
+- Documentation review or launch checklist visibility does not grant production credentials, platform-console access, tenant data access or approval authority.
