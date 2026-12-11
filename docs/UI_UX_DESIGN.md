@@ -1551,3 +1551,12 @@ Use clear actionable validation messages, preserve mapping and source context af
 - Support and customer communication readiness show approved channels/templates and accountable handlers, not unstaffed SLA promises.
 - Provide accessible keyboard navigation, clear text statuses (not color alone), responsive layout, evidence links with authorization checks, and distinct loading/blocked/unavailable states.
 - No public readiness score, public launch countdown or customer-facing production console in MVP.
+
+
+## MVP Final Review and Traceability
+
+- Treat confirmed decision IDs as the product-policy reference for all screens, journeys, validation, states and content. Do not infer a new business rule from a wireframe or visual convention.
+- Every implemented journey must link to backlog acceptance criteria and the applicable role/permission rules; inaccessible states, field masking and tenant scope must be represented explicitly.
+- Keep deferred features visibly outside MVP navigation and workflows unless a later approved scope change adds them.
+- High-fidelity brand assets and visual polish are design deliverables; they do not reopen the approved MVP behavior or theme policy.
+- Product documentation and conceptual readiness screens are not evidence that the corresponding application interface or operational control has been implemented.
