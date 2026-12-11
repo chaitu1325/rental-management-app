@@ -243,7 +243,7 @@ A unit cannot be assigned a second overlapping active lease unless the new lease
 │ Email / mobile (masked if role requires)       │ Primary contact indicator                    │
 │ Emergency contact (restricted)                 │ Linked joint tenants                          │
 ├───────────────────────────────────────────────┴─────────────────────────────────────────────┤
-│ Recent rent and deposit summary (permission gated)                                           │
+│ Recent rent and deposit summary (D05: permission-gated amounts)                              │
 │ Lease / current balance / next due / deposit status                                           │
 ├─────────────────────────────────────────────────────────────────────────────────────────────┤
 │ Verification and documents (authorized roles only)                                           │
@@ -384,7 +384,7 @@ The lease detail page uses tabs, but the key status and next financial action re
 └─────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-For shared rent, the lease balance is the source of truth. Tenant payment attribution is shown separately from legal responsibility. For split rent, display each tenant's installment/responsibility with its own due, paid and outstanding values. Filters and exports respect the user's data permissions.
+For shared rent, the lease balance is the source of truth. Tenant payment attribution is shown separately from legal responsibility, and the payer's name is visible to all lease parties on shared transactions. Do not expose private payment references or unrelated personal details. For split rent, display each tenant's own installment/responsibility with its own due, paid and outstanding values, alongside aggregate lease-level total due, paid and outstanding; identify the payer only on the signed-in tenant's own visible transactions. Do not expose another tenant's individual allocation or payment transactions in the tenant portal. Management-side filters and exports continue to respect the user's data permissions.
 
 ### 7.2 Record payment — review-before-save
 
@@ -416,6 +416,7 @@ For shared rent, the lease balance is the source of truth. Tenant payment attrib
 - Partial payment updates the balance; it does not mark the rent installment Paid prematurely.
 - Corrections are traceable adjustments/reversals, not silent edits to historical transactions.
 - Deposit collection/refund/deduction is handled in the separate Deposit area.
+- Property Manager rent/deposit amounts are shown according to organization-configured financial visibility; full amounts require explicit sensitive-financial permission and assigned-property scope.
 
 ## 8. Tenant portal — responsive starting point
 
@@ -450,7 +451,7 @@ For shared rent, the lease balance is the source of truth. Tenant payment attrib
 └───────────────────────────────┘
 ```
 
-The tenant home shows only the signed-in tenant's authorized records. For a joint shared-rent lease, show the full lease-level total due, total paid and outstanding balance to every tenant party, clearly labelled as shared. The displayed balance is not an individual contribution. Do not expose another tenant's private contact, profile or verification data.
+The tenant home shows only the signed-in tenant's authorized records. The Maintenance card and Requests destination list only requests submitted by this tenant and updates explicitly marked tenant-visible (D14); internal notes, staff/vendor discussions, assignment details and costs are not shown. A joint tenant cannot browse another tenant's requests by default. For a joint shared-rent lease, show the full lease-level total due, total paid and outstanding balance to every tenant party, clearly labelled as shared; this is not an individual contribution. For a split-rent lease, show the signed-in tenant's own responsibility, payments and outstanding balance plus aggregate lease-level total due, paid and outstanding; show payer identity on the signed-in tenant's own transactions, but do not show other tenants' individual transactions or payment details. For shared-rent history, show the payer's name on each visible shared transaction while keeping private payment references hidden. Do not expose another tenant's private contact, profile or verification data.
 
 ### 8.2 Tenant lease view — mobile
 
@@ -474,12 +475,12 @@ The tenant home shows only the signed-in tenant's authorized records. For a join
 │ Shared payment history         │
 │ [View rent history]            │
 ├───────────────────────────────┤
-│ Documents shared with you      │
+│ Lease/draft · Your receipts/statements · Shared documents │
 │ Lease draft · Download         │
 └───────────────────────────────┘
 ```
 
-MVP displays a draft agreement/document for review and download as permitted. It does not provide digital approval/signing. The document list must make visibility explicit and must not show internal organization files.
+MVP displays the tenant's lease/draft, receipts and statements relevant to that tenant, and documents explicitly shared with all lease parties. Identity and verification documents uploaded by another tenant remain private to that tenant and authorized reviewers. Clearly label shared documents and do not expose internal organization files. Draft agreements may be reviewed/downloaded as permitted; digital approval/signing remains post-MVP.
 
 ## 9. Critical states and edge cases
 
@@ -529,9 +530,10 @@ Please review these items before high-fidelity screen designs are finalized:
 1. **Dashboard priorities:** Are the proposed metric cards and Needs attention queue the right first view for Owner/Admin?
 2. **Property hierarchy:** Is the property detail tab structure sufficient, or should Buildings & Units be the default landing tab?
 3. **Tenant invitations:** Should a tenant be invited from the Tenant directory, the Unit page, or both? The current design supports both entry points.
-4. **Joint tenancy (D01 confirmed):** Every tenant party to a shared-rent lease sees the full shared lease balance, clearly labelled as shared. The remaining payment-attribution question is tracked separately under D03.
-5. **Payment attribution:** Should the payer's name always be visible to all joint tenants, or restricted to authorized lease parties?
-6. **Lease wizard:** Is the five-step flow suitable, or should documents be optional and moved after draft creation?
+4. **Tenant document visibility (D04 confirmed):** Each tenant sees their lease/draft, relevant receipts/statements and documents explicitly shared with all lease parties; identity and verification documents remain private to the submitting tenant and authorized reviewers.
+5. **Joint tenancy (D01–D03 confirmed):** Shared-rent tenants see the full shared lease balance and payer names on shared transactions. Split-rent tenants see their own transactions with payer identity plus aggregate lease progress, not other tenants' individual transactions. Private payment references remain hidden.
+6. **Payment attribution (D03 confirmed):** Show payer names on shared-rent transactions visible to all lease parties; split-rent tenants see payer identity only on their own transactions.
+7. **Lease wizard:** Is the five-step flow suitable, or should documents be optional and moved after draft creation?
 7. **Branding:** Product logo, final palette and light/dark theme remain undecided; this wireframe intentionally uses neutral placeholders.
 8. **Mobile:** Confirm that Owner/Admin mobile should prioritize dashboard and quick operations, while complex bulk/import/report tasks remain web-first.
 
@@ -547,3 +549,288 @@ Please review these items before high-fidelity screen designs are finalized:
 - Open decisions either resolved or carried forward explicitly.
 
 Only after product-owner approval of these wireframes should high-fidelity visual mockups be treated as approved. Application code remains out of scope until separately authorized.
+
+
+## Lease workflow consistency addendum (D130–D137)
+
+- Lease party selector distinguishes Legal Tenant, Guarantor and Occupant; primary contact is a separate designation. Explain that guarantors/occupants do not receive tenant portal access by default.
+- Lease creation/activation displays a clear unit occupancy conflict if an overlapping exclusive lease exists. Joint tenants are added to the same lease. The server remains authoritative for concurrent conflicts.
+- Lease detail shows the current effective terms version and a read-only prior-version history. Renewal and material amendment are explicit actions with effective dates and approval state where configured.
+- Draft document preview identifies the exact template version and saved lease data version. Regeneration is explicit and does not erase prior generated copies.
+- Move-in/out checklists distinguish individual tenant steps from shared unit steps and show required/optional status, owner and progress.
+- Rent schedule editor previews future affected periods. Existing generated dues are not silently rewritten; corrections use a separate authorized workflow with reason/approval.
+- Rent due generation and lease expiry reminders are background operations with visible safe status where useful; reminders never imply automatic renewal or payment collection.
+
+
+
+## Lease calculation and settlement UI addendum (D138–D142)
+
+- Lease date fields identify inclusive start/end dates and organization timezone. Partial-period rent preview explains billing-period days, occupied days, daily rate and rounded total.
+- Custom rent schedule editor requires interval/unit, first due date and period boundaries. Rent-increase flow shows prior/new amount, effective date, reason and affected future dues before confirmation.
+- Split-rent preview displays each party's responsibility and aggregate total; rounding remainder is visibly reconciled. Overpayment credits are labelled as lease-level (shared) or party-level (split), never silently transferred.
+- Late-fee setup is opt-in and clearly displays fixed/percentage basis, grace period and one-time application; show fees separately from rent and provide authorized waiver/correction history.
+- Deposit ledger records contribution by tenant where known. Settlement preview shows proportional allocation based on recorded contributions; any alternative requires explicit per-party amounts and reason, with reconciliation before saving.
+
+
+### Manual rent payment capture and receipt — confirmed defaults (D143–D157)
+- Record only payments an authorized user confirms were actually received; do not build gateway checkout, auto-debit or bank-feed integrations in MVP.
+- Capture positive amount, currency, actual received date, method (Cash/UPI/Bank Transfer/Cheque/Card/Other), optional reference and note. Never collect card/bank authentication secrets.
+- Store received date separately from record-created timestamp; use organization timezone for date interpretation.
+- Generate a unique organization-scoped receipt number after successful save; never reuse numbers after reversal and allow gaps.
+- Generate a downloadable/shareable receipt from the committed record. Label it as a payment receipt, not a tax invoice or proof of bank settlement.
+- Preserve original receipt and payment history; any correction/reversal is a linked audited event, never a silent overwrite or deletion.
+- Show fully allocated, partially allocated and unallocated states distinctly. Keep unallocated funds visible to authorized users; do not auto-allocate before allocation policy approval.
+- Warn about likely duplicate records but do not auto-merge/reject based on similarity; use idempotency for retries.
+- Provide a paginated, permission-filtered payment list with newest received first and basic property/lease/tenant/date/method/allocation filters.
+- Enforce D01–D04 shared/split-rent tenant visibility for payment rows, payer identity, receipts and private references.
+- Preserve form data on validation/network errors and require an explicit save confirmation.
+
+**Blocked pending product-owner approval:** partial-payment allocation order and scope; allocation across rent/fees/deposits; cheque clearance; overpayment/advance credits; correction/reversal/refund/chargeback policy and authority; external reconciliation scope. Do not implement assumptions for these items.
+
+
+### Rent collection UX and statement defaults (D158–D172)
+- Show a clear allocation preview before committing a payment: FIFO order, rent dues covered, remaining amount and any unapplied credit. The user must confirm the allocation; the server validates scope and order.
+- Payment and rent due details show separate statuses for receipt, allocation, cheque clearance and reconciliation; do not collapse these into a misleading single “paid” label.
+- Balance cards distinguish total due, allocated/paid, unapplied credit, outstanding and overdue. Show pending cheque clearance separately.
+- Provide read-only statements with period selector, opening/closing balance and linked transaction details. PDF is available to permitted tenants and organization users; CSV is organization-user-only with export permission.
+- Use accessible status labels and clear explanations for Pending Clearance, Unapplied Credit, Reversed, Refunded and Under Review. A dispute flag never implies that a balance is waived.
+- Preserve filters and statement period when navigating between a balance summary and its transactions; never expose restricted split-rent transaction rows in aggregated views.
+## Rent ledger and statement wireframe addendum — D173–D177
+
+- Add a separate **Opening balance** action for authorized users. Capture as-of date, shared-lease or split-tenant responsibility, amount, reason and source/evidence; preview the impact before commit.
+- Add a separate **Import historical transactions** workflow with upload, validation summary, row-level preview, duplicate/error review and explicit commit. Identify imported records as historical; do not generate fabricated payment receipts.
+- Add **Waive / write off** as a distinct adjustment action on a due/fee. Show amount, reason, approval path and resulting balance; never represent it as a payment or refund.
+- Tenant rent details include **Report a payment/rent issue** for a specific due/payment, reason and optional evidence. Show Under Review and organization response while clarifying that a dispute does not itself pause charges or alter balances.
+- Statement screen provides period selection and **Generate statement** on demand. No automatic monthly statement email/scheduled delivery in MVP.
+- Payment capture displays the permitted backdating window. Exceptional older dates require Owner/Admin authorization and reason. Show received date and posting date separately when different.
+- Preserve issued-statement generation history; subsequent statements include linked corrections without silently overwriting prior issuance records.
+
+## Rent reminders and overdue follow-up wireframe addendum — D178–D181
+
+- Add an organization **Rent reminder policy** settings panel with default stages: 7 days before due, due date, 3 days overdue and 7 days overdue. Provide simple interval editing and optional-stage disablement for Owner/Admin.
+- Payment/rent details display the next applicable reminder stage only where useful; a fully settled due has no further routine reminders.
+- Tenant notification examples use “Shared lease” context for shared rent and the tenant's own due/responsibility for split rent. Never show other split-rent parties' amounts or transactions.
+- Finance workspace includes an overdue alert and one internal follow-up task after 3 days overdue. Do not add automated legal notice or enforcement actions.
+- Backdated payment capture shows the configured 30-day default window and routes older dates through the exceptional Owner/Admin authorization and reason flow.
+
+## Payment confirmations and overdue follow-up wireframe addendum — D182–D185
+
+- Payment success screen shows receipt details and a notification/receipt confirmation. Cheque Pending Clearance screen/status remains visually distinct from Cleared.
+- Tenant rent due card and reminder preview show remaining outstanding amount after partial allocation; fully settled dues no longer show routine reminder stages.
+- Finance overdue queue shows property, due reference, outstanding amount, age and designated assignee/queue. Authorized users can reassign, with actor/time history.
+- Disputed due/payment detail shows Under Review. Reminder preview uses neutral language while continuing to show the outstanding amount; no controls imply an automatic pause or resolution.
+
+### Rent collection controls wireframe addendum (D186–D189)
+- Owner/Admin dashboard/notification area: one alert when a due reaches 7 days overdue, with a link to the authorized overdue detail.
+- Tenant due/payment detail: optional “Submit payment proof” action, evidence upload and Pending Review state; explicit note that submission does not confirm payment.
+- Finance payment detail: authorized users see confirm/clear/apply-credit/refund/reversal actions according to scoped permissions; tenant view excludes ledger mutation controls.
+- Receipt detail: authenticated “Download PDF” action for permitted receipts; no public link or unauthenticated preview.
+
+### Payment evidence lifecycle wireframe addendum (D190–D193)
+- Tenant due/payment claim: “Add payment proof” remains available for additional submissions; show a chronological list of the tenant's own submissions and statuses.
+- Finance evidence review: show each file/submission with uploader/time and review history; actions Accepted, Rejected and More Information Required require a reason. Include a clear note: “Evidence review does not confirm payment.”
+- Tenant notification/deep link: generic status-change notification opens the authenticated evidence detail, where the outcome/reason is displayed after authorization.
+- Retention/deletion controls are restricted to authorized administrative workflows and preserve required financial/audit history.
+
+### Financial audit and export wireframe addendum (D194–D197)
+- Financial record detail: read-only linked audit timeline for authorized roles, including actor, timestamp, action, reason and outcome; failed attempts are visually distinct from committed events.
+- Payment/allocation list: authorized finance users see an Export CSV action with current filters/date range summarized before generation.
+- Export history/detail: show requester, timestamp, export scope and status to authorized roles; file retrieval requires authenticated permission.
+- Financial action error state: show failure/rejection clearly, retain safe retry context and do not display a successful receipt, allocation or balance change.
+
+## Financial reporting and rent performance wireframe addendum — D198–D201
+
+- **Rent Collection Summary:** month/custom-period selector; separate cards or rows for Due, Collected/Allocated, Outstanding, Overdue and Unapplied Credits; optional trend/period comparison only where data is available.
+- **Property Performance:** authorized property list with drill-down to building and unit; show relevant due/collected/outstanding/overdue figures without exposing restricted split-tenant detail.
+- **Rent Aging:** four buckets (1–30, 31–60, 61–90, over 90 days), each showing outstanding amount and due count; selecting a bucket opens the authorized filtered dues list. Show an as-of timestamp.
+- **Report Export:** Export PDF / Export CSV controls for permitted users; confirmation preview summarizes date range, filters and scope. Show export status/history to authorized roles and require authenticated file retrieval.
+- Empty/loading/error states must be distinct; report navigation should preserve selected date range and filters. Exports do not change source financial records.
+
+## Financial report date semantics and drill-down wireframe addendum — D202–D205
+
+- Collection Summary: label collection basis as received/cleared date; separate Pending Clearance cheques from collected totals. Show recorded date in transaction details where different.
+- Outstanding/Aging Report: display an “As of [date]” label and organization timezone; calculate only from events effective on/before that date.
+- Report History: list report type, generation timestamp, period, filters and as-of date. Provide access to prior immutable snapshots; later corrections appear only in newly generated/current reports as appropriate.
+- Metric drill-down: selecting Due, Collected, Outstanding, Overdue or Unapplied Credits opens the permission-filtered contributing records. Display a reconciled subtotal and preserve report filters/date context.
+- Drill-down and snapshot downloads require authentication and current authorization; do not expose restricted split-tenant or unassigned-property records.
+
+## Financial report safeguards and access history — D206–D209
+
+- Report header: display organization currency and report period/as-of context. If multiple currencies are present, render separate totals by currency and no combined grand total.
+- Amount cells and summaries: use ledger-consistent currency precision and rounding; summary totals must reconcile with detail rows.
+- Empty/error states: distinguish “No activity” for a complete period from “Data incomplete” or “Data unavailable.” Never use zero as a placeholder for missing data.
+- Report/snapshot access: viewing a sensitive report or saved snapshot is audited separately from exporting it. Audit history is visible only to authorized roles; report access never bypasses current permission checks.
+
+## Saved report views and templates — D210–D213
+
+- Report toolbar: provide “Save view” for personal filters, date range and display settings; make clear that reopening reruns the report rather than restoring old data.
+- Saved Views screen/section: list the current user's saved configurations with rename, update and delete actions; do not expose another user's personal views.
+- Organization Templates: Owners/Admins can create, edit and publish reusable report configurations. Members can select templates only for reports and data they are independently authorized to access.
+- Sharing/access: report and snapshot destinations require sign-in and current authorization. No public-link or unauthenticated access state.
+- MVP report controls contain on-demand generation and authorized manual export only; omit recurring schedules and automated email delivery.
+
+## Saved-view governance and snapshot retention — D214–D217
+
+- Saved Views section: display “N of 20” personal views. At the limit, require explicit deletion or replacement before another view is saved.
+- Organization Templates: show Edit, Unpublish and Retire actions only to authorized Owners/Admins. Confirm that historical generated snapshots remain unchanged.
+- Invalid saved view: show unavailable filter names and a clear “Edit filters” path; keep the saved view, disable Run until corrected and never run a broadened query.
+- Report History/Snapshot details: show retention context where appropriate. Retention changes and snapshot deletion are restricted and audited; honor applicable legal holds and obligations.
+
+## Report privacy, template lifecycle and audit protection — D218–D221
+
+- Report results and drill-downs: show only currently authorized fields and records. Suppress unsafe small-group aggregates or counts that could expose restricted tenant information; apply identical rules to charts, exports and snapshots.
+- Saved Views: personal views are visible only to their creator. Organization Templates are visibly marked as shared organization configurations and do not bypass data permissions.
+- Template history: display retired status for historical references; do not offer retired templates in the new-report template picker.
+- Audit History: provide read-only event details to authorized roles. Do not show ordinary edit/delete actions; any exceptional correction is recorded as a separate linked event.
+
+## Report usability and delivery — D222–D235
+
+- Report date picker: presets This Month, Last Month, This Quarter, This Year and Custom Range; show organization timezone.
+- Report filter state: restore last-used filters per user/report/organization, separate from saved views; allow clear/reset and validate permissions before running.
+- Report layout: summary metrics/charts above paginated detail table; server-calculated totals; stable sort controls and clear page navigation.
+- Error state: show Retry while retaining report, filters and date range; no duplicate or mutating action.
+- Report catalogue: Rent Collection, Outstanding & Aging, Payment/Allocation History, Tenant/Lease Statements, Occupancy/Vacancy, Lease Expiry, Maintenance Status and Property/Unit Operations. Do not show a custom report builder.
+- Export menu: PDF and CSV only, subject to export permission. Exported data matches active filters and authorization.
+- Report freshness: label on-demand/live results and immutable snapshots with generated/as-of time; refresh creates a new result/snapshot.
+- Empty/data states: distinct Loading, No Activity, Data Incomplete, Data Unavailable and Error/Retry.
+- CSV generation safely encodes spreadsheet-formula-like text. Report tables and charts include keyboard/screen-reader support and accessible chart summaries.
+- Report fields remain minimal and permission-scoped; do not display unnecessary personal/contact/document data.
+
+
+## Data Import screens — D236–D249
+
+1. **Import type screen:** supported entities, required permissions, template download, supported CSV/XLSX formats and file/row limits.
+2. **Upload and mapping screen:** selected file summary, detected headers, source-to-field mapping, required-field indicators, template version and validation of mapping.
+3. **Validation/preview screen:** summary counts for create, explicitly selected update, skip/duplicate and error; row table with source row number, normalized values, match reason and before/after changes for updates. No commit until explicit confirmation.
+4. **Commit confirmation:** organization and entity scope, selected updates, expected counts and clear warning that committed imports are not batch-rollbackable.
+5. **Import progress/history:** batch reference, initiated by, date/time, status, progress/counts and restricted error-report download. Completed rows remain visible in history.
+6. **Correction/retry:** show failed rows and actionable errors; user uploads corrected rows or corrected file, and idempotency prevents already committed rows from being duplicated.
+
+Do not display sensitive values in list previews or error files unless the current user has the relevant field permission. Never expose another organization's import history or uploaded source.
+
+
+## Bulk operations and export screens — D250–D264
+1. **Bulk action selection:** Show permitted actions for the current list, selected count and eligible count. Hide unavailable actions without implying access to restricted records.
+2. **Configuration and preview:** Show organization/property scope, exact target records or safe identifiers, action settings, duplicate/ineligible counts and expected outcomes. Require explicit confirmation; no writes occur during preview.
+3. **Job progress:** Show job reference, queued/processing state, progress counts and start time. Allow cancellation only before processing begins. Leaving the page does not cancel the job.
+4. **Results:** Show completed/skipped/failed counts and per-item safe reason codes. Provide retry for failed eligible items only; successful items remain protected by idempotency.
+5. **Bulk notification preview:** Show recipient scope/count, channel, language, template and rendered message. Clearly state preference and deduplication rules; do not expose recipients to one another.
+6. **Bulk document mapping:** Show each selected file, explicitly chosen target record and document category, validation status and duplicate/version warning. Require confirmation before linking files.
+7. **Export request/history:** Show CSV format, selected columns/filters/scope, queued/processing/ready/failed/expired status, row count and expiry. Download is available only after fresh authentication/authorization; no public links.
+8. **Empty/error states:** Distinguish no selected records, no eligible targets, all skipped, partial completion, failure and expired output. Preserve filters and selection context where safe when retrying.
+
+
+## Support Ticket Management screens — D265–D281
+1. **New ticket:** Category, subject, description, optional explicit organization/property link and attachments. Explain ticket visibility before submit; personal/account tickets are requester-private plus authorized platform support.
+2. **Requester ticket list:** Only the signed-in requester's tickets, with category, status, last update and pagination. No tickets from other organization members.
+3. **Ticket conversation:** Customer-visible replies, status timeline, attachments and resolution summary. Internal notes and support-only metadata are never present in the customer response payload.
+4. **Organization ticket view:** Only explicitly linked organization/property tickets, for permitted Owner/Admin or designated roles. Personal tickets are excluded even when requester belongs to the organization.
+5. **Support queue:** Authorized support staff see assigned tickets or their authorized queues; support leads/Super Admin can assign/reassign and manage priority/status. Internal notes have a distinct, explicit support-only composer.
+6. **Attachment handling:** Show private upload/scan/download status and clear size/type errors; require current ticket permission for every download.
+7. **Resolution/reopen:** Support resolution summary and timestamp; requester may reopen within seven calendar days. Afterward, create a new ticket with an optional link to the closed ticket.
+8. **Error/empty states:** Distinguish no tickets, no authorized organization tickets, loading, failed submission, failed attachment, unavailable and permission denied. Preserve drafts on recoverable errors.
+
+
+## Basic bilingual Help Centre screens — D282–D297
+1. **Help Centre landing:** Search input, role/topic categories, getting-started guides, featured FAQs and Contact Support entry point.
+2. **Search results:** Published article title, summary, category and explicit language label; distinguish no results from search unavailable. Cross-language matches are clearly labeled.
+3. **Article detail:** Language selector/fallback notice, accessible headings and step-by-step content, descriptive links, instructional images with alt text/equivalent text, optional Yes/No helpfulness feedback and Contact Support.
+4. **Contact Support handoff:** Show the referenced article and optional current-page context in a ticket draft; user reviews and confirms before submission. Existing ticket permissions apply.
+5. **Content administration list:** Authorized platform administrators/support leads see article, topic, language-version status, publication state and last update; organization admins do not see global publishing controls.
+6. **Article editor/preview:** Language-specific title, summary, body, tags, role/topic labels and preview; show Draft/Needs Translation/Ready/Published state and reviewer/publisher actions.
+7. **Version and publication history:** Show author, reviewer/publisher, version, change summary and timestamps; unpublish/archive preserves history and removes content from ordinary search/navigation.
+8. **Analytics overview:** Authorized platform admins see aggregate views, searches, zero-result queries, language distribution and feedback; no cross-organization user-level activity disclosure.
+
+
+## Privacy and Data Protection screens — D298–D316
+1. **Privacy Notice:** Accessible, localized notice with version/effective date, data categories, purposes, sharing, retention and request channels; acknowledgement recorded where appropriate.
+2. **Privacy preferences:** Separate optional analytics/marketing controls from essential service/security communications; show purpose-specific explanation and current choice.
+3. **Privacy & Data settings:** Profile correction links, privacy request entry, request history/status and policy links. Do not expose administrator-only retention or processor controls to ordinary users.
+4. **Privacy request form:** Request type, subject/scope, explanation, identity verification and confirmation. Distinguish account data from organization/tenancy data and visitor enquiry deletion workflow.
+5. **Request status/detail:** Submitted, identity verification, under review, pending clarification, approved, partially fulfilled, rejected, completed or failed; show safe explanations and timestamps without internal notes.
+6. **Authorized review workspace:** Designated reviewer sees verified scope, request details, clarification, decision and fulfillment checklist. Actions require reason and are audited; retained legal/financial categories are explicitly recorded.
+7. **Data export delivery:** Show included scope, exclusions, generation status and expiry. Download requires fresh authentication/current authorization; no public links.
+8. **Platform privacy administration:** Restricted data-category/retention register, processor/data-flow register, legal holds, fulfillment events and privacy audit. Access limited to designated platform privacy/operations roles.
+9. **Error and safety states:** Explain identity mismatch, inaccessible scope, legal retention exception, pending review, export expiry and partial fulfillment without revealing third-party data or security details.
+
+
+## Backup and Recovery — operational wireframe requirements
+- No backup-management screens for landlords, property managers, staff or tenants in MVP.
+- Platform operations view (restricted): latest verified recovery point, database/file backup freshness, verification result, retention expiry, failures requiring action and restore-test history.
+- Restore flow (restricted): choose recovery point; confirm isolated target; run database/file/tenant-isolation/financial-integrity checks; apply privacy deletion replay; capture approval; explicitly authorize production cutover.
+- Clearly distinguish verified backup, failed/partial backup and restore test not yet performed. Do not imply that a backup guarantees successful recovery.
+
+
+## Offline Mobile — operational wireframe requirements
+- Offline dashboard/work area: connection state, last sync time, pending work count and links to supported cached tasks/maintenance/inspection screens only.
+- Cached record detail: stale-data timestamp and explicit offline/read-only or draft capability labels.
+- Offline draft form: local-save confirmation, attachment staging state and “not yet synced” warning.
+- Sync queue: per-item progress, synced/needs-attention/failed states, retry and conflict review; do not show a success state before server acknowledgement.
+- Logout/account switch confirmation: identify pending work count and require sync or explicit discard; keep each account/org cache isolated.
+
+
+## Application Security and Access Protection — screen requirements (D351–D368)
+
+1. **Sign-in:** email/mobile identifier and password; generic failure message; progressive retry/throttle state; no account-existence disclosure.
+2. **MFA challenge:** selected verified channel, code entry, expiry/resend feedback and bounded-attempt message. No display of OTP value or bypass path.
+3. **MFA settings:** master and separate email/mobile controls consistent with existing policy; show organization/platform requirements and verification status. Changes require recent authentication and audit.
+4. **Password recovery:** request and completion screens with generic request confirmation, expiring one-time link/code, password policy feedback and confirmation that active sessions are revoked after success.
+5. **Session/security state:** current session and logout action; communicate global session revocation after password reset/security incident. Do not present unimplemented device management.
+6. **Privileged action step-up:** prompt for recent password/MFA confirmation before designated high-risk changes; after success return to the pending action without bypassing role/approval checks.
+7. **Upload/attachment state:** private upload progress, validation/scan status, rejected-file reason and authorized preview/download. Never show a public permanent URL.
+8. **Permission/error states:** generic forbidden/not-found behavior for inaccessible records; safe retry for transient errors; no stack traces, internal identifiers or secret values.
+9. **Restricted security operations:** authorized platform/security operators see security event summaries and remediation status; organization users see only permitted organization-scoped events. No ordinary-role edit/delete controls for audit records.
+
+All screens must work responsively and meet existing accessibility/localization requirements. Authentication, recovery and privileged controls must be tested against the server-side rules, not only their visual state.
+
+## Application Monitoring and Operational Observability — screen requirements (D369–D386)
+
+1. **Operations overview:** restricted dashboard cards for API/application availability, latency/error trends, database/resource health, storage, queue/job backlog, notification outcomes and backup freshness. Display last telemetry update and distinguish stale/unavailable data from healthy/zero.
+2. **Alert inbox:** severity, service/environment, concise symptom, first/last occurrence, deduplication group, owner, acknowledgement/resolution state and runbook link. Provide authorized acknowledge/assign/resolve actions with audit history.
+3. **Service detail:** request rate, latency percentiles, error rate, dependency health and deployment/release context. Do not expose tenant-level business data or raw sensitive payloads.
+4. **Background jobs:** safe job reference/type, queue age, lifecycle state, attempts, duration and safe failure code. Show retry only for authorized idempotent jobs; exhausted/stuck jobs remain visible for operator action.
+5. **Error detail:** sanitized exception summary, release/environment, trace/correlation ID and redacted stack context. Hide credentials, tokens, OTPs, personal/financial data and request bodies.
+6. **Health endpoints:** liveness/readiness for infrastructure checks only; no public detailed diagnostics or configuration disclosure.
+7. **Access and empty states:** operations navigation is platform-operator-only. Show distinct no alerts, telemetry unavailable/stale, loading, forbidden and service-degraded states.
+
+All operational views are responsive and accessible. The MVP does not include a public status page, session replay or behavioral analytics dashboard.
+
+## Deployment and Release Operations — MVP Wireframe Notes
+
+**Access:** Platform engineering/release operators only. This is not an organization or tenant feature.
+
+1. **Environment overview:** Separate Local/Development/Staging/Production indicators; show environment identity, service health, deployed release and last deployment. Production is visually distinct without relying on color alone.
+2. **Release candidate:** Show immutable version, commit, artifact checksum, source PR/tag, required CI gate results and staging verification. Candidate identity is explicit; no implicit “deploy latest”.
+3. **Promotion approval:** Display target environment, exact artifact, migration set and expected impact. Production requires a named authorized approver and explicit confirmation.
+4. **Deployment progress:** Show queued/approval/deploy/health-check/smoke-test/completion stages, timestamps and safe operator messages. Success appears only after required checks pass.
+5. **Migration status:** List ordered migration identifiers and pending/running/completed/failed state. Provide bounded progress and safe failure details; no database credentials or tenant data.
+6. **Rollback/recovery:** Show prior known-good artifact and compatibility status. Offer application rollback only when current schema/data are compatible; otherwise direct operators to forward-fix or controlled recovery. No automatic destructive DB rollback.
+7. **Mobile releases:** Separate Android/iOS build/version, signing/release approval, internal test track, store submission and staged rollout. Distinguish native store build from compatible OTA update.
+8. **Release history:** Searchable/paginated records with artifact/commit, environment, operator/approver, migration IDs, smoke result and incident/rollback reference.
+9. **Access and states:** Restrict actions by environment and role. Distinguish awaiting approval, forbidden, stale status, unavailable telemetry, failed deployment and successful verification.
+
+Conceptual wireframe only; no deployment console, release automation, production infrastructure or application code is implemented by this documentation.
+
+## Production Readiness and Launch Governance — MVP Wireframe Notes
+
+**Access:** Authorized platform release/governance owners only.
+
+1. **Readiness overview:** Environment and candidate release header; grouped gate counts for ownership, dependencies, security/privacy, data/recovery, capacity, product acceptance, accessibility, support/incident, observability and release.
+2. **Gate detail:** Gate status, owner, verifier, last checked date, release/environment, evidence links, result and next action. Verified requires evidence. Exceptions show approver, rationale, mitigation, expiry and follow-up.
+3. **Blocker queue:** Critical/high blockers sorted by impact and age, with responsible owner and remediation target. Critical security, tenant-isolation, financial-integrity and recovery blockers cannot be dismissed as routine exceptions.
+4. **Migration and recovery evidence:** Sanitized rehearsal result, reconciliation checks, backup freshness/integrity, restore exercise and deletion-replay evidence; show missing/stale evidence as unverified.
+5. **Acceptance matrix:** Role-based critical workflow results across web/mobile and shared/split tenant visibility; link test run/evidence and outstanding issues.
+6. **Go/No-Go approval:** Exact artifact/commit, environment, migration IDs, mobile builds, enabled flags, sign-off owners, residual risks and explicit decision. Material changes require renewed approval.
+7. **Pilot control:** Cohort/scope, rollout stage, duration, success/stop criteria, health/support signals, pause/stop/expand decision and responsible approver.
+8. **Stabilization:** Daily summary of availability/errors, jobs/queues, backups, incidents, support volume and customer-impacting findings; actions have owners and due dates.
+9. **Access and states:** Operator-only controls; evidence authorization; clear blocked, accepted-exception, stale, unavailable and loading states. No public readiness score or customer-facing launch console.
+
+Conceptual wireframe only; no readiness system, tests, evidence collection or production launch was implemented.
+
+
+## MVP Final Review and Traceability
+
+- Wireframes are explanatory artifacts, not independent authorization or product-policy sources. Apply approved decision IDs and the role/permission matrix when screen details appear inconsistent.
+- Show only MVP-approved workflows; mark deferred/post-MVP concepts as out of scope rather than implying they are available.
+- For every screen proposed for implementation, maintain links to the corresponding backlog story, decision IDs and role-specific acceptance criteria.
+- The readiness and launch-governance wireframes remain conceptual; no readiness dashboard, approval workflow, evidence store or production console has been implemented by this documentation review.
