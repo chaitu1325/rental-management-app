@@ -1503,3 +1503,16 @@ Use clear actionable validation messages, preserve mapping and source context af
 - Preserve drafts after temporary failures and cache expiry; warn before logout/account removal if pending work remains. Require explicit discard when the user chooses not to sync.
 - Explain when a screen/action requires connectivity. Do not offer disabled financial, lease, account/security or permission-changing actions as offline-capable.
 - If access is revoked while the device is offline, block the affected records/actions when the server can next be reached and clear unauthorized cache; do not imply remote revocation can instantly erase an offline device.
+
+
+## Application Security UX requirements — D351–D368
+
+- Authentication and recovery forms use generic account-safe responses, accessible validation, progressive throttling messages and clear retry guidance without confirming account existence.
+- MFA setup/change screens explain the selected email/mobile method, verification state and recovery implications. Show organization-required or platform-required MFA clearly; do not offer a bypass control.
+- OTP entry supports resend only after the server-defined cooldown and communicates expiry/attempt limits without exposing codes. Consumed/expired codes cannot be reused.
+- Session/security settings show current-session status and provide logout. Do not imply device/session controls that are not implemented; explain that password reset/security recovery revokes active sessions.
+- Sensitive account and privileged actions request recent authentication/MFA when required and then continue through existing role/approval flows.
+- Permission-denied states are neutral and do not reveal whether another organization's record exists. Preserve safe form state on recoverable errors.
+- File controls show upload validation/scan progress and safe failure states. A successful upload is not a public link; preview/download is available only while currently authorized.
+- Avoid displaying secrets in URLs, error messages, notification previews, analytics or support diagnostics. Security/audit details appear only to authorized operators.
+- Mobile authentication credentials are stored through OS-backed secure storage; offline cache follows D339 and never shares credentials with ordinary app storage.
