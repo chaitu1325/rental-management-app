@@ -1516,3 +1516,13 @@ Use clear actionable validation messages, preserve mapping and source context af
 - File controls show upload validation/scan progress and safe failure states. A successful upload is not a public link; preview/download is available only while currently authorized.
 - Avoid displaying secrets in URLs, error messages, notification previews, analytics or support diagnostics. Security/audit details appear only to authorized operators.
 - Mobile authentication credentials are stored through OS-backed secure storage; offline cache follows D339 and never shares credentials with ordinary app storage.
+
+## Monitoring and operational observability UX requirements — D369–D386
+
+- Restricted operations dashboard summarizes availability, request latency/error trends, database/resource health, queue/job state, storage, notification delivery and backup freshness.
+- Alert inbox groups duplicate events, displays severity, affected service/environment, first/last occurrence, concise impact, acknowledgement/owner and runbook link. Acknowledged is distinct from resolved.
+- Job operations view shows safe job reference/type, queued/running/retrying/succeeded/failed state, age, attempts and safe failure reason. Retry controls appear only where the job is idempotent and retry is authorized.
+- Health/readiness endpoints are machine-facing and do not become public diagnostic pages. Detailed component diagnostics require operator authorization.
+- Error detail views show sanitized stack/context, release/environment and correlation ID; sensitive payloads and secrets are never rendered.
+- Clearly distinguish a current outage, degraded dependency, stale metric, monitoring-data gap and normal zero activity. Do not show “healthy” when telemetry is missing or stale.
+- Observability controls are not exposed in ordinary landlord, property manager, staff or tenant navigation. No public status page or product analytics/session replay in MVP.
