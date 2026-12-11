@@ -699,3 +699,12 @@ Telemetry may be stored in an external observability platform rather than the ap
 - Preserve data/API compatibility for supported older mobile versions and in-flight background jobs. Use additive fields, tolerant readers and staged deprecation; do not remove fields still used by supported clients.
 - Keep environment-specific configuration/secrets outside schema migrations and source-controlled data. Do not copy production tenant data into development; use synthetic/anonymized fixtures.
 - Conceptual model only: no physical deployment tables, provider selection or migrations are created.
+
+## Production Readiness and Launch Governance — Data Considerations
+
+- Maintain a versioned readiness checklist and evidence register outside tenant business tables where practical. Conceptual fields: gate ID/category, release/environment, status, evidence reference/checksum, verifier, verification timestamp, owner, exception rationale/approver/expiry, and follow-up state.
+- Record Go/No-Go decision identity, exact release/artifact/commit, environment, migration set, signatories, timestamp, residual risks and linked evidence. Append a new decision record for a changed release; do not overwrite historical approval.
+- Track pilot cohort membership and rollout stage using minimal operational metadata; do not duplicate tenant profile/financial data into a launch-control store. Cohort access remains enforced by normal authorization.
+- Keep incident, deployment, backup, migration and security audit evidence linked by stable references/correlation IDs; do not copy secrets, raw credentials or unnecessary personal/financial payloads into readiness records.
+- Retain readiness and launch evidence under an approved operational/audit retention policy and applicable legal holds. Access is restricted to authorized governance/operations roles.
+- These are conceptual records only; no physical schema, migration or application implementation is created by this documentation.
