@@ -1260,3 +1260,29 @@ Dependencies: E01, E02, E04, E05, E07, E11, E13, E14.
 **Dependencies:** E15-S01 privacy/data protection, E15-S02 backup/recovery, E15-S04 security/access protection, background job abstractions and provider-independent service architecture. Selected hosting/database/storage/notification providers must be checked for health/metrics/log export support.
 
 **Out of scope:** Uptime SLA, public status page, custom SIEM/SOC, session replay, behavioral advertising analytics and provider-specific monitoring implementation.
+
+## E15-S06 — Deployment, Release and Environment Management
+
+**MVP outcome:** Repeatable releases across isolated environments, with staging verification, explicit production approval, safe schema evolution and recoverable application deployment.
+
+**Acceptance criteria**
+- Isolate local/development/staging/production databases, storage, queues, integrations, credentials and access; use synthetic/anonymized development data (D332).
+- Validate typed configuration at startup; missing/invalid required production settings prevent startup; no insecure fallback or accidental dev endpoint/credential use.
+- Inject secrets through protected environment-specific secret facilities with least privilege and rotation; never expose secrets in source, artifacts, client bundles or logs.
+- Build immutable versioned web/backend artifacts once; record commit/checksum; promote the same artifact from staging to production.
+- Protect base branch; require reviewed PRs and CI checks; deploy only approved commits/tags. Production promotion requires explicit human approval and least-privilege deployment identity.
+- CI gates cover relevant lint/type/unit/integration/build/API-contract/security/dependency/secret checks. Exceptions require approval, owner and expiry.
+- Stage with isolated test data/integrations; verify health and critical smoke workflows. Staging cannot message real tenants or mutate production.
+- Gate traffic on readiness; drain in-flight requests/jobs where supported; deploy API, web and workers compatibly; verify after deployment.
+- Use ordered versioned expand–migrate–contract migrations, bounded/retry-safe backfills and delayed destructive cleanup. Verify recovery point before material production migrations.
+- Do not assume destructive/data migration rollback is safe. Retain prior known-good application artifact and roll back only if compatible; otherwise forward-fix or use controlled recovery.
+- Feature flags only stage/disable eligible functionality; they never grant permissions or bypass approval. Track owner, purpose, default and removal.
+- Preserve /api/v1 compatibility for supported older mobile clients; breaking changes need version/deprecation planning.
+- Release Android/iOS separately through approved signed store channels, internal testing and staged rollout. Expo development builds remain; EAS is not mandated. OTA updates must be native-runtime/backend compatible and store-compliant.
+- Record artifact/commit, environment, migrations, approver/operator, timestamps, smoke result and rollback/incident reference; publish concise release notes.
+
+**Dependencies:** E15-S02 backup/recovery, E15-S04 security, E15-S05 observability, D332 synthetic data, API contract, Expo architecture and provider-independent storage/job abstractions.
+
+**Open before production:** hosting and CI/deployment provider, infrastructure-as-code tool, deployment topology, signing-key custody, approval roster, migration windows and on-call ownership.
+
+**Out of scope:** selecting production cloud/provider or budget, unattended production promotion, mandatory EAS, active-active/multi-region and guaranteed zero-downtime SLA.
