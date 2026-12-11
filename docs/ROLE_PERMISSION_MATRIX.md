@@ -447,3 +447,12 @@ No permission is implied by property assignment alone. Enforce all controls serv
 - File upload does not grant access to the resulting object. Every preview/download requires current record and field authorization; temporary URLs are short-lived and object-scoped.
 - Offline data remains limited by D335–D348. Server revalidates current permissions during sync; local unlock does not grant server access.
 - No role may supply an organization/property/tenant identifier to obtain access outside their authenticated scope. All APIs, search, reports, exports, notifications and background tasks enforce the same boundary.
+
+## Monitoring and operational observability — access rules (D369–D386)
+
+- Detailed platform logs, traces, metrics dashboards, exception records, dependency health and alert-management controls are restricted to authorized platform operations/engineering personnel.
+- Organization Owners/Admins and property roles do not receive platform-wide telemetry or another organization's operational data. Any future organization-scoped operational status must be explicitly scoped and sanitized.
+- Security and privacy audit access remains governed by D313–D316 and D364; observability access does not grant access to underlying tenant, lease, payment, document or support records.
+- Operators may acknowledge, assign and resolve alerts according to operational responsibility; alert acknowledgement does not authorize business-record access or financial/tenant actions.
+- Access to observability consoles, sensitive diagnostic details, alert configuration and retention changes is itself restricted and auditable.
+- Never expose raw credentials, tokens, OTPs, private file contents, full request payloads or unnecessary personal/financial details in logs, dashboards, traces or alerts.
