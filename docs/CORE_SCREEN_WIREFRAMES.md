@@ -782,3 +782,15 @@ Do not display sensitive values in list previews or error files unless the curre
 9. **Restricted security operations:** authorized platform/security operators see security event summaries and remediation status; organization users see only permitted organization-scoped events. No ordinary-role edit/delete controls for audit records.
 
 All screens must work responsively and meet existing accessibility/localization requirements. Authentication, recovery and privileged controls must be tested against the server-side rules, not only their visual state.
+
+## Application Monitoring and Operational Observability — screen requirements (D369–D386)
+
+1. **Operations overview:** restricted dashboard cards for API/application availability, latency/error trends, database/resource health, storage, queue/job backlog, notification outcomes and backup freshness. Display last telemetry update and distinguish stale/unavailable data from healthy/zero.
+2. **Alert inbox:** severity, service/environment, concise symptom, first/last occurrence, deduplication group, owner, acknowledgement/resolution state and runbook link. Provide authorized acknowledge/assign/resolve actions with audit history.
+3. **Service detail:** request rate, latency percentiles, error rate, dependency health and deployment/release context. Do not expose tenant-level business data or raw sensitive payloads.
+4. **Background jobs:** safe job reference/type, queue age, lifecycle state, attempts, duration and safe failure code. Show retry only for authorized idempotent jobs; exhausted/stuck jobs remain visible for operator action.
+5. **Error detail:** sanitized exception summary, release/environment, trace/correlation ID and redacted stack context. Hide credentials, tokens, OTPs, personal/financial data and request bodies.
+6. **Health endpoints:** liveness/readiness for infrastructure checks only; no public detailed diagnostics or configuration disclosure.
+7. **Access and empty states:** operations navigation is platform-operator-only. Show distinct no alerts, telemetry unavailable/stale, loading, forbidden and service-degraded states.
+
+All operational views are responsive and accessible. The MVP does not include a public status page, session replay or behavioral analytics dashboard.
