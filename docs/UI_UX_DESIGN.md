@@ -1526,3 +1526,16 @@ Use clear actionable validation messages, preserve mapping and source context af
 - Error detail views show sanitized stack/context, release/environment and correlation ID; sensitive payloads and secrets are never rendered.
 - Clearly distinguish a current outage, degraded dependency, stale metric, monitoring-data gap and normal zero activity. Do not show “healthy” when telemetry is missing or stale.
 - Observability controls are not exposed in ordinary landlord, property manager, staff or tenant navigation. No public status page or product analytics/session replay in MVP.
+
+## E15-S06 — Deployment and Release UX Requirements
+
+- Platform release tools are restricted to authorized engineering/operations users and are not exposed in landlord, property manager, staff or tenant navigation.
+- Release overview identifies environment, release/version, commit/artifact, deployment state, migration state, start/completion time, approver/operator and verification result.
+- Explicit deployment states: queued, awaiting approval, deploying, verifying, succeeded, failed, rolling back/rolled back, or requires operator action. Do not show success until readiness and required smoke checks pass.
+- Show staging-to-production promotion boundary and require explicit production approval. Display exact candidate artifact and commit before approval; avoid ambiguous “latest” selection.
+- Migration status distinguishes pending, running, completed and failed, with safe error summaries and runbook references. Never expose secrets, raw tenant data or unrestricted database diagnostics.
+- Failed release experience preserves evidence and gives safe next steps: stop promotion, inspect health/migration status, retry only idempotent steps, roll back only when compatibility is confirmed, otherwise use forward-fix/recovery.
+- Feature-flag controls, if present, show owner, purpose, environment, current state and removal/review date; they do not imply authorization changes.
+- Track Android/iOS separately by version/build, signing/release approval, store track/status and staged rollout. Distinguish OTA update from required native store build.
+- Release notes are concise and user-facing; operational diagnostics, secrets and internal infrastructure details remain restricted.
+- Include loading, stale-data, forbidden, failed and unavailable states; controls are keyboard accessible and responsive. No public deployment console/status page in MVP.
