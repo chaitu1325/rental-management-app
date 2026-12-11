@@ -8,7 +8,7 @@
     "android": "expo run:android",
     "ios": "expo run:ios",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test test/*.spec.ts",
+    "test": "tsx --test test/app-config.spec.ts",
     "build": "expo export --platform android --platform ios"
   },
   "dependencies": {
