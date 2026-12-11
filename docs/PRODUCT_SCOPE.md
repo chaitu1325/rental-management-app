@@ -280,3 +280,10 @@ Committed imports are not destructively rolled back as a batch; corrections use 
 - Protect minimal local data using encrypted app-private storage, OS-backed key protection, user/organization partitioning and a 7-day maximum cache freshness window. Preserve pending unsynced work rather than silently discarding it.
 - Server remains authoritative: revalidate permissions, record versions and business rules on every sync; surface conflicts for review rather than silently overwriting changes.
 - Full offline functionality and advanced multi-device conflict-free synchronization are deferred.
+
+
+## E15-S04 — Application Security and Access Protection
+
+MVP includes secure password hashing; rate-limited authentication, OTP and recovery; short-lived access tokens and rotating/revocable refresh sessions; configurable MFA requirements for privileged organization roles and mandatory MFA for platform administration; single-use expiring OTP/reset tokens; deny-by-default server-side authorization; strict organization/record/field isolation; API validation and abuse limits; HTTPS/browser security controls; private validated file uploads; managed secrets; redacted security audit events; dependency/secret scanning; and security regression testing. Sensitive account and privileged changes use recent-authentication/MFA step-up where appropriate. Mobile credentials use OS-backed secure storage.
+
+Security requirements apply consistently to web, Android/iOS, REST APIs, background jobs, exports, notifications, file delivery and offline synchronization. Provider-specific implementation must be validated before production. Security scans and reviews do not constitute certification. No application code or infrastructure implementation is authorized by this product-scope decision.
