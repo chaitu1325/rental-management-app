@@ -675,3 +675,16 @@ The logical model must support the following records/attributes without storing 
 - **FileObject metadata:** generated storage key, owner/organization/record association, detected type, size, validation/scan status, checksum and lifecycle timestamps. Store no public permanent URL; authorization is resolved at access time.
 
 All security records follow least-privilege access, organization isolation and retention policy. Secret verifiers must use appropriate cryptographic hashing; raw credentials, OTPs, reset tokens, access tokens and private file contents must not be written to logs or audit metadata. This is a conceptual design addendum, not a finalized physical schema or migration.
+
+## Operational observability data model considerations — D369–D386
+
+The logical model should support operational telemetry without duplicating business or financial records:
+
+- **OperationalLogEvent:** timestamp, service/environment, severity, event name, correlation/request/job reference and minimized redacted attributes. Avoid tenant/user identifiers as routine metric dimensions.
+- **ServiceMetric / MetricSeries:** metric name, bounded dimensions, time bucket, value and source service; aggregated metrics must not contain direct personal identifiers.
+- **TraceContext:** trace/span correlation identifiers, service/release metadata, sampled timing and sanitized status; raw request bodies and sensitive payloads are excluded.
+- **HealthCheckResult:** component/check name, timestamp, status and safe diagnostic code; detailed dependency output remains operator-restricted.
+- **AlertEvent / AlertIncident:** rule, severity, service/environment, first/last occurrence, deduplication key, status, acknowledgement/resolution actor/time and runbook reference.
+- **BackgroundJobTelemetry:** job reference/type, lifecycle state, attempt count, queue age, duration, safe error code and correlation ID. Business payloads and secrets are not copied into telemetry.
+
+Telemetry may be stored in an external observability platform rather than the application MySQL database. If persisted internally, apply access controls, bounded retention and cleanup independently of financial/audit history. Provisional 30-day log/trace and 13-month aggregated metric retention applies unless production privacy/legal review changes it. This is a conceptual model, not a physical schema or migration.
