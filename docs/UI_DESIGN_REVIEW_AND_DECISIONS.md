@@ -1,6 +1,6 @@
 # UI Design Review and Product Decision Register
 
-**Status:** Confirmed decisions through D177, with D70 and D85 deferred; later batches remain under product-owner review  
+**Status:** Confirmed product and governance decisions through D424; D70 and D85 remain explicitly deferred. E15-S08 (D425–D432) closes the documentation consistency review. No application implementation is authorized by this register.  
 **Purpose:** Bring the UI/UX specification and both wireframe documents into one review checkpoint before high-fidelity design and implementation planning.  
 **Scope:** Product and interaction decisions only. This document does not authorize application implementation.
 
@@ -212,11 +212,11 @@ Public visitors contact the responsible organization through enquiry and/or visi
 The design package can be marked product-reviewed when:
 
 - [ ] Role journeys and navigation are accepted for all six roles.
-- [ ] Shared organization switching and scope behavior are accepted.
-- [ ] Property/building/unit hierarchy and entry points are accepted.
+- [x] Shared organization switching and scope behavior are accepted (organization context and permission revalidation are specified in the shared experience and authorization rules).
+- [x] Property/building/unit hierarchy and entry points are accepted in the approved product scope and core workflows.
 - [x] D01: Shared-rent tenants see the full shared lease balance; other joint-tenant private data remains restricted.
 - [x] D02: Split-rent tenants see their own transactions plus aggregate lease progress, not other tenants' individual transactions.
-- [ ] Remaining tenant invitation and joint-tenancy visibility rules are accepted.
+- [x] Tenant invitation and joint-tenancy visibility rules are accepted (D01–D04, D117, D130–D134).
 - [x] D03: Payer identity is shown on shared-rent transactions visible to all lease parties; split-rent payer identity is limited to the tenant's own visible transactions.
 - [x] D04: Tenants see their lease/draft, relevant receipts/statements and explicitly shared lease-party documents; identity and verification documents remain private.
 - [x] D05: Property Manager rent/deposit amount visibility is organization-configurable, with explicit sensitive permissions and assigned-property scope.
@@ -225,14 +225,14 @@ The design package can be marked product-reviewed when:
 - [x] D08: Staff have no vendor or expense/financial access by default; expense evidence submission and any assignment-specific vendor details require explicit, scoped authorization.
 - [x] D09: Joint tenants can view final inspection reports and findings relevant to their shared unit/lease only; private conversations, unrelated personal details and individually restricted findings remain hidden.
 - [x] Lease creation flow, party access, draft lifecycle, template versioning, rent schedule history and tenant visibility are documented through D137. Major date/proration, rent calculation, late-fee and deposit allocation rules remain explicitly open for product-owner confirmation.
-- [ ] Maintenance public/internal conversation boundary is accepted.
+- [x] Maintenance public/internal conversation boundary is accepted (tenant-visible request updates are separated from internal operational details under D14 and the maintenance workflow rules).
 - [x] D12: Tenants may acknowledge viewing an inspection report; the acknowledgement is not agreement, approval or signing.\n- [x] D13: Calendar defaults to Month on desktop and Agenda/Week on mobile; users can switch views on either device.\n- [x] D14: Tenants see only their submitted maintenance requests and tenant-visible updates; internal operational details remain private.
-- [ ] Expense approval and staff financial access rules are accepted.
-- [x] D15: Only assigned/authorized organization members may view prospective tenant contact details; tenant users cannot access enquiry records or contact details.\n- [x] D16: Public listings show locality/approximate address by default; more precise address disclosure requires an explicit organization choice.\n- [ ] Remaining public listing contact-routing decision is accepted.
-- [ ] Dashboard priorities and responsive navigation are accepted.
-- [ ] Brand direction, theme scope and visual design system are accepted or explicitly deferred.
-- [ ] English/Telugu, accessibility and limited offline behavior are accepted.
-- [ ] All remaining decisions have an owner and are explicitly deferred with no ambiguity about MVP behavior.
+- [x] Expense approval and staff financial access rules are accepted through scoped permissions and organization approval policy (D05–D11); no broader staff financial access is implied.
+- [x] D15: Only assigned/authorized organization members may view prospective tenant contact details; tenant users cannot access enquiry records or contact details.\n- [x] D16: Public listings show locality/approximate address by default; more precise address disclosure requires an explicit organization choice.\n- [x] Public listing contact routing is accepted: visitors use controlled enquiry forms and do not receive direct owner/tenant contact details (D18).
+- [x] Dashboard priorities and responsive navigation are accepted (D41–D64 and responsive UI specifications).
+- [x] Visual direction and theme scope are accepted at MVP level (modern professional SaaS, light theme with dark-ready tokens); final brand assets and high-fidelity polish remain design deliverables, not unresolved product-policy decisions (D41–D42).
+- [x] English/Telugu, accessibility and limited offline behavior are accepted (D106, D114, D234, D283–D295, D334–D350, D416).
+- [x] Remaining non-MVP capabilities and production-specific choices are explicitly classified as deferred or production-readiness dependencies in the backlog and E15-S01–E15-S08 records.
 
 ## 6. High-fidelity design deliverables after review
 
@@ -801,7 +801,7 @@ Keep mobile focused on frequent daily operational work and field capture, includ
 - **D136 — Rent due generation safety:** generate dues using the organization's timezone and schedule boundaries; generation must be idempotent, bounded and safe to retry. A retry must not create duplicate dues. No automatic payment collection is introduced.
 - **D137 — Lease expiry handling:** expiry reminders are configurable and informational. A lease must not renew automatically or create a new term solely because a reminder was sent or an expiry date passed; status transitions require the defined lifecycle operation and audit record.
 
-**Major lease rules still require product-owner confirmation before implementation:** lease end-date inclusivity and proration; exact custom-interval and rent-increase calculations; split-rent rounding/reallocation/overpayment treatment; late-fee calculation/enforcement; and joint-tenant deposit responsibility/refund allocation. Existing docs intentionally retain these as unresolved rather than inventing legal or financial policy.
+**Historical note (superseded):** The lease questions listed here were subsequently resolved and approved in D138–D142. Those decisions are authoritative for MVP planning; only jurisdiction-specific legal review remains before production.
 
 
 ### Lease financial/date decisions — D138–D142
@@ -822,7 +822,7 @@ These are MVP product defaults for implementation planning, not legal advice or 
 - **D147 — Receipt correction transparency:** a generated receipt remains tied to its original payment record. If a payment is corrected or reversed through an approved workflow, retain the original receipt/history and provide a linked correction/reversal record rather than silently editing or replacing the original.
 - **D148 — Monetary precision:** persist amounts using exact decimal/fixed-point monetary types and the organization's configured currency precision; never use binary floating point for money. Validate positive amounts and reject unsupported precision rather than silently truncating.
 - **D149 — Received timestamp:** store the actual received date and record-creation timestamp separately. Interpret user-entered date in organization timezone; retain canonical timestamps and actor metadata. Do not substitute device-local time for the organization date.
-- **D150 — No implicit payment status:** a saved manual payment means received/recorded; do not represent a payment as settled, cleared or bank-reconciled unless that state is explicitly supported by verified evidence. Cheque clearance handling remains a major decision below.
+- **D150 — No implicit payment status:** a saved manual payment means received/recorded; do not represent a payment as settled, cleared or bank-reconciled unless that state is explicitly supported by verified evidence. Cheque clearance is governed by D161.
 - **D151 — Payment record list:** provide organization-scoped payment history with default newest received first and simple filters for property/unit, lease/tenant, date range, method and allocation state. Apply permissions to every filter/result and paginate server-side.
 - **D152 — Allocation visibility:** clearly distinguish fully allocated, partially allocated and unallocated amounts. Unallocated funds remain visible in an authorized work queue; never silently discard, hide or auto-apply them.
 - **D153 — Duplicate-entry protection:** warn about likely duplicate entries using a combination of organization, lease/party, amount, received date, method and reference. Do not automatically merge or reject solely on a heuristic; enforce request idempotency for retries and let an authorized user review a possible duplicate.
@@ -831,7 +831,7 @@ These are MVP product defaults for implementation planning, not legal advice or 
 - **D156 — Audit and history:** record creator, organization, lease/party scope, received date, amount, currency, method, reference changes, allocation events and subsequent corrections with actor/time/reason. Ordinary users cannot edit or delete financial history directly.
 - **D157 — Payment capture UX:** use a short guided form with lease/tenant selection, amount, received date, method and optional reference/notes; show currency and remaining/unallocated context before save. Preserve entered values on validation/network failure and require explicit confirmation before committing.
 
-**Major payment-policy decisions still require product-owner approval before implementation:** payment allocation priority and partial-payment handling; whether payments can be split across rent dues/fees/deposits and the permitted scope of each allocation; cheque/pending-clearance treatment; overpayment/advance-credit application; correction, reversal, refund and chargeback authority/workflows; and any external statement reconciliation scope. See the pending approval batch in the PR description and project discussion. Existing D01–D03 and D135–D142 remain controlling constraints.
+**Historical note (superseded):** The payment-policy questions listed here were subsequently resolved and approved in D158–D163 and D173–D197. Those decisions are authoritative for MVP planning; no external bank integration or payment gateway is implied.
 
 
 ### Rent collection major decisions approved — D158–D163
@@ -855,7 +855,7 @@ These decisions were explicitly approved by the product owner as one batch. They
 - **D171 — Dispute visibility:** an authorized organization user may flag a payment/due as under review with reason and status. A dispute/hold does not itself erase a due, mark it paid, waive a fee or reverse a payment; only a separately authorized financial event changes balances.
 - **D172 — Statement consistency:** statements show transaction date, posting/record date where different, reference/receipt number, method and allocation details only where the viewer is authorized. Sort chronologically with deterministic tie-breaking and show reversals/adjustments as separate linked entries.
 
-**Major product-owner approvals still required before implementation:** whether organizations may enter opening balances/import historical rent/payment records; whether overdue balances or fees can be written off/waived and who approves; whether a tenant can formally dispute a rent/payment entry and what response/deadline workflow applies; whether statements are issued automatically on a schedule or only generated on demand; and whether a financial period can be locked against routine backdated entries. These are presented in the next approval batch in PR #10.
+**Historical note (superseded):** These questions were resolved in D173–D177. MVP supports controlled opening balances and historical imports, explicit audited waivers/write-offs, tenant disputes, on-demand statements, and bounded backdating without a full accounting-period lock.
 ## Rent collection decisions — Batch 3 approved (D173–D177)
 
 The product owner approved all five recommended decisions:
@@ -1210,3 +1210,24 @@ This is a provider-independent MVP release baseline, not a selected hosting arch
 - **D424 — Post-launch stabilization and review:** Maintain a defined stabilization period with heightened monitoring, support triage and daily review of incidents, errors, queues, backups and customer-impacting issues. Close or assign findings with owners/dates; conduct a launch retrospective and update decisions/backlog. Do not declare stable solely because deployment completed.
 
 These are production-readiness gates and governance requirements, not evidence that the app is currently production-ready. Actual owners, provider capabilities, legal approvals, measured capacity, successful restore/test evidence, release sign-off and launch date must be established before launch. Documentation only; no production deployment or readiness test was performed by this decision update.
+
+
+## E15-S08 — MVP Final Review and Documentation Gap Closure (D425–D432)
+
+**Review outcome:** The approved MVP decisions through D424 have been reconciled against the product scope, implementation backlog, role/permission matrix, conceptual database design, UI/UX specification and wireframes. This review corrects stale approval notes and establishes traceability rules; it does not reopen approved policy or authorize application code.
+
+- **D425 — Document authority and conflict resolution:** The decision register is the authoritative record of approved product decisions and explicit deferrals. Product Scope defines the MVP boundary; the Implementation Backlog translates it into epics and acceptance criteria; the Role/Permission Matrix governs access; Database Design remains conceptual until implementation design; UI/UX and wireframes define interaction presentation. If documents conflict, pause the affected requirement and reconcile against the approved decision and restrictive privacy/authorization rule before implementation.
+- **D426 — Decision status vocabulary:** Classify requirements as Confirmed MVP, Deferred/Post-MVP, Open Blocking Decision, or Production-readiness Dependency. A deferred feature is not an MVP requirement; a production dependency is not an unresolved product preference; silence is never approval.
+- **D427 — Superseded-note maintenance:** When a later approved decision resolves an earlier open question, update the earlier note to identify the superseding decision rather than leaving contradictory “pending approval” wording. Preserve the historical context and decision IDs; do not erase the approval trail.
+- **D428 — Traceability before implementation:** Each implementation epic/story must link applicable decision IDs, role/permission constraints, data implications and testable acceptance criteria. Missing or contradictory traceability blocks only the affected story/epic until clarified; it does not silently broaden scope.
+- **D429 — Localized blocking:** An unresolved major business, financial, privacy, security or authorization rule blocks implementation of the affected workflow. Unrelated, fully specified MVP work may proceed only after separate explicit implementation approval and dependency review.
+- **D430 — Production evidence remains separate:** Product documentation, conceptual designs and a completed checklist do not prove configuration, security, legal compliance, restore capability, performance, app-store acceptance or production readiness. E15-S07 evidence and sign-offs must be collected against an exact release/environment before Go/No-Go.
+- **D431 — Approval boundary:** Approval of recommendations in this documentation workflow confirms product/planning decisions only. It does not authorize application code, database migrations, infrastructure changes, provider selection, production deployment or merging the pull request.
+- **D432 — Review baseline and change control:** Treat this reconciled documentation set as the current MVP planning baseline once the PR is reviewed and merged by the user. Future scope changes must identify affected decision IDs, epics, permissions, data model, UX, tests and migration/recovery implications; record explicit approval before changing the baseline.
+
+**Confirmed review findings**
+- Lease/date/deposit rules are approved in D138–D142; rent collection and historical-balance controls are approved in D143–D197.
+- Data import, bulk operations, support tickets and bilingual Help Centre are approved in D236–D297.
+- Privacy, backup/recovery, offline mobile, security, observability, deployment and launch governance are documented in D298–D424.
+- D70 and D85 remain deliberate post-MVP deferrals. Other post-MVP features and provider/legal/staffing/operational choices remain explicitly deferred or production-readiness dependencies; they are not silently treated as approved implementation scope.
+- No application code, schema migration, test suite, infrastructure, provider configuration or production readiness evidence was created by this review.
