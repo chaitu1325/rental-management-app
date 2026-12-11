@@ -810,3 +810,19 @@ All operational views are responsive and accessible. The MVP does not include a 
 9. **Access and states:** Restrict actions by environment and role. Distinguish awaiting approval, forbidden, stale status, unavailable telemetry, failed deployment and successful verification.
 
 Conceptual wireframe only; no deployment console, release automation, production infrastructure or application code is implemented by this documentation.
+
+## Production Readiness and Launch Governance — MVP Wireframe Notes
+
+**Access:** Authorized platform release/governance owners only.
+
+1. **Readiness overview:** Environment and candidate release header; grouped gate counts for ownership, dependencies, security/privacy, data/recovery, capacity, product acceptance, accessibility, support/incident, observability and release.
+2. **Gate detail:** Gate status, owner, verifier, last checked date, release/environment, evidence links, result and next action. Verified requires evidence. Exceptions show approver, rationale, mitigation, expiry and follow-up.
+3. **Blocker queue:** Critical/high blockers sorted by impact and age, with responsible owner and remediation target. Critical security, tenant-isolation, financial-integrity and recovery blockers cannot be dismissed as routine exceptions.
+4. **Migration and recovery evidence:** Sanitized rehearsal result, reconciliation checks, backup freshness/integrity, restore exercise and deletion-replay evidence; show missing/stale evidence as unverified.
+5. **Acceptance matrix:** Role-based critical workflow results across web/mobile and shared/split tenant visibility; link test run/evidence and outstanding issues.
+6. **Go/No-Go approval:** Exact artifact/commit, environment, migration IDs, mobile builds, enabled flags, sign-off owners, residual risks and explicit decision. Material changes require renewed approval.
+7. **Pilot control:** Cohort/scope, rollout stage, duration, success/stop criteria, health/support signals, pause/stop/expand decision and responsible approver.
+8. **Stabilization:** Daily summary of availability/errors, jobs/queues, backups, incidents, support volume and customer-impacting findings; actions have owners and due dates.
+9. **Access and states:** Operator-only controls; evidence authorization; clear blocked, accepted-exception, stale, unavailable and loading states. No public readiness score or customer-facing launch console.
+
+Conceptual wireframe only; no readiness system, tests, evidence collection or production launch was implemented.
