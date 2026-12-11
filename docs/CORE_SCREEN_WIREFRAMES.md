@@ -767,3 +767,18 @@ Do not display sensitive values in list previews or error files unless the curre
 - Offline draft form: local-save confirmation, attachment staging state and “not yet synced” warning.
 - Sync queue: per-item progress, synced/needs-attention/failed states, retry and conflict review; do not show a success state before server acknowledgement.
 - Logout/account switch confirmation: identify pending work count and require sync or explicit discard; keep each account/org cache isolated.
+
+
+## Application Security and Access Protection — screen requirements (D351–D368)
+
+1. **Sign-in:** email/mobile identifier and password; generic failure message; progressive retry/throttle state; no account-existence disclosure.
+2. **MFA challenge:** selected verified channel, code entry, expiry/resend feedback and bounded-attempt message. No display of OTP value or bypass path.
+3. **MFA settings:** master and separate email/mobile controls consistent with existing policy; show organization/platform requirements and verification status. Changes require recent authentication and audit.
+4. **Password recovery:** request and completion screens with generic request confirmation, expiring one-time link/code, password policy feedback and confirmation that active sessions are revoked after success.
+5. **Session/security state:** current session and logout action; communicate global session revocation after password reset/security incident. Do not present unimplemented device management.
+6. **Privileged action step-up:** prompt for recent password/MFA confirmation before designated high-risk changes; after success return to the pending action without bypassing role/approval checks.
+7. **Upload/attachment state:** private upload progress, validation/scan status, rejected-file reason and authorized preview/download. Never show a public permanent URL.
+8. **Permission/error states:** generic forbidden/not-found behavior for inaccessible records; safe retry for transient errors; no stack traces, internal identifiers or secret values.
+9. **Restricted security operations:** authorized platform/security operators see security event summaries and remediation status; organization users see only permitted organization-scoped events. No ordinary-role edit/delete controls for audit records.
+
+All screens must work responsively and meet existing accessibility/localization requirements. Authentication, recovery and privileged controls must be tested against the server-side rules, not only their visual state.
