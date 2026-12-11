@@ -1212,3 +1212,29 @@ Dependencies: E01, E02, E04, E05, E07, E11, E13, E14.
 - Test intermittent connectivity, app restarts, expired sessions/cache, revoked access, duplicate retries, concurrent edits and failed uploads.
 
 **Deferred:** Full offline app, financial/lease changes, unrestricted local tenant/document access, offline administration, offline video/bulk uploads and advanced multi-device conflict-free editing.
+
+
+## E15-S04 — Application Security and Access Protection (D351–D368)
+
+**Priority:** MVP / production security gate. **Status:** Product decisions confirmed; implementation not started.
+
+**Scope and acceptance criteria**
+- Passwords use Argon2id salted adaptive hashes; no plaintext credential storage or logging.
+- Authentication, OTP, verification and recovery endpoints have progressive throttling, bounded attempts and account-enumeration-resistant responses.
+- Access tokens are short-lived; refresh tokens rotate, are securely verifiable server-side, and support reuse detection and session-family revocation. Logout and security events revoke the appropriate sessions.
+- Existing MFA master/email/mobile controls are preserved. Organization policy can require MFA for privileged roles; platform admin accounts require MFA. OTPs are purpose-bound, single-use and five-minute expiry with issue/resend/attempt limits.
+- Password reset tokens are single-use and 30-minute expiry; successful reset revokes all active sessions and notifies verified channels.
+- Central server-side authorization denies by default and checks organization, role/capability, record/property assignment, relationship and field scope on every operation.
+- Organization isolation and IDOR protections cover APIs, search, exports, notifications, background jobs, file delivery and offline sync; client-supplied scope is never trusted.
+- Request validation, parameterized data access, safe error handling, HTTPS, strict CORS, security headers and CSRF protection where cookie authentication is used are implemented.
+- Request sizes, upload sizes, pagination/query complexity and sensitive endpoint rates are bounded.
+- Uploaded files are private, content/type/size validated, stored under generated names, scanned/quarantined where available, and downloaded only after fresh authorization; temporary URLs are short-lived and object-scoped.
+- Secrets are injected from secure deployment configuration, least-privileged and rotatable; no secrets in repository, client bundle or logs.
+- Security events are auditable with sensitive values redacted and access restricted.
+- CI includes dependency and secret scanning; critical/high vulnerabilities are remediated or formally risk-accepted before production.
+- Automated regression coverage includes auth/MFA/session, authorization, tenant isolation, IDOR, upload and privacy boundaries. Pre-production security review and appropriate DAST/penetration assessment are completed and findings dispositioned.
+- High-risk account/privileged changes support recent-authentication or MFA step-up; mobile tokens use OS-backed secure storage only.
+
+**Dependencies:** E15-S01 privacy controls, E15-S02 backup/recovery, E15-S03 offline mobile, existing authentication/MFA and organization/role model. Provider selection is not required for the application-level design; actual TLS, secret manager, storage, scanning and CI capabilities must be verified for the selected production stack.
+
+**Out of scope:** Security certification claims, guaranteed attack prevention, certificate pinning as an MVP requirement, custom SIEM/SOC, automated fraud scoring and provider-specific infrastructure implementation.
