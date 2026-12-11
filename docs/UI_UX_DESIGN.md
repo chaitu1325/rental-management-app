@@ -1539,3 +1539,15 @@ Use clear actionable validation messages, preserve mapping and source context af
 - Track Android/iOS separately by version/build, signing/release approval, store track/status and staged rollout. Distinguish OTA update from required native store build.
 - Release notes are concise and user-facing; operational diagnostics, secrets and internal infrastructure details remain restricted.
 - Include loading, stale-data, forbidden, failed and unavailable states; controls are keyboard accessible and responsive. No public deployment console/status page in MVP.
+
+## E15-S07 — Production Readiness and Launch Governance UX
+
+- Provide an operator-only readiness dashboard grouped by environment and gate category: ownership, infrastructure/dependencies, security/privacy, data/migration, backup/recovery, performance, product acceptance, accessibility/localization, support/incident, monitoring and release.
+- Each gate shows status (Not Started, In Progress, Blocked, Verified, Accepted Exception), accountable owner, verifier/date and evidence reference. A status cannot be set to Verified without evidence metadata.
+- Show blockers prominently with affected release/environment, impact, responsible owner and next action. Accepted exceptions show approver, rationale, mitigation, expiry and follow-up; critical blockers cannot be bypassed by ordinary checklist actions.
+- Go/No-Go view identifies exact release artifact/commit, environment, migration set, mobile builds, sign-offs, unresolved risks and final decision owner. Approval requires explicit confirmation and is invalidated by material release changes.
+- Pilot controls show cohort/scope, current stage, start/end, success criteria, stop triggers, monitoring owner and decision to expand/pause/stop. Do not expose internal operational controls to tenants.
+- Stabilization view summarizes critical incidents, service errors, queue/job health, backup freshness, alert ownership and open customer-impacting findings without exposing unnecessary tenant data.
+- Support and customer communication readiness show approved channels/templates and accountable handlers, not unstaffed SLA promises.
+- Provide accessible keyboard navigation, clear text statuses (not color alone), responsive layout, evidence links with authorization checks, and distinct loading/blocked/unavailable states.
+- No public readiness score, public launch countdown or customer-facing production console in MVP.
