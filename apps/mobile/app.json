@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Rental Management",
+    "slug": "rental-management",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.rentalapp.mobile"
+    },
+    "android": {
+      "package": "com.rentalapp.mobile"
+    },
+    "plugins": ["expo-dev-client"]
+  }
+}
