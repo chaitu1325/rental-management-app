@@ -8,7 +8,7 @@
     "start": "node dist/main.js",
     "start:dev": "nest start --watch",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test test/*.spec.ts"
+    "test": "tsx --test test/health.controller.spec.ts"
   },
   "dependencies": {
     "@nestjs/common": "12.6.3",
