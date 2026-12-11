@@ -456,3 +456,14 @@ No permission is implied by property assignment alone. Enforce all controls serv
 - Operators may acknowledge, assign and resolve alerts according to operational responsibility; alert acknowledgement does not authorize business-record access or financial/tenant actions.
 - Access to observability consoles, sensitive diagnostic details, alert configuration and retention changes is itself restricted and auditable.
 - Never expose raw credentials, tokens, OTPs, private file contents, full request payloads or unnecessary personal/financial details in logs, dashboards, traces or alerts.
+
+## Deployment and Release Access
+
+- Contributors with repository permissions create feature branches and PRs; protected-base review and required checks apply. No direct base-branch deployment workflow.
+- Staging deployment is limited to authorized release operators and uses staging-only credentials/integrations.
+- Production deployment requires explicit approval by designated release approvers and execution by a least-privilege deployment identity/operator. Development access grants no production deploy or secret-read permission.
+- Secret-store access is environment-scoped and limited to designated operators/services. Build jobs receive only minimum credentials; contributors and client apps never receive production secrets.
+- Database migration execution is restricted to authorized deployment operators/service identities. Destructive migration or recovery requires documented review and explicit production authorization; restore/cutover follows D326.
+- Mobile signing keys, store credentials and release permissions are restricted to designated mobile release custodians; store access is separate from general repository access.
+- Feature-flag administration is restricted, audited and cannot grant data permissions or bypass business approvals.
+- Deployment records and sensitive operational details are restricted to authorized engineering/operations roles. Organization users and tenants receive no platform deployment-console access.
