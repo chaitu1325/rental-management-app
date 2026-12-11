@@ -1318,3 +1318,29 @@ Dependencies: E01, E02, E04, E05, E07, E11, E13, E14.
 **Not satisfied by documentation alone:** named owners, provider configuration, legal review, successful tests, measured capacity, restore evidence, app-store approvals, support staffing and production Go decision must be completed and evidenced before launch.
 
 **Out of scope:** claiming production readiness now, an uptime/support SLA, unrestricted public launch before pilot review, or selecting provider/budget as part of this module.
+
+
+## E15-S08 — MVP Final Review and Documentation Gap Closure
+
+**MVP outcome:** Maintain one coherent, traceable planning baseline across approved product decisions, MVP scope, implementation epics, authorization, conceptual data design and UX artifacts.
+
+**Acceptance criteria**
+- Use the decision register as the authoritative source for confirmed product decisions and explicit deferrals; align scope, backlog, permission, data and UX documents to it.
+- Classify each unresolved item as Confirmed MVP, Deferred/Post-MVP, Open Blocking Decision or Production-readiness Dependency. Do not treat missing documentation as approval.
+- Replace stale pending-approval notes when a later decision has resolved the issue, preserving the historical trail and linking the superseding decision IDs.
+- Link each implementation story to applicable decision IDs, permissions, data implications and testable acceptance criteria before coding.
+- Block only the affected workflow when a major decision or traceability requirement is unresolved; do not invent financial, privacy, security or authorization behavior.
+- Keep conceptual database/UX documentation distinct from implemented schema, code or tests.
+- Keep production evidence and Go/No-Go sign-off separate from product decisions and planning documents.
+- Require separate explicit implementation approval before application code, migrations, infrastructure changes or deployment. PR merge remains a user decision.
+- Record future scope changes with affected decision IDs, epics, roles, data, UX, tests and migration/recovery implications.
+
+**Review findings**
+- Lease and rent policy questions previously marked pending are resolved by D138–D197.
+- The backlog's E00–E15 epic structure remains the implementation planning structure; E15-S01–E15-S08 provide cross-cutting privacy, recovery, offline, security, observability, release, launch and review governance.
+- D70 and D85 remain post-MVP deferrals. Provider selection, legal review, named operational ownership, production configuration, measured test evidence and release sign-off remain production-readiness dependencies.
+- No application code, schema migration, test suite, infrastructure or production evidence is created by this documentation module.
+
+**Dependencies:** D01–D424; E00–E15 backlog; all seven planning/design documents.
+
+**Out of scope:** application implementation, automatic backlog execution, production provider selection, legal certification, CI claims, production deployment and PR merge.
