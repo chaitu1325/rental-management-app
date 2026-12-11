@@ -1238,3 +1238,25 @@ Dependencies: E01, E02, E04, E05, E07, E11, E13, E14.
 **Dependencies:** E15-S01 privacy controls, E15-S02 backup/recovery, E15-S03 offline mobile, existing authentication/MFA and organization/role model. Provider selection is not required for the application-level design; actual TLS, secret manager, storage, scanning and CI capabilities must be verified for the selected production stack.
 
 **Out of scope:** Security certification claims, guaranteed attack prevention, certificate pinning as an MVP requirement, custom SIEM/SOC, automated fraud scoring and provider-specific infrastructure implementation.
+
+## E15-S05 — Application Monitoring and Operational Observability (D369–D386)
+
+**Priority:** MVP operational readiness / production gate. **Status:** Product decisions confirmed; implementation not started.
+
+**Scope and acceptance criteria**
+- Emit structured timestamped logs with service, environment, severity, event and correlation IDs; redact secrets, credentials, private content and unnecessary personal data.
+- Collect request volume/latency/error rates, resource saturation, database health, storage capacity, queue/job health, notification outcomes and backup freshness.
+- Correlate API requests, database operations and background jobs through request/trace/job identifiers; use bounded sampling and no sensitive payload capture.
+- Provide separate liveness/readiness checks with safe, minimal responses and restricted detailed diagnostics.
+- Monitor external application/API availability and critical non-mutating health paths using synthetic probes; require repeated failures before alerting.
+- Provide restricted operator dashboards and sanitized exception tracking with release/environment/correlation context.
+- Observe job lifecycle, retries, age and failures; bounded retries and exhausted/stuck job alerts apply to imports, exports, notifications, cleanup and backup workflows.
+- Configure actionable severity-based alerts for sustained availability, latency/error, resource, database, queue, dependency, notification and backup issues; deduplicate and route to designated operators/runbooks.
+- Adopt provisional retention of 30 days for detailed operational logs/traces and 13 months for aggregated non-identifying metrics, subject to production privacy/legal review. Other business/audit retention remains separate.
+- Restrict observability tools and detailed telemetry to authorized platform operations/engineering staff. Keep metrics low-cardinality and control ingestion/sampling cost.
+- Link alerts and evidence to the D314 incident process. Establish on-call ownership, runbooks, measured baselines and final thresholds before production.
+- Keep product analytics/session replay/public status page out of MVP absent separate approval and privacy review.
+
+**Dependencies:** E15-S01 privacy/data protection, E15-S02 backup/recovery, E15-S04 security/access protection, background job abstractions and provider-independent service architecture. Selected hosting/database/storage/notification providers must be checked for health/metrics/log export support.
+
+**Out of scope:** Uptime SLA, public status page, custom SIEM/SOC, session replay, behavioral advertising analytics and provider-specific monitoring implementation.
