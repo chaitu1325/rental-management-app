@@ -660,3 +660,18 @@ Do not store backup secrets or key material in these records. Keep artifacts pri
 - **Attachment upload state:** private staged-file reference, validation result, checksum, upload progress and final server object reference; local staging is removed after confirmed upload or explicit discard.
 
 Local cache/queue implementation remains client-side and encrypted; the server is authoritative. Client timestamps are untrusted, and server timestamps govern audit/business effects. Conceptual model only; no schema or API implementation is authorized.
+
+
+## Security and session data model considerations — D351–D368
+
+The logical model must support the following records/attributes without storing recoverable secrets:
+
+- **UserCredential:** user reference, password hash, hash algorithm/parameters, password-change timestamp and credential status. Never store plaintext passwords.
+- **AuthSession / RefreshTokenFamily:** user, session/family identifier, hashed refresh-token verifier, issued/expiry/rotation/revocation timestamps, reuse-detection outcome and minimal device/client metadata. Never persist raw bearer/refresh tokens.
+- **VerificationChallenge:** user/purpose/channel, hashed or otherwise non-recoverable OTP verifier, expiry, consumed/superseded state, attempt counters and issue timestamps. Never store OTP in plaintext or logs.
+- **PasswordResetChallenge:** user, single-use token verifier, expiry, consumed/revoked state and request metadata; raw reset token is delivered once and not stored.
+- **MfaPolicy / MfaMethodState:** platform and organization policy references, enabled/required state and verified method metadata. Recovery changes are audited; do not store OTP secrets in ordinary profile fields.
+- **SecurityEvent:** event type, actor/subject where known, organization scope where applicable, timestamp, outcome, correlation reference and minimized metadata. Append-oriented, access-restricted and redacted.
+- **FileObject metadata:** generated storage key, owner/organization/record association, detected type, size, validation/scan status, checksum and lifecycle timestamps. Store no public permanent URL; authorization is resolved at access time.
+
+All security records follow least-privilege access, organization isolation and retention policy. Secret verifiers must use appropriate cryptographic hashing; raw credentials, OTPs, reset tokens, access tokens and private file contents must not be written to logs or audit metadata. This is a conceptual design addendum, not a finalized physical schema or migration.
