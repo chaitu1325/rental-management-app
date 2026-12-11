@@ -22,14 +22,38 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24.15.0
 
       - name: Check whitespace errors
-        run: git diff --check
+        run: git diff --check origin/main...HEAD
 
       - name: Lint Markdown
         run: npx --yes markdownlint-cli2@0.18.1 "CONTRIBUTING.md"
+
+  application:
+    name: Application quality checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.15.0
+
+      - name: Install workspace dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run formatting, lint, type, test and build checks
+        run: npm run check
+
+      - name: Verify Expo SDK dependency compatibility
+        working-directory: apps/mobile
+        run: npx expo install --check
