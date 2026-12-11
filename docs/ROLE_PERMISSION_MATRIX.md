@@ -467,3 +467,14 @@ No permission is implied by property assignment alone. Enforce all controls serv
 - Mobile signing keys, store credentials and release permissions are restricted to designated mobile release custodians; store access is separate from general repository access.
 - Feature-flag administration is restricted, audited and cannot grant data permissions or bypass business approvals.
 - Deployment records and sensitive operational details are restricted to authorized engineering/operations roles. Organization users and tenants receive no platform deployment-console access.
+
+## Production Readiness and Launch Governance Access
+
+- Production readiness checklist evidence and exception records are visible only to authorized release/governance owners; each verifier can attest only to checks within their assigned responsibility.
+- Product/business owner approves product scope and business acceptance; engineering/operations owner verifies deployment, migration, capacity and recovery evidence; security/privacy owner verifies relevant controls and risk disposition; support owner verifies support routing, training and customer communications.
+- Only designated release authority can record final Go/No-Go after required cross-functional sign-offs. No individual technical operator may waive another accountable function's required approval.
+- Production credentials, infrastructure consoles, backup artifacts, signing keys and sensitive test evidence remain restricted to least-privilege designated operators/custodians; checklist visibility does not grant operational access.
+- Support staff access customer tickets only under D265–D281; launch coordination does not grant general tenant/property/financial record access.
+- Pilot cohort enrollment and rollout expansion are controlled by authorized product/release owners; public access or self-registration remains governed by existing product scope and is not implicitly enabled by launch approval.
+- Residual-risk exceptions require a named authorized approver, documented rationale, mitigation, expiry and follow-up; critical data isolation, financial integrity, security compromise or recovery blockers cannot be accepted as routine exceptions.
+- Launch sign-off, evidence access, exception changes, rollout expansion, stop/rollback decisions and retrospective actions are recorded and auditable.
