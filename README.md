@@ -33,7 +33,4 @@ The repository currently captures product scope and architecture decisions. Appl
 
 See the [Contributing guide](CONTRIBUTING.md) for branch, pull-request, quality-check and review requirements.
 
-<!-- Existing contribution workflow summary -->
-## Contribution workflow
-
 Use a feature branch for all changes and open a pull request to main. Do not commit directly to main. Run CI and resolve failures before requesting review. Application code changes require explicit project approval.
