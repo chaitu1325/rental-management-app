@@ -826,3 +826,11 @@ Conceptual wireframe only; no deployment console, release automation, production
 9. **Access and states:** Operator-only controls; evidence authorization; clear blocked, accepted-exception, stale, unavailable and loading states. No public readiness score or customer-facing launch console.
 
 Conceptual wireframe only; no readiness system, tests, evidence collection or production launch was implemented.
+
+
+## MVP Final Review and Traceability
+
+- Wireframes are explanatory artifacts, not independent authorization or product-policy sources. Apply approved decision IDs and the role/permission matrix when screen details appear inconsistent.
+- Show only MVP-approved workflows; mark deferred/post-MVP concepts as out of scope rather than implying they are available.
+- For every screen proposed for implementation, maintain links to the corresponding backlog story, decision IDs and role-specific acceptance criteria.
+- The readiness and launch-governance wireframes remain conceptual; no readiness dashboard, approval workflow, evidence store or production console has been implemented by this documentation review.
