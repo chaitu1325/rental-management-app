@@ -434,3 +434,16 @@ No permission is implied by property assignment alone. Enforce all controls serv
 - Offline write queue is limited to approved maintenance, inspection and operational task actions. The server rechecks current user, organization, assignment, record access and business rules at sync time.
 - Financial mutations, lease lifecycle changes, user/role administration, privacy actions and sensitive exports require online authorization and are never queued.
 - If permission is revoked, block sync and clear affected cached records when connectivity returns; preserve a safe blocked-draft status without exposing revoked data.
+
+
+## Application security and access protection — role implications (D351–D368)
+
+- All roles are deny-by-default; role membership alone never bypasses organization, property assignment, record relationship, field-level or task-capability checks.
+- Organization Owners may configure organization MFA requirements for privileged roles and manage only security settings within their existing authority. Admins cannot weaken Owner-controlled or platform-enforced requirements.
+- Platform Super Admin/platform administrative accounts must use MFA. Platform privilege is separate from organization membership and is audited.
+- High-risk account/security changes and privileged membership/security actions require recent authentication or MFA step-up where configured; existing approval rules (D10–D11) still apply.
+- Users may revoke their current session by logout. Password reset or confirmed compromise revokes all active sessions; users cannot use recovery to bypass MFA or role approvals.
+- Security/audit logs are restricted to designated platform/security operators and authorized organization roles for their own organization; ordinary users cannot edit or delete them.
+- File upload does not grant access to the resulting object. Every preview/download requires current record and field authorization; temporary URLs are short-lived and object-scoped.
+- Offline data remains limited by D335–D348. Server revalidates current permissions during sync; local unlock does not grant server access.
+- No role may supply an organization/property/tenant identifier to obtain access outside their authenticated scope. All APIs, search, reports, exports, notifications and background tasks enforce the same boundary.
