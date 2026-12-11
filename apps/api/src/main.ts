@@ -1,5 +1,6 @@
 import "reflect-metadata";
 import { NestFactory } from "@nestjs/core";
+import process from "node:process";
 import { AppModule } from "./app.module.js";
 
 async function bootstrap() {
