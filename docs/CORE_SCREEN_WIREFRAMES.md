@@ -794,3 +794,19 @@ All screens must work responsively and meet existing accessibility/localization 
 7. **Access and empty states:** operations navigation is platform-operator-only. Show distinct no alerts, telemetry unavailable/stale, loading, forbidden and service-degraded states.
 
 All operational views are responsive and accessible. The MVP does not include a public status page, session replay or behavioral analytics dashboard.
+
+## Deployment and Release Operations — MVP Wireframe Notes
+
+**Access:** Platform engineering/release operators only. This is not an organization or tenant feature.
+
+1. **Environment overview:** Separate Local/Development/Staging/Production indicators; show environment identity, service health, deployed release and last deployment. Production is visually distinct without relying on color alone.
+2. **Release candidate:** Show immutable version, commit, artifact checksum, source PR/tag, required CI gate results and staging verification. Candidate identity is explicit; no implicit “deploy latest”.
+3. **Promotion approval:** Display target environment, exact artifact, migration set and expected impact. Production requires a named authorized approver and explicit confirmation.
+4. **Deployment progress:** Show queued/approval/deploy/health-check/smoke-test/completion stages, timestamps and safe operator messages. Success appears only after required checks pass.
+5. **Migration status:** List ordered migration identifiers and pending/running/completed/failed state. Provide bounded progress and safe failure details; no database credentials or tenant data.
+6. **Rollback/recovery:** Show prior known-good artifact and compatibility status. Offer application rollback only when current schema/data are compatible; otherwise direct operators to forward-fix or controlled recovery. No automatic destructive DB rollback.
+7. **Mobile releases:** Separate Android/iOS build/version, signing/release approval, internal test track, store submission and staged rollout. Distinguish native store build from compatible OTA update.
+8. **Release history:** Searchable/paginated records with artifact/commit, environment, operator/approver, migration IDs, smoke result and incident/rollback reference.
+9. **Access and states:** Restrict actions by environment and role. Distinguish awaiting approval, forbidden, stale status, unavailable telemetry, failed deployment and successful verification.
+
+Conceptual wireframe only; no deployment console, release automation, production infrastructure or application code is implemented by this documentation.
