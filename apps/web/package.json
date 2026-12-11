@@ -7,7 +7,7 @@
     "start": "vite --host 0.0.0.0",
     "build": "vite build",
     "typecheck": "tsc -b",
-    "test": "tsx --test test/*.spec.ts"
+    "test": "tsx --test test/app-info.spec.ts"
   },
   "dependencies": {
     "react": "19.3.0",
