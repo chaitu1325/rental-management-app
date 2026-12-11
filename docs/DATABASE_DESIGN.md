@@ -688,3 +688,14 @@ The logical model should support operational telemetry without duplicating busin
 - **BackgroundJobTelemetry:** job reference/type, lifecycle state, attempt count, queue age, duration, safe error code and correlation ID. Business payloads and secrets are not copied into telemetry.
 
 Telemetry may be stored in an external observability platform rather than the application MySQL database. If persisted internally, apply access controls, bounded retention and cleanup independently of financial/audit history. Provisional 30-day log/trace and 13-month aggregated metric retention applies unless production privacy/legal review changes it. This is a conceptual model, not a physical schema or migration.
+
+## Deployment and Release Data / Migration Considerations
+
+- Treat schema migrations as ordered, immutable, versioned deployment artifacts with recorded identifier, checksum/release association, execution status and timestamp. Migration history is operational metadata, not a substitute for business audit records.
+- Record release/artifact/commit identity, environment, deployment start/completion, operator/approver, migration identifiers, smoke-test outcome and rollback/incident reference. This may live in the deployment platform or a restricted operational store rather than tenant-facing MySQL tables.
+- Apply expand–migrate–contract: additive schema first; deploy code compatible with old/new shapes; perform bounded/retry-safe backfills; verify; remove obsolete schema only in a later release. Avoid incompatible app versions during rollout.
+- Follow D317–D328 for verified backups/recovery points before material production migrations. Review locks, table size, duration and write compatibility. Failed/partial migration must stop promotion and remain visibly failed; never mark partial work complete.
+- Do not use automatic reverse migrations as ordinary rollback. Prefer forward corrective migration; restore/cutover follows isolated restore, validation, deletion replay and operator approval under D326/D328.
+- Preserve data/API compatibility for supported older mobile versions and in-flight background jobs. Use additive fields, tolerant readers and staged deprecation; do not remove fields still used by supported clients.
+- Keep environment-specific configuration/secrets outside schema migrations and source-controlled data. Do not copy production tenant data into development; use synthetic/anonymized fixtures.
+- Conceptual model only: no physical deployment tables, provider selection or migrations are created.
