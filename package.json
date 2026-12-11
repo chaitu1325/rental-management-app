@@ -1,0 +1,34 @@
+{
+  "name": "rental-management-app",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.22.3"
+  },
+  "workspaces": [
+    "apps/web",
+    "apps/mobile",
+    "apps/api"
+  ],
+  "scripts": {
+    "dev:web": "npm run start --workspace @rental-app/web",
+    "dev:mobile": "npm run start --workspace @rental-app/mobile",
+    "dev:api": "npm run start:dev --workspace @rental-app/api",
+    "android": "npm run android --workspace @rental-app/mobile",
+    "ios": "npm run ios --workspace @rental-app/mobile",
+    "format:check": "prettier --check package.json eslint.config.mjs \"apps/**/*.{ts,tsx,json,html,css}\"",
+    "lint": "eslint \"apps/**/*.{ts,tsx}\" --max-warnings=0",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.1",
+    "eslint": "9.39.1",
+    "prettier": "3.6.2",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.48.1"
+  }
+}
