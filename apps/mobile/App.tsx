@@ -14,8 +14,8 @@ export default function App() {
         <Text style={styles.eyebrow}>Workspace foundation</Text>
         <Text style={styles.title}>Manage your rentals on the move.</Text>
         <Text style={styles.description}>
-          The Android and iOS application shell is ready for the product
-          workflows that will be introduced in later stories.
+          The Android and iOS application shell is ready for the product workflows
+          that will be introduced in later stories.
         </Text>
         <View style={styles.navigation} accessibilityRole="list">
           {destinations.map((destination) => (
