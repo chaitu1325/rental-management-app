@@ -13,9 +13,7 @@ export default function App() {
       <View style={styles.content}>
         <Text style={styles.eyebrow}>Workspace foundation</Text>
         <Text style={styles.title}>Manage your rentals on the move.</Text>
-        <Text style={styles.description}>
-          {"The Android and iOS app shell is ready for later product workflows."}
-        </Text>
+        <Text style={styles.description}>Ready for future rental workflows.</Text>
         <View style={styles.navigation} accessibilityRole="list">
           {destinations.map((destination) => (
             <View key={destination} style={styles.navigationItem}>
