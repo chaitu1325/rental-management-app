@@ -18,6 +18,10 @@ coverage/
 .turbo/
 .cache/
 
+# Expo Continuous Native Generation output
+apps/mobile/android/
+apps/mobile/ios/
+
 # Local tooling and operating-system files
 .DS_Store
 Thumbs.db
